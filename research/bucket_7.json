@@ -1,0 +1,119 @@
+{
+  "bucket": "bucket_7_px4_gazebo_harmonic_ros2",
+  "parameters": [
+    {
+      "name": "px4_sys_autostart_hexa_x",
+      "value": 6001.0,
+      "unit": "id",
+      "conditions": "PX4 Autopilot SYS_AUTOSTART airframe ID for Generic Hexarotor X geometry",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://docs.px4.io/main/en/airframes/airframe_reference.html",
+      "notes": "Uses Control Allocation (CA_ROTOR0..5) in PX4 v1.14+; arms spaced at 60 deg intervals (+/-30, +/-90, +/-150 deg)."
+    },
+    {
+      "name": "gazebo_time_constant_up_s",
+      "value": 0.035,
+      "unit": "s",
+      "conditions": "gz-sim-multicopter-motor-model-system rotor spool-up first-order lag for 30-inch CF prop + P80 III",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Scaled up from PX4 Gazebo default 0.0125 s (small 10 in prop) to high-inertia 30 in CF prop (~0.030-0.045 s); validate via step-response bench test",
+      "notes": "Higher rotational inertia of G30x10.5 (0.762 m D) yields slower spool-up than small X500 rotors."
+    },
+    {
+      "name": "gazebo_time_constant_down_s",
+      "value": 0.07,
+      "unit": "s",
+      "conditions": "gz-sim-multicopter-motor-model-system rotor spin-down lag (non-regenerative/coasting drag)",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Typically ~2x timeConstantUp in PX4 Gazebo multicopter models (0.025 s vs 0.0125 s default)",
+      "notes": "Update after physical ESC braking/damped-light bench test."
+    },
+    {
+      "name": "gazebo_rotor_drag_coeff",
+      "value": 0.00018,
+      "unit": "N*s/m",
+      "conditions": "gz-sim-multicopter-motor-model-system linear H-force rotor drag coefficient (scaled for 30 in prop)",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Scaled from PX4 Iris/X500 baseline (8.06e-5) proportionally to rotor disk radius/area for translational drag damping",
+      "notes": "Calibrate in forward-flight flight-test log replay."
+    },
+    {
+      "name": "gazebo_rolling_moment_coeff",
+      "value": 1e-05,
+      "unit": "N*s",
+      "conditions": "gz-sim-multicopter-motor-model-system blade-flapping rolling moment coefficient",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Scaled from PX4 default 1e-6 for larger 30 in blade flapping torque",
+      "notes": "Minor effect at hover; refine from high-speed forward-flight logs."
+    },
+    {
+      "name": "px4_mpc_thr_min",
+      "value": 0.12,
+      "unit": "ratio",
+      "conditions": "Minimum normalized collective thrust command in flight (idle spin safety)",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "PX4 standard heavy-lift multirotor tuning baseline",
+      "notes": "Prevents motor desync on fast descents."
+    },
+    {
+      "name": "px4_mpc_thr_max",
+      "value": 0.9,
+      "unit": "ratio",
+      "conditions": "Maximum normalized thrust command allocated to vertical thrust (leaves 10% headroom for attitude control)",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "PX4 standard Control Allocation safety recommendation",
+      "notes": "Preserves roll/pitch/yaw authority at climb limit."
+    },
+    {
+      "name": "px4_mpc_tiltmax_air_rad",
+      "value": 0.43633,
+      "unit": "rad",
+      "conditions": "Maximum tilt angle in Position/Mission mode for 10 kg heavy-lift platform",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Conversion: 25.0 deg * pi / 180 = 0.43633 rad (conservative heavy-lift tilt limit for 10-12 m/s cruise + gust rejection)",
+      "notes": "Manufacturer/PX4 UI unit: 25.0 deg (MPC_TILTMAX_AIR). At 25 deg tilt, vertical thrust fraction is cos(25 deg) = 0.906."
+    },
+    {
+      "name": "px4_battery_rtl_soc_threshold",
+      "value": 0.25,
+      "unit": "ratio",
+      "conditions": "PX4 BAT_LOW_THR / RTL trigger remaining SoC fraction (25% SoC triggers RTL -> lands with ~15-20% reserve)",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Standard industrial UAV RTL policy with 5-10% return transit margin above 15-20% reserve floor",
+      "notes": "Aligns with 80% usable DoD (0.20 reserve)."
+    },
+    {
+      "name": "ros2_uxrce_dds_baud_or_eth_hz",
+      "value": 100.0,
+      "unit": "Hz",
+      "conditions": "Target PX4 -> ROS 2 uXRCE-DDS telemetry rate (VehicleOdometry / VehicleStatus / BatteryStatus)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://docs.px4.io/main/en/ros2/user_guide.html",
+      "notes": "Recommended Ethernet link between Cube Orange+ Carrier and Jetson Orin NX for zero-drop ROS 2 comms."
+    },
+    {
+      "name": "gazebo_sim_update_rate_hz",
+      "value": 250.0,
+      "unit": "Hz",
+      "conditions": "Gazebo Harmonic physics step frequency (max_step_size = 0.004 s) for stable PX4 SITL lockstep",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://docs.px4.io/main/en/sim_gazebo_gz/",
+      "notes": "Standard PX4 + Gazebo Harmonic lockstep step rate (4 ms)."
+    },
+    {
+      "name": "px4_battery_cells_series",
+      "value": 12.0,
+      "unit": "count",
+      "conditions": "BAT1_N_CELLS parameter for 12S3P semi-solid-state pack",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://docs.px4.io/main/en/advanced_config/parameter_reference.html",
+      "notes": "BAT1_V_CHARGED = 4.20 V/cell, BAT1_V_EMPTY = 3.30 V/cell (load-safe)."
+    }
+  ],
+  "open_gaps": [
+    "Note: exact Gazebo motorConstant (k_F), momentConstant (k_M/k_F), maxRotVelocity, mass, CG, inertia tensor, and MPC_THR_HOVER are computed directly from datasheet regression in hexacopter_model.py and exported via export_sim_configs.py.",
+    "Perform hardware-in-the-loop (HITL) / bench ESC step-response identification to replace estimated timeConstantUp (0.035 s) and timeConstantDown (0.070 s).",
+    "Verify exact PX4 Control Allocation (CA_ROTOR*_PX/PY/KM) sign convention in QGroundControl before maiden tether test.",
+    "Verify ROS 2 px4_msgs version compatibility between target PX4 firmware release (v1.15+/v1.16+) and Jetson Orin NX OS (Ubuntu 22.04 Humble / 24.04 Jazzy)."
+  ]
+}

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="440" viewBox="0 0 980 440" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+<rect width="980" height="440" fill="#ffffff"/>
+<text x="32" y="34" font-size="18" font-weight="700" fill="#0f172a">Baseline Mass Budget &amp; Hover Power Breakdown (ISA MSL)</text>
+<text x="32" y="54" font-size="12" fill="#475569">Converged MTOW = 38.23 kg (Payload fraction 26.2%, Battery fraction 38.2%)  |  Total Hover Power = 4380 W</text>
+<text x="32" y="88" font-size="13" font-weight="700" fill="#0f172a">Mass Breakdown (kg)</text>
+<text x="185" y="125" font-size="11.5" fill="#0f172a" text-anchor="end">Battery (3× 12S 33 Ah)</text>
+<rect x="195" y="108" width="240" height="24" rx="4" fill="#f8fafc" stroke="#e2e8f0"/>
+<rect x="195" y="108" width="219.0" height="24" rx="4" fill="#2563eb"/>
+<text x="421.0" y="124" font-size="11" font-weight="600" fill="#0f172a">14.60 kg (38.2%)</text>
+<text x="185" y="161" font-size="11.5" fill="#0f172a" text-anchor="end">Mission Payload</text>
+<rect x="195" y="144" width="240" height="24" rx="4" fill="#f8fafc" stroke="#e2e8f0"/>
+<rect x="195" y="144" width="150.0" height="24" rx="4" fill="#d97706"/>
+<text x="352.0" y="160" font-size="11" font-weight="600" fill="#0f172a">10.00 kg (26.2%)</text>
+<text x="185" y="197" font-size="11.5" fill="#0f172a" text-anchor="end">Bare CF Airframe</text>
+<rect x="195" y="180" width="240" height="24" rx="4" fill="#f8fafc" stroke="#e2e8f0"/>
+<rect x="195" y="180" width="87.0" height="24" rx="4" fill="#64748b"/>
+<text x="289.0" y="196" font-size="11" font-weight="600" fill="#0f172a">5.80 kg (15.2%)</text>
+<text x="185" y="233" font-size="11.5" fill="#0f172a" text-anchor="end">Motors (6× P80 III)</text>
+<rect x="195" y="216" width="240" height="24" rx="4" fill="#f8fafc" stroke="#e2e8f0"/>
+<rect x="195" y="216" width="58.4" height="24" rx="4" fill="#0d9488"/>
+<text x="260.4" y="232" font-size="11" font-weight="600" fill="#0f172a">3.89 kg (10.2%)</text>
+<text x="185" y="269" font-size="11.5" fill="#0f172a" text-anchor="end">Avionics &amp; Wiring</text>
+<rect x="195" y="252" width="240" height="24" rx="4" fill="#f8fafc" stroke="#e2e8f0"/>
+<rect x="195" y="252" width="23.2" height="24" rx="4" fill="#7c3aed"/>
+<text x="225.2" y="268" font-size="11" font-weight="600" fill="#0f172a">1.55 kg (4.1%)</text>
+<text x="185" y="305" font-size="11.5" fill="#0f172a" text-anchor="end">Props (6× G30×10.5)</text>
+<rect x="195" y="288" width="240" height="24" rx="4" fill="#f8fafc" stroke="#e2e8f0"/>
+<rect x="195" y="288" width="19.3" height="24" rx="4" fill="#0284c7"/>
+<text x="221.3" y="304" font-size="11" font-weight="600" fill="#0f172a">1.28 kg (3.4%)</text>
+<text x="185" y="341" font-size="11.5" fill="#0f172a" text-anchor="end">ESCs (6× FLAME 80A)</text>
+<rect x="195" y="324" width="240" height="24" rx="4" fill="#f8fafc" stroke="#e2e8f0"/>
+<rect x="195" y="324" width="9.8" height="24" rx="4" fill="#16a34a"/>
+<text x="211.8" y="340" font-size="11" font-weight="600" fill="#0f172a">0.65 kg (1.7%)</text>
+<text x="185" y="377" font-size="11.5" fill="#0f172a" text-anchor="end">Payload Mount</text>
+<rect x="195" y="360" width="240" height="24" rx="4" fill="#f8fafc" stroke="#e2e8f0"/>
+<rect x="195" y="360" width="6.8" height="24" rx="4" fill="#94a3b8"/>
+<text x="208.8" y="376" font-size="11" font-weight="600" fill="#0f172a">0.45 kg (1.2%)</text>
+<text x="540" y="88" font-size="13" font-weight="700" fill="#0f172a">Hover Power Breakdown (W)</text>
+<text x="700" y="125" font-size="11.5" fill="#0f172a" text-anchor="end">Induced Power (Ideal×κ)</text>
+<rect x="710" y="108" width="185" height="24" rx="4" fill="#f8fafc" stroke="#e2e8f0"/>
+<rect x="710" y="108" width="169.1" height="24" rx="4" fill="#2563eb"/>
+<text x="885.1" y="124" font-size="10.5" font-weight="600" fill="#0f172a">2926 W (66.8%)</text>
+<text x="700" y="165" font-size="11.5" fill="#0f172a" text-anchor="end">Blade Profile Power</text>
+<rect x="710" y="148" width="185" height="24" rx="4" fill="#f8fafc" stroke="#e2e8f0"/>
+<rect x="710" y="148" width="46.5" height="24" rx="4" fill="#0d9488"/>
+<text x="762.5" y="164" font-size="10.5" font-weight="600" fill="#0f172a">804 W (18.4%)</text>
+<text x="700" y="205" font-size="11.5" fill="#0f172a" text-anchor="end">Motor/ESC I²R &amp; Core Loss</text>
+<rect x="710" y="188" width="185" height="24" rx="4" fill="#f8fafc" stroke="#e2e8f0"/>
+<rect x="710" y="188" width="35.1" height="24" rx="4" fill="#dc2626"/>
+<text x="751.1" y="204" font-size="10.5" font-weight="600" fill="#0f172a">607 W (13.9%)</text>
+<text x="700" y="245" font-size="11.5" fill="#0f172a" text-anchor="end">Avionics &amp; Comms (India)</text>
+<rect x="710" y="228" width="185" height="24" rx="4" fill="#f8fafc" stroke="#e2e8f0"/>
+<rect x="710" y="228" width="2.5" height="24" rx="4" fill="#7c3aed"/>
+<text x="718.5" y="244" font-size="10.5" font-weight="600" fill="#0f172a">43 W (1.0%)</text>
+<rect x="540" y="290" width="405" height="106" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="558" y="314" font-size="12" font-weight="700" fill="#0f172a">Key Converged Design Metrics (India Compliant)</text>
+<text x="558" y="336" font-size="11" fill="#475569">• Disk Loading: 13.97 kg/m² (137.0 N/m²)</text>
+<text x="558" y="353" font-size="11" fill="#475569">• Wheelbase / Tip Gap: 1.76 m / 118 mm (15.5% D)</text>
+<text x="558" y="370" font-size="11" fill="#475569">• Hover Endurance: 47.4 min (80% DoD) | 49.0 min (85% DoD)</text>
+<text x="558" y="387" font-size="11" fill="#475569">• Mission Endurance: 50.9 min (80% DoD) | 53.6 min (85% DoD)</text>
+</svg>

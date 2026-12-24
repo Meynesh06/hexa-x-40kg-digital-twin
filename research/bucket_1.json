@@ -1,0 +1,182 @@
+{
+  "bucket": "bucket_1_regulatory_india_dgca_wpc",
+  "parameters": [
+    {
+      "name": "dgca_small_category_max_auw",
+      "value": 25.0,
+      "unit": "kg",
+      "conditions": "DGCA Drone Rules 2021 (Rule 5): >2 kg to <=25 kg AUW incl. payload and battery",
+      "confidence": "VERIFIED_REGULATION",
+      "source_url": "https://www.civilaviation.gov.in/sites/default/files/Draft_Drone_Rules_2021.pdf",
+      "notes": "Confirmed via PIB India & Drone Rules 2021 summary; 10 kg payload + 45+ min Hexa-X exceeds 25 kg so classified as Medium."
+    },
+    {
+      "name": "dgca_medium_category_min_auw",
+      "value": 25.0,
+      "unit": "kg",
+      "conditions": "DGCA Drone Rules 2021 (Rule 5): >25 kg to <=150 kg AUW (strict lower bound)",
+      "confidence": "VERIFIED_REGULATION",
+      "source_url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1749154",
+      "notes": "Requires mandatory Type Certificate (Rule 23), UIN (Rule 14), and RPC (2022/2023 amendments)."
+    },
+    {
+      "name": "dgca_medium_category_max_auw",
+      "value": 150.0,
+      "unit": "kg",
+      "conditions": "DGCA Drone Rules 2021 (Rule 5): upper bound for Medium UAS category",
+      "confidence": "VERIFIED_REGULATION",
+      "source_url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1749154",
+      "notes": "Design MTOW (~38-42 kg) sits comfortably inside Medium category (25-150 kg)."
+    },
+    {
+      "name": "dgca_green_zone_max_agl",
+      "value": 120.0,
+      "unit": "m",
+      "conditions": "DGCA Drone Rules 2021: Green Zone airspace outside airport/restricted perimeters",
+      "confidence": "VERIFIED_REGULATION",
+      "source_url": "https://www.civilaviation.gov.in/ministry-of-civil-aviation-drone-rules-2021",
+      "notes": "Manufacturer/aviation unit: 400 ft AGL. No prior ATC permission required in Green Zone up to 120 m AGL."
+    },
+    {
+      "name": "dgca_type_certificate_required",
+      "value": 1.0,
+      "unit": "flag",
+      "conditions": "Rule 23, Drone Rules 2021 for Medium UAS (>25 kg to 150 kg)",
+      "confidence": "VERIFIED_REGULATION",
+      "source_url": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=1964526",
+      "notes": "1 = mandatory. Issued by DGCA on recommendation of QCI/authorised testing entity; R&D exemptions may apply only in test zones."
+    },
+    {
+      "name": "dgca_uin_required",
+      "value": 1.0,
+      "unit": "flag",
+      "conditions": "Rule 14, Drone Rules 2021 via Digital Sky / eGCA",
+      "confidence": "VERIFIED_REGULATION",
+      "source_url": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=1964526",
+      "notes": "1 = mandatory Unique Identification Number before flight operations."
+    },
+    {
+      "name": "dgca_rpc_required",
+      "value": 1.0,
+      "unit": "flag",
+      "conditions": "Drone (Amendment) Rules 2022 & 2023",
+      "confidence": "VERIFIED_REGULATION",
+      "source_url": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=1964526",
+      "notes": "1 = mandatory Remote Pilot Certificate issued by DGCA-authorised RPTO (passport requirement removed in 2023 amendment)."
+    },
+    {
+      "name": "wpc_india_telemetry_band_low_mhz",
+      "value": 865.0,
+      "unit": "MHz",
+      "conditions": "WPC (DoT) G.S.R. 564(E) (2008) & G.S.R. 853(E) (2021) license-exempt sub-GHz band",
+      "confidence": "VERIFIED_REGULATION",
+      "source_url": "https://dot.gov.in/sites/default/files/GSR%20564%20E.pdf",
+      "notes": "Strictly replaces US/AU 915 MHz ISM band. 915 MHz is PROHIBITED for license-exempt UAV use in India."
+    },
+    {
+      "name": "wpc_india_telemetry_band_high_mhz",
+      "value": 867.0,
+      "unit": "MHz",
+      "conditions": "WPC (DoT) G.S.R. 564(E) upper frequency limit for RFID/SRD telemetry",
+      "confidence": "VERIFIED_REGULATION",
+      "source_url": "https://dot.gov.in/sites/default/files/GSR%20564%20E.pdf",
+      "notes": "200 kHz channel spacing (865.1 to 866.9 MHz); note GSR 853(E) references 865-868 MHz for specific SRDs; design locks to 865-867 MHz for full compatibility."
+    },
+    {
+      "name": "wpc_865_max_conducted_power_dbm",
+      "value": 30.0,
+      "unit": "dBm",
+      "conditions": "WPC (DoT) G.S.R. 564(E): 865-867 MHz max transmitter conducted power",
+      "confidence": "VERIFIED_REGULATION",
+      "source_url": "https://dot.gov.in/sites/default/files/GSR%20564%20E.pdf",
+      "notes": "1 W conducted power (= 30 dBm)."
+    },
+    {
+      "name": "wpc_865_max_eirp_dbm",
+      "value": 36.0,
+      "unit": "dBm",
+      "conditions": "WPC (DoT) G.S.R. 564(E): 865-867 MHz max ERP/EIRP equivalent",
+      "confidence": "VERIFIED_REGULATION",
+      "source_url": "https://dot.gov.in/sites/default/files/GSR%20564%20E.pdf",
+      "notes": "4 W ERP (~36 dBm ERP; verify exact ERP vs EIRP interpretation during WPC ETA self-declaration)."
+    },
+    {
+      "name": "wpc_2400_band_low_mhz",
+      "value": 2400.0,
+      "unit": "MHz",
+      "conditions": "WPC (DoT) G.S.R. 45(E) (2005) license-exempt ISM/WLAN band",
+      "confidence": "VERIFIED_REGULATION",
+      "source_url": "https://dot.gov.in/spectrum-management/de-licensed-bands",
+      "notes": "Lower edge of 2.4 GHz ISM band for RC/C2/WLAN."
+    },
+    {
+      "name": "wpc_2400_band_high_mhz",
+      "value": 2483.5,
+      "unit": "MHz",
+      "conditions": "WPC (DoT) G.S.R. 45(E) (2005) upper edge of 2.4 GHz ISM/WLAN band",
+      "confidence": "VERIFIED_REGULATION",
+      "source_url": "https://dot.gov.in/spectrum-management/de-licensed-bands",
+      "notes": "Requires WPC ETA self-declaration via Saral Sanchar portal for imported/commercial modules."
+    },
+    {
+      "name": "wpc_2400_max_eirp_dbm",
+      "value": 30.0,
+      "unit": "dBm",
+      "conditions": "WPC G.S.R. 45(E) low-power WLAN max power reference (verify antenna gain vs outdoor cap)",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Derived from G.S.R. 45(E) (1 W / 30 dBm conducted) & conservative NFAP cap; confirm exact EIRP vs G.S.R. 1047(E) 25 mW SRD clause for non-WLAN C2",
+      "notes": "Conservative check flagged in open_gaps: verify whether specific C2 radio falls under GSR 45(E) WLAN (up to 4 W EIRP / 1 W tx) or GSR 1047(E) SRD (25 mW = 14 dBm)."
+    },
+    {
+      "name": "wpc_5800_band_low_mhz",
+      "value": 5725.0,
+      "unit": "MHz",
+      "conditions": "WPC (DoT) G.S.R. 1048(E) (2018) outdoor & indoor RLAN/WAS",
+      "confidence": "VERIFIED_REGULATION",
+      "source_url": "https://dot.gov.in/sites/default/files/GSR%201048(E).pdf",
+      "notes": "Lower edge of 5.8 GHz band for HD digital video downlink."
+    },
+    {
+      "name": "wpc_5800_band_high_mhz",
+      "value": 5875.0,
+      "unit": "MHz",
+      "conditions": "WPC (DoT) G.S.R. 1048(E) (2018) outdoor & indoor RLAN/WAS",
+      "confidence": "VERIFIED_REGULATION",
+      "source_url": "https://dot.gov.in/sites/default/files/GSR%201048(E).pdf",
+      "notes": "Upper edge of 5.8 GHz band."
+    },
+    {
+      "name": "wpc_5800_max_conducted_power_dbm",
+      "value": 30.0,
+      "unit": "dBm",
+      "conditions": "WPC G.S.R. 1048(E) 5725-5875 MHz outdoor/indoor RLAN schedule",
+      "confidence": "VERIFIED_REGULATION",
+      "source_url": "https://dot.gov.in/sites/default/files/GSR%201048(E).pdf",
+      "notes": "1 W (30 dBm) conducted transmitter power; max 4 W (36 dBm) EIRP for standard omnidirectional RLAN."
+    },
+    {
+      "name": "wpc_5800_max_eirp_dbm",
+      "value": 36.0,
+      "unit": "dBm",
+      "conditions": "WPC G.S.R. 1048(E) 5725-5875 MHz standard EIRP cap",
+      "confidence": "VERIFIED_REGULATION",
+      "source_url": "https://dot.gov.in/sites/default/files/GSR%201048(E).pdf",
+      "notes": "4 W EIRP (= 36.02 dBm). Higher directional PtP EIRP requires exact schedule verification."
+    },
+    {
+      "name": "wpc_915_mhz_prohibited_flag",
+      "value": 1.0,
+      "unit": "flag",
+      "conditions": "India NFAP / WPC de-licensed compliance rule",
+      "confidence": "VERIFIED_REGULATION",
+      "source_url": "https://dot.gov.in/spectrum-management/de-licensed-bands",
+      "notes": "1 = 915 MHz (902-928 MHz) strictly prohibited for unlicensed UAV operation in India."
+    }
+  ],
+  "open_gaps": [
+    "Confirm exact WPC ETA Self-Declaration classification (GSR 45(E) WLAN vs GSR 1047(E) SRD 14 dBm) for the chosen 2.4 GHz C2 radio.",
+    "Verify current DGCA Digital Sky / eGCA Medium-category NPNT & Remote ID technical standard updates applicable to commercial payloads >25 kg.",
+    "Verify whether BVLOS or above-120 m operations require DGCA exemption / Special Operation Permit and ADS-B / Detect-and-Avoid equipage.",
+    "Obtain authoritative legal opinion on third-party insurance minimums required for Medium-category (>25 kg) commercial operations in India."
+  ]
+}

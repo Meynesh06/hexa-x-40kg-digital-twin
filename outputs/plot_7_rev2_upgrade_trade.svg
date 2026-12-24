@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="540" viewBox="0 0 1000 540" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+<rect width="1000" height="540" fill="#ffffff"/>
+<text x="32" y="34" font-size="18" font-weight="700" fill="#0f172a">Rev 2 Upgrade Trade Study: Configs 0–3 Against Acceptance Gates</text>
+<text x="32" y="54" font-size="12" fill="#475569">Selected Winner: Config 2 (14S KV100*, 50x2 T800)  |  Only configuration passing ALL endurance, hot/high TWR, OMO, gust-saturation &amp; modal gates</text>
+<text x="64" y="84" font-size="12.5" font-weight="700" fill="#0f172a">Hover Endurance 80% DoD (min)</text>
+<rect x="64" y="92" width="415" height="160" fill="#f8fafc" stroke="#e2e8f0"/>
+<line x1="64" y1="132.0" x2="479" y2="132.0" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5,4"/>
+<text x="473" y="127.0" font-size="9.5" font-weight="700" fill="#dc2626" text-anchor="end">Target ≥ 45</text>
+<rect x="97.4" y="125.5" width="62" height="126.5" rx="4" fill="#64748b"/>
+<text x="128.4" y="120.5" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">47.43</text>
+<text x="128.4" y="266" font-size="10" font-weight="600" fill="#0f172a" text-anchor="middle">Cfg 0</text>
+<text x="128.4" y="278" font-size="9.5" fill="#475569" text-anchor="middle">(Rev 1)</text>
+<rect x="192.8" y="134.9" width="62" height="117.1" rx="4" fill="#d97706"/>
+<text x="223.8" y="129.9" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">43.90</text>
+<text x="223.8" y="266" font-size="10" font-weight="600" fill="#0f172a" text-anchor="middle">Cfg 1</text>
+<text x="223.8" y="278" font-size="9.5" fill="#475569" text-anchor="middle">(12S KV120)</text>
+<rect x="288.2" y="117.4" width="62" height="134.6" rx="4" fill="#16a34a"/>
+<text x="319.2" y="112.4" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">50.47</text>
+<text x="319.2" y="266" font-size="10" font-weight="600" fill="#0f172a" text-anchor="middle">Cfg 2 ★</text>
+<text x="319.2" y="278" font-size="9.5" fill="#475569" text-anchor="middle">(14S+T800)</text>
+<rect x="383.6" y="128.5" width="62" height="123.5" rx="4" fill="#2563eb"/>
+<text x="414.6" y="123.5" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">46.33</text>
+<text x="414.6" y="266" font-size="10" font-weight="600" fill="#0f172a" text-anchor="middle">Cfg 3</text>
+<text x="414.6" y="278" font-size="9.5" fill="#475569" text-anchor="middle">(Derate)</text>
+<text x="534" y="84" font-size="12.5" font-weight="700" fill="#0f172a">Bengaluru EOD TWR (ratio)</text>
+<rect x="534" y="92" width="415" height="160" fill="#f8fafc" stroke="#e2e8f0"/>
+<line x1="534" y1="153.5" x2="949" y2="153.5" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5,4"/>
+<text x="943" y="148.5" font-size="9.5" font-weight="700" fill="#dc2626" text-anchor="end">Target ≥ 1.60</text>
+<rect x="567.4" y="164.8" width="62" height="87.2" rx="4" fill="#64748b"/>
+<text x="598.4" y="159.8" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">1.42</text>
+<text x="598.4" y="266" font-size="10" font-weight="600" fill="#0f172a" text-anchor="middle">Cfg 0</text>
+<text x="598.4" y="278" font-size="9.5" fill="#475569" text-anchor="middle">(Rev 1)</text>
+<rect x="662.8" y="108.6" width="62" height="143.4" rx="4" fill="#d97706"/>
+<text x="693.8" y="103.6" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">2.33</text>
+<text x="693.8" y="266" font-size="10" font-weight="600" fill="#0f172a" text-anchor="middle">Cfg 1</text>
+<text x="693.8" y="278" font-size="9.5" fill="#475569" text-anchor="middle">(12S KV120)</text>
+<rect x="758.2" y="142.5" width="62" height="109.5" rx="4" fill="#16a34a"/>
+<text x="789.2" y="137.5" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">1.78</text>
+<text x="789.2" y="266" font-size="10" font-weight="600" fill="#0f172a" text-anchor="middle">Cfg 2 ★</text>
+<text x="789.2" y="278" font-size="9.5" fill="#475569" text-anchor="middle">(14S+T800)</text>
+<rect x="853.6" y="160.1" width="62" height="91.9" rx="4" fill="#2563eb"/>
+<text x="884.6" y="155.1" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">1.49</text>
+<text x="884.6" y="266" font-size="10" font-weight="600" fill="#0f172a" text-anchor="middle">Cfg 3</text>
+<text x="884.6" y="278" font-size="9.5" fill="#475569" text-anchor="middle">(Derate)</text>
+<text x="64" y="306" font-size="12.5" font-weight="700" fill="#0f172a">Bengaluru 4-Motor OMO TWR</text>
+<rect x="64" y="314" width="415" height="160" fill="#f8fafc" stroke="#e2e8f0"/>
+<line x1="64" y1="385.1" x2="479" y2="385.1" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5,4"/>
+<text x="473" y="380.1" font-size="9.5" font-weight="700" fill="#dc2626" text-anchor="end">Target ≥ 1.00</text>
+<rect x="97.4" y="390.0" width="62" height="84.0" rx="4" fill="#64748b"/>
+<text x="128.4" y="385.0" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">0.94</text>
+<text x="128.4" y="488" font-size="10" font-weight="600" fill="#0f172a" text-anchor="middle">Cfg 0</text>
+<text x="128.4" y="500" font-size="9.5" fill="#475569" text-anchor="middle">(Rev 1)</text>
+<rect x="192.8" y="336.0" width="62" height="138.0" rx="4" fill="#d97706"/>
+<text x="223.8" y="331.0" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">1.55</text>
+<text x="223.8" y="488" font-size="10" font-weight="600" fill="#0f172a" text-anchor="middle">Cfg 1</text>
+<text x="223.8" y="500" font-size="9.5" fill="#475569" text-anchor="middle">(12S KV120)</text>
+<rect x="288.2" y="368.5" width="62" height="105.5" rx="4" fill="#16a34a"/>
+<text x="319.2" y="363.5" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">1.19</text>
+<text x="319.2" y="488" font-size="10" font-weight="600" fill="#0f172a" text-anchor="middle">Cfg 2 ★</text>
+<text x="319.2" y="500" font-size="9.5" fill="#475569" text-anchor="middle">(14S+T800)</text>
+<rect x="383.6" y="385.6" width="62" height="88.4" rx="4" fill="#2563eb"/>
+<text x="414.6" y="380.6" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">0.99</text>
+<text x="414.6" y="488" font-size="10" font-weight="600" fill="#0f172a" text-anchor="middle">Cfg 3</text>
+<text x="414.6" y="500" font-size="9.5" fill="#475569" text-anchor="middle">(Derate)</text>
+<text x="534" y="306" font-size="12.5" font-weight="700" fill="#0f172a">Arm 1st Bending Mode f_n (Hz)</text>
+<rect x="534" y="314" width="415" height="160" fill="#f8fafc" stroke="#e2e8f0"/>
+<line x1="534" y1="350.9" x2="949" y2="350.9" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5,4"/>
+<text x="943" y="345.9" font-size="9.5" font-weight="700" fill="#dc2626" text-anchor="end">Target &gt; 50</text>
+<rect x="567.4" y="405.6" width="62" height="68.4" rx="4" fill="#64748b"/>
+<text x="598.4" y="400.6" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">27.80</text>
+<text x="598.4" y="488" font-size="10" font-weight="600" fill="#0f172a" text-anchor="middle">Cfg 0</text>
+<text x="598.4" y="500" font-size="9.5" fill="#475569" text-anchor="middle">(Rev 1)</text>
+<rect x="662.8" y="338.9" width="62" height="135.1" rx="4" fill="#d97706"/>
+<text x="693.8" y="333.9" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">54.90</text>
+<text x="693.8" y="488" font-size="10" font-weight="600" fill="#0f172a" text-anchor="middle">Cfg 1</text>
+<text x="693.8" y="500" font-size="9.5" fill="#475569" text-anchor="middle">(12S KV120)</text>
+<rect x="758.2" y="341.8" width="62" height="132.2" rx="4" fill="#16a34a"/>
+<text x="789.2" y="336.8" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">53.70</text>
+<text x="789.2" y="488" font-size="10" font-weight="600" fill="#0f172a" text-anchor="middle">Cfg 2 ★</text>
+<text x="789.2" y="500" font-size="9.5" fill="#475569" text-anchor="middle">(14S+T800)</text>
+<rect x="853.6" y="339.8" width="62" height="134.2" rx="4" fill="#2563eb"/>
+<text x="884.6" y="334.8" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">54.50</text>
+<text x="884.6" y="488" font-size="10" font-weight="600" fill="#0f172a" text-anchor="middle">Cfg 3</text>
+<text x="884.6" y="500" font-size="9.5" fill="#475569" text-anchor="middle">(Derate)</text>
+</svg>

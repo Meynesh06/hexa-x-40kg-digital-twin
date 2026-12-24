@@ -1,0 +1,13 @@
+SetFactory("OpenCASCADE");
+r_out = 25.000;
+r_in  = 23.000;
+L     = 605.000;
+Cylinder(1) = {0, 0, 0, L, 0, 0, r_out};
+Cylinder(2) = {0, 0, 0, L, 0, 0, r_in};
+BooleanDifference(3) = { Volume{1}; Delete; }{ Volume{2}; Delete; };
+Physical Volume("ARM") = {3};
+Mesh.CharacteristicLengthMin = 5.0;
+Mesh.CharacteristicLengthMax = 16.0;
+Mesh.ElementOrder = 2;
+Mesh.SecondOrderIncomplete = 1;
+Mesh.Algorithm3D = 1;

@@ -1,0 +1,218 @@
+{
+  "bucket": "bucket_3_propulsion_motors_props_escs",
+  "parameters": [
+    {
+      "name": "p80_iii_kv100_mass",
+      "value": 0.649,
+      "unit": "kg",
+      "conditions": "T-Motor P80 III KV100 incl. cables",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://store.tmotor.com/product/p80-iii-motor.html",
+      "notes": "Manufacturer unit: 649 g. 36N42P, shaft 15 mm, dimensions 91.6 x 43 mm."
+    },
+    {
+      "name": "p80_iii_kv100_kv_rad_per_s_v",
+      "value": 10.4719755,
+      "unit": "rad/(s*V)",
+      "conditions": "T-Motor P80 III KV100 no-load speed constant",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://store.tmotor.com/product/p80-iii-motor.html",
+      "notes": "Manufacturer unit: 100 RPM/V * (2*pi/60) = 10.4719755 rad/(s*V)."
+    },
+    {
+      "name": "p80_iii_kv100_rm_ohm",
+      "value": 0.048,
+      "unit": "Ohm",
+      "conditions": "Phase-to-phase internal resistance (midpoint of 45-51 mOhm datasheet spec)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://store.tmotor.com/product/p80-iii-motor.html",
+      "notes": "Manufacturer unit: 45-51 mOhm. Sensitivity run uses 0.051 Ohm worst-case hot winding."
+    },
+    {
+      "name": "p80_iii_kv100_io_a",
+      "value": 1.6,
+      "unit": "A",
+      "conditions": "Idle current at 10 V",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://store.tmotor.com/product/p80-iii-motor.html",
+      "notes": "No-load iron/bearing loss current."
+    },
+    {
+      "name": "p80_iii_kv100_i_max_a",
+      "value": 60.0,
+      "unit": "A",
+      "conditions": "Max peak current (180 s rating), 12S LiPo",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://store.tmotor.com/product/p80-iii-motor.html",
+      "notes": "Thermal limit 180 s."
+    },
+    {
+      "name": "p80_iii_kv100_p_max_w",
+      "value": 2700.0,
+      "unit": "W",
+      "conditions": "Max electrical power (180 s rating), 12S LiPo",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://store.tmotor.com/product/p80-iii-motor.html",
+      "notes": "Rated 6-12S LiPo."
+    },
+    {
+      "name": "p80_iii_kv100_bench_max_thrust_n",
+      "value": 137.401,
+      "unit": "N",
+      "conditions": "100% throttle, 47.15 V, G30x10.5 CF prop, 3747 RPM, 46.99 A, 2215 W",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.tmotor.jp/",
+      "notes": "Manufacturer unit: 14,011 gf * 9.80665e-3 = 137.401 N. (Burst stress test up to ~18.2 kgf listed in summary spec.)"
+    },
+    {
+      "name": "p80_iii_kv100_bench_hover_ref_thrust_n",
+      "value": 65.204,
+      "unit": "N",
+      "conditions": "64% throttle, 47.71 V, G30x10.5 CF prop, 2610 RPM, 15.56 A, 742 W (8.96 g/W)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.tmotor.jp/",
+      "notes": "Manufacturer unit: 6,649 gf * 9.80665e-3 = 65.204 N. Reference hover point for 39.9 kg Hexa-X."
+    },
+    {
+      "name": "g30x105_diameter_m",
+      "value": 0.762,
+      "unit": "m",
+      "conditions": "T-Motor G30x10.5 2-blade glossy carbon fiber propeller",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://store.tmotor.com/product/g30x10-5-propeller.html",
+      "notes": "Manufacturer unit: 30 in * 0.0254 = 0.762 m."
+    },
+    {
+      "name": "g30x105_pitch_m",
+      "value": 0.2667,
+      "unit": "m",
+      "conditions": "T-Motor G30x10.5 geometric pitch",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://store.tmotor.com/product/g30x10-5-propeller.html",
+      "notes": "Manufacturer unit: 10.5 in * 0.0254 = 0.2667 m."
+    },
+    {
+      "name": "g30x105_assembly_mass_kg",
+      "value": 0.214,
+      "unit": "kg",
+      "conditions": "Complete 2-blade CF prop + hub clamp + bolts (conservative)",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Derived from T-Motor G30x10.5 spec (97 +/- 5 g single blade * 2 = 0.194 kg + 0.020 kg mounting hardware)",
+      "notes": "Single blade datasheet value 97 +/- 5 g; using 2x + 20 g hardware avoids undercounting mass."
+    },
+    {
+      "name": "g30x105_max_thrust_limit_n",
+      "value": 323.62,
+      "unit": "N",
+      "conditions": "Structural thrust limitation of G30x10.5 CF prop",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://store.tmotor.com/product/g30x10-5-propeller.html",
+      "notes": "Manufacturer unit: 33 kgf * 9.80665 = 323.62 N."
+    },
+    {
+      "name": "g32x11_diameter_m",
+      "value": 0.8128,
+      "unit": "m",
+      "conditions": "T-Motor G32x11 2-blade glossy carbon fiber propeller",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://store.tmotor.com/product/g32x11-propeller.html",
+      "notes": "Manufacturer unit: 32 in * 0.0254 = 0.8128 m. Single blade 107 +/- 5 g."
+    },
+    {
+      "name": "g32x11_pitch_m",
+      "value": 0.2794,
+      "unit": "m",
+      "conditions": "T-Motor G32x11 geometric pitch",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://store.tmotor.com/product/g32x11-propeller.html",
+      "notes": "Manufacturer unit: 11 in * 0.0254 = 0.2794 m."
+    },
+    {
+      "name": "g32x11_assembly_mass_kg",
+      "value": 0.234,
+      "unit": "kg",
+      "conditions": "Complete 2-blade G32x11 CF prop + hub clamp + bolts",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Derived from T-Motor G32x11 spec (107 +/- 5 g single blade * 2 = 0.214 kg + 0.020 kg hardware)",
+      "notes": "Conservative assembly mass."
+    },
+    {
+      "name": "flame_80a_12s_mass_kg",
+      "value": 0.109,
+      "unit": "kg",
+      "conditions": "T-Motor FLAME 80A 12S V2.0 OPTO ESC (incl. casing & leads upper bound)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://store.tmotor.com/product/flame-80a-12s-v2-esc.html",
+      "notes": "Manufacturer unit: 104-109 g; IP56/IP57 CNC aluminum housing."
+    },
+    {
+      "name": "flame_80a_12s_i_cont_a",
+      "value": 80.0,
+      "unit": "A",
+      "conditions": "Continuous current rating, 6-12S LiPo (22.2-50.4 V)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://store.tmotor.com/product/flame-80a-12s-v2-esc.html",
+      "notes": "120 A peak (10 s). Signal refresh up to 600 Hz PWM."
+    },
+    {
+      "name": "flame_80a_12s_efficiency",
+      "value": 0.96,
+      "unit": "ratio",
+      "conditions": "Typical industrial MOSFET synchronous/PWM ESC efficiency at 40-75% throttle",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Standard BLDC ESC switching + conduction loss model (~3-5% loss; bench data already includes ESC losses when measured at DC bus)",
+      "notes": "Applied only to analytical BEMT/motor derivations; NOT double-counted on datasheet DC-bus power points."
+    },
+    {
+      "name": "u12_ii_kv120_mass_kg",
+      "value": 0.778,
+      "unit": "kg",
+      "conditions": "Trade-study alternative B: T-Motor U12 II KV120 incl. cables",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://store.tmotor.com/product/u12-ii-motor.html",
+      "notes": "36N42P, Rm = 0.022 Ohm, peak 95 A / 4560 W, max thrust ~20.4 kgf @ 48 V with G30x10.5."
+    },
+    {
+      "name": "u12_ii_kv120_rm_ohm",
+      "value": 0.022,
+      "unit": "Ohm",
+      "conditions": "Trade-study alternative B: phase-to-phase resistance",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://store.tmotor.com/product/u12-ii-motor.html",
+      "notes": "Manufacturer unit: 22 mOhm."
+    },
+    {
+      "name": "u13_ii_kv130_mass_kg",
+      "value": 0.99,
+      "unit": "kg",
+      "conditions": "Trade-study alternative C: T-Motor U13 II KV130 incl. cables",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://store.tmotor.com/product/u13-ii-motor.html",
+      "notes": "36N42P, 1000 h MTBF, Rm = 0.018 Ohm, peak 118 A / 5659 W, max thrust 24.3 kgf @ 48 V with G32x11."
+    },
+    {
+      "name": "u13_ii_kv130_rm_ohm",
+      "value": 0.018,
+      "unit": "Ohm",
+      "conditions": "Trade-study alternative C: phase-to-phase resistance",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://store.tmotor.com/product/u13-ii-motor.html",
+      "notes": "Manufacturer unit: 18 mOhm."
+    },
+    {
+      "name": "u13_ii_kv130_bench_max_thrust_n",
+      "value": 238.302,
+      "unit": "N",
+      "conditions": "100% throttle, 48 V, G32x11 CF prop, 4609 RPM, 117.9 A, 5659 W",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.robotshop.com/",
+      "notes": "Manufacturer unit: 24,300 gf * 9.80665e-3 = 238.302 N."
+    }
+  ],
+  "open_gaps": [
+    "Static thrust-stand test with exact production P80 III KV100 + G30x10.5 + FLAME 80A 12S V2.0 + 12S battery at 40 V, 44.4 V, and 50.4 V to measure true torque (Q) and momentConstant (k_M/k_F) directly.",
+    "Verify whether T-Motor single-blade mass (97 g) refers to one blade of a pair or one complete 2-blade integrated prop by weighing physical flight unit.",
+    "Thermal soak test of P80 III windings and FLAME 80A ESC at 45 deg C ambient under continuous hover load (~16-20 A) and 5 min climb load.",
+    "Evaluate U12 II KV120 + G30x10.5 full multi-point bench curve if higher peak TWR (>2.8) is prioritized over endurance."
+  ]
+}

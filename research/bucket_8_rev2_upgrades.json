@@ -1,0 +1,272 @@
+{
+  "bucket": "bucket_8_rev2_upgrades",
+  "parameters": [
+    {
+      "name": "flame_100a_14s_mass_kg",
+      "value": 0.139,
+      "unit": "kg",
+      "conditions": "T-Motor FLAME 100A 14S OPTO ESC (6-14S LiPo, 18.6-58.8 V, IP55)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://store.tmotor.com/",
+      "notes": "Manufacturer unit: 139 g. Dimensions: 86.1 x 54.1 x 24 mm. Signal rate up to 500-600 Hz."
+    },
+    {
+      "name": "flame_100a_14s_i_cont_a",
+      "value": 100.0,
+      "unit": "A",
+      "conditions": "Continuous current rating on 6-14S LiPo",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://store.tmotor.com/",
+      "notes": "120 A peak (10 s)."
+    },
+    {
+      "name": "flame_100a_14s_i_peak_a",
+      "value": 120.0,
+      "unit": "A",
+      "conditions": "Burst peak current rating (10 s), 6-14S LiPo",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://store.tmotor.com/",
+      "notes": "Supports high transient upwind gust-rejection spikes."
+    },
+    {
+      "name": "tattu_14s_33ah_nominal_voltage_v",
+      "value": 51.8,
+      "unit": "V",
+      "conditions": "Tattu/Grepow 14S1P 33 Ah semi-solid-state pack (3.7 V/cell nominal)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.genstattu.com/",
+      "notes": "Full charge 58.8 V (4.2 V/cell); 3.50 V/cell conservative floor = 49.0 V; 3.30 V/cell hard floor = 46.2 V."
+    },
+    {
+      "name": "tattu_14s_33ah_capacity_ah",
+      "value": 33.0,
+      "unit": "Ah",
+      "conditions": "14S1P nominal pack capacity (33,000 mAh)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.genstattu.com/",
+      "notes": "Nominal energy = 1,709.4 Wh."
+    },
+    {
+      "name": "tattu_14s_33ah_energy_wh",
+      "value": 1709.4,
+      "unit": "Wh",
+      "conditions": "Nominal pack energy (51.8 V * 33.0 Ah)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.tattuworld.com/",
+      "notes": "SI energy: 6.1538 MJ."
+    },
+    {
+      "name": "tattu_14s_33ah_pack_mass_kg",
+      "value": 5.4865,
+      "unit": "kg",
+      "conditions": "Tattu 14S 33 Ah 350 Wh/kg-class semi-solid soft-pack (+/-20 g)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.genstattu.com/",
+      "notes": "Manufacturer range: 5,486.5 g (soft-pack) to 5,701 g (cased). Effective pack-level = 311.6 Wh/kg (soft) / 299.8 Wh/kg (cased)."
+    },
+    {
+      "name": "tattu_14s_33ah_pack_mass_cased_kg",
+      "value": 5.701,
+      "unit": "kg",
+      "conditions": "Tattu 14S 33 Ah semi-solid cased/330 Wh/kg-class batch (+/-20 g)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.gensace.de/",
+      "notes": "Conservative mass used for trade-study sensitivity."
+    },
+    {
+      "name": "tattu_14s_33ah_specific_energy_wh_kg",
+      "value": 311.56,
+      "unit": "Wh/kg",
+      "conditions": "Pack-level specific energy (1709.4 Wh / 5.4865 kg)",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Derived from Tattu 14S 33 Ah datasheet: 1709.4 / 5.4865 = 311.56 Wh/kg",
+      "notes": "Conservative vs 330-350 Wh/kg cell-class marketing rating."
+    },
+    {
+      "name": "tattu_14s_33ah_ir_est_ohm",
+      "value": 0.042,
+      "unit": "Ohm",
+      "conditions": "Estimated DC IR per 14S1P 33 Ah pack (14 cells * 3.0 mOhm/cell)",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Scaled from 12S 33 Ah pack IR estimate (0.036 Ohm * 14/12 = 0.042 Ohm)",
+      "notes": "3P bank DC IR = 0.042 / 3 = 0.014 Ohm (+0.008 Ohm PDB = 0.022 Ohm total)."
+    },
+    {
+      "name": "p80_iii_kv120_mass_kg",
+      "value": 0.649,
+      "unit": "kg",
+      "conditions": "T-Motor P80 III KV120 incl. cables (rated 6-12S LiPo)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.tmotor.jp/",
+      "notes": "36N42P, 91.6 x 43 mm, 15 mm shaft. Max thrust 16.504 kgf on G29x9.5 (12S 46.82 V)."
+    },
+    {
+      "name": "p80_iii_kv120_rm_ohm",
+      "value": 0.0385,
+      "unit": "Ohm",
+      "conditions": "Phase-to-phase internal resistance (midpoint of 36-41 mOhm spec)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.tmotor.jp/",
+      "notes": "Manufacturer unit: 36-41 mOhm."
+    },
+    {
+      "name": "p80_iii_kv120_io_a",
+      "value": 2.0,
+      "unit": "A",
+      "conditions": "Idle current at 10 V",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.tmotor.jp/",
+      "notes": "Datasheet specifies <= 2.0 A."
+    },
+    {
+      "name": "p80_iii_kv120_i_max_a",
+      "value": 70.0,
+      "unit": "A",
+      "conditions": "Peak current (180 s rating), 12S LiPo",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.tmotor.jp/",
+      "notes": "70 A / 3600 W max 180 s."
+    },
+    {
+      "name": "p80_iii_kv120_p_max_w",
+      "value": 3600.0,
+      "unit": "W",
+      "conditions": "Max electrical power (180 s rating), 12S LiPo",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.tmotor.jp/",
+      "notes": "Rated 6-12S."
+    },
+    {
+      "name": "g29x95_diameter_m",
+      "value": 0.7366,
+      "unit": "m",
+      "conditions": "T-Motor G29x9.5 2-blade CF prop matched to P80 III KV120 test report",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.tmotor.jp/",
+      "notes": "Manufacturer unit: 29 in * 0.0254 = 0.7366 m."
+    },
+    {
+      "name": "cf_50x20_linear_mass_kg_m",
+      "value": 0.467,
+      "unit": "kg/m",
+      "conditions": "50 mm OD x 2.0 mm wall CF/epoxy tube (ID 46 mm, A=301.59 mm^2, rho=1550 kg/m^3)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.enhancedcomposites.com.au/",
+      "notes": "Manufacturer mass ~467 g/m."
+    },
+    {
+      "name": "cf_50x25_linear_mass_kg_m",
+      "value": 0.578,
+      "unit": "kg/m",
+      "conditions": "50 mm OD x 2.5 mm wall CF/epoxy tube (ID 45 mm, A=373.06 mm^2, rho=1550 kg/m^3)",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Derived: 373.06e-6 m^2 * 1550 kg/m^3 = 0.578 kg/m",
+      "notes": "Alternative heavier/stiffer wall option."
+    },
+    {
+      "name": "t800_laminate_modulus_pa",
+      "value": 135000000000.0,
+      "unit": "Pa",
+      "conditions": "UD-rich roll-wrapped Toray T800/epoxy tube axial flexural modulus (fiber Ef=294 GPa)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.toray-cfe.com/",
+      "notes": "135 GPa effective laminate modulus (range 135-150 GPa for high-UD layup)."
+    },
+    {
+      "name": "t800_laminate_shear_modulus_pa",
+      "value": 5000000000.0,
+      "unit": "Pa",
+      "conditions": "In-plane shear modulus G12 of T800/epoxy tube with +/-45 torsion plies",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.flexcompositeeng.com/",
+      "notes": "5.0 GPa (typical range 4.5-5.5 GPa); governs torsional twist under reaction + flapping torque."
+    },
+    {
+      "name": "t800_laminate_allowable_stress_pa",
+      "value": 800000000.0,
+      "unit": "Pa",
+      "conditions": "Conservative laminate bending allowable for T800/epoxy tube (knocked down from UD tensile)",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Conservative knockdown (~55% FVF, bolt-hole SCF, fatigue) below T800 UD strength (>2000 MPa)",
+      "notes": "800 MPa axial allowable; shear allowable conservatively 70 MPa."
+    },
+    {
+      "name": "t800_laminate_shear_allowable_pa",
+      "value": 70000000.0,
+      "unit": "Pa",
+      "conditions": "Conservative in-plane shear allowable for roll-wrapped CF tube",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Standard aerospace composite laminate knockdown for +/-45 deg matrix/interlaminar shear",
+      "notes": "70 MPa shear allowable for Tsai-Hill / Von Mises check."
+    },
+    {
+      "name": "cd_a_side_body_payload_m2",
+      "value": 0.42,
+      "unit": "m^2",
+      "conditions": "Combined side/broadside equivalent drag area (Cd*A) incl. battery bay, landing skids, and 10 kg cargo box",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Scaled from Rev 1 frontal Cd*A (0.336 m^2) by +25% for broadside landing-gear + box exposure",
+      "notes": "Used in worst-case lateral monsoon gust load calculation."
+    },
+    {
+      "name": "rotor_h_force_coeff_kh",
+      "value": 0.00018,
+      "unit": "N*s/m",
+      "conditions": "Linear rotor H-force drag coefficient per rotor scaled from omega & 30 in disk area",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Matches Gazebo Harmonic rotorDragCoefficient (bucket_7.json): F_H = k_H * omega * V_perp_disk",
+      "notes": "Consistent across Python gust model and Gazebo SDF plugin."
+    },
+    {
+      "name": "wind_shear_alpha",
+      "value": 0.2,
+      "unit": "dimensionless",
+      "conditions": "Power-law wind shear exponent V(z) = V_10 * (z/10)^alpha (rural/suburban India terrain)",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Mission design specification / standard atmospheric boundary layer roughness (alpha = 0.16-0.25)",
+      "notes": "At 120 m AGL, V(120) = V_10 * (12)^0.20 = 1.644 * V_10."
+    },
+    {
+      "name": "conservative_cell_cutoff_v",
+      "value": 3.5,
+      "unit": "V",
+      "conditions": "Conservative under-load landing cutoff voltage per cell (industry safety margin)",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Mission Rev 2 safety requirement vs 3.30 V/cell hard floor",
+      "notes": "12S: 42.0 V floor; 14S: 49.0 V floor."
+    },
+    {
+      "name": "dryden_sigma_w_severe_m_s",
+      "value": 2.5,
+      "unit": "m/s",
+      "conditions": "Severe low-altitude vertical RMS turbulence intensity (MIL-HDBK-1797 boundary layer)",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Derived from MIL-HDBK-1797 sigma_w = 0.1 * W_20 for W_20 ~ 49 kts severe gust (~2.5 m/s)",
+      "notes": "Moderate case uses sigma_w = 1.5 m/s (~29 kts W_20)."
+    },
+    {
+      "name": "dryden_sigma_w_moderate_m_s",
+      "value": 1.5,
+      "unit": "m/s",
+      "conditions": "Moderate low-altitude vertical RMS turbulence intensity (MIL-HDBK-1797)",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Derived from MIL-HDBK-1797 sigma_w = 0.1 * W_20 for W_20 ~ 30 kts (~1.54 m/s)",
+      "notes": "Standard reference for moderate gusty conditions."
+    },
+    {
+      "name": "payload_mount_shear_allowable_n",
+      "value": 1200.0,
+      "unit": "N",
+      "conditions": "Quick-release aluminum/steel locking pin + 4x wire-rope isolator lateral shear rating (est.)",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Standard industrial 10 kg UAV quick-release latch rating (~120 kgf shear capacity, target SF >= 4.0)",
+      "notes": "Evaluated against 15 m/s lateral gust + 30 deg bank inertial load."
+    }
+  ],
+  "open_gaps": [
+    "CRITICAL (14S Config 2): Verify directly with T-Motor whether P80 III KV100 stator insulation, bearing life, and iron-core losses are approved for 14S (58.8 V peak) — datasheet lists 6-12S; alternatively procure a factory 14S-rated KV85-KV95 heavy-lift motor.",
+    "Conduct physical bench test of Tattu 14S 33 Ah semi-solid pack pulse DC IR at 25 C and 45 C (0-90% DoD) to verify 3.50 V/cell transient sag margins.",
+    "Perform coupon torsion & bending test on exact 50x2.0 mm T800 UD-rich tube + aluminum clamp collar to confirm joint knockdown and actual first bending mode (f_n).",
+    "Measure actual side-view drag area (Cd*A_side) and rotor H-force coefficient (k_H) in forward-flight / wind-tunnel test with production 10 kg payload box."
+  ]
+}

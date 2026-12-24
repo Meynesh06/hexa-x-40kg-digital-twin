@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sdf version="1.9">
+  <model name="hexa_x_10kg_india">
+    <!-- Rev 2 CAD-Updated Winner: Config 2 (14S KV100*, 50x2 T800) | 50x2.0 mm T800 UD | CCX f1=58.29 Hz -->
+    <pose>0 0 0.5050 0 0 0</pose>
+    <self_collide>false</self_collide>
+    <static>false</static>
+    <enable_wind>true</enable_wind>
+    <link name="base_link">
+      <enable_wind>true</enable_wind>
+      <inertial>
+        <pose>0.00006 0.00009 -0.03746 0 0 0</pose>
+        <mass>39.55510</mass>
+        <inertia>
+          <ixx>3.49499</ixx><ixy>0.00013</ixy><ixz>-0.00037</ixz>
+          <iyy>3.38100</iyy><iyz>-0.00067</iyz><izz>5.54376</izz>
+        </inertia>
+      </inertial>
+      <collision name="base_collision">
+        <pose>0 0 -0.175 0 0 0</pose>
+        <geometry><box><size>0.68 0.64 0.665</size></box></geometry>
+      </collision>
+      <collision name="skid_right_collision">
+        <pose>0 -0.2950 -0.4900 0 0 0</pose>
+        <geometry><box><size>0.640 0.035 0.030</size></box></geometry>
+      </collision>
+      <collision name="skid_left_collision">
+        <pose>0 0.2950 -0.4900 0 0 0</pose>
+        <geometry><box><size>0.640 0.035 0.030</size></box></geometry>
+      </collision>
+      <visual name="base_frame_mesh_visual">
+        <geometry>
+          <mesh>
+            <uri>model://hexa_x_10kg_india/meshes/base_frame.stl</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.14 0.16 0.19 1</ambient>
+          <diffuse>0.20 0.23 0.27 1</diffuse>
+          <specular>0.35 0.38 0.42 1</specular>
+        </material>
+      </visual>
+      <visual name="payload_10kg_mesh_visual">
+        <pose>0 0 -0.2050 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://hexa_x_10kg_india/meshes/payload_10kg.stl</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.85 0.55 0.12 1</ambient>
+          <diffuse>0.92 0.60 0.15 1</diffuse>
+          <specular>0.20 0.20 0.20 1</specular>
+        </material>
+      </visual>
+      <sensor name="imu_sensor" type="imu">
+        <always_on>1</always_on>
+        <update_rate>250</update_rate>
+        <pose>0 0 0.127 0 0 0</pose>
+      </sensor>
+      <sensor name="air_pressure_sensor" type="air_pressure">
+        <always_on>1</always_on>
+        <update_rate>50</update_rate>
+      </sensor>
+      <sensor name="navsat_sensor" type="navsat">
+        <always_on>1</always_on>
+        <update_rate>10</update_rate>
+        <pose>0 0 0.3550 0 0 0</pose>
+      </sensor>
+    </link>
+    <link name="rotor_0">
+      <pose>0.7621 0.4400 0.1540 0 0 0</pose>
+      <enable_wind>true</enable_wind>
+      <inertial>
+        <mass>0.2140</mass>
+        <inertia>
+          <ixx>0.0004</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>0.010355</iyy><iyz>0</iyz><izz>0.010355</izz>
+        </inertia>
+      </inertial>
+      <visual name="rotor_0_blade">
+        <geometry>
+          <mesh>
+            <uri>model://hexa_x_10kg_india/meshes/prop_30in.stl</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+        <material><ambient>0.10 0.55 0.95 0.90</ambient><diffuse>0.10 0.55 0.95 0.90</diffuse></material>
+      </visual>
+    </link>
+    <joint name="rotor_0_joint" type="revolute">
+      <child>rotor_0</child>
+      <parent>base_link</parent>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit><lower>-1e16</lower><upper>1e16</upper></limit>
+        <dynamics><spring_reference>0</spring_reference><spring_stiffness>0</spring_stiffness></dynamics>
+      </axis>
+    </joint>
+    <link name="rotor_1">
+      <pose>-0.7621 -0.4400 0.1540 0 0 0</pose>
+      <enable_wind>true</enable_wind>
+      <inertial>
+        <mass>0.2140</mass>
+        <inertia>
+          <ixx>0.0004</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>0.010355</iyy><iyz>0</iyz><izz>0.010355</izz>
+        </inertia>
+      </inertial>
+      <visual name="rotor_1_blade">
+        <geometry>
+          <mesh>
+            <uri>model://hexa_x_10kg_india/meshes/prop_30in.stl</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+        <material><ambient>0.95 0.45 0.10 0.90</ambient><diffuse>0.95 0.45 0.10 0.90</diffuse></material>
+      </visual>
+    </link>
+    <joint name="rotor_1_joint" type="revolute">
+      <child>rotor_1</child>
+      <parent>base_link</parent>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit><lower>-1e16</lower><upper>1e16</upper></limit>
+        <dynamics><spring_reference>0</spring_reference><spring_stiffness>0</spring_stiffness></dynamics>
+      </axis>
+    </joint>
+    <link name="rotor_2">
+      <pose>0.0000 0.8800 0.1540 0 0 0</pose>
+      <enable_wind>true</enable_wind>
+      <inertial>
+        <mass>0.2140</mass>
+        <inertia>
+          <ixx>0.0004</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>0.010355</iyy><iyz>0</iyz><izz>0.010355</izz>
+        </inertia>
+      </inertial>
+      <visual name="rotor_2_blade">
+        <geometry>
+          <mesh>
+            <uri>model://hexa_x_10kg_india/meshes/prop_30in.stl</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+        <material><ambient>0.95 0.45 0.10 0.90</ambient><diffuse>0.95 0.45 0.10 0.90</diffuse></material>
+      </visual>
+    </link>
+    <joint name="rotor_2_joint" type="revolute">
+      <child>rotor_2</child>
+      <parent>base_link</parent>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit><lower>-1e16</lower><upper>1e16</upper></limit>
+        <dynamics><spring_reference>0</spring_reference><spring_stiffness>0</spring_stiffness></dynamics>
+      </axis>
+    </joint>
+    <link name="rotor_3">
+      <pose>-0.0000 -0.8800 0.1540 0 0 0</pose>
+      <enable_wind>true</enable_wind>
+      <inertial>
+        <mass>0.2140</mass>
+        <inertia>
+          <ixx>0.0004</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>0.010355</iyy><iyz>0</iyz><izz>0.010355</izz>
+        </inertia>
+      </inertial>
+      <visual name="rotor_3_blade">
+        <geometry>
+          <mesh>
+            <uri>model://hexa_x_10kg_india/meshes/prop_30in.stl</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+        <material><ambient>0.10 0.55 0.95 0.90</ambient><diffuse>0.10 0.55 0.95 0.90</diffuse></material>
+      </visual>
+    </link>
+    <joint name="rotor_3_joint" type="revolute">
+      <child>rotor_3</child>
+      <parent>base_link</parent>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit><lower>-1e16</lower><upper>1e16</upper></limit>
+        <dynamics><spring_reference>0</spring_reference><spring_stiffness>0</spring_stiffness></dynamics>
+      </axis>
+    </joint>
+    <link name="rotor_4">
+      <pose>-0.7621 0.4400 0.1540 0 0 0</pose>
+      <enable_wind>true</enable_wind>
+      <inertial>
+        <mass>0.2140</mass>
+        <inertia>
+          <ixx>0.0004</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>0.010355</iyy><iyz>0</iyz><izz>0.010355</izz>
+        </inertia>
+      </inertial>
+      <visual name="rotor_4_blade">
+        <geometry>
+          <mesh>
+            <uri>model://hexa_x_10kg_india/meshes/prop_30in.stl</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+        <material><ambient>0.10 0.55 0.95 0.90</ambient><diffuse>0.10 0.55 0.95 0.90</diffuse></material>
+      </visual>
+    </link>
+    <joint name="rotor_4_joint" type="revolute">
+      <child>rotor_4</child>
+      <parent>base_link</parent>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit><lower>-1e16</lower><upper>1e16</upper></limit>
+        <dynamics><spring_reference>0</spring_reference><spring_stiffness>0</spring_stiffness></dynamics>
+      </axis>
+    </joint>
+    <link name="rotor_5">
+      <pose>0.7621 -0.4400 0.1540 0 0 0</pose>
+      <enable_wind>true</enable_wind>
+      <inertial>
+        <mass>0.2140</mass>
+        <inertia>
+          <ixx>0.0004</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>0.010355</iyy><iyz>0</iyz><izz>0.010355</izz>
+        </inertia>
+      </inertial>
+      <visual name="rotor_5_blade">
+        <geometry>
+          <mesh>
+            <uri>model://hexa_x_10kg_india/meshes/prop_30in.stl</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+        <material><ambient>0.95 0.45 0.10 0.90</ambient><diffuse>0.95 0.45 0.10 0.90</diffuse></material>
+      </visual>
+    </link>
+    <joint name="rotor_5_joint" type="revolute">
+      <child>rotor_5</child>
+      <parent>base_link</parent>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit><lower>-1e16</lower><upper>1e16</upper></limit>
+        <dynamics><spring_reference>0</spring_reference><spring_stiffness>0</spring_stiffness></dynamics>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-multicopter-motor-model-system" name="gz::sim::systems::MulticopterMotorModel">
+      <jointName>rotor_0_joint</jointName>
+      <linkName>rotor_0</linkName>
+      <turningDirection>ccw</turningDirection>
+      <timeConstantUp>0.0350</timeConstantUp>
+      <timeConstantDown>0.0700</timeConstantDown>
+      <maxRotVelocity>437.980</maxRotVelocity>
+      <motorConstant>8.835356e-04</motorConstant>
+      <momentConstant>0.03741</momentConstant>
+      <commandSubTopic>command/motor_speed</commandSubTopic>
+      <motorNumber>0</motorNumber>
+      <rotorDragCoefficient>1.800000e-04</rotorDragCoefficient>
+      <rollingMomentCoefficient>1.000000e-05</rollingMomentCoefficient>
+      <motorSpeedPubTopic>motor_speed/0</motorSpeedPubTopic>
+      <rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
+      <motorType>velocity</motorType>
+    </plugin>
+    <plugin filename="gz-sim-multicopter-motor-model-system" name="gz::sim::systems::MulticopterMotorModel">
+      <jointName>rotor_1_joint</jointName>
+      <linkName>rotor_1</linkName>
+      <turningDirection>cw</turningDirection>
+      <timeConstantUp>0.0350</timeConstantUp>
+      <timeConstantDown>0.0700</timeConstantDown>
+      <maxRotVelocity>437.980</maxRotVelocity>
+      <motorConstant>8.835356e-04</motorConstant>
+      <momentConstant>0.03741</momentConstant>
+      <commandSubTopic>command/motor_speed</commandSubTopic>
+      <motorNumber>1</motorNumber>
+      <rotorDragCoefficient>1.800000e-04</rotorDragCoefficient>
+      <rollingMomentCoefficient>1.000000e-05</rollingMomentCoefficient>
+      <motorSpeedPubTopic>motor_speed/1</motorSpeedPubTopic>
+      <rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
+      <motorType>velocity</motorType>
+    </plugin>
+    <plugin filename="gz-sim-multicopter-motor-model-system" name="gz::sim::systems::MulticopterMotorModel">
+      <jointName>rotor_2_joint</jointName>
+      <linkName>rotor_2</linkName>
+      <turningDirection>cw</turningDirection>
+      <timeConstantUp>0.0350</timeConstantUp>
+      <timeConstantDown>0.0700</timeConstantDown>
+      <maxRotVelocity>437.980</maxRotVelocity>
+      <motorConstant>8.835356e-04</motorConstant>
+      <momentConstant>0.03741</momentConstant>
+      <commandSubTopic>command/motor_speed</commandSubTopic>
+      <motorNumber>2</motorNumber>
+      <rotorDragCoefficient>1.800000e-04</rotorDragCoefficient>
+      <rollingMomentCoefficient>1.000000e-05</rollingMomentCoefficient>
+      <motorSpeedPubTopic>motor_speed/2</motorSpeedPubTopic>
+      <rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
+      <motorType>velocity</motorType>
+    </plugin>
+    <plugin filename="gz-sim-multicopter-motor-model-system" name="gz::sim::systems::MulticopterMotorModel">
+      <jointName>rotor_3_joint</jointName>
+      <linkName>rotor_3</linkName>
+      <turningDirection>ccw</turningDirection>
+      <timeConstantUp>0.0350</timeConstantUp>
+      <timeConstantDown>0.0700</timeConstantDown>
+      <maxRotVelocity>437.980</maxRotVelocity>
+      <motorConstant>8.835356e-04</motorConstant>
+      <momentConstant>0.03741</momentConstant>
+      <commandSubTopic>command/motor_speed</commandSubTopic>
+      <motorNumber>3</motorNumber>
+      <rotorDragCoefficient>1.800000e-04</rotorDragCoefficient>
+      <rollingMomentCoefficient>1.000000e-05</rollingMomentCoefficient>
+      <motorSpeedPubTopic>motor_speed/3</motorSpeedPubTopic>
+      <rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
+      <motorType>velocity</motorType>
+    </plugin>
+    <plugin filename="gz-sim-multicopter-motor-model-system" name="gz::sim::systems::MulticopterMotorModel">
+      <jointName>rotor_4_joint</jointName>
+      <linkName>rotor_4</linkName>
+      <turningDirection>ccw</turningDirection>
+      <timeConstantUp>0.0350</timeConstantUp>
+      <timeConstantDown>0.0700</timeConstantDown>
+      <maxRotVelocity>437.980</maxRotVelocity>
+      <motorConstant>8.835356e-04</motorConstant>
+      <momentConstant>0.03741</momentConstant>
+      <commandSubTopic>command/motor_speed</commandSubTopic>
+      <motorNumber>4</motorNumber>
+      <rotorDragCoefficient>1.800000e-04</rotorDragCoefficient>
+      <rollingMomentCoefficient>1.000000e-05</rollingMomentCoefficient>
+      <motorSpeedPubTopic>motor_speed/4</motorSpeedPubTopic>
+      <rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
+      <motorType>velocity</motorType>
+    </plugin>
+    <plugin filename="gz-sim-multicopter-motor-model-system" name="gz::sim::systems::MulticopterMotorModel">
+      <jointName>rotor_5_joint</jointName>
+      <linkName>rotor_5</linkName>
+      <turningDirection>cw</turningDirection>
+      <timeConstantUp>0.0350</timeConstantUp>
+      <timeConstantDown>0.0700</timeConstantDown>
+      <maxRotVelocity>437.980</maxRotVelocity>
+      <motorConstant>8.835356e-04</motorConstant>
+      <momentConstant>0.03741</momentConstant>
+      <commandSubTopic>command/motor_speed</commandSubTopic>
+      <motorNumber>5</motorNumber>
+      <rotorDragCoefficient>1.800000e-04</rotorDragCoefficient>
+      <rollingMomentCoefficient>1.000000e-05</rollingMomentCoefficient>
+      <motorSpeedPubTopic>motor_speed/5</motorSpeedPubTopic>
+      <rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
+      <motorType>velocity</motorType>
+    </plugin>
+  </model>
+</sdf>

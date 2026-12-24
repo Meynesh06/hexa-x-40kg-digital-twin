@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="440" viewBox="0 0 920 440" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+<rect width="920" height="440" fill="#ffffff"/>
+<text x="32" y="34" font-size="18" font-weight="700" fill="#0f172a">Forward-Flight Power Polar (Glauert Momentum + Profile + Parasitic Drag)</text>
+<text x="32" y="54" font-size="12" fill="#475569">Baseline 38.23 kg Hexa-X at ISA MSL  |  Equivalent flat-plate area C_D·A = 0.336 m²</text>
+<rect x="82" y="82" width="790" height="295" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="82" y1="377.0" x2="872" y2="377.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="74" y="381.0" font-size="11" fill="#475569" text-anchor="end">0</text>
+<line x1="82" y1="315.5" x2="872" y2="315.5" stroke="#e2e8f0" stroke-width="1"/>
+<text x="74" y="319.5" font-size="11" fill="#475569" text-anchor="end">1000</text>
+<line x1="82" y1="254.1" x2="872" y2="254.1" stroke="#e2e8f0" stroke-width="1"/>
+<text x="74" y="258.1" font-size="11" fill="#475569" text-anchor="end">2000</text>
+<line x1="82" y1="192.6" x2="872" y2="192.6" stroke="#e2e8f0" stroke-width="1"/>
+<text x="74" y="196.6" font-size="11" fill="#475569" text-anchor="end">3000</text>
+<line x1="82" y1="131.2" x2="872" y2="131.2" stroke="#e2e8f0" stroke-width="1"/>
+<text x="74" y="135.2" font-size="11" fill="#475569" text-anchor="end">4000</text>
+<line x1="82.0" y1="82" x2="82.0" y2="377" stroke="#e2e8f0" stroke-width="1"/>
+<text x="82.0" y="395" font-size="11" fill="#475569" text-anchor="middle">0</text>
+<line x1="279.5" y1="82" x2="279.5" y2="377" stroke="#e2e8f0" stroke-width="1"/>
+<text x="279.5" y="395" font-size="11" fill="#475569" text-anchor="middle">5</text>
+<line x1="477.0" y1="82" x2="477.0" y2="377" stroke="#e2e8f0" stroke-width="1"/>
+<text x="477.0" y="395" font-size="11" fill="#475569" text-anchor="middle">10</text>
+<line x1="674.5" y1="82" x2="674.5" y2="377" stroke="#e2e8f0" stroke-width="1"/>
+<text x="674.5" y="395" font-size="11" fill="#475569" text-anchor="middle">15</text>
+<line x1="872.0" y1="82" x2="872.0" y2="377" stroke="#e2e8f0" stroke-width="1"/>
+<text x="872.0" y="395" font-size="11" fill="#475569" text-anchor="middle">20</text>
+<line x1="82" y1="377" x2="872" y2="377" stroke="#334155" stroke-width="1.4"/>
+<line x1="82" y1="82" x2="82" y2="377" stroke="#334155" stroke-width="1.4"/>
+<text x="477.0" y="417" font-size="12" font-weight="600" fill="#0f172a" text-anchor="middle">Airspeed (m/s)</text>
+<text x="34.0" y="229.5" font-size="12" font-weight="600" fill="#0f172a" text-anchor="middle" transform="rotate(-90 34.0 229.5)">Electrical / Mechanical Power (W)</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" points="82.0,107.8 121.5,108.7 161.0,111.3 200.5,115.6 240.0,121.2 279.5,128.0 319.0,135.4 358.5,142.9 398.0,150.2 437.5,156.6 477.0,161.7 516.5,165.2 556.0,167.0 595.5,166.9 635.0,164.7 674.5,160.5 714.0,154.3 753.5,146.0 793.0,135.6 832.5,123.0 872.0,108.2"/>
+<polyline fill="none" stroke="#0d9488" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6,3" points="82.0,197.2 121.5,198.0 161.0,200.4 200.5,204.4 240.0,209.9 279.5,216.7 319.0,224.4 358.5,232.9 398.0,241.6 437.5,250.2 477.0,258.5 516.5,266.3 556.0,273.4 595.5,279.8 635.0,285.6 674.5,290.8 714.0,295.4 753.5,299.5 793.0,303.1 832.5,306.3 872.0,309.1"/>
+<polyline fill="none" stroke="#7c3aed" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6,3" points="82.0,327.6 121.5,327.6 161.0,327.5 200.5,327.4 240.0,327.2 279.5,327.0 319.0,326.8 358.5,326.5 398.0,326.1 437.5,325.7 477.0,325.2 516.5,324.7 556.0,324.1 595.5,323.5 635.0,322.8 674.5,322.0 714.0,321.2 753.5,320.3 793.0,319.3 832.5,318.3 872.0,317.2"/>
+<polyline fill="none" stroke="#d97706" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4,3" points="82.0,377.0 121.5,377.0 161.0,376.9 200.5,376.7 240.0,376.2 279.5,375.4 319.0,374.3 358.5,372.7 398.0,370.5 437.5,367.8 477.0,364.4 516.5,360.2 556.0,355.1 595.5,349.2 635.0,342.3 674.5,334.3 714.0,325.2 753.5,314.9 793.0,303.2 832.5,290.2 872.0,275.8"/>
+<circle cx="556.0" cy="167.0" r="6" fill="#16a34a" stroke="#fff" stroke-width="1.5"/>
+<text x="556.0" y="189.0" font-size="11" font-weight="700" fill="#16a34a" text-anchor="middle">Min Power: 12 m/s (3417 W)</text>
+<line x1="82.0" y1="377.0" x2="832.5" y2="123.0" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="4,4"/>
+<circle cx="832.5" cy="123.0" r="6" fill="#dc2626" stroke="#fff" stroke-width="1.5"/>
+<text x="824.5" y="111.0" font-size="11" font-weight="700" fill="#dc2626" text-anchor="end">Max Range: 19 m/s (56.5 km)</text>
+<rect x="650" y="96" width="208" height="90" rx="6" fill="#fff" stroke="#e2e8f0"/>
+<line x1="662" y1="114" x2="686" y2="114" stroke="#2563eb" stroke-width="2.4"/>
+<text x="694" y="118" font-size="11" fill="#0f172a">Total Bus Power</text>
+<line x1="662" y1="133" x2="686" y2="133" stroke="#0d9488" stroke-width="2.4" stroke-dasharray="6,3"/>
+<text x="694" y="137" font-size="11" fill="#0f172a">Induced Power (shaft)</text>
+<line x1="662" y1="152" x2="686" y2="152" stroke="#7c3aed" stroke-width="2.4" stroke-dasharray="6,3"/>
+<text x="694" y="156" font-size="11" fill="#0f172a">Profile Power (shaft)</text>
+<line x1="662" y1="171" x2="686" y2="171" stroke="#d97706" stroke-width="2.4" stroke-dasharray="4,3"/>
+<text x="694" y="175" font-size="11" fill="#0f172a">Parasitic Drag Power</text>
+</svg>

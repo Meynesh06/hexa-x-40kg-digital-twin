@@ -1,0 +1,154 @@
+{
+  "bucket": "bucket_6_avionics_nav_comms_india",
+  "parameters": [
+    {
+      "name": "fc_cube_orange_plus_mass_kg",
+      "value": 0.125,
+      "unit": "kg",
+      "conditions": "CubePilot Cube Orange+ (33 g) + ADS-B standard carrier board + vibration foam + cables",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Derived from Cube Orange+ standalone datasheet (33 g, airbot-systems.com) + carrier board/cables (~92 g)",
+      "notes": "Triple-redundant IMU (temperature controlled), dual barometer, STM32H757."
+    },
+    {
+      "name": "fc_cube_orange_plus_power_w",
+      "value": 4.0,
+      "unit": "W",
+      "conditions": "FMU + I/O + heated IMUs + power brick losses (5 V * ~0.8 A max)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://github.com/ArduPilot/ardupilot_wiki",
+      "notes": "Nominal FMU+I/O ~550 mA @ 5 V (2.75 W); conservatively budgeted 4.0 W incl. regulator overhead."
+    },
+    {
+      "name": "gnss_dual_here4_mass_kg",
+      "value": 0.12,
+      "unit": "kg",
+      "conditions": "2x CubePilot Here4 multiband RTK GNSS units incl. CAN cables (60 g each) for dual-GPS yaw/redundancy",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://docs.px4.io/main/en/gps_compass/rtk_gps_here4.html",
+      "notes": "Manufacturer unit: 60 g each incl. 4-pin DroneCAN cable. (Add ~40 g mast mounts in miscellaneous avionics.)"
+    },
+    {
+      "name": "gnss_dual_here4_power_w",
+      "value": 2.0,
+      "unit": "W",
+      "conditions": "2x Here4 modules (~0.75-1.0 W each @ 5 V DroneCAN)",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Derived from Here4/u-blox F9P typical draw (~150 mA @ 5 V = 0.75 W * 2 = 1.5 W, rounded to 2.0 W)",
+      "notes": "Multi-constellation RTK (GPS, Galileo, BeiDou, GLONASS; NavIC L5/L1 receiver upgrade flagged in open_gaps)."
+    },
+    {
+      "name": "companion_orin_nx_mass_kg",
+      "value": 0.22,
+      "unit": "kg",
+      "conditions": "NVIDIA Jetson Orin NX 16 GB SOM (10 g) + rugged carrier board + aluminum heatsink + fan + SSD + mounts",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Derived from Jetson Orin NX SOM datasheet (~10 g, nvidia.com) + carrier/heatsink/NVMe (~210 g)",
+      "notes": "Runs ROS 2 Humble/Jazzy + uXRCE-DDS + autonomy/perception stack."
+    },
+    {
+      "name": "companion_orin_nx_power_w",
+      "value": 15.0,
+      "unit": "W",
+      "conditions": "Jetson Orin NX configured in 15 W TDP profile (selectable 10-25 W)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/",
+      "notes": "Sensitivity note: 25 W MAXN mode draws +10 W (~0.24% of 4.1 kW total power -> negligible endurance impact)."
+    },
+    {
+      "name": "telemetry_rfd868x_ind_freq_mhz",
+      "value": 866.0,
+      "unit": "MHz",
+      "conditions": "RFD868ux-IND India license-exempt band center frequency (865-867 MHz, WPC G.S.R. 564(E))",
+      "confidence": "VERIFIED_REGULATION",
+      "source_url": "https://dot.gov.in/sites/default/files/GSR%20564%20E.pdf",
+      "notes": "COMPLIANT: strictly 865-867 MHz; NEVER 915 MHz."
+    },
+    {
+      "name": "telemetry_rfd868x_ind_tx_power_dbm",
+      "value": 30.0,
+      "unit": "dBm",
+      "conditions": "RFD868ux-IND max conducted TX power (1 W), adjustable in 1 dB steps",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://gadgetsdeal.in/",
+      "notes": "1 W conducted; pair with <=3 dBi dipole to keep ERP <= 4 W (+36 dBm) under G.S.R. 564(E)."
+    },
+    {
+      "name": "telemetry_rfd868x_ind_mass_kg",
+      "value": 0.045,
+      "unit": "kg",
+      "conditions": "RFD868x enclosed module (14.5 g) + dual 866 MHz whip antennas & pigtails",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Derived from RFD868x datasheet (14.5 g bare) + 2x dipole antennas/cables (~30.5 g)",
+      "notes": "Long-range redundant MAVLink telemetry link."
+    },
+    {
+      "name": "telemetry_rfd868x_ind_power_w",
+      "value": 4.0,
+      "unit": "W",
+      "conditions": "RFD868x peak TX current (~0.8 A @ 5 V)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://indiamart.com/",
+      "notes": "Conservative peak draw budgeted continuously."
+    },
+    {
+      "name": "datalink_c2_video_freq_mhz",
+      "value": 5800.0,
+      "unit": "MHz",
+      "conditions": "SIYI HM30 Air Unit primary HD digital video & C2 band (5725-5875 MHz, WPC G.S.R. 1048(E))",
+      "confidence": "VERIFIED_REGULATION",
+      "source_url": "https://dot.gov.in/sites/default/files/GSR%201048(E).pdf",
+      "notes": "Backup RC link operates on 2440 MHz (2400-2483.5 MHz, WPC G.S.R. 45(E)). Zero 915 MHz hardware anywhere."
+    },
+    {
+      "name": "datalink_siyi_hm30_mass_kg",
+      "value": 0.11,
+      "unit": "kg",
+      "conditions": "SIYI HM30 air unit (74 g) + fan/power module + dual 5 dBi omni antennas",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://siyi.biz/",
+      "notes": "Manufacturer datasheet notes ~74 g bare / up to ~109 g with fan & power module."
+    },
+    {
+      "name": "datalink_siyi_hm30_power_w",
+      "value": 6.0,
+      "unit": "W",
+      "conditions": "SIYI HM30 air unit average-to-elevated draw (2.8-3.2 W nominal, 12 W peak)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://siyi.biz/",
+      "notes": "Conservative average of 6.0 W budgeted."
+    },
+    {
+      "name": "rc_backup_2400_freq_mhz",
+      "value": 2440.0,
+      "unit": "MHz",
+      "conditions": "Redundant 2.4 GHz RC receiver (ELRS / FrSky / Herelink band, 2400-2483.5 MHz WPC G.S.R. 45(E))",
+      "confidence": "VERIFIED_REGULATION",
+      "source_url": "https://dot.gov.in/spectrum-management/de-licensed-bands",
+      "notes": "Dual-band diversity with 866 MHz telemetry + 5.8 GHz HM30."
+    },
+    {
+      "name": "misc_avionics_wiring_sensors_mass_kg",
+      "value": 0.93,
+      "unit": "kg",
+      "conditions": "PDB, high-current 6 AWG harnesses, dual AS150U connectors, DC-DC BECs, lidar altimeter, optical flow, navigation strobes, NPNT/Remote ID module, GPS masts, fasteners",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Bottom-up allowance: PDB/connectors/6 AWG bus (0.48 kg) + DC-DC/hall sensor/fuse (0.15 kg) + rangefinder/strobes/RemoteID/masts (0.30 kg)",
+      "notes": "Total non-propulsion avionics + wiring + sensors mass = 0.125 + 0.120 + 0.220 + 0.045 + 0.110 + 0.930 = 1.550 kg."
+    },
+    {
+      "name": "misc_avionics_power_w",
+      "value": 12.0,
+      "unit": "W",
+      "conditions": "Rangefinder lidar, optical flow, anti-collision DGCA strobe LEDs, Remote ID, DC-DC conversion inefficiency (~90%)",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Sum of auxiliary draws: lidar (1.5 W) + LEDs/strobe (3.5 W) + RemoteID/RC RX (2.0 W) + DC-DC buck losses on ~40 W rail (~5.0 W)",
+      "notes": "Total continuous avionics bus power = 4 + 2 + 15 + 4 + 6 + 12 = 43.0 W."
+    }
+  ],
+  "open_gaps": [
+    "Obtain WPC ETA Self-Declaration certificates (Saral Sanchar) for exact production RFD868ux-IND, SIYI HM30, and 2.4 GHz RC RX SKU/hardware revisions.",
+    "Verify India NavIC (L5/L1) dual-constellation GNSS receiver availability/compatibility with Cube Orange+ / PX4 for resilient jamming-tolerant PNT.",
+    "Conduct RF link budget + EMI/RFI coexistence test (866 MHz vs 2.4 GHz vs 5.8 GHz vs 12S ESC switching noise + Jetson Orin USB3/MIPI harmonics)."
+  ]
+}

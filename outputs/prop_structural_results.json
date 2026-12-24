@@ -1,0 +1,68 @@
+{
+  "propeller": "G30x10.5_BEMT_Optimized_Rev2",
+  "mass_and_inertia": {
+    "single_blade_mass_kg": 0.097,
+    "hub_clamp_mass_kg": 0.02,
+    "total_prop_assembly_mass_kg": 0.214,
+    "j_single_blade_kgm2": 0.003125,
+    "j_prop_2blade_kgm2": 0.006255,
+    "j_motor_bell_kgm2": 0.000515,
+    "j_total_rotor_kgm2": 0.00677,
+    "skin_thickness_root_tip_mm": [
+      1.805,
+      0.637
+    ],
+    "cf_density_kg_m3": 1580.0,
+    "foam_density_kg_m3": 52.0
+  },
+  "motor_prop_dynamics": {
+    "rm_ohm": 0.048,
+    "kt_nm_a": 0.09549,
+    "omega_hover_rad_s": 274.889,
+    "b_em_nms_rad": 0.18998,
+    "b_aero_hover_nms_rad": 0.01759,
+    "tau_electromechanical_s": 0.0326,
+    "tau_coast_down_unbraked_s": 0.3848,
+    "gazebo_timeConstantUp_s": 0.0476,
+    "gazebo_timeConstantDown_s": 0.1154
+  },
+  "structural_4182rpm_1_5x_gust": {
+    "omega_max_rad_s": 437.938,
+    "rpm_max": 4182.0,
+    "gust_load_factor": 1.5,
+    "centrifugal_root_pull_n": 2928.6,
+    "flap_moment_unfactored_nm": 18.04,
+    "flap_moment_1_5x_gust_nm": 27.06,
+    "flap_moment_after_centrifugal_relief_nm": 22.31,
+    "lag_moment_1_5x_gust_nm": 3.57,
+    "root_cf_area_mm2": 209.2,
+    "sigma_centrifugal_mpa": 14.0,
+    "sigma_flapwise_mpa": 68.23,
+    "sigma_lead_lag_mpa": 3.05,
+    "sigma_combined_mpa": 83.74,
+    "allowable_cf_mpa": 600.0,
+    "blade_sf": 7.16,
+    "pass_blade_sf_ge_4": true,
+    "bolts": {
+      "M4_12_9_double_shear": {
+        "bolt_diam_mm": 4.0,
+        "tau_shear_mpa": 116.52,
+        "sf_shear": 6.18,
+        "sigma_bearing_mpa": 63.66,
+        "sf_bearing": 5.97,
+        "governing_sf": 5.97,
+        "pass_sf_ge_3": true
+      },
+      "M5_12_9_double_shear": {
+        "bolt_diam_mm": 5.0,
+        "tau_shear_mpa": 74.57,
+        "sf_shear": 9.65,
+        "sigma_bearing_mpa": 50.93,
+        "sf_bearing": 7.46,
+        "governing_sf": 7.46,
+        "pass_sf_ge_3": true
+      }
+    }
+  },
+  "all_gates_pass": true
+}

@@ -1,0 +1,26 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# FreeCAD autosave backups (keep named .FCStd milestone backups)
+*.FCBak
+
+# CalculiX / Gmsh solver scratch & large binary results
+spooles.out
+cad/fem/*.12d
+cad/fem/*.cvg
+cad/fem/*.sta
+cad/fem/*.frd
+cad/fem/*.geo_unrolled*
+cad/fem/arm_static.dat
+cad/fem/arm_mesh.inp

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="440" viewBox="0 0 980 440" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+<rect width="980" height="440" fill="#ffffff"/>
+<text x="32" y="34" font-size="18" font-weight="700" fill="#0f172a">Propulsion Bench Calibration: T-Motor P80 III KV100 + G30×10.5 (12S ~48 V)</text>
+<text x="32" y="54" font-size="12" fill="#475569">Quadratic fit k_F = 8.8354e-04 N/(rad/s)² (R² = 0.99961)  |  k_M/k_F = 0.0374 m  |  Hover FM = 0.747</text>
+<rect x="82" y="85" width="390" height="290" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="82" y1="375.0" x2="472" y2="375.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="74" y="379.0" font-size="11" fill="#475569" text-anchor="end">0</text>
+<line x1="82" y1="284.4" x2="472" y2="284.4" stroke="#e2e8f0" stroke-width="1"/>
+<text x="74" y="288.4" font-size="11" fill="#475569" text-anchor="end">50</text>
+<line x1="82" y1="193.8" x2="472" y2="193.8" stroke="#e2e8f0" stroke-width="1"/>
+<text x="74" y="197.8" font-size="11" fill="#475569" text-anchor="end">100</text>
+<line x1="82" y1="103.1" x2="472" y2="103.1" stroke="#e2e8f0" stroke-width="1"/>
+<text x="74" y="107.1" font-size="11" fill="#475569" text-anchor="end">150</text>
+<line x1="82.0" y1="85" x2="82.0" y2="375" stroke="#e2e8f0" stroke-width="1"/>
+<text x="82.0" y="393" font-size="11" fill="#475569" text-anchor="middle">1500</text>
+<line x1="160.0" y1="85" x2="160.0" y2="375" stroke="#e2e8f0" stroke-width="1"/>
+<text x="160.0" y="393" font-size="11" fill="#475569" text-anchor="middle">2000</text>
+<line x1="238.0" y1="85" x2="238.0" y2="375" stroke="#e2e8f0" stroke-width="1"/>
+<text x="238.0" y="393" font-size="11" fill="#475569" text-anchor="middle">2500</text>
+<line x1="316.0" y1="85" x2="316.0" y2="375" stroke="#e2e8f0" stroke-width="1"/>
+<text x="316.0" y="393" font-size="11" fill="#475569" text-anchor="middle">3000</text>
+<line x1="394.0" y1="85" x2="394.0" y2="375" stroke="#e2e8f0" stroke-width="1"/>
+<text x="394.0" y="393" font-size="11" fill="#475569" text-anchor="middle">3500</text>
+<line x1="472.0" y1="85" x2="472.0" y2="375" stroke="#e2e8f0" stroke-width="1"/>
+<text x="472.0" y="393" font-size="11" fill="#475569" text-anchor="middle">4000</text>
+<line x1="82" y1="375" x2="472" y2="375" stroke="#334155" stroke-width="1.4"/>
+<line x1="82" y1="85" x2="82" y2="375" stroke="#334155" stroke-width="1.4"/>
+<text x="277.0" y="415" font-size="12" font-weight="600" fill="#0f172a" text-anchor="middle">Rotor Speed (RPM)</text>
+<text x="34.0" y="230.0" font-size="12" font-weight="600" fill="#0f172a" text-anchor="middle" transform="rotate(-90 34.0 230.0)">Static Thrust per Rotor (N)</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="89.8,332.8 97.6,330.0 105.4,327.2 113.2,324.2 121.0,321.2 128.8,318.1 136.6,314.9 144.4,311.6 152.2,308.2 160.0,304.8 167.8,301.2 175.6,297.6 183.4,293.8 191.2,290.0 199.0,286.1 206.8,282.1 214.6,278.0 222.4,273.8 230.2,269.6 238.0,265.2 245.8,260.8 253.6,256.3 261.4,251.7 269.2,247.0 277.0,242.2 284.8,237.3 292.6,232.4 300.4,227.3 308.2,222.2 316.0,216.9 323.8,211.6 331.6,206.2 339.4,200.7 347.2,195.2 355.0,189.5 362.8,183.8 370.6,177.9 378.4,172.0 386.2,166.0 394.0,159.9 401.8,153.7 409.6,147.4 417.4,141.0 425.2,134.6 433.0,128.0 440.8,121.4 448.6,114.7 456.4,107.9"/>
+<circle cx="116.2" cy="324.3" r="4.2" fill="#fff" stroke="#dc2626" stroke-width="2"/>
+<circle cx="136.4" cy="315.8" r="4.2" fill="#fff" stroke="#dc2626" stroke-width="2"/>
+<circle cx="157.0" cy="306.4" r="4.2" fill="#fff" stroke="#dc2626" stroke-width="2"/>
+<circle cx="179.5" cy="296.1" r="4.2" fill="#fff" stroke="#dc2626" stroke-width="2"/>
+<circle cx="205.6" cy="283.6" r="4.2" fill="#fff" stroke="#dc2626" stroke-width="2"/>
+<circle cx="231.6" cy="270.4" r="4.2" fill="#fff" stroke="#dc2626" stroke-width="2"/>
+<circle cx="255.2" cy="256.8" r="4.2" fill="#fff" stroke="#dc2626" stroke-width="2"/>
+<circle cx="277.8" cy="242.9" r="4.2" fill="#fff" stroke="#dc2626" stroke-width="2"/>
+<circle cx="290.4" cy="234.8" r="4.2" fill="#fff" stroke="#dc2626" stroke-width="2"/>
+<circle cx="320.7" cy="213.7" r="4.2" fill="#fff" stroke="#dc2626" stroke-width="2"/>
+<circle cx="350.8" cy="193.4" r="4.2" fill="#fff" stroke="#dc2626" stroke-width="2"/>
+<circle cx="377.9" cy="170.6" r="4.2" fill="#fff" stroke="#dc2626" stroke-width="2"/>
+<circle cx="404.8" cy="151.0" r="4.2" fill="#fff" stroke="#dc2626" stroke-width="2"/>
+<circle cx="432.5" cy="126.0" r="4.2" fill="#fff" stroke="#dc2626" stroke-width="2"/>
+<circle cx="244.2" cy="261.7" r="6.5" fill="#16a34a" stroke="#fff" stroke-width="1.5"/>
+<text x="254.2" y="253.7" font-size="11" font-weight="600" fill="#16a34a">Hover (62.5 N @ 2540 RPM)</text>
+<line x1="100" y1="105" x2="124" y2="105" stroke="#2563eb" stroke-width="2.5"/>
+<text x="130" y="109" font-size="11" fill="#0f172a">Quadratic fit (k_F·ω²)</text>
+<circle cx="112" cy="123" r="4" fill="#fff" stroke="#dc2626" stroke-width="2"/>
+<text x="130" y="127" font-size="11" fill="#0f172a">T-Motor bench datasheet (14 pts)</text>
+<rect x="560" y="85" width="390" height="290" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="560" y1="338.8" x2="950" y2="338.8" stroke="#e2e8f0" stroke-width="1"/>
+<text x="552" y="342.8" font-size="11" fill="#475569" text-anchor="end">6</text>
+<line x1="560" y1="266.2" x2="950" y2="266.2" stroke="#e2e8f0" stroke-width="1"/>
+<text x="552" y="270.2" font-size="11" fill="#475569" text-anchor="end">8</text>
+<line x1="560" y1="193.8" x2="950" y2="193.8" stroke="#e2e8f0" stroke-width="1"/>
+<text x="552" y="197.8" font-size="11" fill="#475569" text-anchor="end">10</text>
+<line x1="560" y1="121.2" x2="950" y2="121.2" stroke="#e2e8f0" stroke-width="1"/>
+<text x="552" y="125.2" font-size="11" fill="#475569" text-anchor="end">12</text>
+<line x1="650.0" y1="85" x2="650.0" y2="375" stroke="#e2e8f0" stroke-width="1"/>
+<text x="650.0" y="393" font-size="11" fill="#475569" text-anchor="middle">50</text>
+<line x1="800.0" y1="85" x2="800.0" y2="375" stroke="#e2e8f0" stroke-width="1"/>
+<text x="800.0" y="393" font-size="11" fill="#475569" text-anchor="middle">100</text>
+<line x1="950.0" y1="85" x2="950.0" y2="375" stroke="#e2e8f0" stroke-width="1"/>
+<text x="950.0" y="393" font-size="11" fill="#475569" text-anchor="middle">150</text>
+<line x1="560" y1="375" x2="950" y2="375" stroke="#334155" stroke-width="1.4"/>
+<line x1="560" y1="85" x2="560" y2="375" stroke="#334155" stroke-width="1.4"/>
+<text x="755.0" y="415" font-size="12" font-weight="600" fill="#0f172a" text-anchor="middle">Static Thrust per Rotor (N)</text>
+<text x="512.0" y="230.0" font-size="12" font-weight="600" fill="#0f172a" text-anchor="middle" transform="rotate(-90 512.0 230.0)">Thrust Efficiency (gf/W)</text>
+<polyline fill="none" stroke="#0d9488" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="583.8,122.2 598.0,141.3 613.5,155.4 630.6,174.0 651.3,197.7 673.2,215.4 695.6,231.4 718.7,245.8 732.0,258.5 767.0,272.0 800.5,290.2 838.3,303.0 870.8,316.6 912.2,327.0"/>
+<circle cx="583.8" cy="122.2" r="3.8" fill="#0d9488"/>
+<circle cx="598.0" cy="141.3" r="3.8" fill="#0d9488"/>
+<circle cx="613.5" cy="155.4" r="3.8" fill="#0d9488"/>
+<circle cx="630.6" cy="174.0" r="3.8" fill="#0d9488"/>
+<circle cx="651.3" cy="197.7" r="3.8" fill="#0d9488"/>
+<circle cx="673.2" cy="215.4" r="3.8" fill="#0d9488"/>
+<circle cx="695.6" cy="231.4" r="3.8" fill="#0d9488"/>
+<circle cx="718.7" cy="245.8" r="3.8" fill="#0d9488"/>
+<circle cx="732.0" cy="258.5" r="3.8" fill="#0d9488"/>
+<circle cx="767.0" cy="272.0" r="3.8" fill="#0d9488"/>
+<circle cx="800.5" cy="290.2" r="3.8" fill="#0d9488"/>
+<circle cx="838.3" cy="303.0" r="3.8" fill="#0d9488"/>
+<circle cx="870.8" cy="316.6" r="3.8" fill="#0d9488"/>
+<circle cx="912.2" cy="327.0" r="3.8" fill="#0d9488"/>
+<line x1="687.5" y1="85" x2="687.5" y2="375" stroke="#16a34a" stroke-width="1.3" stroke-dasharray="5,4"/>
+<text x="693.5" y="110" font-size="11" font-weight="600" fill="#16a34a">Hover: 8.99 gf/W</text>
+</svg>

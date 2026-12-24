@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="440" viewBox="0 0 980 440" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+<rect width="980" height="440" fill="#ffffff"/>
+<text x="32" y="34" font-size="18" font-weight="700" fill="#0f172a">Operational Endurance Envelope: Payload &amp; India Altitude Derating</text>
+<text x="32" y="54" font-size="12" fill="#475569">Hover endurance with 20% SoC reserve (80% DoD) vs 15% reserve (85% DoD)  |  Target: 45+ min @ 10 kg payload</text>
+<rect x="82" y="85" width="390" height="290" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="82" y1="302.5" x2="472" y2="302.5" stroke="#e2e8f0" stroke-width="1"/>
+<text x="74" y="306.5" font-size="11" fill="#475569" text-anchor="end">40</text>
+<line x1="82" y1="205.8" x2="472" y2="205.8" stroke="#e2e8f0" stroke-width="1"/>
+<text x="74" y="209.8" font-size="11" fill="#475569" text-anchor="end">60</text>
+<line x1="82" y1="109.2" x2="472" y2="109.2" stroke="#e2e8f0" stroke-width="1"/>
+<text x="74" y="113.2" font-size="11" fill="#475569" text-anchor="end">80</text>
+<line x1="82.0" y1="85" x2="82.0" y2="375" stroke="#e2e8f0" stroke-width="1"/>
+<text x="82.0" y="393" font-size="11" fill="#475569" text-anchor="middle">0</text>
+<line x1="203.9" y1="85" x2="203.9" y2="375" stroke="#e2e8f0" stroke-width="1"/>
+<text x="203.9" y="393" font-size="11" fill="#475569" text-anchor="middle">5</text>
+<line x1="325.8" y1="85" x2="325.8" y2="375" stroke="#e2e8f0" stroke-width="1"/>
+<text x="325.8" y="393" font-size="11" fill="#475569" text-anchor="middle">10</text>
+<line x1="447.6" y1="85" x2="447.6" y2="375" stroke="#e2e8f0" stroke-width="1"/>
+<text x="447.6" y="393" font-size="11" fill="#475569" text-anchor="middle">15</text>
+<line x1="82" y1="375" x2="472" y2="375" stroke="#334155" stroke-width="1.4"/>
+<line x1="82" y1="85" x2="82" y2="375" stroke="#334155" stroke-width="1.4"/>
+<text x="277.0" y="415" font-size="12" font-weight="600" fill="#0f172a" text-anchor="middle">Payload Mass (kg)</text>
+<text x="34.0" y="230.0" font-size="12" font-weight="600" fill="#0f172a" text-anchor="middle" transform="rotate(-90 34.0 230.0)">Hover Endurance (min)</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="82.0,109.3 130.8,147.7 179.5,180.2 228.2,208.1 277.0,234.7 325.8,258.9 374.5,280.3 423.2,299.3 472.0,317.3"/>
+<polyline fill="none" stroke="#0d9488" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" points="82.0,130.1 130.8,166.3 179.5,197.1 228.2,223.6 277.0,246.4 325.8,266.6 374.5,284.5 423.2,300.4 472.0,317.3"/>
+<polyline fill="none" stroke="#d97706" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6,3" points="82.0,161.0 130.8,194.4 179.5,222.6 228.2,246.9 277.0,268.2 325.8,286.9 374.5,303.3 423.2,322.0 472.0,339.2"/>
+<line x1="82" y1="278.3" x2="472" y2="278.3" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5,4"/>
+<text x="90" y="272.3" font-size="10.5" font-weight="600" fill="#dc2626">45 min target</text>
+<line x1="325.8" y1="85" x2="325.8" y2="375" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3,4"/>
+<rect x="265" y="96" width="196" height="68" rx="5" fill="#fff" stroke="#e2e8f0"/>
+<line x1="275" y1="112" x2="295" y2="112" stroke="#2563eb" stroke-width="2.2"/>
+<text x="301" y="116" font-size="10.5" fill="#0f172a">ISA MSL (85% DoD)</text>
+<line x1="275" y1="131" x2="295" y2="131" stroke="#0d9488" stroke-width="2.2"/>
+<text x="301" y="135" font-size="10.5" fill="#0f172a">ISA MSL (80% DoD)</text>
+<line x1="275" y1="150" x2="295" y2="150" stroke="#d97706" stroke-width="2.2" stroke-dasharray="6,3"/>
+<text x="301" y="154" font-size="10.5" fill="#0f172a">Bengaluru 920m 34°C (80%)</text>
+<rect x="560" y="85" width="390" height="290" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="560" y1="375.0" x2="950" y2="375.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="552" y="379.0" font-size="11" fill="#475569" text-anchor="end">30</text>
+<line x1="560" y1="309.1" x2="950" y2="309.1" stroke="#e2e8f0" stroke-width="1"/>
+<text x="552" y="313.1" font-size="11" fill="#475569" text-anchor="end">35</text>
+<line x1="560" y1="243.2" x2="950" y2="243.2" stroke="#e2e8f0" stroke-width="1"/>
+<text x="552" y="247.2" font-size="11" fill="#475569" text-anchor="end">40</text>
+<line x1="560" y1="177.3" x2="950" y2="177.3" stroke="#e2e8f0" stroke-width="1"/>
+<text x="552" y="181.3" font-size="11" fill="#475569" text-anchor="end">45</text>
+<line x1="560" y1="111.4" x2="950" y2="111.4" stroke="#e2e8f0" stroke-width="1"/>
+<text x="552" y="115.4" font-size="11" fill="#475569" text-anchor="end">50</text>
+<line x1="560.0" y1="85" x2="560.0" y2="375" stroke="#e2e8f0" stroke-width="1"/>
+<text x="560.0" y="393" font-size="11" fill="#475569" text-anchor="middle">0</text>
+<line x1="671.4" y1="85" x2="671.4" y2="375" stroke="#e2e8f0" stroke-width="1"/>
+<text x="671.4" y="393" font-size="11" fill="#475569" text-anchor="middle">1000</text>
+<line x1="782.9" y1="85" x2="782.9" y2="375" stroke="#e2e8f0" stroke-width="1"/>
+<text x="782.9" y="393" font-size="11" fill="#475569" text-anchor="middle">2000</text>
+<line x1="894.3" y1="85" x2="894.3" y2="375" stroke="#e2e8f0" stroke-width="1"/>
+<text x="894.3" y="393" font-size="11" fill="#475569" text-anchor="middle">3000</text>
+<line x1="560" y1="375" x2="950" y2="375" stroke="#334155" stroke-width="1.4"/>
+<line x1="560" y1="85" x2="560" y2="375" stroke="#334155" stroke-width="1.4"/>
+<text x="755.0" y="415" font-size="12" font-weight="600" fill="#0f172a" text-anchor="middle">Altitude MSL (m)</text>
+<text x="512.0" y="230.0" font-size="12" font-weight="600" fill="#0f172a" text-anchor="middle" transform="rotate(-90 512.0 230.0)">Hover Endurance at 10 kg (min)</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="560.0,145.2 615.7,161.1 671.4,176.3 727.1,192.2 782.9,207.2 838.6,222.5 894.3,237.5 950.0,252.0"/>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6,3" points="560.0,161.8 615.7,177.3 671.4,192.7 727.1,208.0 782.9,223.0 838.6,237.9 894.3,252.8 950.0,271.8"/>
+<line x1="560" y1="177.3" x2="950" y2="177.3" stroke="#16a34a" stroke-width="1.4" stroke-dasharray="5,4"/>
+<text x="568" y="171.3" font-size="10.5" font-weight="600" fill="#16a34a">45 min target</text>
+<circle cx="584.1" cy="185.2" r="4.5" fill="#d97706" stroke="#fff" stroke-width="1.2"/>
+<text x="590.1" y="199.2" font-size="10" font-weight="600" fill="#d97706">Delhi</text>
+<circle cx="662.5" cy="200.6" r="4.5" fill="#d97706" stroke="#fff" stroke-width="1.2"/>
+<text x="668.5" y="214.6" font-size="10" font-weight="600" fill="#d97706">Bengaluru</text>
+<circle cx="782.9" cy="223.0" r="4.5" fill="#d97706" stroke="#fff" stroke-width="1.2"/>
+<text x="788.9" y="237.0" font-size="10" font-weight="600" fill="#d97706">HighAlt</text>
+<rect x="755" y="96" width="184" height="50" rx="5" fill="#fff" stroke="#e2e8f0"/>
+<line x1="765" y1="112" x2="785" y2="112" stroke="#2563eb" stroke-width="2.2"/>
+<text x="791" y="116" font-size="10.5" fill="#0f172a">ISA Standard (80% DoD)</text>
+<line x1="765" y1="131" x2="785" y2="131" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="6,3"/>
+<text x="791" y="135" font-size="10.5" fill="#0f172a">ISA + 15°C Hot (80% DoD)</text>
+</svg>

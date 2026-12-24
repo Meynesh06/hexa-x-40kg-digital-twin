@@ -1,0 +1,199 @@
+{
+  "bucket": "bucket_2_india_environment_and_mission",
+  "parameters": [
+    {
+      "name": "payload_mass_target",
+      "value": 10.0,
+      "unit": "kg",
+      "conditions": "Primary mission design requirement (detachable cargo / sensor payload)",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "User mission requirement: 10 kg-payload heavy-lift Hexa-X",
+      "notes": "Excludes mounting adapter/quick-release mass counted in airframe mass budget."
+    },
+    {
+      "name": "endurance_target_s",
+      "value": 2700.0,
+      "unit": "s",
+      "conditions": "Primary mission target: 45 minutes continuous flight with 10 kg payload",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "User mission requirement: 45 min * 60 s/min = 2700 s",
+      "notes": "Target >= 45 min usable mission flight time excluding 15-20% battery reserve."
+    },
+    {
+      "name": "gravity_accel",
+      "value": 9.80665,
+      "unit": "m/s^2",
+      "conditions": "Standard gravity (ISO 80000-3 / ICAO ISA)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.iso.org/standard/31888.html",
+      "notes": "Standard gravitational acceleration."
+    },
+    {
+      "name": "isa_sea_level_temp_k",
+      "value": 288.15,
+      "unit": "K",
+      "conditions": "ICAO International Standard Atmosphere MSL (15.0 deg C)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.icao.int/publications/Documents/7488_3ed.pdf",
+      "notes": "Reference temperature for prop bench baseline normalization."
+    },
+    {
+      "name": "isa_sea_level_pressure_pa",
+      "value": 101325.0,
+      "unit": "Pa",
+      "conditions": "ICAO ISA MSL",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.icao.int/publications/Documents/7488_3ed.pdf",
+      "notes": "Standard sea-level atmospheric pressure."
+    },
+    {
+      "name": "isa_sea_level_density",
+      "value": 1.225,
+      "unit": "kg/m^3",
+      "conditions": "ICAO ISA MSL, dry air",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.icao.int/publications/Documents/7488_3ed.pdf",
+      "notes": "Baseline air density."
+    },
+    {
+      "name": "delhi_elevation_m",
+      "value": 216.0,
+      "unit": "m",
+      "conditions": "New Delhi Safdarjung reference elevation (MSL)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://mausam.imd.gov.in/",
+      "notes": "Northern Indo-Gangetic plains benchmark."
+    },
+    {
+      "name": "delhi_hot_day_temp_k",
+      "value": 318.15,
+      "unit": "K",
+      "conditions": "IMD peak summer heatwave threshold / design hot day (45.0 deg C)",
+      "confidence": "VERIFIED_REGULATION",
+      "source_url": "https://www.imdpune.gov.in/",
+      "notes": "45 deg C + 273.15 = 318.15 K. Worst-case thermal & low-density plains operation."
+    },
+    {
+      "name": "hyderabad_elevation_m",
+      "value": 536.0,
+      "unit": "m",
+      "conditions": "Hyderabad Deccan Plateau reference elevation (MSL)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://en.wikipedia.org/wiki/Hyderabad",
+      "notes": "Central Deccan Plateau UAV corridor benchmark."
+    },
+    {
+      "name": "hyderabad_hot_day_temp_k",
+      "value": 315.15,
+      "unit": "K",
+      "conditions": "Hyderabad peak summer afternoon (42.0 deg C)",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Derived from IMD Telangana climatology (40-42 deg C typical April-May peak)",
+      "notes": "42 deg C = 315.15 K."
+    },
+    {
+      "name": "bengaluru_elevation_m",
+      "value": 920.0,
+      "unit": "m",
+      "conditions": "Bengaluru plateau reference elevation (MSL)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://uasbangalore.edu.in/",
+      "notes": "Primary Indian aerospace R&D testbed altitude (~920-924 m MSL)."
+    },
+    {
+      "name": "bengaluru_hot_day_temp_k",
+      "value": 307.15,
+      "unit": "K",
+      "conditions": "Bengaluru April/May peak afternoon average (34.0 deg C)",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Derived from IMD Bengaluru climatology (~34 deg C summer peak)",
+      "notes": "34 deg C = 307.15 K."
+    },
+    {
+      "name": "high_altitude_design_envelope_m",
+      "value": 2000.0,
+      "unit": "m",
+      "conditions": "Secondary hill-station / Western Ghats / Himalayan foothills operational ceiling (MSL)",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Systems engineering trade study envelope (2000 m MSL, ISA+15 deg C)",
+      "notes": "Used to evaluate high-altitude payload/endurance derating."
+    },
+    {
+      "name": "design_steady_wind_speed",
+      "value": 10.0,
+      "unit": "m/s",
+      "conditions": "Target operational steady headwind / crosswind (Beaufort 5)",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Industry standard industrial UAV wind spec (~36 km/h steady)",
+      "notes": "Equivalent to ~19.4 knots steady wind."
+    },
+    {
+      "name": "design_gust_wind_speed",
+      "value": 15.0,
+      "unit": "m/s",
+      "conditions": "Target peak gust survival / control authority (~54 km/h)",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Industry standard heavy-lift UAV gust spec (1.5x steady wind)",
+      "notes": "Drives tilt limit, motor authority margin, and arm bending check."
+    },
+    {
+      "name": "design_cruise_speed",
+      "value": 12.0,
+      "unit": "m/s",
+      "conditions": "Nominal forward cruise groundspeed in calm air (~43.2 km/h)",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "First-principles multirotor drag vs induced power polar minimum",
+      "notes": "Model will compute exact optimum endurance & range cruise airspeeds."
+    },
+    {
+      "name": "design_climb_rate",
+      "value": 3.0,
+      "unit": "m/s",
+      "conditions": "Nominal mission climb rate to 100-120 m AGL",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Standard PX4 MPC_Z_VEL_MAX_UP setting for heavy-lift platforms",
+      "notes": "Max climb rate capability verified against excess thrust."
+    },
+    {
+      "name": "design_descent_rate",
+      "value": 2.0,
+      "unit": "m/s",
+      "conditions": "Controlled mission descent rate avoiding vortex ring state (VRS)",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Standard multirotor VRS avoidance guideline (<0.4 * v_i)",
+      "notes": "For heavy disk loading, induced velocity v_i ~ 8-10 m/s, so 2.0 m/s gives large VRS margin."
+    },
+    {
+      "name": "min_twr_nominal",
+      "value": 2.0,
+      "unit": "ratio",
+      "conditions": "Minimum total static thrust-to-weight ratio at ISA MSL, nominal battery voltage",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Multirotor aerospace engineering guideline for heavy-lift wind/gust & control authority",
+      "notes": "Ensures hover throttle <= 0.50-0.55 and strong yaw/roll/pitch recovery margin."
+    },
+    {
+      "name": "min_twr_eod_hot_high",
+      "value": 1.6,
+      "unit": "ratio",
+      "conditions": "Minimum static thrust-to-weight ratio at end-of-discharge (80-85% DoD) and Delhi 45 C / Bengaluru 920 m 34 C",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Systems engineering safety margin for RTL climb & gust rejection near end of sortie",
+      "notes": "Evaluated directly in hexacopter_model.py."
+    },
+    {
+      "name": "ambient_temp_operating_max_k",
+      "value": 323.15,
+      "unit": "K",
+      "conditions": "System component upper thermal rating (50 deg C ambient)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://store.tmotor.com/",
+      "notes": "Aligned with T-Motor U13 II / industrial motor thermal limit (50 deg C) and Indian summer solar soak."
+    }
+  ],
+  "open_gaps": [
+    "Obtain site-specific wind shear and micro-climate humidity profiles (monsoon RH >90%) for actual deployment corridor.",
+    "Conduct solar-soak thermal chamber test on battery pack enclosure and avionics bay at 45 deg C ambient + zero wind.",
+    "Verify IP54/IP55 ingress protection performance under simulated monsoon rain rates (>50 mm/hr)."
+  ]
+}

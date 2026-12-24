@@ -1,0 +1,25 @@
+{
+  "vehicle": "hexa_x_10kg_india",
+  "middleware": "uXRCE-DDS (Ethernet Cube Orange+ Carrier <-> Jetson Orin NX)",
+  "target_rate_hz": 100,
+  "gazebo_step_hz": 250,
+  "frames": {
+    "px4_body": "FRD",
+    "px4_local": "NED",
+    "ros2_body": "FLU (base_link)",
+    "ros2_world": "ENU (map/odom)"
+  },
+  "subscribed_topics": [
+    "/fmu/out/vehicle_odometry",
+    "/fmu/out/vehicle_status",
+    "/fmu/out/battery_status",
+    "/fmu/out/vehicle_global_position",
+    "/fmu/out/estimator_status_flags"
+  ],
+  "published_topics": [
+    "/fmu/in/offboard_control_mode",
+    "/fmu/in/trajectory_setpoint",
+    "/fmu/in/vehicle_command"
+  ],
+  "note": "Sign conventions for CA_ROTOR*_KM and rotor turn directions must be verified in QGroundControl Actuators test prior to maiden hover."
+}
