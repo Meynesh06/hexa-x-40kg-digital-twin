@@ -11,6 +11,7 @@
     "gust_thrust_ratio": {"value": [0.57, 1.43], "source": "Rev 4 gust table: 102 N peak on 71.4 N hover at 15 m/s, taken as symmetrical"},
     "unknown_mass_tolerance_fraction": {"value": {"motor": 0.02, "battery": 0.04, "arm_tube": 0.05}, "source": "Matches makers that do state one; the tube figure is an estimate"},
     "rev4_other_mass_kg": {"value": 8.51, "source": "Rev 4 takeoff mass 43.713 less payload 10, propulsion 6.738, batteries 16.460 and arm tubes 2.005. Includes a 2.15 kg parachute"},
+    "other_mass_min_kg": {"value": 4.25, "source": "Rev 4 equipment alone: parachute 2.15, avionics 0.734, payload mount 0.345, power board 0.310, electrical safety 0.242, battery cage 0.145, wiring 0.145, avionics tray 0.075, lights 0.068, mast 0.038. Leaves nothing for hub, clamps, landing gear or fairing, so a passing design still needs mass above this"},
     "motor_counts": {"value": [6, 8], "source": "Four motors cannot survive a motor failure"},
     "pack_counts": {"value": [2, 3, 4], "source": "Range to search"},
     "what_if_takeoff_mass_kg": {"value": 46.0, "source": "Comparison only. The limit stays in requirements.json"}
