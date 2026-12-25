@@ -1,9 +1,10 @@
-import os, sys, json, math, struct
 import FreeCAD
 import Part
 import Mesh
+# Keep below FreeCAD: importing it deletes json, math and struct from this namespace.
+import os, sys, json, math, struct
 
-REPO = "/Users/deepkumar/Documents/hexa-x-40kg-digital-twin"
+REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 
 def bbox_dict(bb):
     return {
@@ -136,10 +137,11 @@ for side in ["ccw", "cw"]:
             axis = "X" if bb.XLength > bb.YLength else "Y"
             print(f"    Blade span axis: {axis}, span={max(bb.XLength, bb.YLength):.3f} mm (target 762.0 mm)")
             # Section cut at r = +200 mm along span axis to check pitch orientation
+            # Sample the whole outline: its vertices all sit on the trailing edge
             r_test = 200.0
             if axis == "X":
                 sec = sh.slice(FreeCAD.Vector(1,0,0), r_test)
-                pts = [v.Point for w in sec for v in w.Vertexes]
+                pts = [p for w in sec for p in w.discretize(Number=400)]
                 if pts:
                     y_min_p = min(pts, key=lambda p: p.y)
                     y_max_p = max(pts, key=lambda p: p.y)
@@ -153,7 +155,7 @@ for side in ["ccw", "cw"]:
                     print(f"    Handedness check ({side.upper()} lifts +Z): {'PASS' if ok else 'FAIL'}")
             else:
                 sec = sh.slice(FreeCAD.Vector(0,1,0), r_test)
-                pts = [v.Point for w in sec for v in w.Vertexes]
+                pts = [p for w in sec for p in w.discretize(Number=400)]
                 if pts:
                     x_min_p = min(pts, key=lambda p: p.x)
                     x_max_p = max(pts, key=lambda p: p.x)

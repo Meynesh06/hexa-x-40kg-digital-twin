@@ -3,7 +3,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 import numpy as np
 
-repo = Path("/Users/deepkumar/Documents/hexa-x-40kg-digital-twin")
+repo = Path(__file__).resolve().parents[2]
 
 bemt = json.loads((repo / "outputs/prop_30x105_stations.json").read_text())
 print("=== BEMT STATIONS (20) ===")

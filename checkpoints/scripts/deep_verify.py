@@ -3,7 +3,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 import numpy as np
 
-REPO = Path("/Users/deepkumar/Documents/hexa-x-40kg-digital-twin")
+REPO = Path(__file__).resolve().parents[2]
 
 def banner(title):
     print("\n" + "=" * 80)
