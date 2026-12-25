@@ -88,5 +88,69 @@
     "notes": "Maker's page, imperial units converted. Unconfirmed: the maker does not guarantee the properties, so bend-test a sample. No +/-45 plies: check twist and clamping. Shipping to India not confirmed. Mass tolerance not stated, +/-5% assumed.",
     "option": "rockwest_46708",
     "mass_tolerance_fraction": 0.05
+  },
+  "_materials": {
+    "_about": "Room-temperature strengths. confirmed is true only for a standard or datasheet that was opened. Strengths at 80 C still need a source.",
+    "al6061_t651_plate": {
+      "strengths_mpa": {
+        "yield": 241.0,
+        "ultimate": 290.0,
+        "shear": 186.0,
+        "bearing": 345.0
+      },
+      "modulus_mpa": 68900.0,
+      "density_kg_m3": 2700.0,
+      "confirmed": true,
+      "source": "https://files.engineering.com/files/49c1ee2a-17b1-4ab6-80ff-8e30dcd95171/Pages_from_04sect3.pdf",
+      "notes": "MMPDS-04 A-basis, 6 to 50 mm plate, superseded edition. Bearing is the yield value at edge distance 1.5 d. Yield and ultimate fall to about 93% at 80 C, read from a graph. Modulus and density from Rev 4."
+    },
+    "steel_bolt_8_8": {
+      "strengths_mpa": {
+        "bolt_tensile": 800.0,
+        "yield": 640.0
+      },
+      "proof_stress_mpa": 580.0,
+      "confirmed": true,
+      "source": "https://cdn.standards.iteh.ai/samples/5292/76a517e749724f938a67424f2aa0dcdd/ISO-898-1-1988.pdf",
+      "notes": "ISO 898-1:1988, up to M16, superseded edition. Shear strength not found."
+    },
+    "steel_bolt_12_9": {
+      "strengths_mpa": {
+        "bolt_tensile": 1220.0,
+        "yield": 1100.0
+      },
+      "proof_stress_mpa": 970.0,
+      "confirmed": true,
+      "source": "https://cdn.standards.iteh.ai/samples/5292/76a517e749724f938a67424f2aa0dcdd/ISO-898-1-1988.pdf",
+      "notes": "As above"
+    },
+    "carbon_plate": {
+      "strengths_mpa": {
+        "axial_tensile": 430.0,
+        "axial_compressive": 384.0,
+        "shear": 210.0
+      },
+      "confirmed": false,
+      "source": "https://www.rockwestcomposites.com/204-24.html",
+      "notes": "Rock West 204-24, calculated by the maker and not guaranteed; the page prints no units, psi assumed as on its other pages. Service limit 80 to 93 C. Bearing strength, stiffness and density still needed. Tested tensile strength of the Easy Composites plate is 558 to 644 MPa. Published bearing values for similar laminates range from 313 MPa at 80 C to about 1,370 MPa depending on bolt torque."
+    },
+    "epoxy_dp460": {
+      "strengths_mpa": {
+        "bond_shear": 24.0
+      },
+      "confirmed": true,
+      "source": "https://multimedia.3m.com/mws/media/2365880O/3m-scotch-weld-epoxy-adhesive-dp460-off-white.pdf",
+      "notes": "Abraded aluminium at 23 C. Only 6.9 MPa on fibre-reinforced plastic. An older sheet gives about 4.8 MPa at 82 C."
+    },
+    "carbon_laminate_2510": {
+      "strengths_mpa": {
+        "axial_tensile": 340.0,
+        "axial_compressive": 227.0,
+        "shear": 74.6
+      },
+      "confirmed": false,
+      "source": "https://www.toraycma.com/wp-content/uploads/2510-Prepreg-System.pdf",
+      "notes": "T700S plain weave. Open-hole tension at 22 C and open-hole compression at 82 C wet for a 25/50/25 layup; shear is a single-ply value at 82 C wet. Lot averages, not design allowables. Bearing not published."
+    }
   }
 }

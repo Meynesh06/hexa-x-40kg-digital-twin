@@ -795,21 +795,24 @@
     }
   ],
   "load_assumptions": {
-    "_about": "Inputs to the load cases. status: sourced, derived, or needs a source.",
+    "_about": "Inputs to the load cases. status: sourced, derived, or needs a source. range: [low, high] judged plausible by Claude on 2026-12-25, used to test how much each input matters; not a probability.",
     "gust_thrust_ratio": {
       "value": 1.43,
       "status": "needs a source",
-      "source": "Rev 4 gust table, which rests on assumed control torques"
+      "source": "Rev 4 gust table, which rests on assumed control torques",
+      "range": [1.2, 2.0]
     },
     "handling_lift_factor": {
       "value": 1.5,
       "status": "needs a source",
-      "source": "Jerk when lifted by two opposite arm tips"
+      "source": "Jerk when lifted by two opposite arm tips",
+      "range": [1.2, 2.0]
     },
     "pitch_rate_rad_s": {
       "value": 3.0,
       "status": "needs a source",
-      "source": "About 170 degrees per second, for gyroscopic load"
+      "source": "About 170 degrees per second, for gyroscopic load",
+      "range": [1.0, 5.0]
     },
     "rotor_inertia_kg_m2": {
       "value": 0.01175,
@@ -819,22 +822,26 @@
     "landing_speed_m_s": {
       "value": 2.55,
       "status": "sourced",
-      "source": "Free fall from 330 mm (13 in), the limit drop height in 14 CFR 27.725 for small manned rotorcraft, https://www.law.cornell.edu/cfr/text/14/27.725. No drop height for multirotors was found; India's CSUAS lets the maker justify it"
+      "source": "Free fall from 330 mm (13 in), the limit drop height in 14 CFR 27.725 for small manned rotorcraft, https://www.law.cornell.edu/cfr/text/14/27.725. No drop height for multirotors was found; India's CSUAS lets the maker justify it",
+      "range": [2.0, 3.0]
     },
     "landing_stroke_m": {
       "value": 0.1,
       "status": "needs a source",
-      "source": "First guess for a hard landing; set by the landing gear design"
+      "source": "First guess for a hard landing; set by the landing gear design",
+      "range": [0.05, 0.25]
     },
     "absorber_efficiency": {
       "value": 0.7,
       "status": "needs a source",
-      "source": "Fraction of an ideal constant-force stroke"
+      "source": "Fraction of an ideal constant-force stroke",
+      "range": [0.5, 0.9]
     },
     "landing_side_load_fraction": {
       "value": 0.25,
       "status": "sourced",
-      "source": "Skid landing gear, 14 CFR 27.501, https://www.law.cornell.edu/cfr/text/14/27.501. Manned rotorcraft"
+      "source": "Skid landing gear, 14 CFR 27.501, https://www.law.cornell.edu/cfr/text/14/27.501. Manned rotorcraft",
+      "range": [0.25, 0.8]
     },
     "parachute_rated_speed_m_s": {
       "value": 4.6,
@@ -859,28 +866,355 @@
     "parachute_opening_speed_m_s": {
       "value": 20.0,
       "status": "needs a source",
-      "source": "Speed when the canopy opens; depends on deployment delay"
+      "source": "Speed when the canopy opens; depends on deployment delay",
+      "range": [10.0, 25.0]
     },
     "parachute_opening_factor": {
       "value": 0.43,
       "status": "needs a source",
-      "source": "Combined opening shock and mass-ratio factor from the review; needs maker or drop-test data"
+      "source": "Combined opening shock and mass-ratio factor from the review; needs maker or drop-test data",
+      "range": [0.3, 1.0]
     },
     "parachute_deceleration_limit_g": {
       "value": 5.0,
       "status": "needs a source",
-      "source": "Rev 2 to Rev 4 landing gear target"
+      "source": "Rev 2 to Rev 4 landing gear target",
+      "range": [3.0, 8.0]
     },
-    "centre_inertia_kg_m2": {"value": 0.7, "status": "needs a source", "source": "Turning inertia of everything at the centre, about each axis. Low end of the 0.7 to 1.25 range estimated from Rev 4, which gives the higher arm loads; set by the CAD"},
+    "centre_inertia_kg_m2": {
+      "value": 0.7,
+      "status": "needs a source",
+      "source": "Turning inertia of everything at the centre, about each axis. Low end of the 0.7 to 1.25 range estimated from Rev 4, which gives the higher arm loads; set by the CAD",
+      "range": [0.7, 1.25]
+    },
     "other_mass_centre_height_m": {
       "value": 0.0,
       "status": "needs a source",
-      "source": "Height of the centre of gravity above the arm plane; set by the CAD"
+      "source": "Height of the centre of gravity above the arm plane; set by the CAD",
+      "range": [-0.15, 0.05]
     },
     "damping_ratio": {
       "value": 0.014,
       "status": "sourced",
-      "source": "Lowest modes 1.2 to 1.6% on a bolted carbon hexacopter frame, Verbeke and Debruyne, ISMA 2016, https://past.isma-isaac.be/downloads/isma2016/papers/isma2016_0797.pdf. Smaller frame than ours"
+      "source": "Lowest modes 1.2 to 1.6% on a bolted carbon hexacopter frame, Verbeke and Debruyne, ISMA 2016, https://past.isma-isaac.be/downloads/isma2016/papers/isma2016_0797.pdf. Smaller frame than ours",
+      "range": [0.007, 0.03]
+    },
+    "landing_one_side_share": {
+      "value": 1.0,
+      "status": "needs a source",
+      "source": "Share of the landing force on one side's feet. 1.0 is the cautious case",
+      "range": [0.6, 1.0]
+    },
+    "foot_half_width_m": {
+      "value": 0.39,
+      "status": "needs a source",
+      "source": "Rev 4 stance, first guess",
+      "range": [0.3, 0.45]
+    },
+    "foot_half_length_m": {
+      "value": 0.16,
+      "status": "needs a source",
+      "source": "Rev 4 stance, first guess",
+      "range": [0.12, 0.25]
+    },
+    "leg_height_m": {
+      "value": 0.505,
+      "status": "needs a source",
+      "source": "Rev 4 stance, first guess",
+      "range": [0.45, 0.6]
+    }
+  },
+  "structure_data": {
+    "_about": "Real parts and properties for the structure search. Strengths of materials are in parts.json under _materials.",
+    "plates": {
+      "al6061_plate": {
+        "material": "al6061_t651_plate",
+        "thickness_mm": [1.5, 2.0, 2.5, 3.0, 4.0, 5.0, 6.0],
+        "density_kg_m3": 2700.0,
+        "modulus_mpa": 68900.0,
+        "temperature_max_c": 100.0,
+        "confirmed": false,
+        "source": "Common metric sheet and plate sizes; strengths are for 6 mm and thicker plate, so thinner sheet needs its own data. Temperature limit is a cautious working figure"
+      },
+      "easycomposites_cfs_ri": {
+        "material": "carbon_plate",
+        "thickness_mm": [1.9, 2.8, 3.9],
+        "mass_kg_m2": [2.71, 4.06, 5.68],
+        "modulus_mpa": 43900.0,
+        "temperature_max_c": 65.0,
+        "confirmed": false,
+        "source": "https://media.easycomposites.eu/datasheets/EC-TDS-High-Strength-Carbon-Sheet.pdf Glass transition 80 C, less a 15 C allowance as for the Toray laminate"
+      },
+      "rockwest_204_22": {
+        "material": "carbon_plate",
+        "thickness_mm": [3.18],
+        "density_kg_m3": 1520.0,
+        "modulus_mpa": 45950.0,
+        "temperature_max_c": 79.0,
+        "confirmed": false,
+        "source": "https://www.rockwestcomposites.com/204-22.html Calculated properties, psi assumed. Page gives a 175 to 199 F maximum; the lower is used"
+      },
+      "toray_2510_laminate": {
+        "material": "carbon_laminate_2510",
+        "thickness_mm": [2.0, 2.5, 3.0, 4.0, 5.0],
+        "density_kg_m3": 1502.0,
+        "modulus_mpa": null,
+        "temperature_max_c": 116.0,
+        "confirmed": false,
+        "source": "https://www.toraycma.com/wp-content/uploads/2510-Prepreg-System.pdf Made to order by a composite shop. Wet glass transition 131 C less a 15 C allowance"
+      }
+    },
+    "bolts": {
+      "_about": "Maximum assembly preload (kN) and torque (N m) at thread friction 0.12, 90% of yield, no safety factor",
+      "source": "https://assets.eu.ctfassets.net/0vp0u5uh75zd/3S40LEUM235Qk3rJk2phR1/c715f9f45232756c12b59aa681c7fede/060_074_Preload_tightening_torques_Fastening_EN_01_2025.pdf",
+      "confirmed": true,
+      "m3": {
+        "tensile_area_mm2": 5.03,
+        "8.8": [2.51, 1.27],
+        "12.9": [4.236, 2.14]
+      },
+      "m4": {
+        "tensile_area_mm2": 8.78,
+        "8.8": [4.4, 3.0],
+        "12.9": [7.6, 5.1]
+      },
+      "m5": {
+        "tensile_area_mm2": 14.2,
+        "8.8": [7.2, 5.9],
+        "12.9": [12.4, 10.0]
+      },
+      "m6": {
+        "tensile_area_mm2": 20.1,
+        "8.8": [10.2, 10.1],
+        "12.9": [17.5, 17.4]
+      },
+      "shear_to_tensile_ratio": {
+        "8.8": 0.65,
+        "12.9": 0.6
+      },
+      "preload_loss_hot_fraction": {
+        "value": 0.37,
+        "source": "Carbon joint after cyclic load at 70 C, https://airdrive.eventsair.com/eventsairwesteuprod/production-pcoconvin-public/0ff5533becdd4bf4b6642f0ffa6d2591"
+      }
+    },
+    "friction": {
+      "carbon_on_carbon": {
+        "value": 0.27,
+        "range": [0.09, 0.38],
+        "source": "Cleaned, static; 0.09 when oily. Same paper as the preload loss"
+      },
+      "aluminium_on_carbon": {
+        "value": 0.2,
+        "range": [0.1, 0.3],
+        "status": "needs a source",
+        "source": "0.23 initial in a sliding test, search result only, https://www.sciencedirect.com/science/article/abs/pii/S0301679X03002305"
+      }
+    },
+    "composite_joint_rules": {
+      "edge_distance_over_diameter_min": 3.0,
+      "width_over_diameter_min": 5.0,
+      "source": "Stricter of https://compositesuk.co.uk/wp-content/uploads/2021/12/Joining-Good-Practice-Guide-FINAL.pdf and https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10975377/"
+    },
+    "bought_arm_clamps_40mm": {
+      "rjx_tube_clamp": {
+        "mass_kg": 0.0605,
+        "price_usd": 39.99
+      },
+      "rjx_folding_clamp_3163d": {
+        "mass_kg": 0.2667,
+        "price_usd": 48.99
+      },
+      "rjx_self_lock_folding": {
+        "mass_kg": 0.248,
+        "price_usd": 55.99
+      },
+      "_about": "No maker states a rated load, so none can be accepted without a test. https://www.rjxhobby.com/uav-parts/drone-tube-joint/tube-clamps"
+    },
+    "leg_tubes": {
+      "ec_woven_25_22": {
+        "outside_diameter_mm": 25.0,
+        "inside_diameter_mm": 22.0,
+        "mass_kg_per_m": 0.1685,
+        "axial_modulus_mpa": 64000.0,
+        "axial_tensile_strength_mpa": 650.0,
+        "temperature_max_c": 120.0,
+        "confirmed": false,
+        "source": "https://media.easycomposites.eu/datasheets/EC-TDS-Carbon-Fibre-Woven-Finish-Tube.pdf Typical tube; compressive strength not stated"
+      }
+    },
+    "crushable_absorbers": {
+      "_about": "Crush strength MPa and density. Usable stroke fraction 0.7. Room temperature; dynamic strength up to 30% higher, lower when loaded at an angle. https://www.hexcel.com/wp-content/uploads/2026/01/HexWebHoneycombAttributesandProperties.pdf",
+      "stroke_fraction": 0.7,
+      "confirmed": true,
+      "hexcel_5052_1.0": [0.17, 16],
+      "hexcel_5052_1.6": [0.28, 26],
+      "hexcel_5052_2.3": [0.52, 37],
+      "hexcel_5052_3.0": [0.83, 48],
+      "hexcel_5052_4.5": [1.79, 72]
+    },
+    "handling_drop": {
+      "value_m": 0.61,
+      "source": "MIL-STD-810H method 516.8, item plus case 45 to 91 kg and 91 cm or longer; applies to the cased aircraft. https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-516.8-Shock.pdf"
+    }
+  },
+  "structure_search": {
+    "_about": "Search lists and working assumptions for model/structure.py. Every value needs a source unless stated.",
+    "seed": 20261225,
+    "samples": 16384,
+    "allowed_failures": {
+      "gear": 4,
+      "frame": 4,
+      "plug": 2,
+      "web": 2,
+      "plate": 2,
+      "chute": 2
+    },
+    "sampled": {
+      "crush_strength_factor": {
+        "value": 1.0,
+        "range": [0.9, 1.3]
+      },
+      "clamp_friction": {
+        "value": 0.2,
+        "range": [0.1, 0.3]
+      },
+      "preload_loss_fraction": {
+        "value": 0.185,
+        "range": [0.0, 0.37]
+      },
+      "preload_scatter_factor": {
+        "value": 1.0,
+        "range": [0.75, 1.25]
+      }
+    },
+    "equipment_mass_kg": {
+      "parachute": 2.5,
+      "avionics_tray_mast_lights": 0.9,
+      "power": 0.55,
+      "payload_mount": 0.35,
+      "battery_restraint_wiring": 0.5,
+      "covers": 0.4
+    },
+    "carbon_bearing_mpa": 313.0,
+    "unnotched_open_hole_factor": {
+      "carbon_plate": 0.6,
+      "carbon_laminate_2510": 1.0
+    },
+    "aluminium_hot_factor": 0.93,
+    "dark_surface_extra_c": 10.0,
+    "plate_modulus_if_missing_mpa": 43900.0,
+    "tube_strength_if_missing_mpa": {
+      "axial": 650.0,
+      "shear": 66.0
+    },
+    "steel_density_kg_m3": 7850.0,
+    "ring_moment_factor": 0.1,
+    "clamp": {
+      "kinds": ["two_station", "long"],
+      "outer_radius_m": [0.215, 0.235, 0.255, 0.275, 0.295],
+      "inner_radius_m": [0.06, 0.08, 0.1, 0.12, 0.14, 0.165],
+      "station_width_mm": [12, 15, 20, 25, 30],
+      "bolts": ["m4", "m5", "m6"],
+      "grades": ["8.8", "12.9"],
+      "preload_fraction": [0.25, 0.4, 0.7, 1.0],
+      "plug_mm": [1.0, 1.5, 2.0, 3.0, 4.0, 5.0],
+      "web_mm": [1.0, 1.5, 2.0, 3.0],
+      "crown_mm": 4.0,
+      "bolt_gap_mm": 2.0,
+      "hole_over_bolt": 1.1,
+      "plate_infill_fraction": 0.25
+    },
+    "gear": {
+      "packing": ["top", "below"],
+      "foot_half_width_m": [0.3, 0.33, 0.36, 0.39, 0.42, 0.45],
+      "guide_plunger": [
+        ["rockwest_46708", "ec_woven_25_22"],
+        ["rockwest_45536", "rockwest_46708"],
+        ["rockwest_45536", "ec_woven_25_22"]
+      ],
+      "brace": "ec_woven_25_22",
+      "core_diameter_mm": [18, 20, 22, 25, 28, 30, 33, 36, 40, 44],
+      "stroke_m": [0.1, 0.15, 0.2, 0.25, 0.3, 0.35],
+      "overlap_m": [0.06, 0.1, 0.15, 0.2],
+      "leg_node_x_m": 0.18,
+      "leg_node_y_m": 0.2,
+      "end_gap_m": 0.02,
+      "guide_above_hub_max_m": 0.25,
+      "fitting_mass_kg": 0.08,
+      "tip_angle_min_deg": 30.0,
+      "deceleration_limits_g": [5, 6, 7, 8],
+      "candidates": 5
+    },
+    "payload_box_m": [0.3, 0.25, 0.214],
+    "payload_ground_clearance_m": 0.05,
+    "mount_height_m": 0.01,
+    "pack_gap_mm": 5.0,
+    "propeller_clearance_m": 0.05,
+    "chute": {
+      "lugs": 3,
+      "leg_angle_deg": [45, 60, 70],
+      "lug_mm": [3, 4, 5, 6, 8],
+      "lug_width_mm": [20, 25, 30, 35, 40],
+      "bolts": ["m4", "m5", "m6"],
+      "grades": ["8.8", "12.9"],
+      "pin_mm": 8.0
+    },
+    "coil_spring": {
+      "shear_stress_mpa": 800.0,
+      "shear_modulus_mpa": 79000.0
+    }
+  },
+  "flight_sim": {
+    "_about": "Inputs to model/flight_sim.py. A range is sampled evenly between flights.",
+    "seed": 20261226,
+    "flights": 20000,
+    "replay_flights": 32,
+    "dt_s": 0.005,
+    "mass_kg": [36.0, 46.0],
+    "cg_xy_m": [-0.02, 0.02],
+    "motor_thrust_factor": [0.97, 1.03],
+    "fleet_thrust_factor": [0.97, 1.03],
+    "rotor_lag_s": [0.05, 0.15],
+    "body_drag_area_m2": [0.2, 0.5],
+    "rotor_drag_per_thrust_s_m": [0.003, 0.015],
+    "yaw_drag_nms2": [0.03, 0.12],
+    "solidity": [0.05, 0.08],
+    "lift_slope_per_rad": 5.7,
+    "battery_charge": [0.2, 1.0],
+    "cell_volts_at_20_and_100_pct": [3.5, 4.2],
+    "pack_resistance_ohm": [0.01, 0.03],
+    "min_thrust_n": 2.0,
+    "failure_detect_s": [0.1, 0.4],
+    "turbulence_height_m": 60.0,
+    "gust_length_s": [1.0, 3.0],
+    "landing_start_m": 20.0,
+    "survey_height_m": 120.0,
+    "descent_speed_m_s": 3.0,
+    "touchdown_speed_m_s": 0.7,
+    "control": {
+      "attitude_rad_s": 5.0,
+      "damping": 0.9,
+      "position_kp": 0.6,
+      "position_kv": 1.4,
+      "position_ki": 0.1,
+      "position_i_max": 2.0,
+      "horizontal_max_m_s2": 4.0,
+      "height_kp": 1.0,
+      "height_kv": 3.0,
+      "height_ki": 1.5,
+      "vertical_max_m_s2": 5.0,
+      "yaw_kp": 1.0,
+      "yaw_kd": 2.0,
+      "yaw_torque_max_nm": 6.0,
+      "flare_height_m": 2.0,
+      "flare_gain_per_s": 0.4
+    },
+    "parachute": {
+      "deploy_delay_s": [0.5, 2.5],
+      "start_height_m": 120.0,
+      "fill_constant": [1.0, 8.0],
+      "area_exponent": 2.0,
+      "start_speed_m_s": [0.0, 15.0]
     }
   }
 }

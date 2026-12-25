@@ -145,6 +145,10 @@ v = 4.6 x sqrt(46 / 51.7 x 1.225 / rho) m/s; stroke = v^2 / (2 x 5 x g x 0.7). T
 | parachute_deceleration_limit_g | 5.0 | 9 | Rev 2 to Rev 4 landing gear target |
 | centre_inertia_kg_m2 | 0.7 | 4, 7 | Turning inertia of everything at the centre, about each axis. Low end of the 0.7 to 1.25 range estimated from Rev 4, which gives the higher arm loads; set by the CAD |
 | other_mass_centre_height_m | 0.0 | all | Height of the centre of gravity above the arm plane; set by the CAD |
+| landing_one_side_share | 1.0 |  | Share of the landing force on one side's feet. 1.0 is the cautious case |
+| foot_half_width_m | 0.39 |  | Rev 4 stance, first guess |
+| foot_half_length_m | 0.16 |  | Rev 4 stance, first guess |
+| leg_height_m | 0.505 |  | Rev 4 stance, first guess |
 | Foot positions | x +/-0.16 m, y +/-0.39 m, z -0.505 m | 6, 7, 9 | Rev 4 stance, first guess |
 | Yaw command: three rotors at k x hover, three at (2 - k) x hover with opposite torque | - | 4 | Needs control-system data |
 | Propeller torque left out except in the yaw case; thrust acts on the arm axis; spin-rate centrifugal forces left out | - | all but 4 (torque) | Simplification |
