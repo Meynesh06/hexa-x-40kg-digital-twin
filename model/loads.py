@@ -18,9 +18,6 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "outputs" / "rev5"
 INPUTS = ["design/options.json", "design/requirements.json", "design/parts.json", "model/rev5.py",
           "model/loads.py"]
-# First guess, the Rev 4 stance. Not a designed landing gear.
-FOOT_X_M, FOOT_Y_M, FOOT_Z_M = 0.16, 0.39, -0.505
-PARACHUTE_AIR = (0.0, 15.0)
 
 
 def number(x):
@@ -193,42 +190,54 @@ def build_cases(o, r, p):
         "motor_failure", "motor_failure", "T = M g / 4 on four rotors; failed (30) and opposite (210) zero",
         [], rotors([0 if a in (30, 210) else weight_n / 4.0 for a in f.azimuths]),
         {"thrust_per_rotor_n": number(weight_n / 4.0), "failed_azimuth_deg": 30}))
+    peak_n = L["motor_failure_thrust_ratio"] * hover_n
+    cases.append(f.case(
+        "motor_failure_peak", "motor_failure",
+        "T = peak thrust ratio x M g / 6 on four rotors; failed (30) and opposite (210) zero; "
+        "the drone accelerates upward",
+        ["motor_failure_thrust_ratio"], rotors([0 if a in (30, 210) else peak_n for a in f.azimuths]),
+        {"thrust_per_rotor_n": number(peak_n), "failed_azimuth_deg": 30}))
 
     speed, stroke, eta = L["landing_speed_m_s"], L["landing_stroke_m"], L["absorber_efficiency"]
     decel = speed ** 2 / (2.0 * stroke * eta)
     total_n = f.takeoff_kg * (G + decel)
     names = ["landing_speed_m_s", "landing_stroke_m", "absorber_efficiency"]
 
+    foot_x, foot_y, foot_z = L["foot_half_length_m"], L["foot_half_width_m"], -L["leg_height_m"]
+    foot_names = ["foot_half_length_m", "foot_half_width_m", "leg_height_m"]
+
     def feet(sides, vertical_n, side_n=0.0):
-        points = [(x * FOOT_X_M, y * FOOT_Y_M, FOOT_Z_M) for y in sides for x in (1, -1)]
-        return [load(f"landing foot x={at[0]:+.2f} y={at[1]:+.2f}",
-                     (0.0, side_n / len(points), vertical_n / len(points)), at) for at in points]
+        """sides: (+1 left or -1 right, share of the vertical force, share of the side force)."""
+        return [load(f"landing foot x={x * foot_x:+.2f} y={y * foot_y:+.2f}",
+                     (0.0, side_n * side_share / 2.0, vertical_n * share / 2.0), (x * foot_x, y * foot_y, foot_z))
+                for y, share, side_share in sides if share or side_share for x in (1, -1)]
+
+    four = ((1, 0.5, 0.5), (-1, 0.5, 0.5))
 
     cases.append(f.case(
         "hard_landing_level", "hard_landing", "F = M (g + v^2 / (2 s eta)), shared by four feet; rotors off",
-        names, feet((1, -1), total_n),
+        names + foot_names, feet(four, total_n),
         {"deceleration_m_s2": number(decel), "total_force_n": number(total_n),
          "force_per_foot_n": number(total_n / 4.0)}))
     side_n = L["landing_side_load_fraction"] * total_n
+    s = L["landing_one_side_share"]
     cases.append(f.case(
         "hard_landing_one_side", "hard_landing",
-        "same F on the two left feet, plus side fraction x F toward the left (+y); rotors off",
-        names + ["landing_side_load_fraction", "centre_inertia_kg_m2"], feet((1,), total_n, side_n),
+        "share s of the same F on the two left feet, 1 - s on the two right feet, plus side fraction x F toward "
+        "the left (+y) at the left feet; rotors off",
+        names + ["landing_side_load_fraction", "centre_inertia_kg_m2", "landing_one_side_share"] + foot_names,
+        feet(((1, s, 1.0), (-1, 1.0 - s, 0.0)), total_n, side_n),
         {"total_force_n": number(total_n), "side_force_n": number(side_n),
-         "force_per_foot_n": number(total_n / 2.0),
+         "force_per_foot_n": number(s * total_n / 2.0),
          "roll_inertia_kg_m2": number(f.inertia_kg_m2[0, 0]),
-         "roll_moment_about_mass_centre_nm": number(total_n * FOOT_Y_M + side_n * (f.cg[2] - FOOT_Z_M))}))
+         "roll_moment_about_mass_centre_nm": number((2.0 * s - 1.0) * total_n * foot_y
+                                                    + side_n * (f.cg[2] - foot_z))}))
 
-    density = rev5.density_kg_m3(*PARACHUTE_AIR)
-    area_m2 = math.pi * L["parachute_diameter_m"] ** 2 / 4.0
-    open_n = (L["parachute_opening_factor"] * 0.5 * density * L["parachute_opening_speed_m_s"] ** 2
-              * L["parachute_drag_coefficient"] * area_m2)
+    open_n = L["parachute_opening_force_n"]
     cases.append(f.case(
-        "parachute_opening", "parachute_opening", "F = factor x 0.5 rho V^2 Cd A, upward at the centre",
-        ["parachute_opening_factor", "parachute_opening_speed_m_s", "parachute_drag_coefficient",
-         "parachute_diameter_m"], [load("parachute riser", open_n * up, (0.0, 0.0, 0.0))],
-        {"force_n": number(open_n), "density_kg_m3": number(density), "canopy_area_m2": number(area_m2),
-         "load_factor_g": number(open_n / weight_n)}))
+        "parachute_opening", "parachute_opening", "F = opening force from the flight simulation, upward at the centre",
+        ["parachute_opening_force_n"], [load("parachute riser", open_n * up, (0.0, 0.0, 0.0))],
+        {"force_n": number(open_n), "load_factor_g": number(open_n / weight_n)}))
 
     n_g = L["parachute_deceleration_limit_g"]
     by_air = {}
@@ -244,7 +253,7 @@ def build_cases(o, r, p):
         "v = rated speed x sqrt(M / rated mass x 1.225 / rho); stroke = v^2 / (2 n g eta); "
         "F = (n + 1) M g on four feet",
         ["parachute_rated_speed_m_s", "parachute_rated_mass_kg", "parachute_deceleration_limit_g",
-         "absorber_efficiency"], feet((1, -1), (n_g + 1.0) * weight_n),
+         "absorber_efficiency"] + foot_names, feet(four, (n_g + 1.0) * weight_n),
         {"total_force_n": number((n_g + 1.0) * weight_n),
          "force_per_foot_n": number((n_g + 1.0) * weight_n / 4.0),
          **by_air}))
@@ -378,8 +387,19 @@ def markdown(o, r, p, data, f_cg_z):
           "any failed motor gives the same loads.",
           [f"T = M g / 4 = {W:.1f} / 4 = {t:.1f} N; tip = {t:.1f} - {m * G:.1f} = {t - m * G:.1f} N up",
            f"Stopped arms carry their tip weight only, {m * G:.1f} N down"])
+    x = e["motor_failure_peak"]
+    t = x["thrust_per_rotor_n"]
+    ratio = L["motor_failure_thrust_ratio"]["value"]
+    block("motor_failure_peak", "6. motor_failure_peak",
+          "The brief peak just after the failure, while the flight controller recovers: the four working motors "
+          "push harder than needed to hover, and the drone accelerates upward. The ratio comes from trial flight "
+          "simulations (source in design/options.json).",
+          [f"T = ratio x M g / 6 = {ratio:g} x {W:.1f} / 6 = {t:.1f} N",
+           f"Upward load factor = 4 T / (M g) = {4 * t / W:.2f}; tip = T - m x 4 T / M = {t:.1f} - "
+           f"{m * 4 * t / M:.1f} = {t - m * 4 * t / M:.1f} N up",
+           f"Stopped arms carry their tip inertia, {m * 4 * t / M:.1f} N down"])
     x = e["hard_landing_level"]
-    block("hard_landing_level", "6. hard_landing_level",
+    block("hard_landing_level", "7. hard_landing_level",
           "Four feet push up together, rotors off. Arms bend downward under the inertia of the motors. The "
           "touchdown speed comes from manned-helicopter rules (source in design/options.json).",
           [f"a = v^2 / (2 s eta) = {v('landing_speed_m_s')}^2 / (2 x {v('landing_stroke_m')} x "
@@ -391,35 +411,38 @@ def markdown(o, r, p, data, f_cg_z):
            f"{m * (G + x['deceleration_m_s2']):.1f} N down"])
     x = e["hard_landing_one_side"]
     alpha = x["angular_acceleration_rad_s2"][0]
-    block("hard_landing_one_side", "7. hard_landing_one_side",
-          "The same vertical force on the two left feet only, with a side force pointing outward (left). The "
+    share = L["landing_one_side_share"]["value"]
+    y_f, z_f = L["foot_half_width_m"]["value"], -L["leg_height_m"]["value"]
+    block("hard_landing_one_side", "8. hard_landing_one_side",
+          f"The same vertical force with share {share:g} on the two left feet and the rest on the right, with a side "
+          "force pointing outward (left). The "
           "unbalanced moment rolls the drone; only rotational inertia (resistance to being spun up) resists it. "
           "The touchdown speed and side load come from manned-helicopter rules (sources in design/options.json).",
           [f"Vertical = {x['total_force_n']:.0f} N, side = {v('landing_side_load_fraction')} x vertical = "
            f"{x['side_force_n']:.0f} N",
-           f"Roll moment about the centre of mass = {x['total_force_n']:.0f} x {FOOT_Y_M} + "
-           f"{x['side_force_n']:.0f} x {f_cg_z - FOOT_Z_M:.3f} = {x['roll_moment_about_mass_centre_nm']:.0f} Nm",
+           f"Roll moment about the centre of mass = (2 x {share:g} - 1) x {x['total_force_n']:.0f} x {y_f:g} + "
+           f"{x['side_force_n']:.0f} x {f_cg_z - z_f:.3f} = {x['roll_moment_about_mass_centre_nm']:.0f} Nm",
            f"Roll acceleration = moment / {x['roll_inertia_kg_m2']:.2f} kg m2 = "
            f"{alpha:.0f} rad/s2. The inertia is motors and tubes plus {v('centre_inertia_kg_m2')} kg m2 for "
            "the centre mass (payload, batteries, frame)"])
     x = e["parachute_opening"]
-    block("parachute_opening", "8. parachute_opening",
+    block("parachute_opening", "9. parachute_opening",
           f"The parachute line pulls up at the centre; all mass resists. The whole {x['force_n'] / 1000:.1f} kN "
           "passes through the hub and parachute attachment, which the hub design must carry. It is not checked "
           "here.",
-          [f"F = {v('parachute_opening_factor')} x 0.5 x {x['density_kg_m3']:.3f} x "
-           f"{v('parachute_opening_speed_m_s')}^2 x {v('parachute_drag_coefficient')} x "
-           f"{x['canopy_area_m2']:.2f} m2 = {x['force_n']:.0f} N = {x['load_factor_g']:.1f} g",
+          [f"F = {x['force_n']:.0f} N = {x['load_factor_g']:.1f} g. This is taken from the openings simulated by "
+           "model/flight_sim.py and rounded up (source in design/options.json). LINE SNATCH, the jerk when the "
+           "lines pull tight, IS NOT INCLUDED: the maker's opening force figure is still needed",
            f"Tip = m F / M = {m:g} x {x['force_n']:.0f} / {M:g} = {m * x['force_n'] / M:.1f} N down"])
     x = e["parachute_landing"]
     n_g = L["parachute_deceleration_limit_g"]["value"]
-    block("parachute_landing", "9. parachute_landing",
+    block("parachute_landing", "10. parachute_landing",
           "Touchdown under the parachute on four feet. n is the net upward deceleration, so the feet also carry "
           "the weight. Any lift still in the parachute is ignored, which is cautious. Speed and stroke depend on "
           "the air (table below).",
           [f"F = (n + 1) M g = {n_g + 1:g} x {W:.1f} = {x['total_force_n']:.0f} N, {x['force_per_foot_n']:.0f} N per foot",
            f"Tip = (n + 1) m g = {n_g + 1:g} x {m:g} x {G:.3f} = {(n_g + 1) * m * G:.1f} N down"])
-    block("handling_two_tips", "10. handling_two_tips",
+    block("handling_two_tips", "11. handling_two_tips",
           "Lifted by hand at the two side arm tips (90 and 270), with a jerk.",
           [f"Each hand = factor x M g / 2 = {v('handling_lift_factor')} x {W:.1f} / 2 = "
            f"{e['handling_two_tips']['force_per_hand_n']:.0f} N",
@@ -445,10 +468,8 @@ def markdown(o, r, p, data, f_cg_z):
     lines.extend(["", "## Assumptions that still need a source", "",
                   "| Assumption | Value | Cases | Where it came from |", "|---|---|---|---|"])
     lines.extend(f"| {name} | {item['value']} | {used(name)} | {item['source']} |"
-                 for name, item in L.items() if name != "_about" and item["status"] != "sourced")
+                 for name, item in L.items() if name != "_about" and item["status"] != "sourced" and used(name))
     lines.extend([
-        f"| Foot positions | x +/-{FOOT_X_M} m, y +/-{FOOT_Y_M} m, z {FOOT_Z_M} m | 6, 7, 9 | Rev 4 stance, "
-        "first guess |",
         "| Yaw command: three rotors at k x hover, three at (2 - k) x hover with opposite torque | - | 4 | "
         "Needs control-system data |",
         "| Propeller torque left out except in the yaw case; thrust acts on the arm axis; spin-rate "
@@ -488,8 +509,9 @@ def self_test():
              "rotor_inertia_kg_m2": 0.01, "landing_speed_m_s": 2.0, "landing_stroke_m": 4.0 / G,
              "absorber_efficiency": 0.5, "landing_side_load_fraction": 0.5, "parachute_rated_speed_m_s": 5.0,
              "parachute_rated_mass_kg": 60.0, "parachute_diameter_m": 2.0 / math.sqrt(math.pi),
-             "parachute_drag_coefficient": 2.0, "parachute_opening_speed_m_s": 10.0,
-             "parachute_opening_factor": 0.5, "parachute_deceleration_limit_g": 5.0,
+             "parachute_drag_coefficient": 2.0, "parachute_opening_force_n": 120.0,
+             "motor_failure_thrust_ratio": 2.0, "landing_one_side_share": 1.0, "foot_half_length_m": 0.16,
+             "foot_half_width_m": 0.39, "leg_height_m": 0.505, "parachute_deceleration_limit_g": 5.0,
              "centre_inertia_kg_m2": 0.37, "other_mass_centre_height_m": 0.0}.items()}}
     # One air everywhere, equal to the bench air, so every density ratio is 1.
     r = {"takeoff_mass_max_kg": value(60.0), "temperature_min_c": value(15), "temperature_max_c": value(15),
@@ -516,8 +538,10 @@ def self_test():
             ("full_thrust", 30, 18 * G),      # 20 g thrust - 1 kg x 2 g
             ("motor_failure", 90, 14 * G),    # 60 g / 4 - g
             ("motor_failure", 30, -G),
+            ("motor_failure_peak", 90, (20 - 4 / 3) * G),  # 2 x 10 g thrust - 1 kg x 80 g / 60
+            ("motor_failure_peak", 30, -4 / 3 * G),
             ("hard_landing_level", 30, -2 * G),       # deceleration = 4 / (2 x 4/g x 0.5) = g
-            ("parachute_opening", 30, -0.5 * 0.5 * rev5.density_kg_m3(0, 15) * 100 * 2 / 60),  # area 1 m2
+            ("parachute_opening", 30, -2),                # 1 kg x 120 N / 60 kg
             ("parachute_landing", 30, -6 * G),        # (5 + 1) g on the 1 kg tip
             ("handling_two_tips", 90, 43.5 * G)]:     # 45 g hand - 1.5 g
         a = arm(name, azimuth)
@@ -541,6 +565,13 @@ def self_test():
     near(a["tip_force_n"], [fx, 0, fz])
     near([a["root_moment_nm"], a["root_torsion_nm"]], [math.hypot(-3 * math.pi - fz, -3 + fx), 0])
     near(arm("yaw_and_pitch", 30)["root_torsion_nm"], -3 * math.pi * math.cos(math.radians(30)))
+
+    # Share 0.75: net roll moment (2 x 0.75 - 1) x 120 g x 0.39 + 60 g x 0.505 = 53.7 g Nm, over 4.0 kg m2.
+    o["load_assumptions"]["landing_one_side_share"] = value(0.75)
+    shared = next(x for x in build_cases(o, r, p)[1] if x["name"] == "hard_landing_one_side")
+    near([q["force_n"] for q in shared["applied"]], [[0, 30 * G, 45 * G]] * 2 + [[0, 0, 15 * G]] * 2)
+    near(shared["extra"]["angular_acceleration_rad_s2"], [53.7 * G / 4.0, 0, 0])
+    o["load_assumptions"]["landing_one_side_share"] = value(1.0)
 
     for x in cases:
         assert x["extra"]["residual_force_n"] < 1e-5 and x["extra"]["residual_moment_nm"] < 1e-5, x["name"]

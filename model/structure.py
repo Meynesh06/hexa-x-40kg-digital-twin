@@ -35,12 +35,12 @@ FASTENER_EXTRA_DIAMETERS = 4.5      # head, nut and washers as extra shank lengt
 BRANCH_SPRING_EFFICIENCY = 0.5
 
 LOAD_ORDER = ["gust_thrust_ratio", "handling_lift_factor", "pitch_rate_rad_s", "landing_speed_m_s",
-              "landing_side_load_fraction", "landing_one_side_share", "parachute_opening_speed_m_s",
-              "parachute_opening_factor", "centre_inertia_kg_m2", "other_mass_centre_height_m"]
+              "landing_side_load_fraction", "landing_one_side_share", "parachute_opening_force_n",
+              "centre_inertia_kg_m2", "other_mass_centre_height_m"]
 SEARCH_ORDER = ["crush_strength_factor", "clamp_friction", "preload_loss_fraction", "preload_scatter_factor"]
 ORDER = LOAD_ORDER + SEARCH_ORDER
 RERUNS = [("all_ranges", None), ("base_only", "*"), ("side_load_base", "landing_side_load_fraction"),
-          ("parachute_factor_base", "parachute_opening_factor"), ("friction_base", "clamp_friction")]
+          ("parachute_force_base", "parachute_opening_force_n"), ("friction_base", "clamp_friction")]
 GROUPS = ["gear", "frame", "plug", "web", "plate", "chute"]
 CHECKS = {"gear": ["gear_stroke", "plunger_bending", "plunger_shear", "guide_bending", "guide_shear", "brace"],
           "frame": ["tube_bending", "tube_shear", "clamp_slip", "bolt_separation", "bolt_strength"],
@@ -151,7 +151,7 @@ def vec(n, x=0.0, y=0.0, z=0.0):
     return out
 
 
-def flight_cases(d, s, density_kg_m3=None):
+def flight_cases(d, s):
     """Tip loads of every load case that does not depend on the landing gear."""
     n = len(s["gust_thrust_ratio"])
     zero = vec(n)
@@ -188,21 +188,14 @@ def flight_cases(d, s, density_kg_m3=None):
         gyro = d.L["rotor_inertia_kg_m2"]["value"] * speed * s["pitch_rate_rad_s"]
         applied.append((tip[i], vec(n, z=thrust), vec(n, x=-spin * gyro, z=-spin * torque), i))
     out["yaw_and_pitch"] = tip_loads(d, s, applied)
-    # arms 90, 150, 270, 330 lift; 30 failed and 210 stopped
-    out["motor_failure"] = tip_loads(d, s, thrusts([0 if a in (30, 210) else W / 4 for a in d.azimuths]))
+    # Peak after a failure, at the base ratio (not sampled): 90, 150, 270, 330 lift; 30 failed and 210 stopped.
+    peak_n = d.L["motor_failure_thrust_ratio"]["value"] * W / 6
+    out["motor_failure"] = tip_loads(d, s, thrusts([0 if a in (30, 210) else peak_n for a in d.azimuths]))
     held = [(tip[i], vec(n, z=s["handling_lift_factor"] * W / 2), zero, i)
             for i in (d.azimuths.index(90), d.azimuths.index(270))]
     out["handling"] = tip_loads(d, s, held)
-    opening = opening_force_n(d, s, density_kg_m3)
-    out["parachute_opening"] = tip_loads(d, s, [(np.zeros(3), vec(n, z=opening), zero, None)])
+    out["parachute_opening"] = tip_loads(d, s, [(np.zeros(3), vec(n, z=s["parachute_opening_force_n"]), zero, None)])
     return out
-
-
-def opening_force_n(d, s, density_kg_m3=None):
-    rho = density_kg_m3 or rev5.density_kg_m3(*d.cold)
-    area = math.pi * d.L["parachute_diameter_m"]["value"] ** 2 / 4
-    return (s["parachute_opening_factor"] * 0.5 * rho * s["parachute_opening_speed_m_s"] ** 2
-            * d.L["parachute_drag_coefficient"]["value"] * area)
 
 
 def landing_cases(d, s, level_n, side_n, foot_y_m, foot_h_m):
@@ -233,15 +226,14 @@ def crosscheck(d):
     data = json.loads((OUT / "loads.json").read_text())
     cases = {c["name"]: c for c in data["cases"]}
     s = draw_samples(d, "*")
-    rho = cases["parachute_opening"]["extra"]["density_kg_m3"]
     one = cases["hard_landing_one_side"]
     foot = one["applied"][0]["at_mm"]
     total = one["extra"]["total_force_n"]
-    loads = flight_cases(d, s, rho)
+    loads = flight_cases(d, s)
     loads.update(landing_cases(d, s, total, total, foot[1] / 1000, -foot[2] / 1000))
     r_o = data["geometry"]["clamp_end_radius_m"]
     names = [("gust", "gust"), ("full_thrust", "full_thrust"), ("yaw_and_pitch", "yaw_and_pitch"),
-             ("motor_failure", "motor_failure"), ("landing_one_side", "hard_landing_one_side"),
+             ("motor_failure", "motor_failure_peak"), ("landing_one_side", "hard_landing_one_side"),
              ("parachute_opening", "parachute_opening"), ("handling", "handling_two_tips")]
     rows = [{"case": ours, "root_moment_nm": float(root_loads(d, loads[ours], r_o)[0, 0]),
              "loads_json_nm": max(a["root_moment_nm"] for a in cases[theirs]["arms"])} for ours, theirs in names]
@@ -481,11 +473,8 @@ def plug_checks(d, s, dem, size, grade, fraction, b_eff, t_p):
 def web_capacity(d, s_mm, t_w):
     """Allowable shear stress of a web panel s_mm long and h_b high: the lower of yield and buckling."""
     h = d.h_b
-    if s_mm >= h:
-        k, ratio = 5.34 + 4 * (h / s_mm) ** 2, t_w / h
-    else:
-        k, ratio = 4 + 5.34 * (h / s_mm) ** 2, t_w / s_mm
-    tau_cr = k * math.pi ** 2 * d.al["modulus_mpa"] / (12 * (1 - POISSON_AL ** 2)) * ratio ** 2
+    k = 5.34 + 4 * (h / s_mm) ** 2 if s_mm >= h else 4 + 5.34 * (h / s_mm) ** 2
+    tau_cr = k * math.pi ** 2 * d.al["modulus_mpa"] / (12 * (1 - POISSON_AL ** 2)) * (t_w / h) ** 2
     return min(d.Q["aluminium_hot_factor"] * d.al["strengths_mpa"]["shear"], tau_cr)
 
 
@@ -536,11 +525,12 @@ def fastener_kg(d, dia, grip_mm):
     return d.Q["steel_density_kg_m3"] * math.pi * dia ** 2 / 4 * (grip_mm + FASTENER_EXTRA_DIAMETERS * dia) * 1e-9
 
 
-def plate_mass_kg(d, plate, t_pl, size, r_o, b_eff):
+def plate_mass_kg(d, plate, t_pl, size, r_o, b_eff, guide_od_mm):
     edge, dia, _, _, w_p = plate_strip_mm(d, plate, size)
     g = d.Q["gear"]
     r_e = r_o + max(0.0, edge * dia - b_eff / 2) / 1000
-    r_p = max(r_e, math.hypot(g["leg_node_x_m"], g["leg_node_y_m"]) + NODE_EDGE_M, d.pack_corner_m)
+    node_m = math.hypot(g["leg_node_x_m"], g["leg_node_y_m"]) + guide_od_mm / 2000 + NODE_EDGE_M
+    r_p = max(r_e, node_m, d.pack_corner_m)
     star = star_area(w_p / 1000, r_e)
     area = star + d.Q["clamp"]["plate_infill_fraction"] * (math.pi * r_p ** 2 - star)
     areal = plate.get("mass_kg_m2")
@@ -575,7 +565,7 @@ def frame_layout(d, kind, r_o, r_i, b):
     return l_c, n_s, 2 * n_s, block, b_eff
 
 
-def root_search(d, s, loads_by_ro, plate_mass_cache):
+def root_search(d, s, loads_by_ro, plate_mass_cache, guide_od_mm):
     """Lightest arm root that holds. Returns (design or None, frames tried, frames holding)."""
     best, tried, held = None, 0, 0
     cache = {}
@@ -618,9 +608,9 @@ def root_search(d, s, loads_by_ro, plate_mass_cache):
             good, count = holds(d, "plate", plate_checks(d, dem, data, t_pl, size, n_b))
             if not good:
                 continue
-            k = (name, t_pl, size, r_o, b_eff)
+            k = (name, t_pl, size, r_o, b_eff, guide_od_mm)
             if k not in plate_mass_cache:
-                plate_mass_cache[k] = plate_mass_kg(d, data, t_pl, size, r_o, b_eff)
+                plate_mass_cache[k] = plate_mass_kg(d, data, t_pl, size, r_o, b_eff, guide_od_mm)
             mass, r_p = plate_mass_cache[k]
             total = mass + 6 * n_b * fastener_kg(d, dia, d.h_b + 2 * t_pl)
             if plate is None or round(total, 9) < round(plate[0], 9):
@@ -666,7 +656,7 @@ def chute_checks(d, force_n, angle_deg, t_l, w, size, grade):
 
 def chute_search(d, s, t_pl):
     c = d.Q["chute"]
-    force = opening_force_n(d, s)
+    force = s["parachute_opening_force_n"]
     density = d.al["density_kg_m3"]
     best, tried, held = None, 0, 0
     for angle, t_l, w, size, grade in product(c["leg_angle_deg"], c["lug_mm"], c["lug_width_mm"], c["bolts"],
@@ -728,7 +718,7 @@ def utilisations(d, s, gear, root, chute):
               "plug": plug_checks(d, s, dem, size, grade, fraction, b_eff, root["plug_mm"]),
               "web": web_checks(d, dem, size, l_c - b, root["web_mm"]) if kind == "two_station" else {},
               "plate": plate_checks(d, dem, data, root["plate_mm"], size, n_b),
-              "chute": chute_checks(d, opening_force_n(d, s), chute["leg_angle_deg"], chute["lug_mm"],
+              "chute": chute_checks(d, s["parachute_opening_force_n"], chute["leg_angle_deg"], chute["lug_mm"],
                                     chute["lug_width_mm"], chute["bolt"], chute["grade"])}
     return checks, {"gear": info, "demands": dem, "per_case": per_case, "l_c": l_c, "n_b": n_b, "b_eff": b_eff}
 
@@ -769,7 +759,8 @@ def run(job):
         _, info = gear_checks(d, s, gear)
         landing = landing_cases(d, s, info["level_n"], info["side_n"], gear["foot_half_width_m"], gear["height_m"])
         loads = {r: np.stack(flight_roots[r] + [root_loads(d, v, r) for v in landing.values()]) for r in radii}
-        root, n_tried, n_held = root_search(d, s, loads, plate_cache)
+        guide_od_mm = leg_tube(d, gear["guide"])[0]["outside_diameter_mm"]
+        root, n_tried, n_held = root_search(d, s, loads, plate_cache, guide_od_mm)
         counts["frame_tried"] += n_tried
         counts["frame_hold"] += n_held
         if root is None:
@@ -874,6 +865,31 @@ def rounded(x):
 
 # ---------------------------------------------------------------- report
 
+def list_ends(d, run0):
+    """Selected sizes that sit at the first or last entry of their search list."""
+    g, c, ch = d.Q["gear"], d.Q["clamp"], d.Q["chute"]
+    gear, root, chute = run0["gear"], run0["root"], run0["chute"]
+    picks = [("foot half width m", gear["foot_half_width_m"], g["foot_half_width_m"]),
+             ("core diameter mm", gear["core_diameter_mm"], g["core_diameter_mm"]),
+             ("stroke m", gear["stroke_m"], g["stroke_m"]),
+             ("tube overlap m", gear["overlap_m"], g["overlap_m"]),
+             ("clamp outer radius m", root["outer_radius_m"], c["outer_radius_m"]),
+             ("clamp inner radius m", root["inner_radius_m"], c["inner_radius_m"]),
+             ("station width mm", root["station_width_mm"], c["station_width_mm"]),
+             ("clamp bolt", root["bolt"], c["bolts"]),
+             ("clamp bolt grade", root["grade"], c["grades"]),
+             ("preload fraction", root["preload_fraction"], c["preload_fraction"]),
+             ("plug mm", root["plug_mm"], c["plug_mm"]),
+             ("web mm", root["web_mm"] or None, c["web_mm"]),
+             ("plate thickness mm", root["plate_mm"], d.SD["plates"][root["plate"]]["thickness_mm"]),
+             ("lug line angle deg", chute["leg_angle_deg"], ch["leg_angle_deg"]),
+             ("lug thickness mm", chute["lug_mm"], ch["lug_mm"]),
+             ("lug width mm", chute["lug_width_mm"], ch["lug_width_mm"]),
+             ("lug bolt", chute["bolt"], ch["bolts"]),
+             ("lug bolt grade", chute["grade"], ch["grades"])]
+    return [f"{what} {value} ({'smallest' if value == values[0] else 'largest'} of {values[0]} to {values[-1]})"
+            for what, value, values in picks if value is not None and value in (values[0], values[-1])]
+
 def markdown(d, data):
     run0 = data["runs"][0]
     gear, root, chute, mass, ut = (run0[k] for k in ("gear", "root", "chute", "mass_kg", "utilisation"))
@@ -977,10 +993,16 @@ def markdown(d, data):
         f"sliding tube {gear['plunger']} with {1000 * gear['overlap_m']:.0f} mm overlap, brace {gear['brace']} "
         f"{1000 * gear['brace_length_m']:.0f} mm; leg {gear['leg_angle_deg']:.1f} degrees from vertical; honeycomb "
         f"{gear['core_grade']} {gear['core_diameter_mm']:g} mm diameter ({gear['crush_force_n']:.0f} N), stroke "
-        f"{1000 * gear['stroke_m']:.0f} mm; {gear['deceleration_g']:.1f} g in a parachute landing.",
+        f"{1000 * gear['stroke_m']:.0f} mm; {gear['deceleration_g']:.1f} g in a parachute landing. Vertical stroke "
+        f"needed, worst allowed value: {1000 * gear['stroke_needed_m']:.0f} mm; available: "
+        f"{1000 * gear['stroke_available_m']:.0f} mm.",
         f"- **Parachute lugs:** three, {chute['lug_mm']:g} mm aluminium, {chute['lug_width_mm']:g} mm wide, two "
         f"{chute['bolt'].upper()} grade {chute['grade']} bolts each, lines at {chute['leg_angle_deg']:g} degrees from "
         "horizontal. Battery tray and payload must hang from the same bolts.", "",
+        "## Sizes at the end of their search list", "",
+        "A size at the end of its list may be held there by the list, not by the structure; a longer list could "
+        "change the result.", "",
+        *([f"- {x}" for x in list_ends(d, run0)] or ["- none"]), "",
         "## One worked number per check (base case)", "",
         f"Safety factor {d.FS:g} is already in the left-hand number where the rule applies it. 'Use' is demand over "
         "capacity (at most 1 passes). 'Worst allowed' is the use after discarding the allowed failures. "
@@ -1021,19 +1043,27 @@ def markdown(d, data):
         "Governing check in each group: " + ", ".join(f"{g}: {c} ({ut[c]['worst_allowed']:.2f})"
                                                       for g, c in governing.items()) + ".",
         "",
-        f"Parachute opening force in the base case: {float(opening_force_n(d, s)[0]):.0f} N; its upper input range is "
-        "not physically consistent and is to be replaced by the flight simulation.", "",
+        f"Motor failure is the brief peak: four motors at {d.L['motor_failure_thrust_ratio']['value']:g} times hover "
+        "thrust (base value, not sampled).",
+        "",
+        f"Parachute opening force in the base case: {float(s['parachute_opening_force_n'][0]):.0f} N, from the flight "
+        "simulation, sampled over "
+        f"{d.L['parachute_opening_force_n']['range'][0]:g} to {d.L['parachute_opening_force_n']['range'][1]:g} N. It "
+        "does not include line snatch (the jerk when the lines pull tight); the maker's figure is still needed.", "",
         "## Resting on unconfirmed or assumed data", "",
         *[f"- Leg tube {key}: the maker lists no strength; {d.Q['tube_strength_if_missing_mpa']['axial']:g} MPa "
           f"axial and {d.Q['tube_strength_if_missing_mpa']['shear']:g} MPa shear are assumed."
           for key in (gear["guide"], gear["plunger"], gear["brace"])
           if key != d.p["arm_tube"]["option"] and key not in d.SD["leg_tubes"]],
+        *[f"- Leg tube {key}: the maker lists no shear strength; {d.Q['tube_strength_if_missing_mpa']['shear']:g} MPa "
+          "is assumed, and the shear checks rest on it."
+          for key in dict.fromkeys((gear["guide"], gear["plunger"])) if key in d.SD["leg_tubes"]],
         f"- Plate {root['plate']}: data confirmed = {plate['confirmed']}. Arm tube: confirmed = "
         f"{d.p['arm_tube']['confirmed']}. Battery pack size: confirmed = {d.p['battery_pack']['confirmed']}.",
         f"- The battery packs are assumed to lie side by side; their outer corner is then {1000 * d.pack_corner_m:.0f} mm "
         "from the centre.",
-        f"- The plate outline reaches only {1000 * NODE_EDGE_M:g} mm beyond the leg centre, less than the guide tube "
-        "radius; the leg-to-plate joint is not drawn or sized.", "",
+        f"- The plate outline reaches at least {1000 * NODE_EDGE_M:g} mm beyond the guide tube at each leg; the "
+        "leg-to-plate joint itself is not drawn or sized.", "",
         "## For comparison", "",
         f"- Steel coil springs instead of honeycomb: about {data['comparison']['spring_mass_kg']:.1f} kg of spring alone.",
     ]
@@ -1176,6 +1206,23 @@ def self_test():
     assert abs(drawn / star_area(w, r_e) - 1) < 0.005, (drawn, star_area(w, r_e))
     first = d.L[LOAD_ORDER[0]]["range"]
     assert draw_samples(d)[ORDER[0]][1] == first[0] + random.Random(d.Q["seed"]).random() * (first[1] - first[0])
+    # Web panel half as long as it is high: k = 4 + 5.34 x 2^2 = 25.36; square panel: 5.34 + 4 = 9.34.
+    plate_k = math.pi ** 2 * d.al["modulus_mpa"] / (12 * (1 - POISSON_AL ** 2)) * (0.1 / d.h_b) ** 2
+    assert math.isclose(web_capacity(d, d.h_b / 2, 0.1), 25.36 * plate_k)
+    assert math.isclose(web_capacity(d, d.h_b, 0.1), 9.34 * plate_k)
+    # Failure peak: four motors at k W / 6 lift the whole mass, so the tip at 90 takes k W / 6 x (1 - 4 m / M).
+    s = draw_samples(d, "*")
+    cases = flight_cases(d, s)
+    peak_n = d.L["motor_failure_thrust_ratio"]["value"] * d.W / 6
+    assert math.isclose(cases["motor_failure"][0][1, 0, 2], peak_n * (1 - 4 * d.m / d.M))
+    # Parachute: the tip takes the motor's share of the opening force, downward.
+    force = d.L["parachute_opening_force_n"]["value"]
+    assert math.isclose(cases["parachute_opening"][0][0, 0, 2], -d.m * force / d.M)
+    # Plate outline: the leg node plus guide radius plus edge (a 200 mm guide makes this the largest radius).
+    name, plate, t_pl = plate_list(d)[0]
+    r_p = plate_mass_kg(d, plate, t_pl, d.Q["clamp"]["bolts"][0], 0.2, 10.0, 200.0)[1]
+    g = d.Q["gear"]
+    assert math.isclose(r_p, math.hypot(g["leg_node_x_m"], g["leg_node_y_m"]) + 0.1 + NODE_EDGE_M)
     crosscheck(d)
     print("self-test passed")
 

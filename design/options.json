@@ -799,7 +799,7 @@
     "gust_thrust_ratio": {
       "value": 1.43,
       "status": "needs a source",
-      "source": "Rev 4 gust table, which rests on assumed control torques",
+      "source": "Rev 4 gust table. A 100-flight simulation gave at most 1.30, so this is cautious",
       "range": [1.2, 2.0]
     },
     "handling_lift_factor": {
@@ -840,8 +840,8 @@
     "landing_side_load_fraction": {
       "value": 0.25,
       "status": "sourced",
-      "source": "Skid landing gear, 14 CFR 27.501, https://www.law.cornell.edu/cfr/text/14/27.501. Manned rotorcraft",
-      "range": [0.25, 0.8]
+      "source": "Skid landing gear, 14 CFR 27.501, https://www.law.cornell.edu/cfr/text/14/27.501. Manned rotorcraft. Range raised to 0.5 for landing while drifting; the 0.8 used before is a wheeled-gear figure",
+      "range": [0.25, 0.5]
     },
     "parachute_rated_speed_m_s": {
       "value": 4.6,
@@ -863,17 +863,23 @@
       "status": "sourced",
       "source": "As above"
     },
+    "parachute_opening_force_n": {
+      "value": 5100.0,
+      "status": "derived",
+      "source": "Largest of 20,000 openings simulated by model/flight_sim.py with a delay of 0.5 to 2.5 s and fill constant 1 to 8; 99.9% stay below 3,950 N. Line snatch is not included: get the maker's figure",
+      "range": [550.0, 5100.0]
+    },
     "parachute_opening_speed_m_s": {
-      "value": 20.0,
-      "status": "needs a source",
-      "source": "Speed when the canopy opens; depends on deployment delay",
-      "range": [10.0, 25.0]
+      "value": 16.0,
+      "status": "derived",
+      "source": "For information, simulated. Loads use parachute_opening_force_n",
+      "range": [4.9, 26.1]
     },
     "parachute_opening_factor": {
-      "value": 0.43,
-      "status": "needs a source",
-      "source": "Combined opening shock and mass-ratio factor from the review; needs maker or drop-test data",
-      "range": [0.3, 1.0]
+      "value": 0.22,
+      "status": "derived",
+      "source": "For information, simulated. High factors happen only at low speed, so never combine the two ranges. Loads use parachute_opening_force_n",
+      "range": [0.09, 1.53]
     },
     "parachute_deceleration_limit_g": {
       "value": 8.0,
@@ -922,6 +928,12 @@
       "status": "needs a source",
       "source": "Rev 4 stance, first guess",
       "range": [0.45, 0.6]
+    },
+    "motor_failure_thrust_ratio": {
+      "value": 2.6,
+      "status": "derived",
+      "source": "Brief peak on a working motor after a failure, as a multiple of hover thrust. Trial simulations gave 2.4 to 2.6; to be confirmed by the 20,000-flight run",
+      "range": [1.5, 2.6]
     }
   },
   "structure_data": {
@@ -1111,14 +1123,14 @@
     "ring_moment_factor": 0.1,
     "clamp": {
       "kinds": ["two_station", "long"],
-      "outer_radius_m": [0.215, 0.235, 0.255, 0.275, 0.295],
-      "inner_radius_m": [0.06, 0.08, 0.1, 0.12, 0.14, 0.165],
-      "station_width_mm": [12, 15, 20, 25, 30],
-      "bolts": ["m4", "m5", "m6"],
+      "outer_radius_m": [0.195, 0.215, 0.235, 0.255, 0.275, 0.295],
+      "inner_radius_m": [0.05, 0.06, 0.08, 0.1, 0.12, 0.14, 0.165],
+      "station_width_mm": [9, 10, 12, 15, 20, 25],
+      "bolts": ["m3", "m4", "m5", "m6"],
       "grades": ["8.8", "12.9"],
       "preload_fraction": [0.25, 0.4, 0.7, 1.0],
-      "plug_mm": [1.0, 1.5, 2.0, 3.0, 4.0, 5.0],
-      "web_mm": [1.0, 1.5, 2.0, 3.0],
+      "plug_mm": [1.0, 1.5, 2.0, 3.0, 4.0, 5.0, 6.0],
+      "web_mm": [0.8, 1.0, 1.5, 2.0, 3.0],
       "crown_mm": 4.0,
       "bolt_gap_mm": 2.0,
       "hole_over_bolt": 1.1,
@@ -1133,9 +1145,9 @@
         ["rockwest_45536", "ec_woven_25_22"]
       ],
       "brace": "ec_woven_25_22",
-      "core_diameter_mm": [18, 20, 22, 25, 28, 30, 33, 36, 40, 44],
-      "stroke_m": [0.1, 0.15, 0.2, 0.25, 0.3, 0.35],
-      "overlap_m": [0.06, 0.1, 0.15, 0.2],
+      "core_diameter_mm": [18, 20, 22, 25, 28, 30, 33, 36, 40, 44, 46],
+      "stroke_m": [0.1, 0.15, 0.18, 0.2, 0.22, 0.25, 0.3],
+      "overlap_m": [0.04, 0.06, 0.08, 0.1, 0.15, 0.2],
       "leg_node_x_m": 0.18,
       "leg_node_y_m": 0.2,
       "end_gap_m": 0.02,
@@ -1154,8 +1166,8 @@
       "lugs": 3,
       "leg_angle_deg": [45, 60, 70],
       "lug_mm": [3, 4, 5, 6, 8],
-      "lug_width_mm": [20, 25, 30, 35, 40],
-      "bolts": ["m4", "m5", "m6"],
+      "lug_width_mm": [16, 18, 20, 25, 30, 35],
+      "bolts": ["m3", "m4", "m5", "m6"],
       "grades": ["8.8", "12.9"],
       "pin_mm": 8.0
     },

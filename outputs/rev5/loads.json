@@ -1,10 +1,10 @@
 {
  "inputs": {
-  "design/options.json": "f966d6eb6ca7988032a90f573f578cd578e70399a398009833098c079599e626",
+  "design/options.json": "429d3c90c93f42c1dffdfe566b6dcf50d88168a9a85cc571342e9bd82e070574",
   "design/requirements.json": "199571dcf8a3b0cf6fcbc03ea610e0b7f012640fbe66bd4ac6cb9e43c69cefd1",
   "design/parts.json": "dcd2c4021b3a61c4be181d4ae752d0e6f7426e547ffcecfee8468ca299da8f55",
-  "model/rev5.py": "4865783561d6a74af97fab672120b1c92259e6f4f20caa5d9b1f8affde4cd2f6",
-  "model/loads.py": "15240c4612af71dd2868706fc8f16a01d9a357dd6217abb5ffc00c45e1af9522"
+  "model/rev5.py": "ab6bbeddfe3bc31d9db41e8f0a4360a53a47b82cc6cd54b32c9e1f0c28f9612b",
+  "model/loads.py": "7f6bb0df5b763121f48583fc97f5a37c11416612cdbdca5f251ac1441d5a755f"
  },
  "takeoff_mass_kg": 46.0,
  "geometry": {
@@ -206,7 +206,44 @@
 {"azimuth_deg": 330, "tip_force_n": [0.0, 0.0, 97.752687], "tip_moment_nm": [0.0, 0.0, 0.0], "root_shear_n": 97.752687, "root_moment_nm": 72.807179, "root_torsion_nm": 0.0}
 ],
 "extra": {"thrust_per_rotor_n": 112.776475, "failed_azimuth_deg": 30, "applied_total_n": [0.0, 0.0, 451.1059], "angular_acceleration_rad_s2": [0.0, 0.0, 0.0], "residual_force_n": 0.0, "residual_moment_nm": 0.0}},
-{"name": "hard_landing_level", "load_case": "hard_landing", "formula": "F = M (g + v^2 / (2 s eta)), shared by four feet; rotors off", "assumptions": ["landing_speed_m_s", "landing_stroke_m", "absorber_efficiency", "other_mass_centre_height_m"],
+{"name": "motor_failure_peak", "load_case": "motor_failure", "formula": "T = peak thrust ratio x M g / 6 on four rotors; failed (30) and opposite (210) zero; the drone accelerates upward", "assumptions": ["motor_failure_thrust_ratio", "other_mass_centre_height_m"],
+"applied": [
+{"what": "rotor thrust 90", "force_n": [0.0, 0.0, 195.479223], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [0.0, 1019.81, 0.0]},
+{"what": "rotor thrust 150", "force_n": [0.0, 0.0, 195.479223], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [-883.181367, 509.905, 0.0]},
+{"what": "rotor thrust 270", "force_n": [0.0, 0.0, 195.479223], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [0.0, -1019.81, 0.0]},
+{"what": "rotor thrust 330", "force_n": [0.0, 0.0, 195.479223], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [883.181367, -509.905, 0.0]}
+],
+"inertia": [
+{"what": "centre mass (payload, batteries, frame)", "force_n": [0.0, 0.0, -601.520265], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [0.0, 0.0, 0.0]},
+{"what": "motor unit 30", "force_n": [0.0, 0.0, -26.041232], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [883.181367, 509.905, 0.0]},
+{"what": "tube 30 point 1", "force_n": [0.0, 0.0, -2.012436], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [299.335279, 172.821304, 0.0]},
+{"what": "tube 30 point 2", "force_n": [0.0, 0.0, -2.012436], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [726.740279, 419.583696, 0.0]},
+{"what": "motor unit 90", "force_n": [0.0, 0.0, -26.041232], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [0.0, 1019.81, 0.0]},
+{"what": "tube 90 point 1", "force_n": [0.0, 0.0, -2.012436], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [0.0, 345.642608, 0.0]},
+{"what": "tube 90 point 2", "force_n": [0.0, 0.0, -2.012436], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [0.0, 839.167392, 0.0]},
+{"what": "motor unit 150", "force_n": [0.0, 0.0, -26.041232], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [-883.181367, 509.905, 0.0]},
+{"what": "tube 150 point 1", "force_n": [0.0, 0.0, -2.012436], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [-299.335279, 172.821304, 0.0]},
+{"what": "tube 150 point 2", "force_n": [0.0, 0.0, -2.012436], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [-726.740279, 419.583696, 0.0]},
+{"what": "motor unit 210", "force_n": [0.0, 0.0, -26.041232], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [-883.181367, -509.905, 0.0]},
+{"what": "tube 210 point 1", "force_n": [0.0, 0.0, -2.012436], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [-299.335279, -172.821304, 0.0]},
+{"what": "tube 210 point 2", "force_n": [0.0, 0.0, -2.012436], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [-726.740279, -419.583696, 0.0]},
+{"what": "motor unit 270", "force_n": [0.0, 0.0, -26.041232], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [0.0, -1019.81, 0.0]},
+{"what": "tube 270 point 1", "force_n": [0.0, 0.0, -2.012436], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [0.0, -345.642608, 0.0]},
+{"what": "tube 270 point 2", "force_n": [0.0, 0.0, -2.012436], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [0.0, -839.167392, 0.0]},
+{"what": "motor unit 330", "force_n": [0.0, 0.0, -26.041232], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [883.181367, -509.905, 0.0]},
+{"what": "tube 330 point 1", "force_n": [0.0, 0.0, -2.012436], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [299.335279, -172.821304, 0.0]},
+{"what": "tube 330 point 2", "force_n": [0.0, 0.0, -2.012436], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [726.740279, -419.583696, 0.0]}
+],
+"arms": [
+{"azimuth_deg": 30, "tip_force_n": [0.0, 0.0, -26.041232], "tip_moment_nm": [0.0, 0.0, 0.0], "root_shear_n": 26.041232, "root_moment_nm": 19.39577, "root_torsion_nm": 0.0},
+{"azimuth_deg": 90, "tip_force_n": [0.0, 0.0, 169.437991], "tip_moment_nm": [0.0, 0.0, 0.0], "root_shear_n": 169.437991, "root_moment_nm": 126.19911, "root_torsion_nm": 0.0},
+{"azimuth_deg": 150, "tip_force_n": [0.0, 0.0, 169.437991], "tip_moment_nm": [0.0, 0.0, 0.0], "root_shear_n": 169.437991, "root_moment_nm": 126.19911, "root_torsion_nm": 0.0},
+{"azimuth_deg": 210, "tip_force_n": [0.0, 0.0, -26.041232], "tip_moment_nm": [0.0, 0.0, 0.0], "root_shear_n": 26.041232, "root_moment_nm": 19.39577, "root_torsion_nm": 0.0},
+{"azimuth_deg": 270, "tip_force_n": [0.0, 0.0, 169.437991], "tip_moment_nm": [0.0, 0.0, 0.0], "root_shear_n": 169.437991, "root_moment_nm": 126.19911, "root_torsion_nm": 0.0},
+{"azimuth_deg": 330, "tip_force_n": [0.0, 0.0, 169.437991], "tip_moment_nm": [0.0, 0.0, 0.0], "root_shear_n": 169.437991, "root_moment_nm": 126.19911, "root_torsion_nm": 0.0}
+],
+"extra": {"thrust_per_rotor_n": 195.479223, "failed_azimuth_deg": 30, "applied_total_n": [0.0, 0.0, 781.916893], "angular_acceleration_rad_s2": [0.0, 0.0, 0.0], "residual_force_n": 0.0, "residual_moment_nm": 0.0}},
+{"name": "hard_landing_level", "load_case": "hard_landing", "formula": "F = M (g + v^2 / (2 s eta)), shared by four feet; rotors off", "assumptions": ["landing_speed_m_s", "landing_stroke_m", "absorber_efficiency", "foot_half_length_m", "foot_half_width_m", "leg_height_m", "other_mass_centre_height_m"],
 "applied": [
 {"what": "landing foot x=+0.16 y=+0.39", "force_n": [0.0, 0.0, 646.910404], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [160.0, 390.0, -505.0]},
 {"what": "landing foot x=-0.16 y=+0.39", "force_n": [0.0, 0.0, 646.910404], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [-160.0, 390.0, -505.0]},
@@ -243,7 +280,7 @@
 {"azimuth_deg": 330, "tip_force_n": [0.0, 0.0, -86.179716], "tip_moment_nm": [0.0, 0.0, 0.0], "root_shear_n": 86.179716, "root_moment_nm": 64.187515, "root_torsion_nm": 0.0}
 ],
 "extra": {"deceleration_m_s2": 46.446429, "total_force_n": 2587.641614, "force_per_foot_n": 646.910404, "applied_total_n": [0.0, 0.0, 2587.641614], "angular_acceleration_rad_s2": [0.0, 0.0, 0.0], "residual_force_n": 0.0, "residual_moment_nm": 0.0}},
-{"name": "hard_landing_one_side", "load_case": "hard_landing", "formula": "same F on the two left feet, plus side fraction x F toward the left (+y); rotors off", "assumptions": ["landing_speed_m_s", "landing_stroke_m", "absorber_efficiency", "landing_side_load_fraction", "centre_inertia_kg_m2", "other_mass_centre_height_m"],
+{"name": "hard_landing_one_side", "load_case": "hard_landing", "formula": "share s of the same F on the two left feet, 1 - s on the two right feet, plus side fraction x F toward the left (+y) at the left feet; rotors off", "assumptions": ["landing_speed_m_s", "landing_stroke_m", "absorber_efficiency", "landing_side_load_fraction", "centre_inertia_kg_m2", "landing_one_side_share", "foot_half_length_m", "foot_half_width_m", "leg_height_m", "other_mass_centre_height_m"],
 "applied": [
 {"what": "landing foot x=+0.16 y=+0.39", "force_n": [0.0, 323.455202, 1293.820807], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [160.0, 390.0, -505.0]},
 {"what": "landing foot x=-0.16 y=+0.39", "force_n": [0.0, 323.455202, 1293.820807], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [-160.0, 390.0, -505.0]}
@@ -278,41 +315,41 @@
 {"azimuth_deg": 330, "tip_force_n": [0.0, -21.544929, 94.601189], "tip_moment_nm": [0.0, 0.0, 0.0], "root_shear_n": 96.423664, "root_moment_nm": 71.817309, "root_torsion_nm": 0.0}
 ],
 "extra": {"total_force_n": 2587.641614, "side_force_n": 646.910404, "force_per_foot_n": 1293.820807, "roll_inertia_kg_m2": 5.772443, "roll_moment_about_mass_centre_nm": 1335.869983, "applied_total_n": [0.0, 646.910404, 2587.641614], "angular_acceleration_rad_s2": [231.421936, 0.0, 0.0], "residual_force_n": 0.0, "residual_moment_nm": 0.0}},
-{"name": "parachute_opening", "load_case": "parachute_opening", "formula": "F = factor x 0.5 rho V^2 Cd A, upward at the centre", "assumptions": ["parachute_opening_factor", "parachute_opening_speed_m_s", "parachute_drag_coefficient", "parachute_diameter_m", "other_mass_centre_height_m"],
+{"name": "parachute_opening", "load_case": "parachute_opening", "formula": "F = opening force from the flight simulation, upward at the centre", "assumptions": ["parachute_opening_force_n", "other_mass_centre_height_m"],
 "applied": [
-{"what": "parachute riser", "force_n": [0.0, 0.0, 4335.019893], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [0.0, 0.0, 0.0]}
+{"what": "parachute riser", "force_n": [0.0, 0.0, 5100.0], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [0.0, 0.0, 0.0]}
 ],
 "inertia": [
-{"what": "centre mass (payload, batteries, frame)", "force_n": [0.0, 0.0, -3334.884228], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [0.0, 0.0, 0.0]},
-{"what": "motor unit 30", "force_n": [0.0, 0.0, -144.37501], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [883.181367, 509.905, 0.0]},
-{"what": "tube 30 point 1", "force_n": [0.0, 0.0, -11.157134], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [299.335279, 172.821304, 0.0]},
-{"what": "tube 30 point 2", "force_n": [0.0, 0.0, -11.157134], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [726.740279, 419.583696, 0.0]},
-{"what": "motor unit 90", "force_n": [0.0, 0.0, -144.37501], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [0.0, 1019.81, 0.0]},
-{"what": "tube 90 point 1", "force_n": [0.0, 0.0, -11.157134], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [0.0, 345.642608, 0.0]},
-{"what": "tube 90 point 2", "force_n": [0.0, 0.0, -11.157134], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [0.0, 839.167392, 0.0]},
-{"what": "motor unit 150", "force_n": [0.0, 0.0, -144.37501], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [-883.181367, 509.905, 0.0]},
-{"what": "tube 150 point 1", "force_n": [0.0, 0.0, -11.157134], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [-299.335279, 172.821304, 0.0]},
-{"what": "tube 150 point 2", "force_n": [0.0, 0.0, -11.157134], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [-726.740279, 419.583696, 0.0]},
-{"what": "motor unit 210", "force_n": [0.0, 0.0, -144.37501], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [-883.181367, -509.905, 0.0]},
-{"what": "tube 210 point 1", "force_n": [0.0, 0.0, -11.157134], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [-299.335279, -172.821304, 0.0]},
-{"what": "tube 210 point 2", "force_n": [0.0, 0.0, -11.157134], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [-726.740279, -419.583696, 0.0]},
-{"what": "motor unit 270", "force_n": [0.0, 0.0, -144.37501], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [0.0, -1019.81, 0.0]},
-{"what": "tube 270 point 1", "force_n": [0.0, 0.0, -11.157134], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [0.0, -345.642608, 0.0]},
-{"what": "tube 270 point 2", "force_n": [0.0, 0.0, -11.157134], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [0.0, -839.167392, 0.0]},
-{"what": "motor unit 330", "force_n": [0.0, 0.0, -144.37501], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [883.181367, -509.905, 0.0]},
-{"what": "tube 330 point 1", "force_n": [0.0, 0.0, -11.157134], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [299.335279, -172.821304, 0.0]},
-{"what": "tube 330 point 2", "force_n": [0.0, 0.0, -11.157134], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [726.740279, -419.583696, 0.0]}
+{"what": "centre mass (payload, batteries, frame)", "force_n": [0.0, 0.0, -3923.375206], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [0.0, 0.0, 0.0]},
+{"what": "motor unit 30", "force_n": [0.0, 0.0, -169.852174], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [883.181367, 509.905, 0.0]},
+{"what": "tube 30 point 1", "force_n": [0.0, 0.0, -13.125979], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [299.335279, 172.821304, 0.0]},
+{"what": "tube 30 point 2", "force_n": [0.0, 0.0, -13.125979], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [726.740279, 419.583696, 0.0]},
+{"what": "motor unit 90", "force_n": [0.0, 0.0, -169.852174], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [0.0, 1019.81, 0.0]},
+{"what": "tube 90 point 1", "force_n": [0.0, 0.0, -13.125979], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [0.0, 345.642608, 0.0]},
+{"what": "tube 90 point 2", "force_n": [0.0, 0.0, -13.125979], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [0.0, 839.167392, 0.0]},
+{"what": "motor unit 150", "force_n": [0.0, 0.0, -169.852174], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [-883.181367, 509.905, 0.0]},
+{"what": "tube 150 point 1", "force_n": [0.0, 0.0, -13.125979], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [-299.335279, 172.821304, 0.0]},
+{"what": "tube 150 point 2", "force_n": [0.0, 0.0, -13.125979], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [-726.740279, 419.583696, 0.0]},
+{"what": "motor unit 210", "force_n": [0.0, 0.0, -169.852174], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [-883.181367, -509.905, 0.0]},
+{"what": "tube 210 point 1", "force_n": [0.0, 0.0, -13.125979], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [-299.335279, -172.821304, 0.0]},
+{"what": "tube 210 point 2", "force_n": [0.0, 0.0, -13.125979], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [-726.740279, -419.583696, 0.0]},
+{"what": "motor unit 270", "force_n": [0.0, 0.0, -169.852174], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [0.0, -1019.81, 0.0]},
+{"what": "tube 270 point 1", "force_n": [0.0, 0.0, -13.125979], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [0.0, -345.642608, 0.0]},
+{"what": "tube 270 point 2", "force_n": [0.0, 0.0, -13.125979], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [0.0, -839.167392, 0.0]},
+{"what": "motor unit 330", "force_n": [0.0, 0.0, -169.852174], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [883.181367, -509.905, 0.0]},
+{"what": "tube 330 point 1", "force_n": [0.0, 0.0, -13.125979], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [299.335279, -172.821304, 0.0]},
+{"what": "tube 330 point 2", "force_n": [0.0, 0.0, -13.125979], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [726.740279, -419.583696, 0.0]}
 ],
 "arms": [
-{"azimuth_deg": 30, "tip_force_n": [0.0, 0.0, -144.37501], "tip_moment_nm": [0.0, 0.0, 0.0], "root_shear_n": 144.37501, "root_moment_nm": 107.531951, "root_torsion_nm": 0.0},
-{"azimuth_deg": 90, "tip_force_n": [0.0, 0.0, -144.37501], "tip_moment_nm": [0.0, 0.0, 0.0], "root_shear_n": 144.37501, "root_moment_nm": 107.531951, "root_torsion_nm": 0.0},
-{"azimuth_deg": 150, "tip_force_n": [0.0, 0.0, -144.37501], "tip_moment_nm": [0.0, 0.0, 0.0], "root_shear_n": 144.37501, "root_moment_nm": 107.531951, "root_torsion_nm": 0.0},
-{"azimuth_deg": 210, "tip_force_n": [0.0, 0.0, -144.37501], "tip_moment_nm": [0.0, 0.0, 0.0], "root_shear_n": 144.37501, "root_moment_nm": 107.531951, "root_torsion_nm": 0.0},
-{"azimuth_deg": 270, "tip_force_n": [0.0, 0.0, -144.37501], "tip_moment_nm": [0.0, 0.0, 0.0], "root_shear_n": 144.37501, "root_moment_nm": 107.531951, "root_torsion_nm": 0.0},
-{"azimuth_deg": 330, "tip_force_n": [0.0, 0.0, -144.37501], "tip_moment_nm": [0.0, 0.0, 0.0], "root_shear_n": 144.37501, "root_moment_nm": 107.531951, "root_torsion_nm": 0.0}
+{"azimuth_deg": 30, "tip_force_n": [0.0, 0.0, -169.852174], "tip_moment_nm": [0.0, 0.0, 0.0], "root_shear_n": 169.852174, "root_moment_nm": 126.507598, "root_torsion_nm": 0.0},
+{"azimuth_deg": 90, "tip_force_n": [0.0, 0.0, -169.852174], "tip_moment_nm": [0.0, 0.0, 0.0], "root_shear_n": 169.852174, "root_moment_nm": 126.507598, "root_torsion_nm": 0.0},
+{"azimuth_deg": 150, "tip_force_n": [0.0, 0.0, -169.852174], "tip_moment_nm": [0.0, 0.0, 0.0], "root_shear_n": 169.852174, "root_moment_nm": 126.507598, "root_torsion_nm": 0.0},
+{"azimuth_deg": 210, "tip_force_n": [0.0, 0.0, -169.852174], "tip_moment_nm": [0.0, 0.0, 0.0], "root_shear_n": 169.852174, "root_moment_nm": 126.507598, "root_torsion_nm": 0.0},
+{"azimuth_deg": 270, "tip_force_n": [0.0, 0.0, -169.852174], "tip_moment_nm": [0.0, 0.0, 0.0], "root_shear_n": 169.852174, "root_moment_nm": 126.507598, "root_torsion_nm": 0.0},
+{"azimuth_deg": 330, "tip_force_n": [0.0, 0.0, -169.852174], "tip_moment_nm": [0.0, 0.0, 0.0], "root_shear_n": 169.852174, "root_moment_nm": 126.507598, "root_torsion_nm": 0.0}
 ],
-"extra": {"force_n": 4335.019893, "density_kg_m3": 1.225012, "canopy_area_m2": 18.703786, "load_factor_g": 9.609761, "applied_total_n": [0.0, 0.0, 4335.019893], "angular_acceleration_rad_s2": [0.0, 0.0, 0.0], "residual_force_n": 0.0, "residual_moment_nm": 0.0}},
-{"name": "parachute_landing", "load_case": "hard_landing", "formula": "v = rated speed x sqrt(M / rated mass x 1.225 / rho); stroke = v^2 / (2 n g eta); F = (n + 1) M g on four feet", "assumptions": ["parachute_rated_speed_m_s", "parachute_rated_mass_kg", "parachute_deceleration_limit_g", "absorber_efficiency", "other_mass_centre_height_m"],
+"extra": {"force_n": 5100.0, "load_factor_g": 11.305549, "applied_total_n": [0.0, 0.0, 5100.0], "angular_acceleration_rad_s2": [0.0, 0.0, 0.0], "residual_force_n": 0.0, "residual_moment_nm": 0.0}},
+{"name": "parachute_landing", "load_case": "hard_landing", "formula": "v = rated speed x sqrt(M / rated mass x 1.225 / rho); stroke = v^2 / (2 n g eta); F = (n + 1) M g on four feet", "assumptions": ["parachute_rated_speed_m_s", "parachute_rated_mass_kg", "parachute_deceleration_limit_g", "absorber_efficiency", "foot_half_length_m", "foot_half_width_m", "leg_height_m", "other_mass_centre_height_m"],
 "applied": [
 {"what": "landing foot x=+0.16 y=+0.39", "force_n": [0.0, 0.0, 1014.988275], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [160.0, 390.0, -505.0]},
 {"what": "landing foot x=-0.16 y=+0.39", "force_n": [0.0, 0.0, 1014.988275], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [-160.0, 390.0, -505.0]},
@@ -348,7 +385,7 @@
 {"azimuth_deg": 270, "tip_force_n": [0.0, 0.0, -135.21409], "tip_moment_nm": [0.0, 0.0, 0.0], "root_shear_n": 135.21409, "root_moment_nm": 100.708807, "root_torsion_nm": 0.0},
 {"azimuth_deg": 330, "tip_force_n": [0.0, 0.0, -135.21409], "tip_moment_nm": [0.0, 0.0, 0.0], "root_shear_n": 135.21409, "root_moment_nm": 100.708807, "root_torsion_nm": 0.0}
 ],
-"extra": {"total_force_n": 4059.9531, "force_per_foot_n": 1014.988275, "density_0m_0C_kg_m3": 1.292284, "speed_0m_0C_m_s": 4.224551, "stroke_0m_0C_m": 0.162488, "density_0m_45C_kg_m3": 1.1095, "speed_0m_45C_m_s": 4.559277, "stroke_0m_45C_m": 0.189258, "density_2000m_0C_kg_m3": 1.01387, "speed_2000m_0C_m_s": 4.769452, "stroke_2000m_0C_m": 0.207109, "density_2000m_30C_kg_m3": 0.913536, "speed_2000m_30C_m_s": 5.024544, "stroke_2000m_30C_m": 0.229855, "density_216m_45C_kg_m3": 1.081379, "speed_216m_45C_m_s": 4.618176, "stroke_216m_45C_m": 0.194179, "applied_total_n": [0.0, 0.0, 4059.9531], "angular_acceleration_rad_s2": [0.0, 0.0, 0.0], "residual_force_n": 0.0, "residual_moment_nm": 0.0}},
+"extra": {"total_force_n": 4059.9531, "force_per_foot_n": 1014.988275, "density_0m_0C_kg_m3": 1.292271, "speed_0m_0C_m_s": 4.224572, "stroke_0m_0C_m": 0.16249, "density_0m_45C_kg_m3": 1.109488, "speed_0m_45C_m_s": 4.5593, "stroke_0m_45C_m": 0.189259, "density_2000m_0C_kg_m3": 1.01386, "speed_2000m_0C_m_s": 4.769476, "stroke_2000m_0C_m": 0.207111, "density_2000m_30C_kg_m3": 0.913527, "speed_2000m_30C_m_s": 5.024569, "stroke_2000m_30C_m": 0.229858, "density_216m_45C_kg_m3": 1.081369, "speed_216m_45C_m_s": 4.618199, "stroke_216m_45C_m": 0.194181, "applied_total_n": [0.0, 0.0, 4059.9531], "angular_acceleration_rad_s2": [0.0, 0.0, 0.0], "residual_force_n": 0.0, "residual_moment_nm": 0.0}},
 {"name": "handling_two_tips", "load_case": "handling", "formula": "F = lift factor x M g / 2 at each of the tips at 90 and 270", "assumptions": ["handling_lift_factor", "other_mass_centre_height_m"],
 "applied": [
 {"what": "hand lifting tip 90", "force_n": [0.0, 0.0, 338.329425], "moment_nm": [0.0, 0.0, 0.0], "at_mm": [0.0, 1019.81, 0.0]},

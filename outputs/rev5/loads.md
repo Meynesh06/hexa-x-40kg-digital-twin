@@ -26,9 +26,10 @@ Shear is the force across the arm; moment is bending about both axes combined; t
 | full_thrust | 221.3 | 221.3 | 164.8 | 0.0 | 97.9 | 146.9 | 769 |
 | yaw_and_pitch | 89.1 | 94.2 | 77.5 | 9.5 | 46.0 | 69.0 | 769 |
 | motor_failure | 97.8 | 97.8 | 72.8 | 0.0 | 43.3 | 64.9 | 769 |
+| motor_failure_peak | 169.4 | 169.4 | 126.2 | 0.0 | 75.0 | 112.5 | 769 |
 | hard_landing_level | 86.2 | 86.2 | 64.2 | 0.0 | 38.1 | 57.2 | 769 |
 | hard_landing_one_side | 448.3 | 447.7 | 333.5 | 0.0 | 198.1 | 297.2 | 769 |
-| parachute_opening | 144.4 | 144.4 | 107.5 | 0.0 | 63.9 | 95.8 | 769 |
+| parachute_opening | 169.9 | 169.9 | 126.5 | 0.0 | 75.2 | 112.7 | 769 |
 | parachute_landing | 135.2 | 135.2 | 100.7 | 0.0 | 59.8 | 89.7 | 769 |
 | handling_two_tips | 315.8 | 315.8 | 235.2 | 0.0 | 139.7 | 209.6 | 769 |
 
@@ -76,7 +77,16 @@ Motor 30 fails; the opposite motor 210 is stopped to keep balance; four carry th
 - Stopped arms carry their tip weight only, 15.0 N down
 - Result, arm 90: tip force 97.8 N, shear 97.8 N, moment 72.8 Nm, twist 0.0 Nm.
 
-### 6. hard_landing_level
+### 6. motor_failure_peak
+
+The brief peak just after the failure, while the flight controller recovers: the four working motors push harder than needed to hover, and the drone accelerates upward. The ratio comes from trial flight simulations (source in design/options.json).
+
+- T = ratio x M g / 6 = 2.6 x 451.1 / 6 = 195.5 N
+- Upward load factor = 4 T / (M g) = 1.73; tip = T - m x 4 T / M = 195.5 - 26.0 = 169.4 N up
+- Stopped arms carry their tip inertia, 26.0 N down
+- Result, arm 90: tip force 169.4 N, shear 169.4 N, moment 126.2 Nm, twist 0.0 Nm.
+
+### 7. hard_landing_level
 
 Four feet push up together, rotors off. Arms bend downward under the inertia of the motors. The touchdown speed comes from manned-helicopter rules (source in design/options.json).
 
@@ -85,24 +95,24 @@ Four feet push up together, rotors off. Arms bend downward under the inertia of 
 - Tip = m (g + a) = 1.532 x 56.3 = 86.2 N down
 - Result, arm 30: tip force 86.2 N, shear 86.2 N, moment 64.2 Nm, twist 0.0 Nm.
 
-### 7. hard_landing_one_side
+### 8. hard_landing_one_side
 
-The same vertical force on the two left feet only, with a side force pointing outward (left). The unbalanced moment rolls the drone; only rotational inertia (resistance to being spun up) resists it. The touchdown speed and side load come from manned-helicopter rules (sources in design/options.json).
+The same vertical force with share 1 on the two left feet and the rest on the right, with a side force pointing outward (left). The unbalanced moment rolls the drone; only rotational inertia (resistance to being spun up) resists it. The touchdown speed and side load come from manned-helicopter rules (sources in design/options.json).
 
 - Vertical = 2588 N, side = 0.25 x vertical = 647 N
-- Roll moment about the centre of mass = 2588 x 0.39 + 647 x 0.505 = 1336 Nm
+- Roll moment about the centre of mass = (2 x 1 - 1) x 2588 x 0.39 + 647 x 0.505 = 1336 Nm
 - Roll acceleration = moment / 5.77 kg m2 = 231 rad/s2. The inertia is motors and tubes plus 0.7 kg m2 for the centre mass (payload, batteries, frame)
 - Result, arm 90: tip force 448.3 N, shear 447.7 N, moment 333.5 Nm, twist 0.0 Nm.
 
-### 8. parachute_opening
+### 9. parachute_opening
 
-The parachute line pulls up at the centre; all mass resists. The whole 4.3 kN passes through the hub and parachute attachment, which the hub design must carry. It is not checked here.
+The parachute line pulls up at the centre; all mass resists. The whole 5.1 kN passes through the hub and parachute attachment, which the hub design must carry. It is not checked here.
 
-- F = 0.43 x 0.5 x 1.225 x 20^2 x 2.2 x 18.70 m2 = 4335 N = 9.6 g
-- Tip = m F / M = 1.532 x 4335 / 46 = 144.4 N down
-- Result, arm 30: tip force 144.4 N, shear 144.4 N, moment 107.5 Nm, twist 0.0 Nm.
+- F = 5100 N = 11.3 g. This is taken from the openings simulated by model/flight_sim.py and rounded up (source in design/options.json). LINE SNATCH, the jerk when the lines pull tight, IS NOT INCLUDED: the maker's opening force figure is still needed
+- Tip = m F / M = 1.532 x 5100 / 46 = 169.9 N down
+- Result, arm 30: tip force 169.9 N, shear 169.9 N, moment 126.5 Nm, twist 0.0 Nm.
 
-### 9. parachute_landing
+### 10. parachute_landing
 
 Touchdown under the parachute on four feet. n is the net upward deceleration, so the feet also carry the weight. Any lift still in the parachute is ignored, which is cautious. Speed and stroke depend on the air (table below).
 
@@ -110,7 +120,7 @@ Touchdown under the parachute on four feet. n is the net upward deceleration, so
 - Tip = (n + 1) m g = 9 x 1.532 x 9.807 = 135.2 N down
 - Result, arm 30: tip force 135.2 N, shear 135.2 N, moment 100.7 Nm, twist 0.0 Nm.
 
-### 10. handling_two_tips
+### 11. handling_two_tips
 
 Lifted by hand at the two side arm tips (90 and 270), with a jerk.
 
@@ -134,22 +144,21 @@ v = 4.6 x sqrt(46 / 51.7 x 1.225 / rho) m/s; stroke = v^2 / (2 x 8 x g x 0.7). T
 
 | Assumption | Value | Cases | Where it came from |
 |---|---|---|---|
-| gust_thrust_ratio | 1.43 | 2, 4 | Rev 4 gust table, which rests on assumed control torques |
-| handling_lift_factor | 1.5 | 10 | Jerk when lifted by two opposite arm tips |
+| gust_thrust_ratio | 1.43 | 2, 4 | Rev 4 gust table. A 100-flight simulation gave at most 1.30, so this is cautious |
+| handling_lift_factor | 1.5 | 11 | Jerk when lifted by two opposite arm tips |
 | pitch_rate_rad_s | 3.0 | 4 | About 170 degrees per second, for gyroscopic load |
 | rotor_inertia_kg_m2 | 0.01175 | 4 | Two 82 g blades as a slender rod: 0.164 x 0.9271^2 / 12. Blade mass and size from https://www.hobbywing.com/en/uploads/file/20260104/0cf2d407187123c0fbc6e2dae8ebfc8e.pdf |
-| landing_stroke_m | 0.1 | 6, 7 | First guess for a hard landing; set by the landing gear design |
-| absorber_efficiency | 0.7 | 6, 7, 9 | Fraction of an ideal constant-force stroke |
-| parachute_opening_speed_m_s | 20.0 | 8 | Speed when the canopy opens; depends on deployment delay |
-| parachute_opening_factor | 0.43 | 8 | Combined opening shock and mass-ratio factor from the review; needs maker or drop-test data |
-| parachute_deceleration_limit_g | 8.0 | 9 | Owner approved 2026-12-26 for an emergency parachute landing. The landing gear is replaced afterwards; payload mount and battery restraint must hold 8 g |
-| centre_inertia_kg_m2 | 0.7 | 4, 7 | Turning inertia of everything at the centre, about each axis. Low end of the 0.7 to 1.25 range estimated from Rev 4, which gives the higher arm loads; set by the CAD |
+| landing_stroke_m | 0.1 | 7, 8 | First guess for a hard landing; set by the landing gear design |
+| absorber_efficiency | 0.7 | 7, 8, 10 | Fraction of an ideal constant-force stroke |
+| parachute_opening_force_n | 5100.0 | 9 | Largest of 20,000 openings simulated by model/flight_sim.py with a delay of 0.5 to 2.5 s and fill constant 1 to 8; 99.9% stay below 3,950 N. Line snatch is not included: get the maker's figure |
+| parachute_deceleration_limit_g | 8.0 | 10 | Owner approved 2026-12-26 for an emergency parachute landing. The landing gear is replaced afterwards; payload mount and battery restraint must hold 8 g |
+| centre_inertia_kg_m2 | 0.7 | 4, 8 | Turning inertia of everything at the centre, about each axis. Low end of the 0.7 to 1.25 range estimated from Rev 4, which gives the higher arm loads; set by the CAD |
 | other_mass_centre_height_m | 0.0 | all | Height of the centre of gravity above the arm plane; set by the CAD |
-| landing_one_side_share | 1.0 |  | Share of the landing force on one side's feet. 1.0 is the cautious case |
-| foot_half_width_m | 0.39 |  | Rev 4 stance, first guess |
-| foot_half_length_m | 0.16 |  | Rev 4 stance, first guess |
-| leg_height_m | 0.505 |  | Rev 4 stance, first guess |
-| Foot positions | x +/-0.16 m, y +/-0.39 m, z -0.505 m | 6, 7, 9 | Rev 4 stance, first guess |
+| landing_one_side_share | 1.0 | 8 | Share of the landing force on one side's feet. 1.0 is the cautious case |
+| foot_half_width_m | 0.39 | 7, 8, 10 | Rev 4 stance, first guess |
+| foot_half_length_m | 0.16 | 7, 8, 10 | Rev 4 stance, first guess |
+| leg_height_m | 0.505 | 7, 8, 10 | Rev 4 stance, first guess |
+| motor_failure_thrust_ratio | 2.6 | 6 | Brief peak on a working motor after a failure, as a multiple of hover thrust. Trial simulations gave 2.4 to 2.6; to be confirmed by the 20,000-flight run |
 | Yaw command: three rotors at k x hover, three at (2 - k) x hover with opposite torque | - | 4 | Needs control-system data |
 | Propeller torque left out except in the yaw case; thrust acts on the arm axis; spin-rate centrifugal forces left out | - | all but 4 (torque) | Simplification |
 | Nominal motor mass, no supplier tolerance | 1.532 kg | all | design/parts.json |

@@ -62,23 +62,23 @@ loads       inputs: exactly design/options.json, design/requirements.json, desig
             takeoff_mass_kg, geometry: {arm_radius_m, clamp_end_radius_m, lever_m}
             cases: [{name, load_case, formula, assumptions: [names in load_assumptions], applied: [LOAD], inertia: [LOAD],
               arms: [{azimuth_deg, tip_force_n, tip_moment_nm, root_shear_n, root_moment_nm, root_torsion_nm}],
-              extra: {name: number}}]   the ten names in LOADS. Twist is about the arm axis pointing outwards.
+              extra: {name: number}}]   the names in LOADS. Twist is about the arm axis pointing outwards.
               parachute_landing extra: for each approved air, a name with "speed" (m/s) and one with "stroke" (_m or _mm)
 
 structure   inputs: exactly design/options.json, design/requirements.json, design/parts.json, model/rev5.py, model/structure.py
-            samples: {seed, count, order, first, last}   first and last: the 14 values of samples 1 and count
+            samples: {seed, count, order, first, last}   first and last: the 13 values of samples 1 and count
             crosscheck: [{case, root_moment_nm, loads_json_nm}]   the names in SIZING_CASES
             runs: [{name, limit_g, limit_needs_owner, by_limit: [{limit_g, mass_kg}], gear, root, chute, mass_kg: {part: kg, total},
               budget_kg, within_budget, union_failures, utilisation: {name: {base, worst_allowed}}}]   the runs in SIZING_RUNS, in order
               gear, root, chute: the option taken from each list, with the sizes and failures given by Sizing.describe.
-              utilisation: the names in SIZING_USES. stroke_needed_m is the worst one allowed.
+              utilisation: the names in SIZING_USES. stroke_needed_m is the worst one allowed, number allowed_failures + 1 from the top.
 flight_sim  inputs: exactly design/options.json, design/requirements.json, design/parts.json, model/rev5.py, model/flight_sim.py
             run: {flights, seed, dtype, cpu_gpu_max_difference}
             validation: [{name, value, expected, tolerance, pass}]   names start as in expected_validation
             scenarios: [{name, index, flights, not_landed, metrics: {name: {p50, p99, p999, max}}}]   names in SCENARIOS;
               the two in LOWEST_COUNTS give {p50, "p0.1", min}
             replay: {scenario: {metric: [one value for each of the first replay_flights flights]}}
-            proposed: {load assumption: {p50, p999, max, from: scenario}}
+            proposed: {load assumption: {p50, p999, max, from: scenario}}   the names in PROPOSED; those in COVERED may be added
 
 Read directly: design/options.json, sim/hexa_x_rev5/hexa_x_rev5.params and sim/hexa_x_rev5/model.sdf.
 Still to be added to design/parts.json:
@@ -90,7 +90,6 @@ CONSTANTS agreed in the search and load contracts only, not yet in a design file
 REAL_DRONE_RATIO       0.80 to 1.05  predicted / published flight time of real drones
 REAL_DRONE_AVIONICS_W  50 W          avionics power of those drones
 SUN_HEATING_C          20 C          added to the air temperature for a tube in direct sun
-FEET_M                 0.16, 0.39, -0.505 m  landing feet at +/-x, +/-y and z, a guess from Rev 4
 """
 import ast
 import collections
@@ -128,9 +127,9 @@ LOAD_CASES = ("hover", "gust", "motor_failure", "hard_landing", "parachute_openi
 TUBE_STRENGTHS = ("axial_tensile", "axial_compressive", "hoop_tensile", "hoop_compressive", "shear")
 ENERGY_USE = 0.8  # requirements.json states this only in the source text of hover_time_min
 G = 9.80665
-REPLAY_TOLERANCE = 1e-6  # parachute flights, simulator against this file, as specified for the flight simulation
+REPLAY_TOLERANCE = 2e-5  # parachute flights, simulator against this file; the simulator reads the peak at 1 ms steps
 STEP_TOLERANCE = 0.005  # the change that specification allows when the time step is halved
-SETTLED = ("sourced", "derived", "decided")  # any other status of a load input keeps results PROVISIONAL
+SETTLED = ("sourced", "decided")  # any other status of a load input keeps results PROVISIONAL
 # Agreed in the search contract, but not yet in requirements.json or options.json. Listed in the docstring:
 REAL_DRONE_RATIO = (0.80, 1.05)  # predicted / published flight time
 REAL_DRONE_AVIONICS_W = 50.0
@@ -145,13 +144,13 @@ LOADS = {  # name: (load_case, the load_assumptions its formula cannot do withou
     "hover": ("hover", ()), "gust": ("gust", ("gust_thrust_ratio",)), "full_thrust": ("gust", ()),
     "yaw_and_pitch": ("gust", ("gust_thrust_ratio", "pitch_rate_rad_s", "rotor_inertia_kg_m2", "centre_inertia_kg_m2")),
     "motor_failure": ("motor_failure", ()), "hard_landing_level": ("hard_landing", LANDING),
-    "hard_landing_one_side": ("hard_landing", (*LANDING, "landing_side_load_fraction", "centre_inertia_kg_m2")),
-    "parachute_opening": ("parachute_opening", ("parachute_opening_factor", "parachute_opening_speed_m_s",
-                                                "parachute_drag_coefficient", "parachute_diameter_m")),
+    "hard_landing_one_side": ("hard_landing", (*LANDING, "landing_side_load_fraction", "centre_inertia_kg_m2", "landing_one_side_share",
+                                               "foot_half_length_m", "foot_half_width_m", "leg_height_m")),
+    "parachute_opening": ("parachute_opening", ("parachute_opening_force_n",)),
     "parachute_landing": ("hard_landing", ("parachute_rated_speed_m_s", "parachute_rated_mass_kg",
                                            "parachute_deceleration_limit_g", "absorber_efficiency")),
-    "handling_two_tips": ("handling", ("handling_lift_factor",))}
-FEET_M = (0.16, 0.39, -0.505)  # Rev 4 stance, a first guess stated only in the load contract: feet at +/-x, +/-y, z
+    "handling_two_tips": ("handling", ("handling_lift_factor",)),
+    "motor_failure_peak": ("motor_failure", ("motor_failure_thrust_ratio",))}
 
 
 class Fault(Exception):
@@ -475,7 +474,8 @@ def expected_loads(mass_kg, motor, radius_m, req, use):
     """{case: [every allowed set of outside loads]}, a load being (force N, moment Nm, position m). The sets differ only in
     which motor fails, which tips are held, or which way the drone turns. use(name) gives a load assumption."""
     weight, n, none, middle = mass_kg * G, motor["count"], (0, 0, 0), [(0, 0, 0)]
-    tips, half, stance_x, (_, foot_y, foot_z) = arm_tips(n, radius_m), n // 2, (-FEET_M[0], FEET_M[0]), FEET_M
+    tips, half, peak = arm_tips(n, radius_m), n // 2, use("motor_failure_thrust_ratio") * weight / n
+    foot_x, foot_y, foot_z, share = use("foot_half_length_m"), use("foot_half_width_m"), -use("leg_height_m"), use("landing_one_side_share")
 
     def up(forces, places=tips, moments=itertools.repeat(none)):
         return [((0, 0, f), m, at) for f, m, at in zip(forces, moments, places)]
@@ -483,8 +483,6 @@ def expected_loads(mass_kg, motor, radius_m, req, use):
     gust, handling, net = use("gust_thrust_ratio"), use("handling_lift_factor"), use("parachute_deceleration_limit_g")
     full = max_thrust_n(motor, air_density(0, req("temperature_min_c")), motor["bench_voltage_v"])
     landing = weight * (1 + use("landing_speed_m_s") ** 2 / (2 * use("landing_stroke_m") * use("absorber_efficiency") * G))
-    canopy = math.pi / 4 * use("parachute_diameter_m") ** 2 * use("parachute_drag_coefficient")
-    opening = use("parachute_opening_factor") * 0.5 * air_density(0, 15) * use("parachute_opening_speed_m_s") ** 2 * canopy
     side = landing * use("landing_side_load_fraction")
 
     def turning(spin, pitch):  # every other rotor speeds up; torque and gyroscopic moment follow each rotor's spin
@@ -493,14 +491,19 @@ def expected_loads(mass_kg, motor, radius_m, req, use):
         gyro = pitch * use("rotor_inertia_kg_m2") * use("pitch_rate_rad_s")
         return up([s * weight / n for s in shares], moments=[(way * gyro * speed, 0, way * q) for way, (q, speed) in zip(spins, worst)])
 
+    def one_side(way):  # the two feet of one side carry their share, and sideways load in proportion
+        return [((0, way * side * part / 2, landing * part / 2), none, (x, way * row * foot_y, foot_z))
+                for row, part in ((1, share), (-1, 1 - share)) for x in (-foot_x, foot_x)]
+
     return {
         "hover": [up([weight / n] * n)], "gust": [up([gust * weight / n] * n)], "full_thrust": [up([full] * n)],
         "yaw_and_pitch": [turning(*way) for way in itertools.product((1, -1), repeat=2)],
         "motor_failure": [up([0 if k % half == p else weight / (n - 2) for k in range(n)]) for p in range(half)],
         "hard_landing_level": [up([landing], middle)],
-        "hard_landing_one_side": [[((0, way * side / 2, landing / 2), none, (x, way * foot_y, foot_z)) for x in stance_x] for way in (1, -1)],
-        "parachute_opening": [up([opening], middle)], "parachute_landing": [up([(net + 1) * weight], middle)],
-        "handling_two_tips": [up([handling * weight / 2 if k % half == p else 0 for k in range(n)]) for p in range(half)]}
+        "hard_landing_one_side": [one_side(1), one_side(-1)],
+        "parachute_opening": [up([use("parachute_opening_force_n")], middle)], "parachute_landing": [up([(net + 1) * weight], middle)],
+        "handling_two_tips": [up([handling * weight / 2 if k % half == p else 0 for k in range(n)]) for p in range(half)],
+        "motor_failure_peak": [up([0 if k % half == p else peak for k in range(n)]) for p in range(half)]}
 
 
 def tip_loads(loads, mass_kg, motor_kg, tube_kg, root_m, radius_m, count, centre_inertia, height_m):
@@ -552,6 +555,9 @@ PROPOSED = {"gust_thrust_ratio": ("thrust_ratio", ("hover_turbulence", "gust_fro
             "pitch_rate_rad_s": ("roll_pitch_rate_rad_s", ("hover_turbulence", "gust_from_mean", "gust_from_calm", "landing", "motor_failure_landing")),
             "landing_speed_m_s": ("touchdown_vertical_m_s", ("landing", "motor_failure_landing")),
             "parachute_opening_speed_m_s": ("speed_at_release_m_s", ("parachute",)), "parachute_opening_factor": ("opening_factor", ("parachute",))}
+# The load inputs that must reach as high as the simulation. The loads use the value of these first two, so that must cover it too.
+AT_VALUE = {"motor_failure_thrust_ratio": ("thrust_ratio", ("motor_failure_landing",)), "parachute_opening_force_n": ("peak_force_n", ("parachute",))}
+COVERED = {**AT_VALUE, **{k: PROPOSED[k] for k in ("gust_thrust_ratio", "pitch_rate_rad_s", "landing_speed_m_s")}}
 MASK = (1 << 64) - 1
 
 
@@ -643,8 +649,7 @@ def expected_validation(sim, given, motor, radius, req):
 # --- Structure sizing: recalculated from the design files, never from model/ ---
 
 SAMPLED_LOADS = ("gust_thrust_ratio", "handling_lift_factor", "pitch_rate_rad_s", "landing_speed_m_s", "landing_side_load_fraction",
-                 "landing_one_side_share", "parachute_opening_speed_m_s", "parachute_opening_factor", "centre_inertia_kg_m2",
-                 "other_mass_centre_height_m")
+                 "landing_one_side_share", "parachute_opening_force_n", "centre_inertia_kg_m2", "other_mass_centre_height_m")
 SAMPLED_JOINTS = ("crush_strength_factor", "clamp_friction", "preload_loss_fraction", "preload_scatter_factor")
 SIZING_USES = {"gear": ("gear_stroke", "plunger_bending", "plunger_shear", "guide_bending", "guide_shear", "brace"),
                "frame": ("tube_bending", "tube_shear", "clamp_slip", "bolt_separation", "bolt_strength"),
@@ -652,8 +657,8 @@ SIZING_USES = {"gear": ("gear_stroke", "plunger_bending", "plunger_shear", "guid
                "plate": ("plate_bearing", "plate_net_section", "plate_buckling"),
                "chute": ("lug_pin_bearing", "lug_net_section", "lug_tear_out", "lug_bolts")}
 SIZING_RUNS = {"all_ranges": None, "base_only": None, "side_load_base": "landing_side_load_fraction",
-               "parachute_factor_base": "parachute_opening_factor", "friction_base": "clamp_friction"}  # the input held at its base value
-SIZING_CASES = {"gust": "gust", "full_thrust": "full_thrust", "yaw_and_pitch": "yaw_and_pitch", "motor_failure": "motor_failure",
+               "parachute_force_base": "parachute_opening_force_n", "friction_base": "clamp_friction"}  # the input held at its base value
+SIZING_CASES = {"gust": "gust", "full_thrust": "full_thrust", "yaw_and_pitch": "yaw_and_pitch", "motor_failure": "motor_failure_peak",
                 "landing_one_side": "hard_landing_one_side", "parachute_opening": "parachute_opening", "handling": "handling_two_tips"}
 Gear = collections.namedtuple("Gear", "packing half_width guide plunger core core_mm stroke overlap height cos sin crush kg decel_g factors")
 Frame = collections.namedtuple("Frame", "kind outer inner width bolt grade preload length pitch stations kg plugs webs plates")
@@ -701,7 +706,7 @@ class Sizing:
         s.arms = [(x / s.radius, y / s.radius) for x, y, _ in arm_tips(s.count, s.radius)]
         airs, cold = approved_densities(req), air_density(0, req("temperature_min_c"))
         s.full_n = max(r["thrust_g"] for r in bench(motor)) * G / 1000 * cold / bench_density(motor)
-        s.canopy = 0.5 * cold * given["parachute_drag_coefficient"]["value"] * math.pi / 4 * given["parachute_diameter_m"]["value"] ** 2
+        s.failure_n = given["motor_failure_thrust_ratio"]["value"] * s.mass * G / s.count
         s.descent = given["parachute_rated_speed_m_s"]["value"] * math.sqrt(
             s.mass / given["parachute_rated_mass_kg"]["value"] * air_density(0, 15) / min(airs))
         s.rotor_inertia = given["rotor_inertia_kg_m2"]["value"]
@@ -736,7 +741,7 @@ class Sizing:
     def body(s, i):
         """(roll inertia, yaw inertia, height of the centre of gravity)"""
         if s.bodies[i] is None:
-            centre, high = s.samples[i][8:10]
+            centre, high = s.samples[i][7:9]
             tube_kg = s.tube["mass_kg_per_m"] * (s.radius - s.root)
             ring = s.count * s.motor_kg * s.radius ** 2 + s.count * tube_kg * (
                 ((s.radius + s.root) / 2) ** 2 + ((s.radius - s.root) / 2) ** 2 / 3)
@@ -746,7 +751,7 @@ class Sizing:
         return s.bodies[i]
 
     def opening_n(s, i):
-        return s.samples[i][7] * s.canopy * s.samples[i][6] ** 2
+        return s.samples[i][6]
 
     def flying(s, i, outer):
         """Worst (bending, shear, twist, axial) of the six arms, for each case that the landing gear does not change."""
@@ -755,7 +760,7 @@ class Sizing:
             gust, handling, pitch = s.samples[i][:3]
             weight, lever, n, part = s.mass * G, s.radius - outer, s.count, s.motor_kg / s.mass
             # These loads are symmetrical, so the drone only accelerates upwards and every arm bends in one plane.
-            lifts = (gust * weight / n * (1 - n * part), s.full_n * (1 - n * part), max(weight / (n - 2) - part * weight, part * weight),
+            lifts = (gust * weight / n * (1 - n * part), s.full_n * (1 - n * part), s.failure_n * max(1 - (n - 2) * part, (n - 2) * part),
                      handling * weight / 2 * max(1 - 2 * part, 2 * part), part * s.opening_n(i))
             cases = [(lever * abs(f), abs(f), 0.0, 0.0) for f in lifts]
             roll, yaw, cg = s.body(i)
@@ -770,7 +775,7 @@ class Sizing:
 
     def landing(s, i, gear, outer):
         """The same for a level landing and for one on the feet of one side."""
-        side, crush, lever, part = s.samples[i][4], gear.crush * s.samples[i][10], s.radius - outer, s.motor_kg / s.mass
+        side, crush, lever, part = s.samples[i][4], gear.crush * s.samples[i][9], s.radius - outer, s.motor_kg / s.mass
         if gear.cos <= side * gear.sin:
             return [(math.inf,) * 4]
         level, up = part * 4 * crush / gear.cos, 2 * crush / (gear.cos - side * gear.sin)
@@ -825,7 +830,7 @@ class Sizing:
                     4 * crush / cos / s.mass / G - 1, factors)
 
     def gear_use(s, i, gear):
-        speed, side, crush, roll = s.samples[i][3], s.samples[i][4], gear.crush * s.samples[i][10], s.body(i)[0]
+        speed, side, crush, roll = s.samples[i][3], s.samples[i][4], gear.crush * s.samples[i][9], s.body(i)[0]
         room, up = gear.stroke * gear.cos, gear.cos - side * gear.sin
         if up <= 0:
             return (math.inf,) * 6
@@ -873,7 +878,7 @@ class Sizing:
         n = s.battery["count"]
         return math.hypot(a, n * b + (n - 1) * s.q["pack_gap_mm"]) / 2000
 
-    def make_frame(s, kind, outer, inner, width, size, grade, preload):
+    def make_frame(s, guide, kind, outer, inner, width, size, grade, preload):
         """The frame with the mass of every plug, web and plate that could go in it, or the reason it cannot be built."""
         c, d, two = s.q["clamp"], float(size[1:]), kind == "two_station"
         block_w, length = 2 * (s.offset(d) + 1.5 * d), 1000 * (outer - inner)
@@ -889,7 +894,7 @@ class Sizing:
               "extra_tube": 6 * s.tube["mass_kg_per_m"] * (s.root - inner), "fasteners": 48 * s.fastener_kg(d, 12) if two else 0.0}
         plugs = [(6 * alu * solid * math.pi / 4 * (bore ** 2 - (bore - 2 * t) ** 2), t) for t in c["plug_mm"]]
         webs = [(12 * alu * t * s.block * length, t) for t in c["web_mm"]] if two else [(0.0, 0.0)]
-        node, plates = math.hypot(s.q["gear"]["leg_node_x_m"], s.q["gear"]["leg_node_y_m"]), []
+        node, plates = math.hypot(s.q["gear"]["leg_node_x_m"], s.q["gear"]["leg_node_y_m"]) + s.leg_tube(guide)[0] / 2000, []
         for name, p in s.data["plates"].items():
             if p["temperature_max_c"] < s.plate_limit_c:
                 continue
@@ -906,9 +911,10 @@ class Sizing:
             return "no plate is allowed at this temperature"
         return Frame(kind, outer, inner, width, size, grade, preload, length, length - width if two else length, stations, kg, plugs, webs, plates)
 
-    def all_frames(s):
+    def all_frames(s, guide):
+        """The plates must hold the guide tubes of the landing gear, so their size depends on them."""
         c = s.q["clamp"]
-        made = [s.make_frame(*x) for x in itertools.product(c["kinds"], c["outer_radius_m"], c["inner_radius_m"], c["station_width_mm"],
+        made = [s.make_frame(guide, *x) for x in itertools.product(c["kinds"], c["outer_radius_m"], c["inner_radius_m"], c["station_width_mm"],
                                                           c["bolts"], c["grades"], c["preload_fraction"])
                 if x[0] == "two_station" or x[3] == c["station_width_mm"][0]]  # a long clamp has no station width
         return [x for x in made if isinstance(x, Frame)]
@@ -931,7 +937,7 @@ class Sizing:
     def frame_use(s, i, frame, need):
         moment, shear, _, pull, twist, axial = need
         _, area, preload, strong, ratio = s.bolt(frame.bolt, frame.grade)
-        friction, loss, scatter = s.samples[i][11:]
+        friction, loss, scatter = s.samples[i][10:]
         bolts, t, (tube_area, z, _, peak) = 2 * frame.stations, s.tube, s.arm_section
         least = preload * min(1, frame.preload * scatter) * (1 - loss)
         ro, ri = t["outside_diameter_mm"] / 2, t["inside_diameter_mm"] / 2
@@ -946,7 +952,7 @@ class Sizing:
         hoop, alu = t["hoop_modulus_mpa"], s.alu["modulus_mpa"]
         share = hoop * wall ** 3 / (hoop * wall ** 3 + alu * plug ** 3)
         ring = s.fs * 6 * s.q["ring_moment_factor"] * need[2] * r
-        squeeze = 2 * preload * min(1, frame.preload * s.samples[i][13]) / (frame.width * t["outside_diameter_mm"])
+        squeeze = 2 * preload * min(1, frame.preload * s.samples[i][12]) / (frame.width * t["outside_diameter_mm"])
         return ((ring * share / wall ** 2 + squeeze * r * hoop / (hoop * wall + alu * plug)) / t["hoop_tensile_strength_mpa"],
                 ring * (1 - share) / plug ** 2 / (s.hot * s.alu["strengths_mpa"]["yield"]))
 
@@ -954,8 +960,8 @@ class Sizing:
         if not web:
             return 0.0, 0.0
         strong, tall, wide, pull = s.alu["strengths_mpa"], s.block, frame.pitch, need[0] / frame.pitch
-        k, side = (5.34 + 4 * (tall / wide) ** 2, tall) if wide >= tall else (4 + 5.34 * (tall / wide) ** 2, wide)
-        buckling = k * math.pi ** 2 * s.alu["modulus_mpa"] / (12 * (1 - 0.33 ** 2)) * (web / side) ** 2
+        k = 5.34 + 4 * (tall / wide) ** 2 if wide >= tall else 4 + 5.34 * (tall / wide) ** 2
+        buckling = k * math.pi ** 2 * s.alu["modulus_mpa"] / (12 * (1 - 0.33 ** 2)) * (web / tall) ** 2
         return (s.fs * pull / (2 * tall * web) / min(s.hot * strong["shear"], buckling),
                 s.fs * pull / 4 / (float(frame.bolt[1:]) * web) / (s.hot * strong["bearing"]))
 
@@ -1053,14 +1059,15 @@ class Sizing:
     def lightest_design(s, limit_g):
         """(gear, frame, plug, web, plate, lug) with the least mass, over every gear and not only the lightest few. An arm root
         without landing loads is the least any gear can need, so gears too heavy to win even with that one are skipped."""
-        frames, best, least = s.all_frames(), None, math.inf
-        floor = s.lightest_root(None, frames)
+        guides, best, least = {g for g, _ in s.q["gear"]["guide_plunger"]}, None, math.inf
+        frames = {g: s.all_frames(g) for g in guides}
+        floor = s.lightest_root(None, frames[min(guides, key=lambda g: s.leg_tube(g)[0])])
         for gear in s.all_gears():
             if floor is None or gear.kg + floor[0] >= least:
                 break
             if gear.decel_g > limit_g or not s.holds("gear", lambda i: s.gear_use(i, gear)):
                 continue
-            root = s.lightest_root(gear, frames, least - gear.kg)
+            root = s.lightest_root(gear, frames[gear.guide], least - gear.kg)
             lug = root and next((x for x in s.all_lugs(root[4][2]) if s.holds("chute", lambda i: s.chute_use(i, x))), None)
             if lug and gear.kg + root[0] + lug.kg < least:
                 best, least = (gear, *root[1:], lug), gear.kg + root[0] + lug.kg
@@ -1081,7 +1088,7 @@ class Sizing:
         if wrong := [str(v) for v, allowed in asked if v not in allowed]:
             raise Fault(f"not in the search lists: {', '.join(wrong)}")
         gear = s.make_gear(g["packing"], g["foot_half_width_m"], g["guide"], g["plunger"], g["core_grade"], g["core_diameter_mm"], g["stroke_m"], g["overlap_m"])
-        frame = s.make_frame(r["kind"], r["outer_radius_m"], r["inner_radius_m"], r["station_width_mm"] if two else 0, r["bolt"], r["grade"], r["preload_fraction"])
+        frame = s.make_frame(g["guide"], r["kind"], r["outer_radius_m"], r["inner_radius_m"], r["station_width_mm"] if two else 0, r["bolt"], r["grade"], r["preload_fraction"])
         for part in (gear, frame):
             if isinstance(part, str):
                 raise Fault(part)
@@ -1642,15 +1649,34 @@ def scenario_faults(scenarios, replay, flights, replay_flights):
 def coverage_faults(proposed, scenarios, given):
     """The load inputs must reach at least as high as the simulation. Loads grow with each of them, so lower is covered."""
     by_name, faults = {s["name"]: s["metrics"] for s in scenarios}, []
-    for name, (metric, places) in PROPOSED.items():
+    for name, (metric, places) in {**PROPOSED, **COVERED}.items():
         p = proposed.get(name, {})
-        if p.get("from") not in places or any(p.get(q) != by_name[p["from"]][metric][q] for q in ("p50", "p999", "max")):
+        if (p or name in PROPOSED) and p.get("from") not in places or p and any(p.get(q) != by_name[p["from"]][metric][q] for q in ("p50", "p999", "max")):
             faults.append(f"proposed {name} is not what its scenario gives")
+        if name not in COVERED:
+            continue
         most, where = max((by_name[s][metric]["max"], s) for s in places)
-        if most > given[name]["range"][1]:
-            faults.append(f"{name} reaches {most:.3g} in {where}, above its range to {given[name]['range'][1]:g}: "
-                          "load input no longer covers the simulation")
+        for what, limit in [("range to", given[name]["range"][1])] + ([("value", given[name]["value"])] if name in AT_VALUE else []):
+            if most > limit:
+                faults.append(f"{name} reaches {most:.4g} in {where}, above its {what} {limit:g}: "
+                              "load input no longer covers the simulation")
     return faults
+
+
+def opening_force_faults(entry, forces_n):
+    """The parachute load input against the peak forces of every opening recalculated here."""
+    least, most, (low, high) = min(forces_n), max(forces_n), entry["range"]
+    return [f"parachute_opening_force_n {what} is {got:g} N, the openings recalculated here reach {real:.1f} N"
+            for what, got, real, bad in (("value", entry["value"], most, entry["value"] < most), ("range top", high, most, high < most),
+                                         ("range bottom", low, least, low > least)) if bad]
+
+
+def unsettled(name, entry):
+    """Why a load input is not confirmed, as a list of at most one text. Derived counts as unconfirmed unless it is recalculated here."""
+    status = entry.get("status")
+    why = "needs a source" if status != "derived" else \
+        "line snatch is not included" if name == "parachute_opening_force_n" else "derived, not recalculated"
+    return [] if status in SETTLED else [f"{name} ({why})"]
 
 
 def nearly_faults(name, got, wants, tolerance):
@@ -1913,8 +1939,8 @@ def load_balance(d):
     a, given = {k: v["value"] for k, v in options["assumptions"].items()}, options["load_assumptions"]
 
     def use(name):
-        if given.get(name, {}).get("status") not in SETTLED:
-            d.unsure(f"{name} (needs a source)")
+        for why in unsettled(name, given.get(name, {})):
+            d.unsure(why)
         return given.get(name, {}).get("value")
 
     mass_kg, count, clamp_m = d.req("takeoff_mass_max_kg"), m["count"], a["arm_clamp_end_radius_m"]
@@ -1929,7 +1955,6 @@ def load_balance(d):
     want, root_m = expected_loads(mass_kg, m, radius_m, d.req, use), a["arm_root_radius_m"]
     body = (mass_kg, m["mass_kg"], tube["mass_kg_per_m"] * (radius_m - root_m), root_m, radius_m, count,
             use("centre_inertia_kg_m2"), use("other_mass_centre_height_m"))
-    d.unsure("landing foot positions (needs a source)")
     for c in data["cases"]:
         name, found, every = c["name"], [], c["applied"] + c["inertia"]
         for x in c["assumptions"]:
@@ -1955,9 +1980,9 @@ def structure_sizing(d):
     data, options, m, b, tube = d.ev("structure"), design_options(d), d.part("motor"), d.part("battery_pack"), d.part("arm_tube")
     q, given = options["structure_search"], options["load_assumptions"]
     for name in [n for n in SAMPLED_LOADS if n != "landing_one_side_share"] + [
-            "rotor_inertia_kg_m2", "parachute_drag_coefficient", "parachute_diameter_m", "parachute_deceleration_limit_g"]:
-        if given[name].get("status") not in SETTLED:
-            d.unsure(f"{name} (needs a source)")
+            "rotor_inertia_kg_m2", "motor_failure_thrust_ratio", "parachute_rated_speed_m_s", "parachute_rated_mass_kg", "parachute_deceleration_limit_g"]:
+        for why in unsettled(name, given[name]):
+            d.unsure(why)
     d.unsure("structure_search settings (need sources)")
     materials = {k: {**v, "strengths_mpa": d.material(k)} for k, v in d.materials.items() if k in {
         "al6061_t651_plate", *(f"steel_bolt_{g.replace('.', '_')}" for g in q["clamp"]["grades"]), *(p["material"] for p in options["structure_data"]["plates"].values())}}
@@ -2034,8 +2059,8 @@ def flight_sim(d):
     d.unsure("flight_sim settings (need sources)")
     d.unsure("flights other than the parachute (reported by the simulator, not recalculated)")
     for name in ("centre_inertia_kg_m2", "other_mass_centre_height_m", "rotor_inertia_kg_m2", "parachute_drag_coefficient", "parachute_diameter_m"):
-        if given[name].get("status") not in SETTLED:
-            d.unsure(f"{name} (needs a source)")
+        for why in unsettled(name, given[name]):
+            d.unsure(why)
     replay, flights, few = data["replay"], data["run"]["flights"], sim["replay_flights"]
     faults = flight_run_faults(data["run"], sim) + scenario_faults(data["scenarios"], replay, flights, few)
     if any("scenarios are" in f or "quantiles" in f or "replay needs" in f for f in faults):
@@ -2044,12 +2069,13 @@ def flight_sim(d):
     faults += validation_faults(data["validation"], expected_validation(sim, given, m, radius, d.req))
 
     some = zip(*(opening_flight(sim, n, airs, given, (100, 1000)) for n in range(few)))
-    every = list(zip(*(opening_flight(sim, n, airs, given) for n in range(min(flights, sim["flights"])))))
+    every = list(zip(*(opening_flight(sim, n, airs, given) for n in range(sim["flights"]))))  # all of them, even if the evidence has fewer
+    faults += opening_force_faults(given["parachute_opening_force_n"], every[1])
     for k, mine, values in zip(CHUTE_METRICS, some, every):
         faults += nearly_faults(f"parachute replay {k}", replay["parachute"][k], mine, REPLAY_TOLERANCE)
         row = data["scenarios"][-1]["metrics"][k]
         faults += nearly_faults(f"parachute {k} over all flights", [row[q] for q in ("p50", "p99", "p999", "max")],
-                                [quantile(values, q) for q in (0.5, 0.99, 0.999, 1)], STEP_TOLERANCE)
+                                [quantile(values[:flights], q) for q in (0.5, 0.99, 0.999, 1)], STEP_TOLERANCE)
 
     after, margins, name = replay["motor_failure_landing"], [], "motor_failure_landing"
     ring = [{"position_mm": [1000 * v for v in tip], "spin": 1 if k % 2 == 0 else -1} for k, tip in enumerate(arm_tips(m["count"], radius))]
@@ -2197,8 +2223,9 @@ def sample_search(rows, requirements):
             "gust_thrust_ratio": 1.4, "handling_lift_factor": 1.5, "pitch_rate_rad_s": 3.0, "rotor_inertia_kg_m2": 0.01,
             "centre_inertia_kg_m2": 0.7, "other_mass_centre_height_m": 0.1, "landing_speed_m_s": 2.0, "landing_stroke_m": 0.1,
             "absorber_efficiency": 0.8, "landing_side_load_fraction": 0.5, "parachute_rated_speed_m_s": 4.0, "parachute_rated_mass_kg": 44.0,
-            "parachute_diameter_m": 5.0, "parachute_drag_coefficient": 2.0, "parachute_opening_speed_m_s": 20.0,
-            "parachute_opening_factor": 0.4, "parachute_deceleration_limit_g": 5.0}.items()},
+            "parachute_diameter_m": 5.0, "parachute_drag_coefficient": 2.0, "parachute_opening_force_n": 4000.0,
+            "motor_failure_thrust_ratio": 2.0, "foot_half_length_m": 0.16, "foot_half_width_m": 0.39, "leg_height_m": 0.505,
+            "landing_one_side_share": 1.0, "parachute_deceleration_limit_g": 5.0}.items()},
         "real_drones": [{**drone, "name": f"{a}, {kg} kg", "flown_mass_kg": kg, "use_in_test": kg < 30} for a, kg in
                         (("Ant", 20.0), ("Ant", 22.0), ("Ant", 24.0), ("Bee", 21.0), ("Bee", 23.0), ("Bee", 25.0), ("Bee", 35.0))]}
     minutes = real_drone_minutes(options, 1.1)
@@ -2247,8 +2274,8 @@ def sample_loads(options, parts, requirements):
 
 
 SAMPLE_RANGES = {"gust_thrust_ratio": [1.2, 1.6], "handling_lift_factor": [1.2, 1.8], "pitch_rate_rad_s": [1.0, 5.0], "landing_speed_m_s": [1.8, 2.2],
-                 "landing_side_load_fraction": [0.2, 0.6], "landing_one_side_share": [0.6, 1.0], "parachute_opening_speed_m_s": [10.0, 25.0],
-                 "parachute_opening_factor": [0.2, 1.4], "centre_inertia_kg_m2": [0.6, 1.2], "other_mass_centre_height_m": [-0.1, 0.1]}
+                 "landing_side_load_fraction": [0.2, 0.6], "landing_one_side_share": [0.6, 1.0], "parachute_opening_force_n": [500.0, 4500.0],
+                 "motor_failure_thrust_ratio": [1.2, 2.0], "centre_inertia_kg_m2": [0.6, 1.2], "other_mass_centre_height_m": [-0.1, 0.1]}
 
 
 def sample_structure_options():
@@ -2422,7 +2449,6 @@ def fixed_sample():
                       "<maxRotVelocity>440</maxRotVelocity></plugin>" for n in range(6))
     options, search = sample_search(rows, requirements)
     options.update(sample_structure_options())
-    options["load_assumptions"]["landing_one_side_share"] = {"value": 1.0}
     for k, limits in SAMPLE_RANGES.items():
         options["load_assumptions"][k]["range"] = limits
     loads = sample_loads(options, parts, requirements)
@@ -2671,7 +2697,7 @@ CASES = [
     ("load_cases", (*STRESS, 5), GONE, "no analysis for handling"),
     ("load_cases", STRESS, lambda all_: [{**a, "parts": ["hub"]} for a in all_], "arm_tube0 is in no analysis"),
     ("load_cases", (*CAD, "parts"), [], "no structural parts"),
-    # cases follow the order of LOADS: 0 hover, 3 yaw and pitch, 4 motor failure, 5 level and 6 one-sided landing, 8 parachute landing
+    # cases follow the order of LOADS: 0 hover, 3 yaw and pitch, 4 motor failure, 5 level and 6 one-sided landing, 8 parachute landing, 10 motor failure peak
     ("load_balance", LOAD, [], "case hover is listed 0 times"),
     ("load_balance", (*LOAD, 9), GONE, "no case for handling"),  # Rev 4 had no handling case
     ("load_balance", (*LOAD, 9, "load_case"), "hover", "should be handling"),
@@ -2709,6 +2735,17 @@ CASES = [
     ("load_balance", (*LOAD, 8, "extra", "stroke_3_mm"), lambda v: v * 1.011, "landing stroke (m) of"),  # Rev 4 ignored thin air
     ("load_balance", (*LOAD, 8, "extra", "speed_3_m_s"), GONE, "descent speed (m/s) of"),
     ("load_balance", (*LOAD, 8, "extra"), {}, "at 1.292 kg/m3"),
+    ("load_balance", (*LOAD, 10), GONE, "case motor_failure_peak is listed 0 times"),  # Rev 4 had only the steady W/4 per motor
+    ("load_balance", (*LOAD, 10, "arms"), lambda x: heavier(x, 1.009), None),
+    ("load_balance", (*LOAD, 10, "arms"), lambda x: heavier(x, 1.011), "motor_failure_peak: arm at 30 degrees: tip_force_n"),
+    ("load_balance", ("options", "load_assumptions", "motor_failure_thrust_ratio", "value"), 1.5, "motor_failure_peak: arm at"),  # the steady W/4
+    ("load_balance", ("options", "load_assumptions", "motor_failure_thrust_ratio"), GONE, "TypeError"),
+    ("load_balance", ("options", "load_assumptions", "parachute_opening_force_n", "value"), lambda v: v * 1.009, None),
+    ("load_balance", ("options", "load_assumptions", "parachute_opening_force_n", "value"), lambda v: v * 1.011, "parachute_opening: arm at"),
+    ("load_balance", ("options", "load_assumptions", "foot_half_width_m", "value"), 0.30, "hard_landing_one_side: arm at"),
+    ("load_balance", ("options", "load_assumptions", "leg_height_m", "value"), 0.60, "hard_landing_one_side: arm at"),
+    ("load_balance", ("options", "load_assumptions", "landing_one_side_share", "value"), 0.75, "hard_landing_one_side: arm at"),
+    ("load_balance", (*LOAD, 6, "assumptions"), lambda x: [n for n in x if n != "leg_height_m"], "does not list assumption leg_height_m"),
     ("load_balance", (*LOAD, 1, "assumptions"), [], "gust: does not list assumption gust_thrust_ratio"),
     ("load_balance", ("options", "load_assumptions", "landing_speed_m_s", "value"), 3.0, "hard_landing_level: arm at 30 degrees: tip_force_n"),
     ("load_balance", ("options", "load_assumptions", "landing_speed_m_s"), GONE, "TypeError"),
@@ -2807,6 +2844,11 @@ CASES = [
     ("structure_sizing", ("ev", "structure", "runs"), lambda x: x[:4], "runs are"),
     ("structure_sizing", ("ev", "structure", "crosscheck", 0, "root_moment_nm"), lambda v: v * 1.002, "crosscheck gust root_moment_nm"),
     ("structure_sizing", ("ev", "structure", "crosscheck"), [], "crosscheck: no gust"),
+    ("structure_sizing", ("ev", "structure", "runs", 3, "name"), "parachute_factor_base", "runs are"),  # the opening force used to be two inputs
+    ("structure_sizing", ("ev", "structure", "samples", "first"), lambda x: [*x, 1.0], "the first one is not what the seed gives"),
+    ("structure_sizing", ("options", "load_assumptions", "motor_failure_thrust_ratio", "value"), 6.0, "tube_bending base is"),
+    ("structure_sizing", ("options", "load_assumptions", "parachute_opening_force_n", "value"), 40000.0, "lug_bolts is overloaded in the base case"),
+    ("structure_sizing", (*RUN, "root", "plate_radius_m"), math.hypot(0.18, 0.20) + 0.010, "root plate_radius_m is"),  # leg node without its tube
     ("flight_sim", (*SIM, "validation"), lambda x: x[1:], "is listed 0 times"),
     ("flight_sim", (*SIM, "validation", 2, "expected"), 19.7, "'2 free fall' expected is 19.7"),
     ("flight_sim", (*SIM, "validation", 2, "tolerance"), 0.1, "'2 free fall' tolerance"),
@@ -2831,14 +2873,22 @@ CASES = [
     ("flight_sim", (*SIM, "replay", "landing", "tilt_deg", 2), 1.21, "within the reported extremes"),
     ("flight_sim", (*SIM, "replay", "parachute", "opening_factor", 0), 0.43, "opening_factor replay needs 4 flights within"),  # Rev 5 first guess, typed in
     ("flight_sim", (*SIM, "replay", "parachute", "opening_factor", 0), lambda v: v * 0.9, "parachute replay opening_factor is"),
-    ("flight_sim", (*SIM, "replay", "parachute", "peak_force_n", 0), lambda v: v * (1 + 5e-7), None),
-    ("flight_sim", (*SIM, "replay", "parachute", "peak_force_n", 0), lambda v: v * (1 + 2e-6), "parachute replay peak_force_n"),
+    ("flight_sim", (*SIM, "replay", "parachute", "peak_force_n", 0), lambda v: v * (1 + 1.9e-5), None),
+    ("flight_sim", (*SIM, "replay", "parachute", "peak_force_n", 0), lambda v: v * (1 + 2.1e-5), "parachute replay peak_force_n"),
     ("flight_sim", (*FLOWN, 5, "metrics", "peak_force_n", "p50"), lambda v: v * 1.004, None),
     ("flight_sim", (*FLOWN, 5, "metrics", "peak_force_n", "p50"), lambda v: v * 1.006, "parachute peak_force_n over all flights"),
     ("flight_sim", ("options", "load_assumptions", "gust_thrust_ratio", "range"), [1.1, 1.2], None),
     ("flight_sim", ("options", "load_assumptions", "gust_thrust_ratio", "range"), [1.1, 1.19], "gust_thrust_ratio reaches 1.2"),
     ("flight_sim", (*SIM, "proposed", "gust_thrust_ratio", "max"), 1.1, "proposed gust_thrust_ratio is not what"),
     ("flight_sim", (*SIM, "proposed", "gust_thrust_ratio", "from"), "motor_failure_landing", "proposed gust_thrust_ratio is not what"),
+    ("flight_sim", (*SIM, "proposed", "parachute_opening_factor"), GONE, "proposed parachute_opening_factor is not what"),
+    ("flight_sim", (*SIM, "proposed", "parachute_opening_force_n"), {"max": 1.0, "from": "parachute"}, "proposed parachute_opening_force_n is not what"),
+    ("flight_sim", ("options", "load_assumptions", "motor_failure_thrust_ratio"), {"value": 1.2, "range": [1.1, 1.2]}, None),
+    ("flight_sim", ("options", "load_assumptions", "motor_failure_thrust_ratio"), {"value": 1.2, "range": [1.1, 1.19]}, "above its range to 1.19"),
+    ("flight_sim", ("options", "load_assumptions", "motor_failure_thrust_ratio"), {"value": 1.19, "range": [1.1, 2.0]}, "above its value 1.19"),
+    ("flight_sim", ("options", "load_assumptions", "parachute_opening_force_n", "range", 1), 2000.0, "parachute_opening_force_n range top is 2000 N"),
+    ("flight_sim", ("options", "load_assumptions", "parachute_opening_force_n", "value"), 2000.0, "parachute_opening_force_n value is 2000 N"),
+    ("flight_sim", ("options", "load_assumptions", "parachute_opening_force_n", "range", 0), 1000.0, "parachute_opening_force_n range bottom is 1000 N"),
     ("flight_sim", (*SIM, "replay", "motor_failure_landing", "lift_margin", 0), lambda v: v * 1.002, "lift margin after a motor failure"),
     ("flight_sim", ("req", "motor_failure_lift_ratio_min", "value"), 9.0, "after a motor failure, at its lowest voltage"),
 ]
@@ -2907,17 +2957,25 @@ def self_test():
     side_arm = {"azimuth_deg": 90, "tip_force_n": [3, 100, 4], "tip_moment_nm": [0, 2, 0]}
     for arm, by_hand in ((hover_arm, (60.474, 42.332, 0)), (side_arm, (5, 3.5, 2))):
         assert all(math.isclose(got, w, abs_tol=0.001) for got, w in zip(arm_root_loads(arm, 0.7), by_hand)), arm
-    given = {**{k: 1.0 for _, names in LOADS.values() for k in names}, "gust_thrust_ratio": 1.43, "landing_speed_m_s": 2.5, "landing_stroke_m": 0.1,
+    given = {**{k: 1.0 for _, names in LOADS.values() for k in names}, "gust_thrust_ratio": 1.43, "motor_failure_thrust_ratio": 2.6, "landing_speed_m_s": 2.5, "landing_stroke_m": 0.1,
              "absorber_efficiency": 0.7, "parachute_rated_speed_m_s": 4.6, "parachute_rated_mass_kg": 51.7, "parachute_deceleration_limit_g": 5.0}
     want = expected_loads(46.0, two_tests, 1.0, {
         "temperature_min_c": 0.0, "temperature_max_c": 45.0, "altitude_max_m": 2000.0, "temperature_at_altitude_max_c": 30.0,
         "hover_time_condition": "Delhi_216m_45C"}.__getitem__, given.__getitem__)
     lift = {name: sum(f[2] for f, _, _ in sets[0]) / 46 / G for name, sets in want.items()}
     for name, factor in (("hover", 1), ("gust", 1.43), ("yaw_and_pitch", 1), ("motor_failure", 1), ("hard_landing_level", 5.552),
-                         ("hard_landing_one_side", 5.552), ("parachute_landing", 6), ("handling_two_tips", 1)):
+                         ("hard_landing_one_side", 5.552), ("parachute_landing", 6), ("handling_two_tips", 1), ("motor_failure_peak", 2.6 * 4 / 6)):
         assert math.isclose(lift[name], factor, abs_tol=0.001), (name, lift[name])
     assert math.isclose(want["motor_failure"][0][1][0][2], 112.776, abs_tol=0.001)
-    assert all(f[1] * at[1] > 0 > at[2] for loads in want["hard_landing_one_side"] for f, _, at in loads)  # outwards, adding to the roll
+    assert [round(f[2], 2) for f, _, _ in want["motor_failure_peak"][0]] == [0, 195.48, 195.48, 0, 195.48, 195.48]
+    assert all(f[1] * at[1] > 0 > at[2] for loads in want["hard_landing_one_side"] for f, _, at in loads if any(f))  # outwards, adding to the roll
+    # Three quarters of the load on the feet 1 m to the left tilts the drone by half the load x 1 m; the side load acts 1 m down.
+    given["landing_one_side_share"] = 0.75
+    req = {"temperature_min_c": 0.0, "temperature_max_c": 45.0, "altitude_max_m": 2000.0, "temperature_at_altitude_max_c": 30.0, "hover_time_condition": "Delhi_216m_45C"}
+    shared = expected_loads(46.0, two_tests, 1.0, req.__getitem__, given.__getitem__)["hard_landing_one_side"][0]
+    total = 5.5524 * 46 * G
+    for got, by_hand in ((sum(f[2] for f, _, _ in shared), total), (sum(f[1] for f, _, _ in shared), total), (sum(cross(at, f)[0] for f, _, at in shared), 1.5 * total)):
+        assert math.isclose(got, by_hand, rel_tol=1e-4), (got, by_hand)
     (_, speed, stroke), = parachute_descent(46.0, [1.0814], given.__getitem__)
     assert math.isclose(speed, 4.618, abs_tol=0.002) and math.isclose(stroke, 0.3107, abs_tol=0.0003)
     assert all(map(math.isclose, torque_and_speed(two_tests, rows[0]["thrust_g"] / 4000 * G, still),
@@ -2936,10 +2994,13 @@ def self_test():
     # Unsourced assumptions must be named, so the result stays PROVISIONAL.
     s = sample_design()
     s["options"]["load_assumptions"]["gust_thrust_ratio"]["status"] = "needs a source"
+    s["options"]["load_assumptions"]["motor_failure_thrust_ratio"]["status"] = "derived"
+    s["options"]["load_assumptions"]["parachute_opening_force_n"]["status"] = "derived"
     s["ev"]["loads"]["cases"][0]["assumptions"] = ["something else"]
     files = {**s["files"], OPTIONS: json.dumps(s["options"])}
     assert run_check(load_balance, s["req"], s["parts"], lambda n: (s["ev"][n], []), files.__getitem__) == (
-        [], {"gust_thrust_ratio (needs a source)", "something else (needs a source)", "landing foot positions (needs a source)"})
+        [], {"gust_thrust_ratio (needs a source)", "something else (needs a source)", "motor_failure_thrust_ratio (derived, not recalculated)",
+             "parachute_opening_force_n (line snatch is not included)"})
     assert run_check(vibration, s["req"], s["parts"], lambda n: (s["ev"][n], []))[1] == {
         "vibration levels (reported by the design, not recalculated)"}
 
@@ -3007,16 +3068,16 @@ def self_test():
     assert z.samples[1][0] == 1.2 + random.Random(7).random() * (1.6 - 1.2) and structure_samples(o) == z.samples
     assert stop_distance(3, 0) == stop_distance(3, -1) == math.inf and stop_distance(3, 9) == 0.5
     for i in (0, 1, 50):  # the short load formulas against the general rigid-body ones, which load_balance uses
-        gust, handling, pitch, _, side, _, _, _, centre, high = z.samples[i][:10]
+        gust, handling, pitch, _, side, _, _, centre, high = z.samples[i][:9]
         given = {k: v["value"] for k, v in load_inputs.items()} | {
             "gust_thrust_ratio": gust, "handling_lift_factor": handling, "pitch_rate_rad_s": pitch}
         general = expected_loads(z.mass, p["motor"], z.radius, lambda k: s["req"][k]["value"], given.__getitem__)
         body = z.mass, 1.0, 0.3 * (z.radius - z.root), z.root, z.radius, 6, centre, high
         gear = next(g for g in z.all_gears())
-        crush = gear.crush * z.samples[i][10]
+        crush = gear.crush * z.samples[i][9]
         up, at = 2 * crush / (gear.cos - side * gear.sin), (0, gear.half_width, -gear.height)
         rest = [((0, 0, z.opening_n(i)), (0, 0, 0), (0, 0, 0))], [((0, 0, 4 * crush / gear.cos), (0, 0, 0), (0, 0, 0))], [((0, side * up, up), (0, 0, 0), at)]
-        wants = [general[k][-1 if k == "yaw_and_pitch" else 0] for k in ("gust", "full_thrust", "motor_failure", "handling_two_tips")]
+        wants = [general[k][-1 if k == "yaw_and_pitch" else 0] for k in ("gust", "full_thrust", "motor_failure_peak", "handling_two_tips")]
         turn = next(x for x in general["yaw_and_pitch"] if x[0][1][0] < 0 and x[0][1][2] < 0)
         for mine, loads in zip(z.flying(i, 0.25) + z.landing(i, gear, 0.25), [*wants, rest[0], turn, *rest[1:]], strict=True):
             tips = [root_section(f, m, arm, z.radius - 0.25) for (f, m), arm in zip(tip_loads(loads, *body), z.arms)]
@@ -3031,26 +3092,35 @@ def self_test():
     most = min(650 * area, math.pi ** 2 * 64000 * second / (1000 * math.hypot(*end)) ** 2)
     assert math.isclose(gear.factors[-1], 1.5 * leg / distance / most, rel_tol=1e-9)
     # The star of six 100 mm strips reaching 250 mm: strips of 25000 mm2, less the overlap of a hexagon 100 mm across.
-    frame = next(f for f in z.all_frames() if f.bolt == "m4" and f.outer == 0.24 and f.width == 15 and f.kind == "two_station")
+    frame = next(f for f in z.all_frames("fits") if f.bolt == "m4" and f.outer == 0.24 and f.width == 15 and f.kind == "two_station")
     strip, end = 2 * (24.2 + 3 * 4), 240 + 3 * 4 - 15 / 2
     star = 6 * (strip * end - strip ** 2 * math.sqrt(3) / 2) + 6 * strip ** 2 * math.sqrt(3) / 4  # six strips from the hexagon's faces, plus it
-    rim = 1000 * (math.hypot(0.18, 0.20) + 0.010)
+    rim = 1000 * (math.hypot(0.18, 0.20) + 0.010) + 40 / 2  # 10 mm outside a 40 mm guide tube
     black = next(q for q in frame.plates if q[1:3] == ("black", 3.0))
     assert math.isclose(black[0] - black[3], 2 * 4.5e-6 * (star + 0.25 * (math.pi * rim ** 2 - star)), rel_tol=1e-9)
-    assert z.make_frame("two_station", 0.24, 0.19, 20, "m4", "8.8", 1.0) == "stations too close or too narrow"
-    assert z.make_frame("two_station", 0.24, 0.05, 20, "m4", "8.8", 1.0) == "neighbouring blocks touch"
+    slim = z.make_frame("slim", "two_station", 0.24, 0.12, 15, "m4", "8.8", 1.0)
+    assert math.isclose(1000 * (black[4] - next(q[4] for q in slim.plates if q[1:3] == ("black", 3.0))), 15 / 2)  # a 25 mm guide tube needs less plate
+    # Webs 48 mm tall and 1 mm thick with 300 N over the spacing. The plate factor is 5.34 + 4 (48/96)^2, or 4 + 5.34 (48/24)^2 when closer than the height.
+    unit = math.pi ** 2 * 68900 / (12 * (1 - 0.33 ** 2)) / 48 ** 2
+    for apart, k in ((96, 6.34), (48, 9.34), (24, 25.36)):
+        use = z.web_use(0, frame._replace(pitch=apart), [300 * apart], 1.0)[0]
+        assert math.isclose(use, 1.5 * 300 / (2 * 48) / min(0.93 * 186, k * unit), rel_tol=1e-9), apart
+    assert math.isclose(z.web_use(0, frame._replace(pitch=24), [300 * 24], 0.2)[0], 1.5 * 300 / (2 * 48 * 0.2) / (25.36 * unit * 0.2 ** 2), rel_tol=1e-9)
+    assert z.make_frame("fits", "two_station", 0.24, 0.19, 20, "m4", "8.8", 1.0) == "stations too close or too narrow"
+    assert z.make_frame("fits", "two_station", 0.24, 0.05, 20, "m4", "8.8", 1.0) == "neighbouring blocks touch"
     assert z.make_gear("below", 0.30, "fits", "slim", "hexcel_firm", 22, 0.25, 0.1) == "tips over too easily"  # 25 degrees
     assert z.make_gear("top", 0.36, "fits", "slim", "hexcel_firm", 37, 0.25, 0.1) == "core does not fit"
 
     # The search must agree with trying every combination in full, sample by sample.
     def passes_all(use):
         return max(use(0)) <= 1 and sum(max(use(i)) > 1 for i in range(1, 41)) <= 1
-    short = sample_sizing(o, p, s["req"], samples=40)
+    # The wide guide weighs the same and is stronger, but needs larger plates.
+    short = sample_sizing(o, p, s["req"], samples=40, gear={**o["structure_search"]["gear"], "guide_plunger": [["wide", "slim"], ["fits", "slim"]]})
     least = math.inf
     for gear in short.all_gears():
         if gear.decel_g > 8 or not passes_all(lambda i: short.gear_use(i, gear)):
             continue
-        for f in short.all_frames():
+        for f in short.all_frames(gear.guide):
             need = [short.demand(i, f, gear) for i in range(41)]
             if passes_all(lambda i: short.frame_use(i, f, need[i])):
                 fits = [[x[0] for x in options if passes_all(lambda i: use(i, f, need[i], *pick(x)))] for options, use, pick in (
@@ -3094,6 +3164,9 @@ def self_test():
     assert peak == 40 * G  # opened almost at rest, the drag only climbs to the weight
     coarse, fine = (opening(41.0, 1.2, 0.35, 41.15, 1.7, 19.5, 2.0, 7.0, n) for n in ((100, 1000), (400, 8000)))
     assert all(math.isclose(a, b, rel_tol=1e-7) for a, b in zip(coarse, fine))
+    force = {"value": 5100.0, "range": [550.0, 5100.0]}
+    assert not opening_force_faults(force, [550.0, 1000.0, 5100.0])
+    assert [len(opening_force_faults(force, f)) for f in ([550.0, 5100.1], [549.9, 5100.0])] == [2, 1]
     assert [quantile(range(1, 1001), q) for q in (0.5, 0.99, 0.999, 1)] == [500, 990, 999, 1000]
 
     # Tampered evidence files.

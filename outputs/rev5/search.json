@@ -1,32 +1,32 @@
 {"inputs": {
- "design/options.json": "f966d6eb6ca7988032a90f573f578cd578e70399a398009833098c079599e626",
+ "design/options.json": "429d3c90c93f42c1dffdfe566b6dcf50d88168a9a85cc571342e9bd82e070574",
  "design/requirements.json": "199571dcf8a3b0cf6fcbc03ea610e0b7f012640fbe66bd4ac6cb9e43c69cefd1",
- "model/rev5.py": "4865783561d6a74af97fab672120b1c92259e6f4f20caa5d9b1f8affde4cd2f6",
+ "model/rev5.py": "ab6bbeddfe3bc31d9db41e8f0a4360a53a47b82cc6cd54b32c9e1f0c28f9612b",
  "model/search.py": "96e6652e8a0e6309eaac0ce016d9596dd1fb5c571d49349e939dee1afffbefa6"
 },
 "real_drone_test": [
  {
   "name": "Acecore Noa, 4x17 Ah, no payload",
   "published_min": 44,
-  "predicted_min": 42.3074,
+  "predicted_min": 42.3076,
   "use_in_test": true
  },
  {
   "name": "Acecore Noa, 4x23 Ah, no payload",
   "published_min": 60,
-  "predicted_min": 48.7203,
+  "predicted_min": 48.7205,
   "use_in_test": true
  },
  {
   "name": "Acecore Noa, 4x17 Ah, 5.6 kg",
   "published_min": 31,
-  "predicted_min": 29.9557,
+  "predicted_min": 29.9558,
   "use_in_test": true
  },
  {
   "name": "Acecore Noa, 4x23 Ah, 3.2 kg",
   "published_min": 44,
-  "predicted_min": 40.3776,
+  "predicted_min": 40.3778,
   "use_in_test": true
  },
  {
@@ -38,55 +38,55 @@
  {
   "name": "Freefly Alta X, 19.63 kg",
   "published_min": 50,
-  "predicted_min": 40.5538,
+  "predicted_min": 40.554,
   "use_in_test": true
  },
  {
   "name": "Freefly Alta X, 21.9 kg",
   "published_min": 41.7,
-  "predicted_min": 34.915,
+  "predicted_min": 34.9152,
   "use_in_test": true
  },
  {
   "name": "Freefly Alta X, 24.17 kg",
   "published_min": 33.3,
-  "predicted_min": 30.4827,
+  "predicted_min": 30.4828,
   "use_in_test": true
  },
  {
   "name": "Freefly Alta X, 26.44 kg",
   "published_min": 26.6,
-  "predicted_min": 26.8253,
+  "predicted_min": 26.8254,
   "use_in_test": true
  },
  {
   "name": "Freefly Alta X, 28.7 kg",
   "published_min": 22,
-  "predicted_min": 23.864,
+  "predicted_min": 23.8641,
   "use_in_test": false
  },
  {
   "name": "Freefly Alta X, 30.97 kg",
   "published_min": 18,
-  "predicted_min": 21.3687,
+  "predicted_min": 21.3688,
   "use_in_test": false
  },
  {
   "name": "Freefly Alta X, 33.24 kg",
   "published_min": 12.5,
-  "predicted_min": 19.2813,
+  "predicted_min": 19.2814,
   "use_in_test": false
  },
  {
   "name": "DJI Agras T20, 27.5 kg",
   "published_min": 15,
-  "predicted_min": 19.6532,
+  "predicted_min": 19.6533,
   "use_in_test": false
  },
  {
   "name": "DJI Agras T20, 42.6 kg",
   "published_min": 10,
-  "predicted_min": 10.6416,
+  "predicted_min": 10.6417,
   "use_in_test": false
  }
 ],

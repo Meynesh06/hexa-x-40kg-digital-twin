@@ -14,7 +14,7 @@ from scipy.optimize import linprog
 
 G_M_S2 = 9.80665
 SEA_LEVEL_PA = 101325.0
-GAS_CONSTANT_AIR_J_KGK = 287.05
+GAS_CONSTANT_AIR_J_KGK = 287.05287
 # The search contract fixes the real drones' own electronics load; it is in neither input file.
 REAL_DRONE_AVIONICS_W = 50.0
 
