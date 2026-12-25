@@ -864,10 +864,10 @@
       "source": "As above"
     },
     "parachute_opening_force_n": {
-      "value": 5100.0,
+      "value": 5200.0,
       "status": "derived",
-      "source": "Largest of 20,000 openings simulated by model/flight_sim.py with a delay of 0.5 to 2.5 s and fill constant 1 to 8; 99.9% stay below 3,950 N. Line snatch is not included: get the maker's figure",
-      "range": [550.0, 5100.0]
+      "source": "Largest of 20,000 openings simulated by model/flight_sim.py with a delay of 0.5 to 2.5 s and fill constant 1 to 8; at up to 47 kg the largest is 5,181 N and 99.9% stay below 4,030 N. Line snatch is not included: get the maker's figure",
+      "range": [550.0, 5200.0]
     },
     "parachute_opening_speed_m_s": {
       "value": 16.0,
@@ -1182,7 +1182,7 @@
     "flights": 20000,
     "replay_flights": 32,
     "dt_s": 0.005,
-    "mass_kg": [36.0, 46.0],
+    "mass_kg": [36.0, 47.0],
     "cg_xy_m": [-0.02, 0.02],
     "motor_thrust_factor": [0.97, 1.03],
     "fleet_thrust_factor": [0.97, 1.03],

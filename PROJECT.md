@@ -19,7 +19,7 @@ Design and test a survey drone entirely in simulation, to the point where it is 
 - **Parts:** the frame may be custom-made (CNC and carbon fibre). Everything else is bought, including the propellers.
 - **Payloads:** modular and swappable.
 - **Autonomy:** the drone flies planned surveys. Given an area and a payload, it plans the path, takes off, follows terrain, avoids obstacles, collects data, returns and lands. It also handles low battery, lost signal and motor failure. Changing the plan mid-flight based on sensor data comes later.
-- **Limits:** 10 kg payload, takeoff weight at most 46 kg including supplier tolerances, and at least 44 min hover at 80% battery use in Delhi at 45 °C with 100 W of payload power. All limits are in [design/requirements.json](design/requirements.json).
+- **Limits:** 10 kg payload, takeoff weight at most 47 kg including supplier tolerances, and at least 44 min hover at 80% battery use in Delhi at 45 °C with 100 W of payload power. All limits are in [design/requirements.json](design/requirements.json).
 - **Motor failure:** the drone may turn slowly, and must land promptly.
 - **Vibration:** limited by the level reaching the flight controller and payload, not by keeping arm frequencies away from the rotors.
 - **Strength:** safety factor 1.5 on every part.
@@ -44,8 +44,8 @@ Rev 5 is being designed from load cases. Rev 4 stays frozen as a reference; its 
 | Motor units | 6 × Hobbywing X9 G2L with 36 in propellers | Dust protection |
 | Batteries | 3 × Tattu 14S 36 Ah | Continuous current above 36 A |
 | Arm tubes | Rock West 46708, 40/37 mm | Bend test, shipping to India |
-| Calculated hover, Delhi 45 °C | 46.4 min | |
-| Weight left for everything else | 8.2 kg, against about 7.7 kg needed | |
+| Calculated hover, Delhi 45 °C | 45.0 min | |
+| Weight left for everything else | 9.2 kg, against 9.3 kg needed: 5.2 kg of equipment and 4.1 kg of structure | A lighter parachute, about 2.0 kg, and the carbon plate's strength at bolt holes |
 
 The design search and its results are in [outputs/rev5/search.svg](outputs/rev5/search.svg). `python3 checks/run.py` shows which problems are solved.
 

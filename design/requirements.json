@@ -1,7 +1,7 @@
 {
   "_about": "Limits the design must meet. Only the project owner changes these. status: decided | proposed | undecided.",
   "payload_mass_max_kg": {"value": 10.0, "status": "decided", "source": "Rev 4 brief"},
-  "takeoff_mass_max_kg": {"value": 46.0, "status": "decided", "source": "Owner approved 2026-12-25, raised from 44 kg so the frame weight fits"},
+  "takeoff_mass_max_kg": {"value": 47.0, "status": "decided", "source": "Owner approved 2026-12-26, raised from 46 kg so the sized structure fits. Aim to return to 46 kg if a 2.0 kg parachute and stronger carbon plate are confirmed"},
   "hover_time_min": {"value": 44.0, "status": "decided", "source": "Rev 4 brief, at 80% battery use"},
   "gust_m_s": {"value": 15.0, "status": "decided", "source": "Rev 4 brief"},
   "temperature_max_c": {"value": 45.0, "status": "decided", "source": "Rev 4 brief"},
