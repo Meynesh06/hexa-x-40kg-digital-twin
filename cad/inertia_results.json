@@ -6,8 +6,8 @@
     "T700_T800_CF": 1580.0,
     "Al_7075_T6": 2810.0
   },
-  "raw_modeled_brep_structural_mass_kg": 5.8712,
-  "reconciled_residual_mass_kg": 0.2964,
+  "raw_modeled_brep_structural_mass_kg": 6.0887,
+  "reconciled_residual_mass_kg": 0.0789,
   "category_mass_kg": {
     "avionics": 0.62,
     "avionics_tray": 0.1391,
@@ -17,35 +17,35 @@
     "clamp": 0.75,
     "esc": 0.834,
     "gnss_mast": 0.0384,
-    "landing_skid": 0.957,
+    "landing_skid": 0.9435,
     "motor": 3.894,
     "motor_mount": 0.7909,
     "payload": 10.0,
     "payload_mount": 0.45,
     "pdb": 0.38,
     "reference_envelope": 1.284,
-    "structure": 1.7148,
-    "wiring_fasteners_residual": 0.2964
+    "structure": 1.9458,
+    "wiring_fasteners_residual": 0.0789
   },
   "loaded": {
     "mass_kg": 40.8391,
     "cg_m": [
       5.6e-05,
       8.9e-05,
-      -0.031443
+      -0.031431
     ],
     "inertia_about_cg_kgm2": {
-      "ixx": 4.08437,
-      "iyy": 3.97038,
-      "izz": 6.63128,
+      "ixx": 4.07763,
+      "iyy": 3.9627,
+      "izz": 6.62151,
       "ixy": 0.00013,
       "ixz": -0.00035,
       "iyz": -0.00065
     },
     "inertia_about_origin_kgm2": {
-      "ixx": 4.12474,
-      "iyy": 4.01076,
-      "izz": 6.63128,
+      "ixx": 4.11797,
+      "iyy": 4.00305,
+      "izz": 6.62151,
       "ixy": 0.00013,
       "ixz": -0.00028,
       "iyz": -0.00054
@@ -56,20 +56,20 @@
     "cg_m": [
       7.4e-05,
       0.000118,
-      0.024836
+      0.024852
     ],
     "inertia_about_cg_kgm2": {
-      "ixx": 3.60005,
-      "iyy": 3.46315,
-      "izz": 6.50419,
+      "ixx": 3.59326,
+      "iyy": 3.45542,
+      "izz": 6.49443,
       "ixy": 0.00013,
       "ixz": -0.00023,
       "iyz": -0.00045
     },
     "inertia_about_origin_kgm2": {
-      "ixx": 3.61908,
-      "iyy": 3.48217,
-      "izz": 6.50419,
+      "ixx": 3.61231,
+      "iyy": 3.47446,
+      "izz": 6.49443,
       "ixy": 0.00013,
       "ixz": -0.00028,
       "iyz": -0.00054
@@ -80,20 +80,20 @@
     "cg_m": [
       5.8e-05,
       9.2e-05,
-      -0.037462
+      -0.03745
     ],
     "inertia_about_cg_kgm2": {
-      "ixx": 3.49499,
-      "iyy": 3.381,
-      "izz": 5.54376,
+      "ixx": 3.48826,
+      "iyy": 3.37333,
+      "izz": 5.53399,
       "ixy": 0.00013,
       "ixz": -0.00037,
       "iyz": -0.00067
     },
     "inertia_about_origin_kgm2": {
-      "ixx": 3.5505,
-      "iyy": 3.43652,
-      "izz": 5.54376,
+      "ixx": 3.54373,
+      "iyy": 3.42881,
+      "izz": 5.53399,
       "ixy": 0.00013,
       "ixz": -0.00028,
       "iyz": -0.00054
@@ -103,7 +103,7 @@
     "mass_kg": {
       "point_mass": 40.8391,
       "cad": 40.8391,
-      "delta_pct": -0.0
+      "delta_pct": 0.0
     },
     "cg_x_m": {
       "point_mass": 0.0,
@@ -117,25 +117,25 @@
     },
     "cg_z_m": {
       "point_mass": -0.0303,
-      "cad": -0.031443,
-      "delta_mm": -1.1
+      "cad": -0.031431,
+      "delta_mm": -1.09
     },
     "ixx_kgm2": {
       "point_mass": 3.609,
-      "cad": 4.08437,
-      "delta_pct": 13.17,
+      "cad": 4.07763,
+      "delta_pct": 12.99,
       "flag_gt_10pct": true
     },
     "iyy_kgm2": {
       "point_mass": 3.5678,
-      "cad": 3.97038,
-      "delta_pct": 11.28,
+      "cad": 3.9627,
+      "delta_pct": 11.07,
       "flag_gt_10pct": true
     },
     "izz_kgm2": {
       "point_mass": 5.781,
-      "cad": 6.63128,
-      "delta_pct": 14.71,
+      "cad": 6.62151,
+      "delta_pct": 14.54,
       "flag_gt_10pct": true
     }
   },
@@ -149,19 +149,19 @@
       "category": "structure",
       "material": "T700_T800_CF",
       "mass_mode": "density",
-      "volume_cm3": 448.03,
-      "mass_kg": 0.70789,
+      "volume_cm3": 509.2,
+      "mass_kg": 0.80454,
       "com_m": [
         -0.0,
         -0.0,
         0.047
       ],
       "i_com_kgm2": {
-        "ixx": 0.011817,
-        "iyy": 0.011811,
-        "izz": 0.023627,
+        "ixx": 0.01264,
+        "iyy": 0.012634,
+        "izz": 0.025272,
         "ixy": 0.0,
-        "ixz": 0.0,
+        "ixz": -0.0,
         "iyz": -0.0
       }
     },
@@ -170,17 +170,17 @@
       "category": "structure",
       "material": "T700_T800_CF",
       "mass_mode": "density",
-      "volume_cm3": 448.03,
-      "mass_kg": 0.70789,
+      "volume_cm3": 533.06,
+      "mass_kg": 0.84224,
       "com_m": [
-        -0.0,
+        0.0,
         -0.0,
         -0.047
       ],
       "i_com_kgm2": {
-        "ixx": 0.011817,
-        "iyy": 0.011811,
-        "izz": 0.023627,
+        "ixx": 0.012826,
+        "iyy": 0.012839,
+        "izz": 0.025663,
         "ixy": 0.0,
         "ixz": -0.0,
         "iyz": 0.0
@@ -1283,20 +1283,20 @@
       "category": "landing_skid",
       "material": "T800_UD_CF",
       "mass_mode": "density",
-      "volume_cm3": 302.86,
-      "mass_kg": 0.47852,
+      "volume_cm3": 298.58,
+      "mass_kg": 0.47176,
       "com_m": [
         0.0,
-        -0.25972,
-        -0.34308
+        -0.25162,
+        -0.34214
       ],
       "i_com_kgm2": {
-        "ixx": 0.01289,
-        "iyy": 0.025694,
-        "izz": 0.014313,
-        "ixy": -0.0,
+        "ixx": 0.013086,
+        "iyy": 0.023001,
+        "izz": 0.012173,
+        "ixy": 0.0,
         "ixz": -0.0,
-        "iyz": -0.002918
+        "iyz": -0.003584
       }
     },
     {
@@ -1304,20 +1304,20 @@
       "category": "landing_skid",
       "material": "T800_UD_CF",
       "mass_mode": "density",
-      "volume_cm3": 302.86,
-      "mass_kg": 0.47852,
+      "volume_cm3": 298.58,
+      "mass_kg": 0.47176,
       "com_m": [
-        0.0,
-        0.25972,
-        -0.34308
+        -0.0,
+        0.25162,
+        -0.34214
       ],
       "i_com_kgm2": {
-        "ixx": 0.01289,
-        "iyy": 0.025694,
-        "izz": 0.014313,
+        "ixx": 0.013086,
+        "iyy": 0.023001,
+        "izz": 0.012173,
         "ixy": 0.0,
         "ixz": -0.0,
-        "iyz": 0.002918
+        "iyz": 0.003584
       }
     },
     {
@@ -1326,16 +1326,16 @@
       "material": "Cu_SS304_Epoxy_CF",
       "mass_mode": "reconciled",
       "volume_cm3": 0.0,
-      "mass_kg": 0.29635,
+      "mass_kg": 0.07887,
       "com_m": [
         0.0,
         0.0,
         0.015
       ],
       "i_com_kgm2": {
-        "ixx": 0.003319,
-        "iyy": 0.003319,
-        "izz": 0.005927,
+        "ixx": 0.000883,
+        "iyy": 0.000883,
+        "izz": 0.001577,
         "ixy": 0.0,
         "ixz": 0.0,
         "iyz": 0.0

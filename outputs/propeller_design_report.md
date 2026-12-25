@@ -1,13 +1,13 @@
 # 30×10.5 in Propeller Design Report — BEMT, Structural, Inertia & 3D CW/CCW Loft
 
 > **Target Rotor:** 2-blade **30×10.5 in** (`D = 0.762 m`, `R = 0.381 m`) prepreg T700/T800 carbon + foam core
-> **Backups Preserved:** [`hexa_x_40kg_rev2_disks_backup.FCStd`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/cad/hexa_x_40kg_rev2_disks_backup.FCStd) · [`model_pre_prop.sdf`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/sim/hexa_x_10kg_india/model_pre_prop.sdf)
+> **Backups Preserved:** [`hexa_x_40kg_rev2_disks_backup.FCStd`](../cad/hexa_x_40kg_rev2_disks_backup.FCStd) · [`model_pre_prop.sdf`](../sim/hexa_x_10kg_india/model_pre_prop.sdf)
 
 ---
 
 ## 1. 20-Station BEMT Performance vs. Rev 2 Bench Target
 
-Airfoil stack blended smoothly from **NACA 0018** (`r/R = 0.15–0.25`) to **Clark Y 11.7%** (`r/R = 0.50–0.99`) with Prandtl tip-loss & hub-loss corrections. Plot: [`plot_8_propeller_bemt.svg`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/outputs/plot_8_propeller_bemt.svg).
+Airfoil stack blended smoothly from **NACA 0018** (`r/R = 0.15–0.25`) to **Clark Y 11.7%** (`r/R = 0.50–0.99`) with Prandtl tip-loss & hub-loss corrections. Plot: [`plot_8_propeller_bemt.svg`](plot_8_propeller_bemt.svg).
 
 | Metric | BEMT Predicted | Rev 2 Target / Gate | Delta / Margin | Status |
 | :--- | ---: | ---: | ---: | :---: |
@@ -15,8 +15,8 @@ Airfoil stack blended smoothly from **NACA 0018** (`r/R = 0.15–0.25`) to **Cla
 | Hover Thrust (`2,625 RPM`, ISA MSL) | **`66.751 N`** | `66.75 ± 0.50 N` | `+0.001 N` | **PASS** |
 | Hover Shaft Power / Torque | `667.2 W` / `2.427 N·m` | ref `~686 W` | — | INFO |
 | Hover Figure of Merit (`FM`) | **`0.7733`** | `≥ 0.740` | `+0.0333` | **PASS** |
-| $k_F$ (`N/(rad/s)²`) | **`8.8300e-04`** | `8.8350e-04` | `-0.02%` | PASS |
-| $k_Q$ (`N·m/(rad/s)²`) | **`3.2000e-05`** | `3.3050e-05` | `-2.81%` | PASS |
+| $k_F$ (`N/(rad/s)²`) | **`8.8336e-04`** | `8.8350e-04` | `-0.02%` | PASS |
+| $k_Q$ (`N·m/(rad/s)²`) | **`3.2120e-05`** | `3.3050e-05` | `-2.81%` | PASS |
 | $C_T$ / $C_Q$ | `0.08444` / `0.004029` | — | — | INFO |
 | Working Station AoA (`0.30 ≤ r/R ≤ 0.95`) | `4.66° – 7.08°` | peak $L/D$ band | — | INFO |
 | Hover Tip Mach (`2,625 RPM`) | `0.308` (`104.7 m/s`) | — | — | INFO |
@@ -25,7 +25,7 @@ Airfoil stack blended smoothly from **NACA 0018** (`r/R = 0.15–0.25`) to **Cla
 
 ---
 
-## 2. Structural Strength, Rotor Inertia ($J_r$) & Motor-Prop Lag ($	au_m$)
+## 2. Structural Strength, Rotor Inertia ($J_r$) & Motor-Prop Lag ($\tau_m$)
 
 ### 2.1 Mass, Rotational Inertia & Spin-Up Dynamics (Closes Rev 1/2 Open Gap)
 - **Single Blade Mass:** `97.0 g` (skin `1.80 → 0.64 mm` prepreg CF + Rohacell `52 kg/m³` core + root cuff)
@@ -60,11 +60,11 @@ Airfoil stack blended smoothly from **NACA 0018** (`r/R = 0.15–0.25`) to **Cla
 
 | Artifact | Path | Details |
 | :--- | :--- | :--- |
-| BEMT Station Data | [`prop_30x105_stations.json`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/outputs/prop_30x105_stations.json) | 20 cosine stations, coords, polars |
-| BEMT Plot | [`plot_8_propeller_bemt.svg`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/outputs/plot_8_propeller_bemt.svg) | Chord/twist, loading, RPM vs bench |
-| Structural & $J_r$ Data | [`prop_structural_results.json`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/outputs/prop_structural_results.json) | Centrifugal, flap, bolts, $J_r$, $\tau_m$ |
-| FreeCAD CCW / CW | [`prop_30x105_ccw.FCStd`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/cad/prop_30x105_ccw.FCStd) · [`prop_30x105_cw.FCStd`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/cad/prop_30x105_cw.FCStd) | `336.1 cm³`, valid=True/True |
-| STEP CCW / CW | [`prop_30x105_ccw.step`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/cad/prop_30x105_ccw.step) · [`prop_30x105_cw.step`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/cad/prop_30x105_cw.step) | Watertight B-Rep exchange |
-| Gazebo STLs (m, FLU) | [`prop_30in_ccw.stl`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/sim/hexa_x_10kg_india/meshes/prop_30in_ccw.stl) (`164504` facets) · [`prop_30in_cw.stl`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/sim/hexa_x_10kg_india/meshes/prop_30in_cw.stl) (`164298` facets) | Scaled meters, FLU |
-| Updated Full Assembly | [`hexa_x_40kg_rev2.FCStd`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/cad/hexa_x_40kg_rev2.FCStd) | 3 CW + 3 CCW 3D lofted props |
-| Updated Gazebo SDF | [`model.sdf`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/sim/hexa_x_10kg_india/model.sdf) | XML-validated, exact $J_r$ & $\tau_m$ |
+| BEMT Station Data | [`prop_30x105_stations.json`](prop_30x105_stations.json) | 20 cosine stations, coords, polars |
+| BEMT Plot | [`plot_8_propeller_bemt.svg`](plot_8_propeller_bemt.svg) | Chord/twist, loading, RPM vs bench |
+| Structural & $J_r$ Data | [`prop_structural_results.json`](prop_structural_results.json) | Centrifugal, flap, bolts, $J_r$, $\tau_m$ |
+| FreeCAD CCW / CW | [`prop_30x105_ccw.FCStd`](../cad/prop_30x105_ccw.FCStd) · [`prop_30x105_cw.FCStd`](../cad/prop_30x105_cw.FCStd) | `213.6 cm³`, valid=True/True |
+| STEP CCW / CW | [`prop_30x105_ccw.step`](../cad/prop_30x105_ccw.step) · [`prop_30x105_cw.step`](../cad/prop_30x105_cw.step) | Watertight B-Rep exchange |
+| Gazebo STLs (m, FLU) | [`prop_30in_ccw.stl`](../sim/hexa_x_10kg_india/meshes/prop_30in_ccw.stl) (`10942` facets) · [`prop_30in_cw.stl`](../sim/hexa_x_10kg_india/meshes/prop_30in_cw.stl) (`12972` facets) | Scaled meters, FLU |
+| Updated Full Assembly | [`hexa_x_40kg_rev2.FCStd`](../cad/hexa_x_40kg_rev2.FCStd) | 3 CW + 3 CCW 3D lofted props |
+| Updated Gazebo SDF | [`model.sdf`](../sim/hexa_x_10kg_india/model.sdf) | XML-validated, exact $J_r$ & $\tau_m$ |

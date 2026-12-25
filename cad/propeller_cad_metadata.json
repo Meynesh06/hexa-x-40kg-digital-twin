@@ -1,44 +1,44 @@
 {
-  "ccw_fcstd": "/Users/meynesh/Documents/Drone/drone_digital_twin/cad/prop_30x105_ccw.FCStd",
-  "cw_fcstd": "/Users/meynesh/Documents/Drone/drone_digital_twin/cad/prop_30x105_cw.FCStd",
-  "ccw_step": "/Users/meynesh/Documents/Drone/drone_digital_twin/cad/prop_30x105_ccw.step",
-  "cw_step": "/Users/meynesh/Documents/Drone/drone_digital_twin/cad/prop_30x105_cw.step",
+  "ccw_fcstd": "cad/prop_30x105_ccw.FCStd",
+  "cw_fcstd": "cad/prop_30x105_cw.FCStd",
+  "ccw_step": "cad/prop_30x105_ccw.step",
+  "cw_step": "cad/prop_30x105_cw.step",
   "ccw_stl": {
-    "file": "/Users/meynesh/Documents/Drone/drone_digital_twin/sim/hexa_x_10kg_india/meshes/prop_30in_ccw.stl",
-    "facets": 164504,
-    "points": 82244,
+    "file": "sim/hexa_x_10kg_india/meshes/prop_30in_ccw.stl",
+    "facets": 10942,
+    "points": 5463,
     "is_solid": true,
     "bbox_min_m": [
-      -0.3814,
-      -0.1062,
-      -0.022
+      -0.3809,
+      -0.0528,
+      -0.0146
     ],
     "bbox_max_m": [
-      0.3814,
-      0.1062,
-      0.0454
+      0.3809,
+      0.0528,
+      0.0074
     ],
-    "size_bytes": 8225284
+    "size_bytes": 547184
   },
   "cw_stl": {
-    "file": "/Users/meynesh/Documents/Drone/drone_digital_twin/sim/hexa_x_10kg_india/meshes/prop_30in_cw.stl",
-    "facets": 164298,
-    "points": 82141,
+    "file": "sim/hexa_x_10kg_india/meshes/prop_30in_cw.stl",
+    "facets": 12972,
+    "points": 6478,
     "is_solid": true,
     "bbox_min_m": [
-      -0.3814,
-      -0.1062,
-      -0.022
+      -0.3809,
+      -0.0528,
+      -0.0146
     ],
     "bbox_max_m": [
-      0.3814,
-      0.1062,
-      0.0454
+      0.3809,
+      0.0528,
+      0.0074
     ],
-    "size_bytes": 8214984
+    "size_bytes": 648684
   },
-  "ccw_volume_cm3": 336.05,
-  "cw_volume_cm3": 336.05,
+  "ccw_volume_cm3": 213.63,
+  "cw_volume_cm3": 213.63,
   "ccw_valid": true,
   "cw_valid": true,
   "px4_flu_mapping": [

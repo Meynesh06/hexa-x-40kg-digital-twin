@@ -168,6 +168,9 @@ def main() -> None:
             continue
         mode = str(getattr(obj, "MassMode", "lumped"))
         cat = str(getattr(obj, "Category", "misc"))
+        if cat == "lofted_propeller":
+            # Rotor mass (6 x 0.214 kg) is accounted for via PropEnvelope_G30x105_0..5 and excluded from base_link
+            continue
         mat = str(getattr(obj, "MaterialName", "unknown"))
         vol_m3 = obj.Shape.Volume * 1e-9
 

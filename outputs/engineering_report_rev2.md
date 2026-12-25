@@ -34,7 +34,7 @@ Rev 2 resolves all three Rev 1 flags (**unmodeled wind/gusts**, **hot/high EOD T
 | **Config 2 ★** (14S KV100\*, 50×2 T800) | **40.84** | **50.5 min** | **38.2 min** | **1.78** | **1.86** | **1.39** | **1.19** | **82.5%** | **53.7** | **17.1** | **YES** |
 | **Config 3** (12S KV100 + 7.5 kg Derate, 50×2) | 38.80 | 46.3 min | 33.0 min | 1.49 | 1.56 | 1.09 | **0.99** | **102.4%** (SAT) | 54.5 | 22.9 | **NO** |
 
-Visual comparison: [`plot_7_rev2_upgrade_trade.svg`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/outputs/plot_7_rev2_upgrade_trade.svg).
+Visual comparison: [`plot_7_rev2_upgrade_trade.svg`](plot_7_rev2_upgrade_trade.svg).
 
 **Acceptance Gates Evaluated:**
 - Hover endurance ≥ 45.0 min (ISA MSL, 80% DoD)
@@ -60,7 +60,7 @@ Visual comparison: [`plot_7_rev2_upgrade_trade.svg`](file:///Users/meynesh/Docum
 - Scale lengths & RMS intensities: $L_u = L_v = 219.7\text{ m}$, $L_w = 60.0\text{ m}$, $\sigma_u = \sigma_v = 3.85\text{ m/s}$, $\sigma_w = 2.50\text{ m/s}$.
 - Superimposed discrete 1-cosine gusts: `15 m/s` horizontal (`Tg = 1.5 s` & `3.0 s`) + `±5 m/s` vertical (`Tg = 1.5 s`).
 - **Rev 1 (40×2 T700, Bengaluru EOD) peak:** `V_rel = 23.2 m/s`, upwind throttle **`105.9%` (SATURATED)**, `I_ESC = 37.2 A`, min `V_cell = 3.398 V`, arm root VM = `27.8 MPa` (vs `17.3 MPa` on `50×2.0 mm T800`, **−38% stress reduction**).
-- Plot: [`plot_6_wind_gust_loads.svg`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/outputs/plot_6_wind_gust_loads.svg).
+- Plot: [`plot_6_wind_gust_loads.svg`](plot_6_wind_gust_loads.svg).
 
 ### 3.3 15 m/s Monsoon Gust Pass-Fail Matrix — Config 2 Winner (5 Indian Cities/Altitudes)
 
@@ -98,18 +98,18 @@ Loads: $M_z = 142.8\text{ N}\cdot\text{m}$ (vertical), $M_y = 2.8\text{ N}\cdot\
 ## 5. Updated Simulation Handoff (Gazebo Harmonic + PX4)
 
 All XML files parsed cleanly (`ElementTree` exit `0`):
-- **Model SDF (Rev 2):** [`sim/hexa_x_10kg_india/model.sdf`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/sim/hexa_x_10kg_india/model.sdf) (Rev 1 saved at [`model_rev1.sdf`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/sim/hexa_x_10kg_india/model_rev1.sdf))
+- **Model SDF (Rev 2):** [`sim/hexa_x_10kg_india/model.sdf`](../sim/hexa_x_10kg_india/model.sdf) (Rev 1 saved at [`model_rev1.sdf`](../sim/hexa_x_10kg_india/model_rev1.sdf))
   - Mass: `40.84 kg` total · CG: `[0.000, 0.000, -0.0303] m` · Inertia: `Ixx = 3.609`, `Iyy = 3.568`, `Izz = 5.781 kg·m²`
   - `maxRotVelocity = 437.98 rad/s`, `motorConstant = 8.835e-4`, `momentConstant = 0.03741 m`, `rotorDragCoefficient = 1.8e-4`, `rollingMomentCoefficient = 1.0e-5`, `<enable_wind>true</enable_wind>` on `base_link` and all 6 rotors
-- **Wind Test World:** [`sim/worlds/india_monsoon_gust.sdf`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/sim/worlds/india_monsoon_gust.sdf) (`gz-sim-wind-effects-system`, `12 m/s` base, `±25%` sinusoidal gust to `15 m/s`, Gaussian vertical turbulence `σ = 2.5 m/s`)
-- **PX4 Params (Rev 2):** [`sim/hexa_x_10kg_india.params`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/sim/hexa_x_10kg_india.params) (Rev 1 saved at [`hexa_x_10kg_india_rev1.params`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/sim/hexa_x_10kg_india_rev1.params))
+- **Wind Test World:** [`sim/worlds/india_monsoon_gust.sdf`](../sim/worlds/india_monsoon_gust.sdf) (`gz-sim-wind-effects-system`, `12 m/s` base, `±25%` sinusoidal gust to `15 m/s`, Gaussian vertical turbulence `σ = 2.5 m/s`)
+- **PX4 Params (Rev 2):** [`sim/hexa_x_10kg_india.params`](../sim/hexa_x_10kg_india.params) (Rev 1 saved at [`hexa_x_10kg_india_rev1.params`](../sim/hexa_x_10kg_india_rev1.params))
   - `MPC_THR_HOVER = 0.4071`, `MPC_TILTMAX_AIR = 30.0`, `BAT1_N_CELLS = 14`, `BAT1_V_EMPTY = 3.50`, `BAT_LOW_THR = 0.28`
   - EKF2 drag/wind fusion enabled: `EKF2_DRAG_CTRL = 1`, `EKF2_BCOEF_X/Y = 97.2`, `EKF2_MCOEF = 0.15`
 
 ---
 
 ## 6. Rev 2 Artifact Index
-- Research: [`bucket_8_rev2_upgrades.json`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/research/bucket_8_rev2_upgrades.json)
-- Models: [`wind_gust_loads.py`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/model/wind_gust_loads.py), [`rev2_trade_study.py`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/model/rev2_trade_study.py), [`export_rev2_sim_and_plots.py`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/model/export_rev2_sim_and_plots.py)
-- Data: [`wind_gust_results.json`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/outputs/wind_gust_results.json), [`rev2_trade_results.json`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/outputs/rev2_trade_results.json), [`rev2_config_comparison.csv`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/outputs/rev2_config_comparison.csv), [`rev2_wind_gust_matrix.csv`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/outputs/rev2_wind_gust_matrix.csv), [`wind_gust_timeseries.csv`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/outputs/wind_gust_timeseries.csv)
-- Plots: [`plot_6_wind_gust_loads.svg`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/outputs/plot_6_wind_gust_loads.svg), [`plot_7_rev2_upgrade_trade.svg`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/outputs/plot_7_rev2_upgrade_trade.svg)
+- Research: [`bucket_8_rev2_upgrades.json`](../research/bucket_8_rev2_upgrades.json)
+- Models: [`wind_gust_loads.py`](../model/wind_gust_loads.py), [`rev2_trade_study.py`](../model/rev2_trade_study.py), [`export_rev2_sim_and_plots.py`](../model/export_rev2_sim_and_plots.py)
+- Data: [`wind_gust_results.json`](wind_gust_results.json), [`rev2_trade_results.json`](rev2_trade_results.json), [`rev2_config_comparison.csv`](rev2_config_comparison.csv), [`rev2_wind_gust_matrix.csv`](rev2_wind_gust_matrix.csv), [`wind_gust_timeseries.csv`](wind_gust_timeseries.csv)
+- Plots: [`plot_6_wind_gust_loads.svg`](plot_6_wind_gust_loads.svg), [`plot_7_rev2_upgrade_trade.svg`](plot_7_rev2_upgrade_trade.svg)

@@ -34,8 +34,8 @@
     "z_ground_mm": -505.0,
     "skid_od_mm": 30.0,
     "skid_wall_mm": 1.5,
-    "skid_x_leg_mm": 155.0,
-    "skid_y_top_mm": 190.0,
+    "skid_x_leg_mm": 125.0,
+    "skid_y_top_mm": 165.0,
     "skid_y_bot_mm": 295.0,
     "skid_runner_len_mm": 640.0,
     "gnss_mast_top_mm": 355.0,
@@ -70,31 +70,31 @@
     "pass_payload_clearance_ge_150mm": true
   },
   "exports": {
-    "fcstd": "/Users/meynesh/Documents/Drone/drone_digital_twin/cad/hexa_x_40kg_rev2.FCStd",
-    "step": "/Users/meynesh/Documents/Drone/drone_digital_twin/cad/hexa_x_40kg_rev2.step",
-    "dxf_upper": "/Users/meynesh/Documents/Drone/drone_digital_twin/cad/dxf/center_plate_upper.dxf",
-    "dxf_lower": "/Users/meynesh/Documents/Drone/drone_digital_twin/cad/dxf/center_plate_lower.dxf",
+    "fcstd": "cad/hexa_x_40kg_rev2.FCStd",
+    "step": "cad/hexa_x_40kg_rev2.step",
+    "dxf_upper": "cad/dxf/center_plate_upper.dxf",
+    "dxf_lower": "cad/dxf/center_plate_lower.dxf",
     "stl_base": {
-      "file": "/Users/meynesh/Documents/Drone/drone_digital_twin/sim/hexa_x_10kg_india/meshes/base_frame.stl",
-      "facets": 39574,
-      "points": 19573,
-      "is_solid": false,
+      "file": "sim/hexa_x_10kg_india/meshes/base_frame.stl",
+      "facets": 39548,
+      "points": 19584,
+      "is_solid": true,
       "bbox_min_m": [
-        -0.812,
+        -0.8121,
         -0.93,
-        -0.5079
+        -0.505
       ],
       "bbox_max_m": [
         0.8121,
-        0.9298,
+        0.93,
         0.371
       ],
-      "size_bytes": 1978784
+      "size_bytes": 1977484
     },
     "stl_prop": {
-      "file": "/Users/meynesh/Documents/Drone/drone_digital_twin/sim/hexa_x_10kg_india/meshes/prop_30in.stl",
-      "facets": 560,
-      "points": 298,
+      "file": "sim/hexa_x_10kg_india/meshes/prop_30in.stl",
+      "facets": 492,
+      "points": 264,
       "is_solid": true,
       "bbox_min_m": [
         -0.381,
@@ -103,13 +103,13 @@
       ],
       "bbox_max_m": [
         0.381,
-        0.0339,
+        0.034,
         0.009
       ],
-      "size_bytes": 28084
+      "size_bytes": 24684
     },
     "stl_payload": {
-      "file": "/Users/meynesh/Documents/Drone/drone_digital_twin/sim/hexa_x_10kg_india/meshes/payload_10kg.stl",
+      "file": "sim/hexa_x_10kg_india/meshes/payload_10kg.stl",
       "facets": 12,
       "points": 8,
       "is_solid": true,

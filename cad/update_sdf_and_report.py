@@ -27,6 +27,10 @@ def build_sdf_xml(meta: dict, inertia: dict, fem: dict) -> str:
     z_pl = gm["z_payload_center_mm"] * 1e-3
     z_ground = gm["z_ground_mm"] * 1e-3
     model_spawn_z = abs(z_ground)  # Place skids resting flush on ground plane Z=0!
+    z_base_min = (gm["z_payload_center_mm"] - gm["payload_dims_mm"][2] / 2.0) * 1e-3  # -0.3050 m (payload bottom)
+    z_base_max = z_prop                                                              # +0.1540 m
+    base_col_size_z = z_base_max - z_base_min                                        #  0.4590 m
+    base_col_pose_z = 0.5 * (z_base_min + z_base_max)                                # -0.0755 m
 
     bl = inertia["base_link_loaded_for_gazebo"]
     cg = bl["cg_m"]
@@ -54,7 +58,7 @@ def build_sdf_xml(meta: dict, inertia: dict, fem: dict) -> str:
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<sdf version="1.9">',
         '  <model name="hexa_x_10kg_india">',
-        f'    <!-- Rev 2 CAD-Updated Winner: {meta["config_label"]} | 50x2.0 mm T800 UD | CCX f1={fem["arm_clamp_fem"]["modal_analysis"]["f1_calculix_c3d4_hz"]:.2f} Hz -->',
+        f'    <!-- Rev 2 CAD-Updated Winner: {meta["config_label"]} | 50x2.0 mm T800 UD | CCX f1={fem["arm_clamp_fem"]["modal_analysis"]["f1_calculix_c3d8i_hz"]:.2f} Hz -->',
         f'    <pose>0 0 {model_spawn_z:.4f} 0 0 0</pose>',
         '    <self_collide>false</self_collide>',
         '    <static>false</static>',
@@ -70,8 +74,8 @@ def build_sdf_xml(meta: dict, inertia: dict, fem: dict) -> str:
         '        </inertia>',
         '      </inertial>',
         '      <collision name="base_collision">',
-        '        <pose>0 0 -0.175 0 0 0</pose>',
-        f'        <geometry><box><size>0.68 0.64 {abs(z_ground)+0.16:.3f}</size></box></geometry>',
+        f'        <pose>0 0 {base_col_pose_z:.4f} 0 0 0</pose>',
+        f'        <geometry><box><size>0.68 0.64 {base_col_size_z:.4f}</size></box></geometry>',
         '      </collision>',
         '      <collision name="skid_right_collision">',
         f'        <pose>0 {-gm["skid_y_bot_mm"]*1e-3:.4f} {(z_ground+0.015):.4f} 0 0 0</pose>',
@@ -204,7 +208,7 @@ def write_report(meta: dict, inertia: dict, fem: dict) -> None:
 
 > **Configuration:** {meta['config_label']} · **MTOW:** `{ld['mass_kg']:.2f} kg` loaded / `{em['mass_kg']:.2f} kg` empty · **Wheelbase:** `{cl['wheelbase_mm']:.0f} mm` (`R_arm = 0.880 m`)
 > **FEM Solver Used:** {fem['solver_used']}
-> **Backup Preserved:** [`model_rev2_pre_cad.sdf`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/sim/hexa_x_10kg_india/model_rev2_pre_cad.sdf) (plus Rev 1 intact).
+> **Backup Preserved:** [`model_rev2_pre_cad.sdf`](../sim/hexa_x_10kg_india/model_rev2_pre_cad.sdf) (plus Rev 1 intact).
 
 ---
 
@@ -267,15 +271,15 @@ def write_report(meta: dict, inertia: dict, fem: dict) -> None:
 | Arm 1.5× Gust 7075-T6 Clamp Collar Yield SF | `{sg['al_clamp_sf_yield']:.2f}` (`{sg['al_clamp_sigma_vm_mpa']:.2f} MPa`) | `SF >= 3.0` | **{yn(sg['al_clamp_sf_yield'] >= 3.0)}** |
 | Arm 1.5× Gust Tip Deflection | `{sg['tip_deflection_ccx_mm']:.2f} mm` CCX / `{sg['tip_deflection_timoshenko_mm']:.2f} mm` Timoshenko (`{sg['tip_deflection_pct_free_len']:.2f}%`) | `< 1.50%` | **{yn(sg['pass_defl_lt_1_5pct'])}** |
 | Arm 1.5× Gust Torsional Twist | `{sg['tip_twist_deg']:.3f}°` | info | INFO |
-| **Arm Modal 1st Bending `f1` (CalculiX `C3D8I` / Timoshenko Rigid)** | **`{mo['f1_calculix_c3d4_hz']:.2f} Hz`** / `{mo['f1_timoshenko_rigid_clamp_hz']:.2f} Hz` | **`> 50.0 Hz`** | **{yn(mo['pass_fn_gt_50hz_ccx_rigid'])}** |
+| **Arm Modal 1st Bending `f1` (CalculiX `C3D8I` / Timoshenko Rigid)** | **`{mo['f1_calculix_c3d8i_hz']:.2f} Hz`** / `{mo['f1_timoshenko_rigid_clamp_hz']:.2f} Hz` | **`> 50.0 Hz`** | **{yn(mo['pass_fn_gt_50hz_ccx_rigid'])}** |
 | Arm Modal `f1` Bolted-Clamp Compliance Sensitivity (`35 / 180 / 300 kN·m/rad`) | `{mo['f1_compliant_35k_single_plate_hz']:.1f}` / `{mo['f1_compliant_180k_dual_plate_hz']:.1f}` / `{mo['f1_compliant_300k_gusseted_hz']:.1f} Hz` (hover 1P = `{mo['hover_1p_hz']:.2f} Hz`) | hardware req | INFO |
 | Skid 4g (`1,602 N`) + 15° Lateral VM Stress (`30×1.5 mm` CF) | `{sk['peak_vm_stress_mpa']:.2f} MPa` (at `{sk['critical_member']}`) | `<= 200 MPa` | **{yn(sk['sf_stress'] >= 2.0)}** |
 | **Skid 4g Stress SF / Euler Buckling SF** | **`{sk['sf_stress']:.2f}` / `{sk['sf_buckling']:.2f}`** | **`>= 2.00`** | **{yn(sk['pass_sf_ge_2'])}** |
-| Skid 4g Max Contact Pad Deflection | `{sk['max_pad_deflection_timoshenko_mm']:.2f} mm` Timoshenko / `{sk['max_pad_deflection_ccx_b31_mm'] or 0:.2f} mm` CCX `B32R` | info | INFO |
+| Skid 4g Max Contact Pad Deflection | `{sk['max_pad_deflection_timoshenko_mm']:.2f} mm` Timoshenko / `{sk['max_pad_deflection_ccx_b32r_mm'] or 0:.2f} mm` CCX `B32R` | info | INFO |
 
 > [!WARNING]
 > **Critical Hardware Findings from Real 3D CAD + CalculiX FEA:**
-> 1. **Bolted-Clamp Rotational Stiffness Controls `f1`:** While the rigid-root `50×2.0 mm T800 UD` boom hits **`{mo['f1_calculix_c3d4_hz']:.2f} Hz`** (CalculiX `C3D8I`) / **`{mo['f1_timoshenko_rigid_clamp_hz']:.2f} Hz`** (orthotropic Timoshenko `G=5 GPa`), a compliant single-plate bolted joint (`k_rot = 35–180 kN·m/rad`) pulls `f1` down to **`{mo['f1_compliant_35k_single_plate_hz']:.1f}–{mo['f1_compliant_180k_dual_plate_hz']:.1f} Hz`**, overlapping the `43.8 Hz` hover 1P! Prototype build MUST use **gusseted dual-plate shear-clamps (`k_rot >= 500 kN·m/rad`)** and/or validate via physical hammer-tap modal test.
+> 1. **Bolted-Clamp Rotational Stiffness Controls `f1`:** While the rigid-root `50×2.0 mm T800 UD` boom hits **`{mo['f1_calculix_c3d8i_hz']:.2f} Hz`** (CalculiX `C3D8I`) / **`{mo['f1_timoshenko_rigid_clamp_hz']:.2f} Hz`** (orthotropic Timoshenko `G=5 GPa`), a compliant single-plate bolted joint (`k_rot = 35–180 kN·m/rad`) pulls `f1` down to **`{mo['f1_compliant_35k_single_plate_hz']:.1f}–{mo['f1_compliant_180k_dual_plate_hz']:.1f} Hz`**, overlapping the `43.8 Hz` hover 1P! Prototype build MUST use **gusseted dual-plate shear-clamps (`k_rot >= 500 kN·m/rad`)** and/or validate via physical hammer-tap modal test.
 > 2. **Inertia Jump (`+11%` to `+15%` vs Point-Mass):** Real 3D distribution of the landing skids, `Ø762 mm` G30×10.5 props, CNC motor mounts, and 3× 14S 33 Ah battery packs raises Loaded inertia from `[3.609, 3.568, 5.781]` to **`[{ld['inertia_about_cg_kgm2']['ixx']:.3f}, {ld['inertia_about_cg_kgm2']['iyy']:.3f}, {ld['inertia_about_cg_kgm2']['izz']:.3f}] kg·m²`** (`> 10%` delta flagged). PX4 rate-controller PID/filter gains should be retuned against the updated Gazebo `model.sdf` inertia!
 > 3. **Solver Details:** {fem['solver_used']}.
 
@@ -285,17 +289,17 @@ def write_report(meta: dict, inertia: dict, fem: dict) -> None:
 
 | Artifact | Path | Details |
 | :--- | :--- | :--- |
-| FreeCAD Assembly | [`hexa_x_40kg_rev2.FCStd`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/cad/hexa_x_40kg_rev2.FCStd) | Native parametric document |
-| 3D STEP Assembly | [`hexa_x_40kg_rev2.step`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/cad/hexa_x_40kg_rev2.step) | Full B-Rep exchange assembly |
-| Upper Plate CNC DXF | [`center_plate_upper.dxf`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/cad/dxf/center_plate_upper.dxf) | 2D R12 ASCII profile (mm) |
-| Lower Plate CNC DXF | [`center_plate_lower.dxf`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/cad/dxf/center_plate_lower.dxf) | 2D R12 ASCII profile (mm) |
-| Gazebo Base Mesh | [`base_frame.stl`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/sim/hexa_x_10kg_india/meshes/base_frame.stl) | `{meta['exports']['stl_base']['facets']}` facets, meters, FLU |
-| Gazebo Rotor Mesh | [`prop_30in.stl`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/sim/hexa_x_10kg_india/meshes/prop_30in.stl) | `{meta['exports']['stl_prop']['facets']}` facets, meters, FLU |
-| Gazebo Payload Mesh | [`payload_10kg.stl`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/sim/hexa_x_10kg_india/meshes/payload_10kg.stl) | `{meta['exports']['stl_payload']['facets']}` facets, meters, FLU |
-| Updated Gazebo SDF | [`model.sdf`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/sim/hexa_x_10kg_india/model.sdf) | XML-validated, exact CAD inertia |
-| Pre-CAD SDF Backup | [`model_rev2_pre_cad.sdf`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/sim/hexa_x_10kg_india/model_rev2_pre_cad.sdf) | Preserved Rev 2 baseline |
-| Inertia JSON | [`inertia_results.json`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/cad/inertia_results.json) | Full component & tensor breakdown |
-| FEM JSON | [`fem_results.json`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/cad/fem_results.json) | Complete FEM results & solver tag |
+| FreeCAD Assembly | [`hexa_x_40kg_rev2.FCStd`](../cad/hexa_x_40kg_rev2.FCStd) | Native parametric document |
+| 3D STEP Assembly | [`hexa_x_40kg_rev2.step`](../cad/hexa_x_40kg_rev2.step) | Full B-Rep exchange assembly |
+| Upper Plate CNC DXF | [`center_plate_upper.dxf`](../cad/dxf/center_plate_upper.dxf) | 2D R12 ASCII profile (mm) |
+| Lower Plate CNC DXF | [`center_plate_lower.dxf`](../cad/dxf/center_plate_lower.dxf) | 2D R12 ASCII profile (mm) |
+| Gazebo Base Mesh | [`base_frame.stl`](../sim/hexa_x_10kg_india/meshes/base_frame.stl) | `{meta['exports']['stl_base']['facets']}` facets, meters, FLU |
+| Gazebo Rotor Mesh | [`prop_30in.stl`](../sim/hexa_x_10kg_india/meshes/prop_30in.stl) | `{meta['exports']['stl_prop']['facets']}` facets, meters, FLU |
+| Gazebo Payload Mesh | [`payload_10kg.stl`](../sim/hexa_x_10kg_india/meshes/payload_10kg.stl) | `{meta['exports']['stl_payload']['facets']}` facets, meters, FLU |
+| Updated Gazebo SDF | [`model.sdf`](../sim/hexa_x_10kg_india/model.sdf) | XML-validated, exact CAD inertia |
+| Pre-CAD SDF Backup | [`model_rev2_pre_cad.sdf`](../sim/hexa_x_10kg_india/model_rev2_pre_cad.sdf) | Preserved Rev 2 baseline |
+| Inertia JSON | [`inertia_results.json`](../cad/inertia_results.json) | Full component & tensor breakdown |
+| FEM JSON | [`fem_results.json`](../cad/fem_results.json) | Complete FEM results & solver tag |
 """
     REPORT_OUT.write_text(md, encoding="utf-8")
     print(f"[REPORT] Wrote {REPORT_OUT}")

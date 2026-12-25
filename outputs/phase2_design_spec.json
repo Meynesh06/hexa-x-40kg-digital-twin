@@ -1,0 +1,239 @@
+{
+  "spec_version": "phase2_gate_spec_v1",
+  "generated_from": [
+    "research/bucket_9_payloads.json",
+    "research/bucket_10_simp_fatigue.json",
+    "research/bucket_11_fairing_aero_thermal.json",
+    "research/bucket_12_cfd_fsi_crash.json",
+    "research/bucket_13_reliability_fmeca.json",
+    "model/phase2_research_checks.py"
+  ],
+  "si_verified_parameters": 112,
+  "rev2_baseline_locked": {
+    "airframe": "Flat Hexa-X (SYS_AUTOSTART=6001)",
+    "wheelbase_m": 1.76,
+    "hub_flat_to_flat_m": 0.46,
+    "boom_spec": "50x2.0 mm T800 UD (E1=135 GPa, G12=5.0 GPa)",
+    "mtow_kg": 40.84,
+    "empty_mass_kg": 30.84,
+    "payload_budget_kg": 10.0,
+    "inertia_loaded_kg_m2": {"ixx": 4.078, "iyy": 3.963, "izz": 6.622},
+    "hub_ground_clearance_m": 0.456,
+    "payload_ground_clearance_m": 0.2,
+    "skid_stance_cl_m": 0.59,
+    "skid_leg_splay_deg": 17.0,
+    "battery": "14S3P 33 Ah semi-solid (5128.2 Wh, 58.8 V max, 51.8 V nom, R_bank=0.014 Ohm)",
+    "hover_power_w": 4728.7,
+    "hover_bus_current_a": 91.3,
+    "hover_endurance_80dod_min": 50.5,
+    "prop_diameter_m": 0.762,
+    "prop_inertia_jr_kg_m2": 0.00677,
+    "hover_1p_hz": 43.75,
+    "hover_2p_hz": 87.5,
+    "gust_1p_hz": 69.7,
+    "gust_2p_hz": 139.4,
+    "gust_centrifugal_per_blade_n": 2928.6,
+    "gust_tip_mach": 0.49,
+    "india_wpc_bands_mhz": ["865-867", "2400-2483.5", "5725-5875"],
+    "ambient_max_c": 45.0,
+    "dgca_category": "Medium UAS (>25 to <=150 kg), 120 m AGL"
+  },
+  "simp_structural_gates": {
+    "toolchain_macos": "Python 3.14 (numpy/scipy) + CalculiX 2.23 (ccx) + Gmsh 4.15.2",
+    "load_cases": [
+      {"name": "arm_gust_1_5x", "mz_nm": 142.8, "my_nm": 2.8, "t_arm_nm": 8.7},
+      {"name": "skid_hard_landing_4g", "vertical_n": 1602.0, "lateral_deg": 15.0},
+      {"name": "skid_shear_pin_breakaway_5g", "vertical_n": 2002.5, "range_g": [4.5, 5.5]}
+    ],
+    "material_fatigue_limits_pa": {
+      "al7075_t6_ys": 503000000.0,
+      "al7075_t6_uts": 572000000.0,
+      "al7075_t6_fatigue_1e7_r_neg1": 159000000.0,
+      "al7075_t6_fatigue_1e8_r_neg1": 150000000.0,
+      "al6061_t6_shear_ult": 207000000.0,
+      "ti6al4v_fatigue_1e7_r_neg1": 500000000.0,
+      "t800_transverse_crush": 150000000.0,
+      "t800_bolt_hole_kt_orthotropic": 4.5,
+      "t800_fatigue_knockdown_r01": 0.6
+    },
+    "hyperparameters": {
+      "penalization_p": 3.0,
+      "pnorm_stress_exp": 8.0,
+      "filter_radius_r_min_m": 0.005,
+      "move_limit": 0.15,
+      "cnc_min_wall_thickness_m": 0.0025,
+      "cnc_min_internal_fillet_m": 0.003
+    },
+    "mass_savings_target_kg": [0.6, 1.0],
+    "static_sf_min": 1.5,
+    "fatigue_sf_min_1e7": 2.0
+  },
+  "bolted_clamp_spec": {
+    "k_rot_min_nm_rad": 500000.0,
+    "arm_f1_min_hz": 50.0,
+    "hover_1p_margin_pct": 14.3,
+    "engagement_length_m": 0.11,
+    "architecture": "Dual-plate (4 mm upper + 4 mm lower CF) gusseted CNC 7075-T6 split-saddle spanning 90 mm gap",
+    "fasteners": "4x M6 Class 12.9 per saddle (10-12 kN preload each, Nord-Lock over hardened steel washer + Loctite 243)",
+    "internal_crush_sleeve": {
+      "material": "Al 6061-T6 (or 7075-T6)",
+      "od_m": 0.04595,
+      "wall_m": 0.003,
+      "length_m": 0.13,
+      "adhesive": "3M DP460 or Hysol EA9394",
+      "max_design_clamp_pressure_pa": 40000000.0
+    }
+  },
+  "motor_14s_closure": {
+    "rev2_p80iii_status": "UNVERIFIED_FOR_14S (datasheet rated 6-12S / 50.4 V max; requires written T-Motor approval)",
+    "primary_replacement": {
+      "model": "MAD CO 8318 IPE KV100",
+      "rating": "Factory 12-14S (58.8 V)",
+      "rm_ohm": 0.036,
+      "kt_nm_a": 0.09549,
+      "max_thrust_n": 171.62,
+      "max_thrust_kgf": 17.5,
+      "est_mass_kg": 0.65
+    },
+    "backup_candidates": [
+      {"model": "Hobbywing X8 Plus KV100", "rating": "12-14S IPX7 integrated FOC", "max_thrust_kgf": 16.1, "mass_kg": 1.0},
+      {"model": "KDE Direct KDE8218XF-120", "rating": "up to 14S (throttle cap req for KV120)", "max_thrust_kgf": 18.3, "mass_kg": 0.76}
+    ]
+  },
+  "fairing_aero_thermal_spec": {
+    "outer_shell_material": "E-glass/Epoxy (Dk=4.5, tan_delta=0.015, low moisture uptake)",
+    "rf_window_material": "Quartz/Epoxy (Dk=3.35, tan_delta=0.006, <0.3 dB @ 5.8 GHz)",
+    "excluded_material": "Kevlar-49/Epoxy (monsoon moisture spikes tan_delta >2 GHz)",
+    "structural_rings": "Internal T800 CF / 7075-T6 rings (spacing <= 0.18 m, NEVER over antennas)",
+    "shell_thickness_m": 0.001,
+    "fairing_mass_max_kg": 1.0,
+    "fasteners": "6-8x Southco/Dzus quarter-turn (<60 s 3-pack swap)",
+    "design_dynamic_pressure_pa": 750.3,
+    "skin_buckling_sf_min": 4.0,
+    "cda_bare_frontal_m2": 0.336,
+    "cda_faired_target_m2": 0.14,
+    "expected_cruise_endurance_gain_pct": [15.0, 25.0],
+    "hover_heat_load_w": {
+      "esc_6x_boom_external": 165.5,
+      "battery_3p_ir": 116.7,
+      "pdb_harness": 66.7,
+      "avionics": 43.0,
+      "payload_dcdc": 100.0,
+      "enclosed_hub_payload": 326.4,
+      "system_total": 491.9
+    },
+    "naca_flush_duct": {
+      "count": 2,
+      "throat_each_m": "0.090 x 0.0225",
+      "total_throat_area_m2": 0.00405,
+      "ramp_angle_deg": 7.0,
+      "aspect_ratio_w_h": 4.0,
+      "pressure_recovery": 0.8,
+      "exhaust_louver_area_m2": 0.0053,
+      "hover_blower_flow_l_s_min": 35.0,
+      "design_basis": "Enclosed 326.4 W hub+payload load (requires 31.2 cm^2 @ 8 m/s, PR=0.80, dT=15 K -> +30% margin)",
+      "ingress_protection": "IP54/IP55 (drainable louver + water trap + hydrophobic ePTFE mesh)"
+    }
+  },
+  "payload_interface_spec": {
+    "mass_budget_kg": 10.0,
+    "rev2_bay_dims_m": [0.3, 0.25, 0.2],
+    "rev2_skid_clear_fov_deg_at_z265": 106.3,
+    "fixed_skid_min_stance_120deg_m": 0.78,
+    "exact_stance_120deg_at_z265_m": 0.7575,
+    "retractable_gear_trigger_fov_deg": 120.0,
+    "retractable_gear_mass_penalty_kg": 0.75,
+    "isolator_spec": {
+      "type": "Wire-rope isolator (Enidine WR/CR class)",
+      "target_fn_hz": 9.0,
+      "acceptable_fn_band_hz": [8.0, 10.0],
+      "damping_ratio_zeta": 0.15,
+      "t_at_43_75_hz_1p": 0.078,
+      "t_at_69_70_hz_gust_1p": 0.0429,
+      "t_at_87_50_hz_2p": 0.033,
+      "gate_t_max_at_1p": 0.1
+    },
+    "power_bus": "Isolated 14S (36-72 V) -> 24.0 V DC, 200 W cont (8.3 A), 1500 V DC isolation + EMI choke",
+    "gnss_ins": {
+      "lever_arm_rigidity_max_m": 0.001,
+      "pps_jitter_max_s": 1e-06,
+      "vib_limit_m_s2_rms": 78.45,
+      "roll_pitch_acc_rad": 0.0002618
+    },
+    "thermal_mitigation_rule": "10/11 sensors cap at +40 C (313.15 K); require white sun-shade + forced cooling at 45-48 C India ambient (WIRIS Pro +50 C exempt)"
+  },
+  "cfd_fsi_crash_gates": {
+    "cfd_openfoam": {
+      "host_status": "OpenFOAM/SU2 not installed locally; use Docker arm64 or cloud HPC",
+      "domain_span_d": 10.0,
+      "turbulence_model": "k-omega SST",
+      "target_y_plus": 1.0,
+      "prism_layers": 18,
+      "stage1": "MRF steady (simpleFoam/rhoSimpleFoam, 3-5M cells)",
+      "stage2": "cyclicAMI transient (pimpleFoam/rhoPimpleFoam, 1.5 deg/step, Co<0.5, 6-10M cells)"
+    },
+    "fsi_calculix": {
+      "elements": "C3D8I 3D solid (avoids thin-shell shear locking in Rohacell 52 core)",
+      "centrifugal_load_n_per_blade": 2928.6,
+      "rohacell_52_shear_ult_pa": 900000.0,
+      "max_tip_deflection_m": 0.015,
+      "max_aeroelastic_twist_deg": 1.0,
+      "core_shear_sf_min": 2.0,
+      "skin_1p_fatigue_sf_min": 2.5
+    },
+    "crash_and_shear_pin": {
+      "target_breakaway_g": [4.5, 5.5],
+      "nominal_5g_force_total_n": 2002.5,
+      "nominal_5g_force_per_leg_vert_n": 500.6,
+      "nominal_5g_force_per_leg_axial_n": 523.4,
+      "recommended_pin": "Delrin/POM single-shear 3.21 mm dia/leg (or notched Al 6061-T6 clevis; raw 1.24 mm double-shear too small)",
+      "stroke_3ms_m": 0.0918,
+      "stroke_4ms_m": 0.1632,
+      "stroke_5ms_m": 0.2549,
+      "rev2_payload_clearance_m": 0.2,
+      "resolution": "Cap hard-landing spec at 4.0 m/s (163.2 mm <= 200 mm) OR raise clearance >=0.270 m + 50 mm honeycomb pad",
+      "battery_standard": "RTCA DO-311A / EUROCAE ED-272A (UN 38.3 insufficient for crashworthiness)"
+    }
+  },
+  "reliability_dgca_gates": {
+    "battery_string_fusing": "3x Littelfuse MIDI 70V (SF36) or MEGA 70V (SF51), 2500 A AIC, 100-125 A/string (58 V fuses UNDER-RATED for 58.8 V 14S)",
+    "fastener_locking": "Nord-Lock over hardened steel washer (never bare CF) + Loctite 243 serviceable / 271 permanent studs + dual-shear clevises",
+    "parachute_recovery": {
+      "recommended_canopy": "Fruity Chutes Iris Ultra IFC-192-S (D=4.88 m, Cd=2.2, 1.70 kg canopy, ~2.5-3.0 kg w/ CO2 launcher + FTS)",
+      "vt_msl_m_s": 3.99,
+      "vt_delhi_45c_m_s": 4.24,
+      "compact_option": "IFC-168-S (D=4.27 m, 4.56 m/s MSL, 4.85 m/s Delhi 45 C)",
+      "excluded_too_fast": ["IFC-120 (6.38 m/s MSL)", "IFC-144 (5.32 m/s MSL)"],
+      "min_deploy_alt_agl_m": [30.0, 45.0],
+      "standard": "ASTM F3322"
+    },
+    "dgca_qci_csuas": {
+      "category": "Medium UAS (>25 to <=150 kg)",
+      "static_load_test_factor": 1.5,
+      "physical_test_mandatory": true,
+      "npnt_required": true,
+      "fts_required": true,
+      "flight_test_schedule_at_mtow_kg": 40.84
+    },
+    "fmeca_top_10_rpn": [
+      {"rank": 1, "subsystem": "IMU / FC", "mode": "MEMS gyro saturation / vibration aliasing", "rpn": 270},
+      {"rank": 2, "subsystem": "BLDC Motor", "mode": "Bearing seizure (dust/monsoon)", "rpn": 252},
+      {"rank": 3, "subsystem": "ESC (14S)", "mode": "MOSFET short / thermal runaway", "rpn": 240},
+      {"rank": 4, "subsystem": "Boom Clamp", "mode": "Compliant clamp slips into 43.75 Hz 1P", "rpn": 216},
+      {"rank": 5, "subsystem": "Battery (14S3P)", "mode": "Single-pack internal short collapses bus", "rpn": 160},
+      {"rank": 6, "subsystem": "GNSS / RTK", "mode": "RF jamming / multipath", "rpn": 144},
+      {"rank": 7, "subsystem": "Payload Thermal", "mode": "Sensor overheat (>40 C) at 45-48 C India", "rpn": 120},
+      {"rank": 8, "subsystem": "Propeller", "mode": "Rohacell 52 core shear / erosion", "rpn": 120},
+      {"rank": 9, "subsystem": "Landing Skid", "mode": "Hard landing (>4 m/s) punctures battery", "rpn": 108},
+      {"rank": 10, "subsystem": "C2 / RF Link", "mode": "5.8 GHz CF shielding / wet attenuation", "rpn": 96}
+    ]
+  },
+  "recommended_implementation_order": [
+    "model/simp_clamp_hub_opt.py",
+    "cad/cad_rev3_fairing_skids.py",
+    "sim/cfd_prop_openfoam_setup.py",
+    "cad/fsi_prop_calculix.py",
+    "cad/crash_skid_dynamic_ccx.py",
+    "model/update_gazebo_px4_rev3.py"
+  ]
+}

@@ -1,0 +1,450 @@
+{
+  "bucket": "bucket_9_payloads",
+  "phase": "phase_2_react_research",
+  "rev2_baseline_ref": {
+    "mtow_kg": 40.84,
+    "payload_budget_kg": 10.0,
+    "hover_power_w": 4728.7,
+    "hover_bus_current_a": 91.3,
+    "battery_bus_v_max": 58.8,
+    "battery_bus_v_nom": 51.8,
+    "hover_1p_hz": 43.75,
+    "hover_2p_hz": 87.5,
+    "gust_1p_hz": 69.7,
+    "skid_y_bot_center_m": 0.295,
+    "skid_od_m": 0.03,
+    "skid_inner_half_width_m": 0.28,
+    "skid_runner_top_z_m": -0.475,
+    "payload_ground_clearance_m": 0.2,
+    "ambient_india_max_k": 318.15
+  },
+  "react_summary": "Evaluated 11 commercial UAV remote sensing payloads across LiDAR, hyperspectral, photogrammetry/multispectral/thermal, compact SAR, stabilization, wire-rope isolation, and GNSS/INS direct georeferencing against Rev 2 constraints. Discovered four critical Rev 2 conflicts: (1) Rev 2 fixed landing skids (0.590 m stance) provide only 106.3 deg clear FOV at z_opt = -0.265 m, occluding 120-360 deg LiDAR swaths; (2) 10 of 11 flagship sensors cap at +40 C (313.15 K) vs 45-48 C Delhi ambient; (3) Gremsy T7 caps at 52 V DC and 3.175 kg payload, incompatible with direct 14S (58.8 V) bus and heavier sensors; (4) isolator natural frequency must be 8-10 Hz (not 12-15 Hz) to achieve T < 0.10 at 43.75 Hz hover 1P.",
+  "parameters": [
+    {
+      "name": "payload_budget_max_kg",
+      "value": 10.0,
+      "unit": "kg",
+      "conditions": "Total removable payload stack (sensor + IMU/GNSS + gimbal/tray + isolator + DC-DC + cabling)",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "https://www.civilaviation.gov.in/",
+      "notes": "Locked Rev 2 MTOW = 40.84 kg (30.84 kg empty + 10.0 kg payload).",
+      "rev2_impact": "Caps usable remote sensing sensor mass after subtracting ~2.5-3.2 kg gimbal/isolator/DC-DC overhead."
+    },
+    {
+      "name": "lidar_minivux3_mass_kg",
+      "value": 1.6,
+      "unit": "kg",
+      "conditions": "RIEGL miniVUX-3UAV with cooling fan (1.55 kg without fan)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.riegl.com/",
+      "notes": "Manufacturer unit: 1.60 kg w/ fan, 1.55 kg w/o fan. Dimensions: 243 x 111 x 85 mm (0.243 x 0.111 x 0.085 m).",
+      "rev2_impact": "Fits 10.0 kg budget with ~5.5-6.5 kg remaining for INS, gimbal/isolator, and companion compute."
+    },
+    {
+      "name": "lidar_minivux3_length_m",
+      "value": 0.243,
+      "unit": "m",
+      "conditions": "RIEGL miniVUX-3UAV housing length with cooling fan",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.riegl.com/",
+      "notes": "Manufacturer unit: 243 mm.",
+      "rev2_impact": "Fits inside Rev 2 0.300 m payload bay length with 57 mm total margin for cabling/isolators."
+    },
+    {
+      "name": "lidar_minivux3_width_m",
+      "value": 0.111,
+      "unit": "m",
+      "conditions": "RIEGL miniVUX-3UAV housing width with cooling fan (0.099 m without fan)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.riegl.com/",
+      "notes": "Manufacturer unit: 111 mm w/ fan.",
+      "rev2_impact": "Fits comfortably inside Rev 2 0.250 m payload bay width."
+    },
+    {
+      "name": "lidar_minivux3_height_m",
+      "value": 0.085,
+      "unit": "m",
+      "conditions": "RIEGL miniVUX-3UAV housing height",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.riegl.com/",
+      "notes": "Manufacturer unit: 85 mm.",
+      "rev2_impact": "Compact height leaves room for wire-rope isolator stack inside 0.200 m bay height."
+    },
+    {
+      "name": "lidar_minivux3_fov_rad",
+      "value": 6.2832,
+      "unit": "rad",
+      "conditions": "Full 360 deg mechanical scanner FOV (typical survey swath 120-140 deg)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.riegl.com/",
+      "notes": "Manufacturer unit: 360 deg cross-track scan plane.",
+      "rev2_impact": "HARD CONFLICT: Rev 2 skids give only 106.3 deg clear cross-track FOV at z_opt=-0.265 m."
+    },
+    {
+      "name": "lidar_minivux3_power_w",
+      "value": 18.0,
+      "unit": "W",
+      "conditions": "Typical operating power at 11-34 V DC supply",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.riegl.com/",
+      "notes": "Supply voltage 11-34 V DC; incompatible with direct 14S 58.8 V bus.",
+      "rev2_impact": "Requires isolated 14S-to-24 V DC-DC converter; negligible endurance impact (<0.4% of 4,728.7 W hover)."
+    },
+    {
+      "name": "lidar_minivux3_temp_max_k",
+      "value": 313.15,
+      "unit": "K",
+      "conditions": "Maximum continuous operating ambient temperature (-10 C to +40 C)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.riegl.com/",
+      "notes": "Manufacturer unit: +40 C max, -10 C min (263.15 K). Storage -20 C to +50 C.",
+      "rev2_impact": "HARD CONFLICT: 5-8 K below 45-48 C Delhi summer ambient; mandates sun-shielding and forced cooling."
+    },
+    {
+      "name": "lidar_vux1uav22_mass_kg",
+      "value": 3.5,
+      "unit": "kg",
+      "conditions": "RIEGL VUX-1UAV-22 scanner only without cooling fan device",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.riegl.com/",
+      "notes": "Manufacturer unit: ~3.5 kg. Dimensions: 227 x 180 x 125 mm (0.227 x 0.180 x 0.125 m).",
+      "rev2_impact": "Exceeds Gremsy T7 3.175 kg gimbal limit; use rigid wire-rope isolator tray (~1.0 kg) for total ~5.5-6.5 kg w/ INS."
+    },
+    {
+      "name": "lidar_vux1uav22_power_w",
+      "value": 60.0,
+      "unit": "W",
+      "conditions": "Typical operating power at 11-34 V DC supply",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.riegl.com/",
+      "notes": "Requires isolated 24 V DC rail; thermal load must be included in fairing cooling budget.",
+      "rev2_impact": "Fits inside 100 W payload thermal/DC-DC allocation; 1.3% of hover power."
+    },
+    {
+      "name": "lidar_vux1uav22_temp_max_k",
+      "value": 313.15,
+      "unit": "K",
+      "conditions": "Operating temperature range -20 C to +40 C (253.15 to 313.15 K)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.riegl.com/",
+      "notes": "Manufacturer unit: -20 C to +40 C.",
+      "rev2_impact": "HARD CONFLICT vs 45-48 C India summer ambient."
+    },
+    {
+      "name": "lidar_voyager_mass_kg",
+      "value": 3.5,
+      "unit": "kg",
+      "conditions": "YellowScan Voyager (RIEGL VUX-120 + Applanix AP+ Air) excl. battery",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.yellowscan.com/",
+      "notes": "Manufacturer unit: 3.5 kg (7.7 lbs) excl. battery; max range 1,250 m.",
+      "rev2_impact": "High-altitude corridor mapper; fits 10 kg payload cap with wide margin."
+    },
+    {
+      "name": "lidar_voyager_fov_rad",
+      "value": 1.7453,
+      "unit": "rad",
+      "conditions": "YellowScan Voyager cross-track FOV (100 deg x 20 deg)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.yellowscan.com/",
+      "notes": "Manufacturer unit: 100 deg cross-track x 20 deg along-track.",
+      "rev2_impact": "PASS on Rev 2 skids (106.3 deg clear at z_opt=-0.265 m -> 6.3 deg total margin, tight under roll)."
+    },
+    {
+      "name": "lidar_voyager_power_w",
+      "value": 98.0,
+      "unit": "W",
+      "conditions": "YellowScan Voyager typical continuous power draw",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.yellowscan.com/",
+      "notes": "Near top of 100 W payload power/thermal budget; sizes the 200 W DC-DC converter.",
+      "rev2_impact": "Consumes 98% of baseline 100 W payload cooling allowance; requires dedicated 24 V airflow."
+    },
+    {
+      "name": "lidar_surveyor_ultra_mass_kg",
+      "value": 1.32,
+      "unit": "kg",
+      "conditions": "YellowScan Surveyor Ultra (Hesai XT32-M2X + SBG Quanta Micro) complete incl. battery (0.983 kg bare)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.yellowscan.com/",
+      "notes": "Manufacturer unit: 0.983 kg excl. battery, up to 1.32 kg integrated.",
+      "rev2_impact": "Lightest survey LiDAR option; leaves >8 kg margin for dual-sensor integration or extra endurance."
+    },
+    {
+      "name": "lidar_surveyor_ultra_power_w",
+      "value": 23.0,
+      "unit": "W",
+      "conditions": "YellowScan Surveyor Ultra typical power draw",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.yellowscan.com/",
+      "notes": "Manufacturer unit: ~23 W. FOV 360 deg x 40.3 deg (6.2832 rad).",
+      "rev2_impact": "Low thermal load; still requires wide/retractable skids for >106 deg swath."
+    },
+    {
+      "name": "hsi_headwall_vnir_swir_mass_kg",
+      "value": 4.0,
+      "unit": "kg",
+      "conditions": "Headwall Co-Aligned HP VNIR-SWIR (400-2500 nm) incl. mount (4.80 kg w/ LiDAR)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.headwallphotonics.com/",
+      "notes": "Manufacturer unit: 4.0 kg (8.8 lbs) w/ mount, 4.8 kg w/ integrated LiDAR.",
+      "rev2_impact": "Too heavy for Gremsy T7; fits 10 kg payload budget on heavy-lift gimbal or isolator mount."
+    },
+    {
+      "name": "hsi_headwall_vnir_swir_power_w",
+      "value": 30.0,
+      "unit": "W",
+      "conditions": "Peak power consumption (26.0 W typical)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.headwallphotonics.com/",
+      "notes": "Operating temp 0 to +40 C (273.15 to 313.15 K).",
+      "rev2_impact": "Low DC power draw; requires active sun-shading/cooling above 40 C ambient."
+    },
+    {
+      "name": "hsi_specim_afx10_mass_kg",
+      "value": 2.5,
+      "unit": "kg",
+      "conditions": "Specim AFX10/AFX17 standalone with integrated GNSS/IMU and computer (4.80 kg w/ MoVI Pro gimbal)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.specim.com/",
+      "notes": "Manufacturer unit: 2.1-2.5 kg bare, 4.8 kg w/ gimbal; 10-30 V DC; FOV 38 deg (0.6632 rad).",
+      "rev2_impact": "Ideal Indian agriculture/forestry hyperspectral payload; fits inside 10 kg cap with >5 kg margin."
+    },
+    {
+      "name": "hsi_specim_afx10_fov_rad",
+      "value": 0.6632,
+      "unit": "rad",
+      "conditions": "Standard lens cross-track FOV (38 deg) for Specim AFX10 and AFX17",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.specim.com/",
+      "notes": "Manufacturer unit: 38 deg.",
+      "rev2_impact": "PASS on Rev 2 skids with >68 deg margin."
+    },
+    {
+      "name": "hsi_specim_afx17_power_w",
+      "value": 24.0,
+      "unit": "W",
+      "conditions": "Specim AFX17 typical power (AFX10 = 17.0 W) at 10-30 V DC",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.specim.com/",
+      "notes": "Operating temp +5 C to +40 C (278.15 to 313.15 K).",
+      "rev2_impact": "HARD CONFLICT vs 45-48 C India summer ambient; requires cooled shroud."
+    },
+    {
+      "name": "hsi_resonon_pika_l_mass_kg",
+      "value": 0.64,
+      "unit": "kg",
+      "conditions": "Resonon Pika L VNIR camera body without lens (Pika IR-L = 1.01 kg bare)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://resonon.com/",
+      "notes": "Manufacturer unit: 0.64 kg bare; add ~1.5 kg for external IMU/computer/lens/mount. FOV 4-47 deg (0.8203 rad max); IR-L up to 77 deg (1.3439 rad).",
+      "rev2_impact": "Lightweight modular hyperspectral option; 3.4 W USB3 camera power."
+    },
+    {
+      "name": "photo_phaseone_ixm100_mass_kg",
+      "value": 0.63,
+      "unit": "kg",
+      "conditions": "Phase One iXM-100 body only excl. lens (~2.4 kg integrated in P3 gimbal payload)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.phaseone.com/",
+      "notes": "Manufacturer unit: 630 g body; max power 16 W (12-30 V DC); max FOV 63 deg (1.0996 rad) w/ 35 mm RSM lens; op temp -10 to +40 C.",
+      "rev2_impact": "PASS on Rev 2 skids (63 deg < 106.3 deg); requires isolated 24 V rail and +40 C cooling."
+    },
+    {
+      "name": "ms_micasense_altum_pt_mass_kg",
+      "value": 0.577,
+      "unit": "kg",
+      "conditions": "Complete RTF kit incl. camera, DLS 2, Wi-Fi, CFexpress, cables (0.460 kg bare camera+DLS2)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://ageagle.com/",
+      "notes": "Manufacturer unit: 577 g RTF. Power 7.0 W avg / 12.0 W peak (7.0-25.2 V DC). FOV 50 x 38 deg (0.8727 rad). Op temp ceiling ~+40 C (313.15 K).",
+      "rev2_impact": "Can be co-mounted with LiDAR or HSI inside 10 kg payload budget; 0% skid occlusion."
+    },
+    {
+      "name": "thermal_workswell_wiris_pro_mass_kg",
+      "value": 0.45,
+      "unit": "kg",
+      "conditions": "Workswell WIRIS Pro camera unit (<0.43-0.45 kg depending on variant)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://workswell.eu/",
+      "notes": "Manufacturer unit: <450 g. Power 12 W avg (9-36 V DC). Thermal FOV 50 x 36 deg (13 mm lens); RGB max 58.2 deg.",
+      "rev2_impact": "Lightweight inspection payload; zero skid occlusion."
+    },
+    {
+      "name": "thermal_workswell_wiris_pro_temp_max_k",
+      "value": 323.15,
+      "unit": "K",
+      "conditions": "Operating temperature range -15 C to +50 C (258.15 to 323.15 K)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://workswell.eu/",
+      "notes": "Manufacturer unit: -15 C to +50 C.",
+      "rev2_impact": "PASS: ONLY researched flagship payload compliant with 45-48 C Delhi summer ambient without active cooling."
+    },
+    {
+      "name": "sar_imsar_nsp3_mass_kg",
+      "value": 3.04,
+      "unit": "kg",
+      "conditions": "IMSAR NSP-3 MODSAR compact UAV SAR radar",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.imsar.com/",
+      "notes": "Manufacturer unit: 6.7 lbs (3.04 kg). Power 81 W @ 28 V DC. All-weather monsoon cloud penetration.",
+      "rev2_impact": "Fits 10 kg payload cap with 6.96 kg margin; ideal for Indian monsoon flood/disaster monitoring."
+    },
+    {
+      "name": "sar_imsar_nsp3_power_w",
+      "value": 81.0,
+      "unit": "W",
+      "conditions": "IMSAR NSP-3 continuous draw at 28 V DC",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.imsar.com/",
+      "notes": "Requires isolated 14S-to-28 V DC-DC converter (or adjustable 24-28 V rail).",
+      "rev2_impact": "Fits inside 100 W payload thermal budget (~1.7% of hover bus power)."
+    },
+    {
+      "name": "sar_imsar_nsp5_mass_kg",
+      "value": 7.3,
+      "unit": "kg",
+      "conditions": "IMSAR NSP-5 weatherized pod (150 W power draw)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.imsar.com/",
+      "notes": "Manufacturer unit: 16 lbs (7.3 kg), ~150 W.",
+      "rev2_impact": "Marginally fits 10 kg cap (2.7 kg left for mount/DC-DC); exceeds 100 W baseline thermal budget."
+    },
+    {
+      "name": "sar_meteksan_milsar_mass_kg",
+      "value": 28.0,
+      "unit": "kg",
+      "conditions": "Meteksan MILSAR 15-inch EO/IR turret form-fit radar (600 W avg @ 20-30 V DC)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.meteksan.com/",
+      "notes": "Manufacturer unit: 28 kg, 600 W.",
+      "rev2_impact": "INCOMPATIBLE (2.8x over 10 kg payload cap); excluded from Phase 2 architecture."
+    },
+    {
+      "name": "gimbal_gremsy_t7_mass_kg",
+      "value": 1.86,
+      "unit": "kg",
+      "conditions": "Gremsy T7 3-axis gimbal mass (max payload 3.175 kg / 7 lbs)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://gremsy.com/",
+      "notes": "Manufacturer unit: 4 lbs (1.86 kg); input 15-52 V DC; max payload 3.175 kg.",
+      "rev2_impact": "HARD CONFLICT: 52 V DC max < 58.8 V 14S full charge; must feed via isolated 24 V DC-DC."
+    },
+    {
+      "name": "gimbal_gremsy_t7_max_voltage_v",
+      "value": 52.0,
+      "unit": "V",
+      "conditions": "Gremsy T7 maximum input DC voltage (15-52 V DC)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://gremsy.com/",
+      "notes": "Direct connection to 14S full-charge bus (58.8 V) would damage electronics.",
+      "rev2_impact": "Mandates 14S-to-24 V isolated DC-DC converter for all payload/gimbal power."
+    },
+    {
+      "name": "isolator_target_fn_hz",
+      "value": 9.0,
+      "unit": "Hz",
+      "conditions": "Target wire-rope isolator natural frequency (design band 8.0-10.0 Hz, Enidine WR/CR class, zeta=0.15)",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "https://www.enidine.com/",
+      "notes": "Gives T(43.75 Hz) = 0.078 and T(87.5 Hz) = 0.033 at zeta=0.15; 12-15 Hz FAILS T < 0.10 at 1P.",
+      "rev2_impact": "Satisfies T < 0.10 requirement at both 43.75 Hz hover 1P and 87.50 Hz 2P."
+    },
+    {
+      "name": "isolator_damping_ratio",
+      "value": 0.15,
+      "unit": "dimensionless",
+      "conditions": "Typical wire-rope isolator hysteresis damping ratio (0.12-0.20 range)",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "https://www.enidine.com/",
+      "notes": "Derived from Enidine WR/CR multi-strand stainless steel cable hysteresis damping.",
+      "rev2_impact": "Provides bounded resonance peak (~3.5x) while preserving high-frequency attenuation."
+    },
+    {
+      "name": "gnss_ins_lever_arm_tol_m",
+      "value": 0.001,
+      "unit": "m",
+      "conditions": "Max allowable dynamic/measured lever-arm error between IMU and LiDAR optical center",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.sbg-systems.com/",
+      "notes": "Manufacturer unit: <= 1 mm rigidity; IMU and LiDAR must be bolted rigidly below the isolator plane.",
+      "rev2_impact": "Mandates CNC Al 7075-T6 rigid sensor-IMU sub-plate; zero elastomer isolation between IMU and LiDAR."
+    },
+    {
+      "name": "gnss_ins_1pps_jitter_max_s",
+      "value": 0.000001,
+      "unit": "s",
+      "conditions": "Max 1PPS hardware time-sync jitter between GNSS/INS and LiDAR/camera triggers",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.applanix.com/",
+      "notes": "Manufacturer unit: < 1 microsecond; 1 ms timing error at 15 m/s causes 15 mm along-track smear, whereas < 1 us holds smear < 0.015 mm.",
+      "rev2_impact": "Dedicated shielded twisted-pair 1PPS coaxial/harness required away from 91 A DC busbar."
+    },
+    {
+      "name": "gnss_ins_vib_max_g_rms_m_s2",
+      "value": 78.45,
+      "unit": "m/s^2",
+      "conditions": "SBG Quanta Series MIL-STD-810G vibration limit (8.0 g RMS)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.sbg-systems.com/",
+      "notes": "Manufacturer unit: 8 g RMS (8 * 9.80665 = 78.45 m/s^2).",
+      "rev2_impact": "Isolator tray protects against coning/sculling saturation during 1P/2P gust transients."
+    },
+    {
+      "name": "gnss_ins_roll_pitch_acc_rad",
+      "value": 0.0002618,
+      "unit": "rad",
+      "conditions": "Post-processed roll/pitch accuracy (0.015 deg typical, Applanix APX-20 / SBG Quanta)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.sbg-systems.com/",
+      "notes": "Manufacturer unit: 0.015 deg (0.0002618 rad); gyro in-run bias instability ~0.8 deg/hr.",
+      "rev2_impact": "Supports <2 cm direct-georeferenced point cloud accuracy at 80-120 m AGL."
+    },
+    {
+      "name": "payload_dcdc_power_w",
+      "value": 200.0,
+      "unit": "W",
+      "conditions": "Isolated 14S (36-72 V in) to 24.0 V DC (8.3 A continuous) converter with 1500 V DC isolation",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Derived from peak Voyager (98 W) + companion/gimbal/blower overhead with 2x derating margin",
+      "notes": "Include common-mode choke + braided EMI shield against 91 A hover ESC switching noise.",
+      "rev2_impact": "Resolves 14S (58.8 V) vs payload (12-36 V) & Gremsy T7 (52 V max) voltage mismatch."
+    },
+    {
+      "name": "skid_min_stance_120deg_m",
+      "value": 0.78,
+      "unit": "m",
+      "conditions": "Minimum fixed skid centerline stance for 0% occlusion across 120 deg swath at z_opt=-0.265 m (exact 0.757 m)",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Derived geometrically from cad/assembly_metadata.json (z_runner_top=-0.475 m, runner_r=0.015 m)",
+      "notes": "Rev 2 stance is 0.590 m (+0.190 m wider required for 120 deg LiDAR); 140 deg requires 1.184 m -> retractable gear.",
+      "rev2_impact": "HARD DESIGN CONSTRAINT: Rev 2 skids must widen to >=0.780 m fixed or switch to retractable gear (~0.75 kg penalty)."
+    }
+  ],
+  "catalog": [
+    {"model": "RIEGL miniVUX-3UAV", "category": "Survey LiDAR", "mass_kg": 1.60, "dims_m": "0.243x0.111x0.085", "fov_deg": "360 (120-140 swath)", "power_w": 18, "v_in": "11-34 VDC", "temp_c": "-10 to +40", "rev2_fit": "YES (needs wider/retract skids + cooling)", "url": "https://www.riegl.com/"},
+    {"model": "RIEGL VUX-1UAV-22", "category": "Survey LiDAR", "mass_kg": 3.50, "dims_m": "0.227x0.180x0.125", "fov_deg": "360", "power_w": 60, "v_in": "11-34 VDC", "temp_c": "-20 to +40", "rev2_fit": "YES (rigid isolator tray + retract skids)", "url": "https://www.riegl.com/"},
+    {"model": "YellowScan Voyager", "category": "Survey LiDAR", "mass_kg": 3.50, "dims_m": "integrated pod", "fov_deg": "100x20", "power_w": 98, "v_in": "24 VDC", "temp_c": "-10 to +40", "rev2_fit": "YES (tight 106.3 deg FOV margin + cooling)", "url": "https://www.yellowscan.com/"},
+    {"model": "YellowScan Surveyor Ultra (XT32)", "category": "Survey LiDAR", "mass_kg": 1.32, "dims_m": "integrated pod", "fov_deg": "360x40.3", "power_w": 23, "v_in": "battery/24 VDC", "temp_c": "-10 to +40", "rev2_fit": "YES (lightest LiDAR; needs wide/retract skids)", "url": "https://www.yellowscan.com/"},
+    {"model": "Headwall Co-Aligned HP VNIR-SWIR", "category": "Hyperspectral", "mass_kg": 4.00, "dims_m": "co-aligned housing", "fov_deg": "lens-matched", "power_w": 30, "v_in": "24 VDC", "temp_c": "0 to +40", "rev2_fit": "YES (no Gremsy T7; heavy gimbal/tray + cooling)", "url": "https://www.headwallphotonics.com/"},
+    {"model": "Specim AFX10 / AFX17", "category": "Hyperspectral", "mass_kg": 2.50, "dims_m": "integrated w/ IMU", "fov_deg": "38", "power_w": 24, "v_in": "10-30 VDC", "temp_c": "+5 to +40", "rev2_fit": "YES (0% occlusion; needs cooling)", "url": "https://www.specim.com/"},
+    {"model": "Resonon Pika L / IR-L", "category": "Hyperspectral", "mass_kg": 0.64, "dims_m": "camera only (+1.5 kg ext)", "fov_deg": "4-47 (IR-L to 77)", "power_w": 3.4, "v_in": "USB3 / 12-24 VDC", "temp_c": "+5 to +40", "rev2_fit": "YES (0% occlusion; needs cooling)", "url": "https://resonon.com/"},
+    {"model": "Phase One iXM-100 (P3)", "category": "Photogrammetry", "mass_kg": 0.63, "dims_m": "body (~2.4 kg P3)", "fov_deg": "up to 63", "power_w": 16, "v_in": "12-30 VDC", "temp_c": "-10 to +40", "rev2_fit": "YES (0% occlusion; needs cooling)", "url": "https://www.phaseone.com/"},
+    {"model": "MicaSense Altum-PT", "category": "Multispectral", "mass_kg": 0.577, "dims_m": "RTF kit w/ DLS2", "fov_deg": "50x38", "power_w": 12, "v_in": "7.0-25.2 VDC", "temp_c": "up to +40", "rev2_fit": "YES (co-mount capable; 0% occlusion)", "url": "https://ageagle.com/"},
+    {"model": "Workswell WIRIS Pro", "category": "Thermal/RGB", "mass_kg": 0.45, "dims_m": "compact EO/IR", "fov_deg": "50x36 (RGB 58.2)", "power_w": 12, "v_in": "9-36 VDC", "temp_c": "-15 to +50", "rev2_fit": "YES (ONLY +50 C rated payload)", "url": "https://workswell.eu/"},
+    {"model": "IMSAR NSP-3", "category": "Compact SAR", "mass_kg": 3.04, "dims_m": "MODSAR pod", "fov_deg": "side-looking SAR", "power_w": 81, "v_in": "28 VDC", "temp_c": "tactical pod", "rev2_fit": "YES (monsoon cloud-penetrating)", "url": "https://www.imsar.com/"},
+    {"model": "IMSAR NSP-5", "category": "Compact SAR", "mass_kg": 7.30, "dims_m": "weatherized pod", "fov_deg": "side-looking SAR", "power_w": 150, "v_in": "28 VDC", "temp_c": "tactical pod", "rev2_fit": "MARGINAL (2.7 kg left, 150 W > 100 W thermal)", "url": "https://www.imsar.com/"},
+    {"model": "Meteksan MILSAR", "category": "SAR (Excluded)", "mass_kg": 28.0, "dims_m": "15-in turret", "fov_deg": "gimbaled SAR", "power_w": 600, "v_in": "20-30 VDC", "temp_c": "MALE UAV", "rev2_fit": "NO (28 kg >> 10 kg payload cap)", "url": "https://www.meteksan.com/"}
+  ],
+  "hard_design_constraints": [
+    "Skid FOV occlusion: widen fixed stance from 0.590 m to >=0.780 m for 120 deg LiDAR swath, or adopt retractable landing gear (~0.75 kg penalty) for 140-360 deg swaths.",
+    "Thermal ceiling: 10 of 11 payloads cap at +40 C (313.15 K); deploy reflective white sun-shielding and forced cooling ducting for 45-48 C Indian summers (WIRIS Pro +50 C is only uncooled exception).",
+    "Voltage isolation: never wire payloads or Gremsy T7 (52 V max) directly to 14S bus (58.8 V peak); mandate isolated 14S->24 V (200 W, 1500 V DC isolation) DC-DC + EMI choke.",
+    "Vibration isolation: size wire-rope isolators for fn = 8.0-10.0 Hz (zeta=0.15) to achieve T < 0.10 at 43.75 Hz hover 1P; rigid IMU-LiDAR sub-plate <=1 mm lever-arm error below isolator plane."
+  ],
+  "open_gaps": [
+    "Obtain exact CG offsets and bolt-pattern CAD STEP files for chosen flagship payload (RIEGL miniVUX-3UAV / Specim AFX10 / IMSAR NSP-3) prior to Phase 2 plate CNC release.",
+    "Measure actual 1P/2P G-RMS vibration spectrum at payload bay under flight-test hover and 15 m/s gust to finalize Enidine isolator cable diameter/coil count.",
+    "Confirm solar-load skin temperature rise inside India payload shroud at 45 C ambient to validate whether passive sun-shade + forced blower suffices or Peltier/phase-change pad is needed for +40 C optics."
+  ]
+}

@@ -131,6 +131,11 @@ def build_and_run_ccx_arm(
     elem_type = "C3D8I"
     elems: list[tuple[int, list[int]]] = []
     eid = 1
+    neg_jac = 0
+    gp = (-1.0 / math.sqrt(3.0), 1.0 / math.sqrt(3.0))
+    xi_n = np.array([-1.0, 1.0, 1.0, -1.0, -1.0, 1.0, 1.0, -1.0])
+    et_n = np.array([-1.0, -1.0, 1.0, 1.0, -1.0, -1.0, 1.0, 1.0])
+    zt_n = np.array([-1.0, -1.0, -1.0, -1.0, 1.0, 1.0, 1.0, 1.0])
     for ia in range(n_ax):
         for ir in range(n_rad):
             for ic in range(n_circ):
@@ -146,8 +151,21 @@ def build_and_run_ccx_arm(
                 n6 = int(node_grid[ia + 1, ir + 1, ic])
                 n7 = int(node_grid[ia + 1, ir + 1, ic_next])
                 n8 = int(node_grid[ia + 1, ir, ic_next])
-                elems.append((eid, [n1, n2, n3, n4, n5, n6, n7, n8]))
+                nids = [n1, n2, n3, n4, n5, n6, n7, n8]
+                coords = np.array([nodes[k] for k in nids], dtype=float)
+                for xi in gp:
+                    for et in gp:
+                        for zt in gp:
+                            dN_dxi = 0.125 * xi_n * (1.0 + et_n * et) * (1.0 + zt_n * zt)
+                            dN_det = 0.125 * (1.0 + xi_n * xi) * et_n * (1.0 + zt_n * zt)
+                            dN_dzt = 0.125 * (1.0 + xi_n * xi) * (1.0 + et_n * et) * zt_n
+                            Jmat = np.vstack([dN_dxi, dN_det, dN_dzt]) @ coords
+                            if float(np.linalg.det(Jmat)) <= 0.0:
+                                neg_jac += 1
+                elems.append((eid, nids))
                 eid += 1
+    if neg_jac > 0:
+        raise RuntimeError(f"C3D8I mesh has {neg_jac} negative Gauss Jacobians!")
 
     root_nodes = [int(node_grid[0, ir, ic]) for ir in range(n_rad + 1) for ic in range(n_circ)]
     tip_nodes = [int(node_grid[n_ax, ir, ic]) for ir in range(n_rad + 1) for ic in range(n_circ)]
@@ -171,13 +189,12 @@ def build_and_run_ccx_arm(
         tip_force_lines.append(f"{nid}, 2, {fy_n / n_tip + ft_y:.6f}")
         tip_force_lines.append(f"{nid}, 3, {fz_n / n_tip + ft_z:.6f}")
 
-    # Common mesh & orthotropic T800 laminate material header
+    # Common mesh & orthotropic T800 UD laminate material header
     # Units: mm, N, MPa, tonne (1 tonne = 1,000 kg -> tip_mass_kg * 1e-3)
-    # Note: Using isotropic effective bending stiffness (E=135 GPa, nu=0.30) avoids C3D4 shear-locking
-    # in torsion/bending while keeping exact axial modulus; we also apply conservative Tsai-Hill check.
+    # Transversely isotropic along boom axis 1=X (E1=135 GPa, E2=E3=10 GPa, G12=G13=5 GPa, G23=3.7 GPa)
     header = [
         "*HEADING",
-        f"Rev 2 Config 2 Hexa-X 50x2.0 mm T800 UD Boom (CalculiX {elem_type})",
+        f"Rev 2 Config 2 Hexa-X 50x2.0 mm T800 UD Boom (CalculiX {elem_type}, Orthotropic)",
         "*NODE",
         *node_block,
         f"*ELEMENT, TYPE={elem_type}, ELSET=EALL",
@@ -187,8 +204,9 @@ def build_and_run_ccx_arm(
         "*NSET, NSET=NTIP",
         *chunk_ids(tip_nodes),
         "*MATERIAL, NAME=T800_UD_LAM",
-        "*ELASTIC",
-        f"{E_cf_mpa:.1f}, 0.30",
+        "*ELASTIC, TYPE=ENGINEERING CONSTANTS",
+        f"{E_cf_mpa:.1f}, 10000.0, 10000.0, 0.28, 0.28, 0.35, {G_cf_mpa:.1f}, {G_cf_mpa:.1f}",
+        "3700.0",
         "*DENSITY",
         f"{rho_cf_t_mm3:.6e}",
         "*SOLID SECTION, ELSET=EALL, MATERIAL=T800_UD_LAM",
@@ -216,9 +234,11 @@ def build_and_run_ccx_arm(
     if p_stat.returncode != 0:
         raise RuntimeError(f"CCX static failed:\n{p_stat.stdout[-800:]}\n{p_stat.stderr[-800:]}")
 
-    # Parse static .dat for tip max deflection & peak element Von Mises stress
+    # Parse static .dat for tip centroidal bending+shear deflection, max nodal disp, & peak VM stress
     dat_s = static_prefix.with_suffix(".dat").read_text(encoding="utf-8")
     max_defl_mm = 0.0
+    tip_uy: list[float] = []
+    tip_uz: list[float] = []
     max_vm_mpa = 0.0
     sec = None
     for line in dat_s.splitlines():
@@ -235,6 +255,8 @@ def build_and_run_ccx_arm(
         try:
             if sec == "U" and len(parts) >= 4:
                 ux, uy, uz = float(parts[1]), float(parts[2]), float(parts[3])
+                tip_uy.append(uy)
+                tip_uz.append(uz)
                 max_defl_mm = max(max_defl_mm, math.sqrt(ux * ux + uy * uy + uz * uz))
             elif sec == "S" and len(parts) >= 8:
                 sxx, syy, szz = float(parts[2]), float(parts[3]), float(parts[4])
@@ -243,6 +265,7 @@ def build_and_run_ccx_arm(
                 max_vm_mpa = max(max_vm_mpa, vm)
         except ValueError:
             pass
+    centroid_defl_mm = math.hypot(float(np.mean(tip_uy)), float(np.mean(tip_uz))) if tip_uy else 0.0
 
     # --- Job B: Modal Eigenfrequency (*FREQUENCY) with distributed tip mass ---
     modal_prefix = FEM_DIR / "arm_modal"
@@ -291,11 +314,15 @@ def build_and_run_ccx_arm(
 
     return {
         "mesh_nodes": len(nodes),
-        "mesh_c3d4_elements": len(elems),
+        "mesh_c3d8i_elements": len(elems),
+        "negative_gauss_jacobians": neg_jac,
         "root_fixed_nodes": len(root_nodes),
         "tip_loaded_nodes": len(tip_nodes),
+        "ccx_static_exit_code": p_stat.returncode,
+        "ccx_modal_exit_code": p_mod.returncode,
         "ccx_static_peak_vm_mpa": round(max_vm_mpa, 2),
-        "ccx_static_tip_defl_mm": round(max_defl_mm, 2),
+        "ccx_static_tip_defl_mm": round(centroid_defl_mm, 2),
+        "ccx_static_tip_max_node_defl_mm": round(max_defl_mm, 2),
         "ccx_modal_freqs_hz": [round(f, 2) for f in freqs_hz[:6]],
         "ccx_f1_hz": round(freqs_hz[0], 2) if freqs_hz else 0.0,
     }
@@ -448,9 +475,13 @@ def solve_arm_and_clamp_full(p: dict[str, float], meta: dict[str, Any], bins: di
     M[6 * tip_node + 4, 6 * tip_node + 4] += 0.005
     M[6 * tip_node + 5, 6 * tip_node + 5] += 0.005
 
-    # Rigid-root CAD modal (605 mm free span outside bolted 7075-T6 clamp)
-    evals_rig, _ = eigh(K[6:, 6:], M[6:, 6:])
-    f1_rig_cad = float(np.sqrt(np.maximum(0.0, evals_rig[0])) / (2.0 * math.pi))
+    # Rigid-root full clamp+boom reference (715 mm total from inner clamp face)
+    evals_rig_715, _ = eigh(K[6:, 6:], M[6:, 6:])
+    f1_rig_715 = float(np.sqrt(np.maximum(0.0, evals_rig_715[0])) / (2.0 * math.pi))
+
+    # Matched-span 605 mm free-boom orthotropic Timoshenko (fixed at clamp exit node 4, x=0.110 m -> dof 30+)
+    evals_timo_605, _ = eigh(K[30:, 30:], M[30:, 30:])
+    f1_timo_605 = float(np.sqrt(np.maximum(0.0, evals_timo_605[0])) / (2.0 * math.pi))
 
     # Realistic 2x2 bolted flange compliance sensitivity sweep:
     # k_rot_bolt = 35 kN*m/rad (very soft single-plate bolt group) vs 180 kN*m/rad (dual-plate reinforced shear-clamp)
@@ -465,30 +496,37 @@ def solve_arm_and_clamp_full(p: dict[str, float], meta: dict[str, Any], bins: di
     f1_stiff_180 = modal_with_krot(180e3)
     f1_dual_300 = modal_with_krot(300e3)
 
-    # Static Timoshenko deflection at stiff/rigid CAD free span
+    # Static Timoshenko deflection: both matched 605 mm span and 715 mm clamp+boom reference
     F = np.zeros(6 * len(nodes))
     F[6 * tip_node + 1] = Fy_tip
     F[6 * tip_node + 2] = Fz_tip
     F[6 * tip_node + 3] = T_target
-    u_rig = np.zeros(6 * len(nodes))
-    u_rig[6:] = np.linalg.solve(K[6:, 6:], F[6:])
-    defl_rig_mm = math.hypot(u_rig[6 * tip_node + 2], u_rig[6 * tip_node + 1]) * 1e3
-    twist_rig_deg = math.degrees(abs(u_rig[6 * tip_node + 3]))
+    u_rig_715 = np.zeros(6 * len(nodes))
+    u_rig_715[6:] = np.linalg.solve(K[6:, 6:], F[6:])
+    defl_rig_715_mm = math.hypot(u_rig_715[6 * tip_node + 2], u_rig_715[6 * tip_node + 1]) * 1e3
+    twist_rig_deg = math.degrees(abs(u_rig_715[6 * tip_node + 3]))
 
-    # Exact laminate stresses at clamp exit (conservative Mz=142.8, My=2.8, T=8.7 N*m)
-    m_res = math.hypot(Mz_target, My_target)
-    sigma_bend_cf = (m_res * c_out) / i_cf
+    u_timo_605 = np.zeros(6 * len(nodes))
+    u_timo_605[30:] = np.linalg.solve(K[30:, 30:], F[30:])
+    defl_timo_605_mm = math.hypot(u_timo_605[6 * tip_node + 2], u_timo_605[6 * tip_node + 1]) * 1e3
+
+    # Exact laminate stresses at clamp exit: matched 605 mm span vs conservative 660 mm Rev 2 reference
+    L_cad_free = 0.605
+    m_res_605 = math.hypot(Fz_tip * L_cad_free, Fy_tip * L_cad_free)
+    sigma_bend_cf_605 = (m_res_605 * c_out) / i_cf
     tau_tors_cf = (T_target * c_out) / j_cf
-    sigma_vm_cf = math.sqrt(sigma_bend_cf**2 + 3.0 * tau_tors_cf**2)
-    sf_vm_cf = sigma_allow / sigma_vm_cf
-    sf_th_cf = 1.0 / math.sqrt((sigma_bend_cf / sigma_allow) ** 2 + (tau_tors_cf / tau_allow) ** 2)
+    sigma_vm_cf_605 = math.sqrt(sigma_bend_cf_605**2 + 3.0 * tau_tors_cf**2)
+
+    m_res_660 = math.hypot(Mz_target, My_target)
+    sigma_bend_cf_660 = (m_res_660 * c_out) / i_cf
+    sigma_vm_cf_660 = math.sqrt(sigma_bend_cf_660**2 + 3.0 * tau_tors_cf**2)
 
     al_b = (E_al * i_al) / (E_cf * i_cf + E_al * i_al)
     al_t = (G_al * j_al) / (G_cf * j_cf + G_al * j_al)
-    sig_al = math.sqrt((((m_res + Fz_tip * 0.110) * al_b * (od_clamp / 2.0)) / i_al) ** 2 + 3.0 * (((T_target * al_t * (od_clamp / 2.0)) / j_al) ** 2))
+    sig_al = math.sqrt((((m_res_660 + Fz_tip * 0.110) * al_b * (od_clamp / 2.0)) / i_al) ** 2 + 3.0 * (((T_target * al_t * (od_clamp / 2.0)) / j_al) ** 2))
     sf_al = sigma_y_al / sig_al
 
-    # Run REAL CalculiX C3D4 3D Solid FEM on 605 mm free boom!
+    # Run REAL CalculiX C3D8I 3D Orthotropic Solid FEM on 605 mm free boom!
     ccx_arm = None
     if bins["ccx"] and bins["gmsh"]:
         ccx_arm = build_and_run_ccx_arm(
@@ -498,10 +536,16 @@ def solve_arm_and_clamp_full(p: dict[str, float], meta: dict[str, Any], bins: di
             Fz_tip, Fy_tip, T_target * 1e3, m_tip_total,
         )
 
-    # Governing modal frequency: rigid-clamp / reinforced dual-clamp CAD value (and report soft-clamp sensitivity!)
-    f1_ccx = ccx_arm["ccx_f1_hz"] if ccx_arm else f1_rig_cad
-    tip_defl_mm = ccx_arm["ccx_static_tip_defl_mm"] if ccx_arm else defl_rig_mm
+    # Governing conservative safety factors (using worst of 660 mm analytical ref & CCX 605 mm peak VM)
+    ccx_vm_pa = (ccx_arm["ccx_static_peak_vm_mpa"] * 1e6) if ccx_arm else sigma_vm_cf_605
+    sf_vm_cf = sigma_allow / max(sigma_vm_cf_660, ccx_vm_pa)
+    sf_th_cf = 1.0 / math.sqrt((sigma_bend_cf_660 / sigma_allow) ** 2 + (tau_tors_cf / tau_allow) ** 2)
+
+    f1_ccx = ccx_arm["ccx_f1_hz"] if ccx_arm else f1_timo_605
+    tip_defl_mm = ccx_arm["ccx_static_tip_defl_mm"] if ccx_arm else defl_timo_605_mm
     tip_defl_pct = 100.0 * tip_defl_mm / 605.0
+    defl_delta_pct = 100.0 * (tip_defl_mm - defl_timo_605_mm) / defl_timo_605_mm
+    f1_delta_pct = 100.0 * (f1_ccx - f1_timo_605) / f1_timo_605
 
     return {
         "subassembly": "Single_Arm_Plus_7075T6_DualClamp_50x2_T800_UD",
@@ -513,24 +557,30 @@ def solve_arm_and_clamp_full(p: dict[str, float], meta: dict[str, Any], bins: di
         "calculix_3d_solid": ccx_arm,
         "static_gust_1_5x": {
             "applied_loads": {"Mz_nm": Mz_target, "My_nm": My_target, "T_arm_nm": T_target, "Fz_tip_n": round(Fz_tip, 2), "Fy_tip_n": round(Fy_tip, 2)},
-            "cf_boom_sigma_bend_mpa": round(sigma_bend_cf / 1e6, 2),
+            "cf_boom_sigma_bend_mpa": round(sigma_bend_cf_605 / 1e6, 2),
             "cf_boom_tau_torsion_mpa": round(tau_tors_cf / 1e6, 2),
-            "cf_boom_sigma_vm_analytical_mpa": round(sigma_vm_cf / 1e6, 2),
+            "cf_boom_sigma_vm_analytical_mpa": round(sigma_vm_cf_605 / 1e6, 2),
+            "cf_boom_sigma_vm_analytical_605mm_mpa": round(sigma_vm_cf_605 / 1e6, 2),
+            "cf_boom_sigma_vm_analytical_660mm_ref_mpa": round(sigma_vm_cf_660 / 1e6, 2),
             "cf_boom_sigma_vm_ccx_mpa": ccx_arm["ccx_static_peak_vm_mpa"] if ccx_arm else None,
             "cf_boom_sf_vm": round(sf_vm_cf, 2),
             "cf_boom_sf_tsai_hill": round(sf_th_cf, 2),
             "al_clamp_sigma_vm_mpa": round(sig_al / 1e6, 2),
             "al_clamp_sf_yield": round(sf_al, 2),
             "tip_deflection_ccx_mm": round(tip_defl_mm, 2),
-            "tip_deflection_timoshenko_mm": round(defl_rig_mm, 2),
+            "tip_deflection_timoshenko_mm": round(defl_timo_605_mm, 2),
+            "tip_deflection_timoshenko_715mm_ref_mm": round(defl_rig_715_mm, 2),
+            "tip_deflection_ccx_vs_timoshenko_delta_pct": round(defl_delta_pct, 2),
             "tip_deflection_pct_free_len": round(tip_defl_pct, 3),
             "tip_twist_deg": round(twist_rig_deg, 3),
             "pass_sf_ge_3": min(sf_vm_cf, sf_th_cf, sf_al) >= 3.0,
             "pass_defl_lt_1_5pct": tip_defl_pct < 1.5,
         },
         "modal_analysis": {
-            "f1_calculix_c3d4_hz": ccx_arm["ccx_f1_hz"] if ccx_arm else None,
-            "f1_timoshenko_rigid_clamp_hz": round(f1_rig_cad, 2),
+            "f1_calculix_c3d8i_hz": ccx_arm["ccx_f1_hz"] if ccx_arm else None,
+            "f1_timoshenko_rigid_clamp_hz": round(f1_timo_605, 2),
+            "f1_timoshenko_with_110mm_clamp_ref_hz": round(f1_rig_715, 2),
+            "f1_ccx_vs_timoshenko_delta_pct": round(f1_delta_pct, 2),
             "f1_compliant_35k_single_plate_hz": round(f1_soft_35, 2),
             "f1_compliant_180k_dual_plate_hz": round(f1_stiff_180, 2),
             "f1_compliant_300k_gusseted_hz": round(f1_dual_300, 2),
@@ -626,6 +676,7 @@ def solve_landing_skid_4g_full(p: dict[str, float], meta: dict[str, Any], bins: 
 
     # Cross-check Landing Skid 4g in REAL CalculiX B32R Quadratic Pipe Beam Deck
     ccx_skid_defl_mm = None
+    ccx_skid_exit_code = None
     if bins["ccx"]:
         skid_prefix = FEM_DIR / "skid_4g"
         # Build 3-node B32R quadratic beam elements by inserting mid-node on each segment
@@ -681,7 +732,10 @@ def solve_landing_skid_4g_full(p: dict[str, float], meta: dict[str, Any], bins: 
         ]
         skid_prefix.with_suffix(".inp").write_text("\n".join(skid_inp), encoding="utf-8")
         ps = run_ccx(bins["ccx"], skid_prefix)
-        if ps.returncode == 0 and skid_prefix.with_suffix(".dat").exists():
+        ccx_skid_exit_code = ps.returncode
+        if ps.returncode != 0:
+            raise RuntimeError(f"CCX skid_4g failed (exit {ps.returncode}):\n{ps.stdout[-800:]}\n{ps.stderr[-800:]}")
+        if skid_prefix.with_suffix(".dat").exists():
             d_txt = skid_prefix.with_suffix(".dat").read_text(encoding="utf-8")
             md = 0.0
             for ln in d_txt.splitlines():
@@ -719,7 +773,8 @@ def solve_landing_skid_4g_full(p: dict[str, float], meta: dict[str, Any], bins: 
         "sf_buckling": round(sf_buckling, 2),
         "governing_sf": round(min(sf_stress, sf_buckling), 2),
         "max_pad_deflection_timoshenko_mm": round(max_defl_mm, 2),
-        "max_pad_deflection_ccx_b31_mm": ccx_skid_defl_mm,
+        "max_pad_deflection_ccx_b32r_mm": ccx_skid_defl_mm,
+        "ccx_skid_exit_code": ccx_skid_exit_code,
         "pass_sf_ge_2": min(sf_stress, sf_buckling) >= 2.0,
     }
 
@@ -767,21 +822,21 @@ def main() -> None:
     print("=" * 88)
     print(f"Solver: {solver_tag}")
     if ccx_info:
-        print(f"Arm 3D Mesh: {ccx_info['mesh_nodes']} nodes, {ccx_info['mesh_c3d4_elements']} C3D8I bricks "
-              f"(root={ccx_info['root_fixed_nodes']}, tip={ccx_info['tip_loaded_nodes']})")
+        print(f"Arm 3D Mesh: {ccx_info['mesh_nodes']} nodes, {ccx_info['mesh_c3d8i_elements']} C3D8I bricks "
+              f"(neg_jac={ccx_info['negative_gauss_jacobians']}, root={ccx_info['root_fixed_nodes']}, tip={ccx_info['tip_loaded_nodes']})")
     print("-" * 88)
     print(f"{'Load Case / Check':<46} {'Result':>18} {'Gate':>12} {'Status':>8}")
     print("-" * 88)
-    print(f"{'Arm 1.5x Gust CF VM (Analyt. / CCX C3D8I)':<46} {sg['cf_boom_sigma_vm_analytical_mpa']:6.1f} / {sg['cf_boom_sigma_vm_ccx_mpa'] or 0:5.1f} MPa {'<= 267 MPa':>12} {'PASS' if sg['cf_boom_sf_vm']>=3 else 'FAIL':>8}")
-    print(f"{'Arm 1.5x Gust CF Tsai-Hill SF':<46} {sg['cf_boom_sf_tsai_hill']:>18.2f} {'>= 3.00':>12} {'PASS' if sg['cf_boom_sf_tsai_hill']>=3 else 'FAIL':>8}")
+    print(f"{'Arm 1.5x Gust CF VM (605mm Analyt / CCX)':<46} {sg['cf_boom_sigma_vm_analytical_605mm_mpa']:6.1f} / {sg['cf_boom_sigma_vm_ccx_mpa'] or 0:5.1f} MPa {'<= 267 MPa':>12} {'PASS' if sg['cf_boom_sf_vm']>=3 else 'FAIL':>8}")
+    print(f"{'Arm 1.5x Gust CF Tsai-Hill SF (660mm ref)':<46} {sg['cf_boom_sf_tsai_hill']:>18.2f} {'>= 3.00':>12} {'PASS' if sg['cf_boom_sf_tsai_hill']>=3 else 'FAIL':>8}")
     print(f"{'Arm 1.5x Gust 7075-T6 Clamp SF (yield)':<46} {sg['al_clamp_sf_yield']:>18.2f} {'>= 3.00':>12} {'PASS' if sg['al_clamp_sf_yield']>=3 else 'FAIL':>8}")
-    print(f"{'Arm 1.5x Gust Tip Defl (CCX / Timoshenko)':<46} {sg['tip_deflection_ccx_mm']:5.2f} / {sg['tip_deflection_timoshenko_mm']:4.2f} mm {'< 1.50%':>12} {'PASS' if sg['pass_defl_lt_1_5pct'] else 'FAIL':>8}")
-    print(f"{'Arm Modal f1 (CCX C3D8I / Timoshenko)':<46} {mo['f1_calculix_c3d4_hz'] or 0:6.2f} / {mo['f1_timoshenko_rigid_clamp_hz']:5.2f} Hz {'> 50.0 Hz':>12} {'PASS' if mo['pass_fn_gt_50hz_ccx_rigid'] else 'FAIL':>8}")
+    print(f"{'Arm 1.5x Gust Tip Defl (605mm CCX / Timo)':<46} {sg['tip_deflection_ccx_mm']:5.2f} / {sg['tip_deflection_timoshenko_mm']:4.2f} mm {'< 1.50%':>12} {'PASS' if sg['pass_defl_lt_1_5pct'] else 'FAIL':>8}")
+    print(f"{'Arm Modal f1 (605mm CCX C3D8I / Timo)':<46} {mo['f1_calculix_c3d8i_hz'] or 0:6.2f} / {mo['f1_timoshenko_rigid_clamp_hz']:5.2f} Hz {'> 50.0 Hz':>12} {'PASS' if mo['pass_fn_gt_50hz_ccx_rigid'] else 'FAIL':>8}")
     print(f"{'Arm Modal f1 Soft-Clamp Sensitivity (35k)':<46} {mo['f1_compliant_35k_single_plate_hz']:>15.2f} Hz {'warn <50':>12} {'INFO':>8}")
     print(f"{'Arm Modal f1 Dual-Plate Clamp (180k / 300k)':<46} {mo['f1_compliant_180k_dual_plate_hz']:6.2f} / {mo['f1_compliant_300k_gusseted_hz']:5.2f} Hz {'> 50.0 Hz':>12} {'INFO':>8}")
     print(f"{'Skid 4g + 15deg Lat VM Stress (30x1.5 CF)':<46} {skid_res['peak_vm_stress_mpa']:>14.2f} MPa {'<= 200 MPa':>12} {'PASS' if skid_res['sf_stress']>=2 else 'FAIL':>8}")
     print(f"{'Skid 4g Stress / Euler Buckling SF':<46} {skid_res['sf_stress']:>7.2f} / {skid_res['sf_buckling']:<8.2f} {'>= 2.00':>12} {'PASS' if skid_res['pass_sf_ge_2'] else 'FAIL':>8}")
-    print(f"{'Skid 4g Pad Defl (Timoshenko / CCX B32R)':<46} {skid_res['max_pad_deflection_timoshenko_mm']:5.2f} / {skid_res['max_pad_deflection_ccx_b31_mm'] or 0:4.2f} mm {'info':>12} {'INFO':>8}")
+    print(f"{'Skid 4g Pad Defl (Timoshenko / CCX B32R)':<46} {skid_res['max_pad_deflection_timoshenko_mm']:5.2f} / {skid_res['max_pad_deflection_ccx_b32r_mm'] or 0:4.2f} mm {'info':>12} {'INFO':>8}")
     print("=" * 88)
     print(f"OVERALL FEM STATUS: {'ALL GATES PASS' if results['all_gates_pass'] else 'CHECK FAILURES'}")
     print(f"[FEM] Wrote {out_path}")

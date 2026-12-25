@@ -29,6 +29,7 @@ from __future__ import annotations
 import json
 import math
 import sys
+from html import escape
 from pathlib import Path
 from typing import Any
 
@@ -451,7 +452,7 @@ def write_bemt_svg(
 
     for px, py, pw, ph, title in panels:
         el.append(f'<rect x="{px}" y="{py}" width="{pw}" height="{ph}" fill="#1e293b" stroke="#334155" stroke-width="1"/>')
-        el.append(f'<text x="{px+pw/2}" y="{py-10}" text-anchor="middle" fill="#e2e8f0" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold">{title}</text>')
+        el.append(f'<text x="{px+pw/2}" y="{py-10}" text-anchor="middle" fill="#e2e8f0" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold">{escape(title)}</text>')
 
     r_nd = [s["r_nd"] for s in stations]
     c_mm = [s["chord_m"] * 1e3 for s in stations]
@@ -635,11 +636,11 @@ def main() -> None:
             "fm_gate": 0.74,
         },
         "hover_point": {
-            k: round(v, 6) if isinstance(v, float) else v
+            k: round(v, 9 if k.startswith("k_") else 6) if isinstance(v, float) else v
             for k, v in hover_res.items() if k != "stations"
         },
         "max_rpm_point": {
-            k: round(v, 6) if isinstance(v, float) else v
+            k: round(v, 9 if k.startswith("k_") else 6) if isinstance(v, float) else v
             for k, v in max_res.items() if k != "stations"
         },
         "comparison_vs_rev2_bench": {

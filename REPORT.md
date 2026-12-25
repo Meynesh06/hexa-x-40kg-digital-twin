@@ -33,14 +33,14 @@ The converged baseline is an India-compliant, flat **Hexa-X** heavy-lift UAS (`S
 
 ## 2. Research Validation Summary
 
-Validated by [`validate_research.py`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/model/validate_research.py) across [`bucket_1.json`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/research/bucket_1.json) – [`bucket_7.json`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/research/bucket_7.json):
+Validated by [`validate_research.py`](model/validate_research.py) across [`bucket_1.json`](research/bucket_1.json) – [`bucket_7.json`](research/bucket_7.json):
 
 - **Total parameters:** `123` (strict SI units, snake_case keys, numeric values, zero duplicates)
 - **Confidence breakdown:** `VERIFIED_DATASHEET`: **49 (39.8%)**, `VERIFIED_REGULATION`: **22 (17.9%)**, `ENGINEERING_ESTIMATE`: **52 (42.3%)**
 - **Open gaps logged:** `26` items tracked for lab testing / vendor quotes / legal sign-off
 - **India compliance assertions:** `0 errors` (no 915 MHz anywhere; Green Zone ≤ 120 m; tip gap ≥ 10% D)
 
-Full query/observation audit trail: [`sources_log.md`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/research/sources_log.md).
+Full query/observation audit trail: [`sources_log.md`](research/sources_log.md).
 
 ---
 
@@ -75,20 +75,20 @@ Full query/observation audit trail: [`sources_log.md`](file:///Users/meynesh/Doc
 
 *\*Payload power budgeted separately if active sensor payload draws >10 W (note: +50 W reduces endurance by ~0.5 min).*
 
-Visual breakdown: [`plot_2_mass_power_breakdown.svg`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/outputs/plot_2_mass_power_breakdown.svg).
+Visual breakdown: [`plot_2_mass_power_breakdown.svg`](outputs/plot_2_mass_power_breakdown.svg).
 
 ---
 
 ## 5. Propulsion Calibration & Trade Study
 
 ### 5.1 T-Motor P80 III KV100 + G30×10.5 First-Principles Fit (14 Bench Points)
-Regressing the published 14-point 12S bench table (`tmotor.jp`, [`propulsion_calibration.csv`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/outputs/propulsion_calibration.csv)) with coupled motor electrical balance ($P_{\text{elec}} = P_{\text{shaft}} + I_m^2 R_m + K_e I_0 \omega$):
+Regressing the published 14-point 12S bench table (`tmotor.jp`, [`propulsion_calibration.csv`](outputs/propulsion_calibration.csv)) with coupled motor electrical balance ($P_{\text{elec}} = P_{\text{shaft}} + I_m^2 R_m + K_e I_0 \omega$):
 - **$k_F$ (`motorConstant`)** = `8.83536e-4 N/(rad/s)²` (**$R^2 = 0.99961$**)
 - **$k_Q$** = `3.30546e-5 N·m/(rad/s)²` (**$R^2 = 0.99930$**)
 - **`momentConstant` ($k_M/k_F$)** = `0.03741 m`
 - **Non-dimensional coefficients:** $C_T = 0.0845$, $C_Q = 0.00415$
 - **Hover Figure of Merit:** `FM = 0.747` ($\kappa_{\text{eff}} = 1.338$)
-- **Plot:** [`plot_1_propulsion_calibration.svg`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/outputs/plot_1_propulsion_calibration.svg)
+- **Plot:** [`plot_1_propulsion_calibration.svg`](outputs/plot_1_propulsion_calibration.svg)
 
 ### 5.2 Propulsion Candidate Comparison (12S3P 33 Ah, 10 kg Payload, ISA MSL)
 
@@ -129,7 +129,7 @@ Notice the `12S3P` bank operates at **~0.98–1.10 C**, well below the semi-soli
 | **Bengaluru Summer** | 920 | 34.0 | 1.0293 | 4,667 | 2,770 | 1.68:1 | 1.37:1 | 43.2 / 44.0 min |
 | **High-Alt (2,000 m)** | 2,000 | 17.0 | 0.9545 | 4,837 | 2,877 | 1.57:1 | 1.27:1 | 41.5 / 42.0 min |
 
-Plots: [`plot_3_speed_power_polar.svg`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/outputs/plot_3_speed_power_polar.svg) · [`plot_4_mission_discharge.svg`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/outputs/plot_4_mission_discharge.svg) · [`plot_5_sweeps_envelope.svg`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/outputs/plot_5_sweeps_envelope.svg).
+Plots: [`plot_3_speed_power_polar.svg`](outputs/plot_3_speed_power_polar.svg) · [`plot_4_mission_discharge.svg`](outputs/plot_4_mission_discharge.svg) · [`plot_5_sweeps_envelope.svg`](outputs/plot_5_sweeps_envelope.svg).
 
 ### 7.2 Mixed Mission Simulation (ISA MSL)
 Profile: Climb 100 m @ 3 m/s (34 s) → Outbound cruise 12 m/s (300 s) → Hover station-keep → Return cruise 12 m/s → Controlled descent @ 2 m/s:
@@ -163,9 +163,9 @@ At **1.5× peak bench thrust** (`206.1 N` limit load):
 ## 9. PX4 + Gazebo Harmonic + ROS 2 Simulation Handoff
 
 All generated files are XML-verified and ready for SITL import:
-- Gazebo Harmonic SDF: [`sim/hexa_x_10kg_india/model.sdf`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/sim/hexa_x_10kg_india/model.sdf) & [`model.config`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/sim/hexa_x_10kg_india/model.config)
-- PX4 Parameters (`SYS_AUTOSTART=6001`): [`sim/hexa_x_10kg_india.params`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/sim/hexa_x_10kg_india.params)
-- ROS 2 uXRCE-DDS Manifest: [`sim/ros2_uxrce_interface.json`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/sim/ros2_uxrce_interface.json)
+- Gazebo Harmonic SDF: [`sim/hexa_x_10kg_india/model.sdf`](sim/hexa_x_10kg_india/model.sdf) & [`model.config`](sim/hexa_x_10kg_india/model.config)
+- PX4 Parameters (`SYS_AUTOSTART=6001`): [`sim/hexa_x_10kg_india.params`](sim/hexa_x_10kg_india.params)
+- ROS 2 uXRCE-DDS Manifest: [`sim/ros2_uxrce_interface.json`](sim/ros2_uxrce_interface.json)
 
 ---
 
@@ -185,8 +185,8 @@ All generated files are XML-verified and ready for SITL import:
 
 ## 11. Workspace Artifact Index
 
-- **Research JSONs:** [`bucket_1.json`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/research/bucket_1.json) – [`bucket_7.json`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/research/bucket_7.json), [`sources_log.md`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/research/sources_log.md)
-- **Python Pipeline:** [`validate_research.py`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/model/validate_research.py), [`hexacopter_model.py`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/model/hexacopter_model.py), [`export_sim_configs.py`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/model/export_sim_configs.py), [`generate_plots.py`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/model/generate_plots.py)
-- **Data Outputs:** [`model_results.json`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/outputs/model_results.json), [`propulsion_calibration.csv`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/outputs/propulsion_calibration.csv), [`sweep_speed_polar.csv`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/outputs/sweep_speed_polar.csv), [`sweep_payload.csv`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/outputs/sweep_payload.csv), [`sweep_altitude.csv`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/outputs/sweep_altitude.csv), [`mission_discharge.csv`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/outputs/mission_discharge.csv)
-- **Plots (SVG):** `plot_1` through `plot_5` in [`outputs/`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/outputs/)
-- **Simulation Package:** [`sim/hexa_x_10kg_india/`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/sim/hexa_x_10kg_india/), [`hexa_x_10kg_india.params`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/sim/hexa_x_10kg_india.params), [`ros2_uxrce_interface.json`](file:///Users/meynesh/Documents/Drone/drone_digital_twin/sim/ros2_uxrce_interface.json)
+- **Research JSONs:** [`bucket_1.json`](research/bucket_1.json) – [`bucket_7.json`](research/bucket_7.json), [`sources_log.md`](research/sources_log.md)
+- **Python Pipeline:** [`validate_research.py`](model/validate_research.py), [`hexacopter_model.py`](model/hexacopter_model.py), [`export_sim_configs.py`](model/export_sim_configs.py), [`generate_plots.py`](model/generate_plots.py)
+- **Data Outputs:** [`model_results.json`](outputs/model_results.json), [`propulsion_calibration.csv`](outputs/propulsion_calibration.csv), [`sweep_speed_polar.csv`](outputs/sweep_speed_polar.csv), [`sweep_payload.csv`](outputs/sweep_payload.csv), [`sweep_altitude.csv`](outputs/sweep_altitude.csv), [`mission_discharge.csv`](outputs/mission_discharge.csv)
+- **Plots (SVG):** `plot_1` through `plot_5` in [`outputs/`](outputs/)
+- **Simulation Package:** [`sim/hexa_x_10kg_india/`](sim/hexa_x_10kg_india/), [`hexa_x_10kg_india.params`](sim/hexa_x_10kg_india.params), [`ros2_uxrce_interface.json`](sim/ros2_uxrce_interface.json)

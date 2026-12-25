@@ -8,22 +8,22 @@
     <link name="base_link">
       <enable_wind>true</enable_wind>
       <inertial>
-        <pose>0.00006 0.00009 -0.03746 0 0 0</pose>
+        <pose>0.00006 0.00009 -0.03745 0 0 0</pose>
         <mass>39.55510</mass>
         <inertia>
-          <ixx>3.49499</ixx>
+          <ixx>3.48826</ixx>
           <ixy>0.00013</ixy>
           <ixz>-0.00037</ixz>
-          <iyy>3.38100</iyy>
+          <iyy>3.37333</iyy>
           <iyz>-0.00067</iyz>
-          <izz>5.54376</izz>
+          <izz>5.53399</izz>
         </inertia>
       </inertial>
       <collision name="base_collision">
-        <pose>0 0 -0.175 0 0 0</pose>
+        <pose>0 0 -0.0755 0 0 0</pose>
         <geometry>
           <box>
-            <size>0.68 0.64 0.665</size>
+            <size>0.68 0.64 0.4590</size>
           </box>
         </geometry>
       </collision>

@@ -1,0 +1,170 @@
+{
+  "bucket": "bucket_12_cfd_fsi_crash",
+  "phase": "phase_2_react_research",
+  "rev2_baseline_ref": {
+    "prop_diameter_m": 0.762,
+    "hover_rpm": 2625.0,
+    "hover_1p_hz": 43.75,
+    "gust_rpm": 4182.0,
+    "gust_1p_hz": 69.7,
+    "gust_tip_mach": 0.49,
+    "centrifugal_pull_per_blade_n": 2928.6,
+    "blade_core_material": "Rohacell 52 kg/m^3",
+    "mtow_kg": 40.84,
+    "payload_ground_clearance_m": 0.2,
+    "skid_leg_angle_deg": 17.0
+  },
+  "react_summary": "Defined OpenFOAM MRF->AMI sliding-mesh CFD standards (10D domain, k-omega SST, y+ <= 1, 1.5 deg/step) and macOS compute trade-offs (note OpenFOAM/SU2 not yet installed locally; Docker/cloud recommended for AMI). Specified CalculiX 2.23 C3D8I one-way blade FSI with Rohacell 52 core shear properties (0.90 MPa ult). Sized sacrificial 5g skid shear pins (4.5-5.5g breakaway) and caught a CRITICAL STROKE CONFLICT: stopping 5 m/s (510.5 J) at 5g requires 0.255 m stroke, exceeding Rev 2's 0.200 m payload ground clearance. Differentiated UN 38.3 transport vs RTCA DO-311A aircraft battery containment.",
+  "parameters": [
+    {
+      "name": "cfd_domain_size_diameters",
+      "value": 10.0,
+      "unit": "ratio",
+      "conditions": "Minimum far-field domain span in rotor diameters D (7.62 m total; 5D upstream/radial, 10-12D downstream)",
+      "confidence": "VERIFIED_STANDARD",
+      "source_url": "https://www.openfoam.com/",
+      "notes": "Prevents artificial blockage and wake reflection under 15 m/s skewed crosswind.",
+      "rev2_impact": "Requires 7.6-9.1 m wake length downstream for 0.762 m G30x10.5 rotor."
+    },
+    {
+      "name": "cfd_target_y_plus",
+      "value": 1.0,
+      "unit": "dimensionless",
+      "conditions": "Near-wall first-cell target y+ for k-omega SST boundary-layer resolution",
+      "confidence": "VERIFIED_STANDARD",
+      "source_url": "https://www.openfoam.com/",
+      "notes": "Requires ~15-20 prism layers, growth ratio 1.15-1.20; first cell height ~6e-6 m at 4,182 RPM tip.",
+      "rev2_impact": "Accurately predicts torque, FM, and crosswind retreating-blade stall onset."
+    },
+    {
+      "name": "cfd_ami_step_angle_rad",
+      "value": 0.02618,
+      "unit": "rad",
+      "conditions": "Azimuthal rotation step for transient cyclicAMI sliding mesh (1.5 deg/step, range 1-2 deg)",
+      "confidence": "VERIFIED_STANDARD",
+      "source_url": "https://www.openfoam.com/",
+      "notes": "At 4,182 RPM (69.7 rev/s), dt = 5.98e-5 s (240 steps/rev). Keep max Co < 0.5 across AMI patch.",
+      "rev2_impact": "6-8 revs (~6-10M cells) requires ~12-36 h on Apple Silicon Docker or cloud/HPC."
+    },
+    {
+      "name": "cfd_hover_tip_speed_m_s",
+      "value": 104.7,
+      "unit": "m/s",
+      "conditions": "Blade tip speed at 2,625 RPM hover (M_tip = 0.308, Re_0.75R ~2.6e5)",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Derived from prop_30x105_stations.json (R = 0.381 m, omega = 274.89 rad/s)",
+      "notes": "Compressibility threshold (M > 0.3) warrants rhoSimpleFoam/rhoPimpleFoam for gust (M = 0.490).",
+      "rev2_impact": "Matches Rev 2 BEMT hover baseline (FM = 0.7733, 66.75 N)."
+    },
+    {
+      "name": "rohacell_52_density_kg_m3",
+      "value": 52.0,
+      "unit": "kg/m^3",
+      "conditions": "Rohacell 51 IG / 52 PMI structural foam core density",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.rohacell.com/",
+      "notes": "Matches Rev 2 blade design core spec in propeller_design_report.md.",
+      "rev2_impact": "Used directly in CalculiX C3D8I one-way blade FSI mass and *CENTRIF calculation."
+    },
+    {
+      "name": "rohacell_52_shear_ult_pa",
+      "value": 900000.0,
+      "unit": "Pa",
+      "conditions": "Rohacell 51 IG / 52 ultimate core shear strength (range 0.85-1.00 MPa)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.rohacell.com/",
+      "notes": "Manufacturer unit: 0.85-1.00 MPa; shear modulus G = 20 MPa; comp = 0.90 MPa; tens = 1.70 MPa.",
+      "rev2_impact": "Core shear allowable for FSI gate (SI = tau_max / tau_ult < 0.50 -> SF >= 2.0)."
+    },
+    {
+      "name": "rohacell_52_shear_mod_pa",
+      "value": 20000000.0,
+      "unit": "Pa",
+      "conditions": "Rohacell 51 IG / 52 foam core shear modulus G",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.rohacell.com/",
+      "notes": "Manufacturer unit: 20 MPa. Requires C3D8I brick elements (not thin shells) to avoid shear-locking error.",
+      "rev2_impact": "Determines transverse shear distribution under 2,928.6 N centrifugal + CFD pressure."
+    },
+    {
+      "name": "fsi_max_tip_deflection_m",
+      "value": 0.015,
+      "unit": "m",
+      "conditions": "Phase 2 one-way FSI pass/fail gate for blade tip flapwise deflection (<4% R)",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Derived as <4% of 0.381 m blade radius at 4,182 RPM + 15 m/s advancing gust peak",
+      "notes": "Aeroelastic twist gate: |delta_theta| < 1.0 deg (0.01745 rad); 1P cyclic skin fatigue SF >= 2.5.",
+      "rev2_impact": "Protects 0.118 m rotor tip gap and prevents blade-to-boom strike."
+    },
+    {
+      "name": "crash_drop_velocity_max_m_s",
+      "value": 5.0,
+      "unit": "m/s",
+      "conditions": "Reference severe hard-landing / autorotation drop velocity (design range 3.0-5.0 m/s)",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Standard tactical/commercial UAV crashworthiness vertical sink-rate envelope",
+      "notes": "At 40.84 kg MTOW: Ek = 183.8 J (3 m/s), 326.7 J (4 m/s), 510.5 J (5 m/s).",
+      "rev2_impact": "HARD CONFLICT: 5 m/s at 5g needs 0.255 m deceleration stroke > 0.200 m Rev 2 payload clearance!"
+    },
+    {
+      "name": "shear_pin_target_g_nom",
+      "value": 5.0,
+      "unit": "dimensionless",
+      "conditions": "Target sacrificial skid shear-pin breakaway load factor (range 4.5-5.5 g)",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Derived above Rev 2 4.0 g hard-landing skid FEA gate to protect hub and battery bay",
+      "notes": "At 40.84 kg MTOW: F_tot = 2,002.5 N (500.6 N/leg vertical across 4 struts).",
+      "rev2_impact": "Delrin/POM single-shear pin = 3.21 mm dia/leg (Al 6061-T6 double-shear = 1.24 mm -> too small; use notched pin)."
+    },
+    {
+      "name": "shear_pin_breakaway_force_n",
+      "value": 2002.5,
+      "unit": "N",
+      "conditions": "Total 5.0 g vertical breakaway load for 40.84 kg MTOW (500.6 N per vertical strut)",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Derived: 5.0 * 40.84 * 9.80665 = 2,002.5 N",
+      "notes": "4.5 g = 1,802.3 N; 5.5 g = 2,202.8 N.",
+      "rev2_impact": "Calibrated above 4g landing (1,602 N) and below hub/battery permanent deformation."
+    },
+    {
+      "name": "crash_stroke_5ms_at_5g_m",
+      "value": 0.2549,
+      "unit": "m",
+      "conditions": "Minimum constant-5g stopping stroke for 5.0 m/s drop (4.0 m/s = 0.1632 m)",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Derived: s = v^2 / (2 * 5 * g) = 25 / 98.0665 = 0.2549 m",
+      "notes": "Rev 2 payload ground clearance = 0.200 m -> 0.055 m deficit at 5.0 m/s.",
+      "rev2_impact": "HARD DESIGN CONSTRAINT: cap hard-landing spec to 4.0 m/s (0.163 m stroke) OR raise clearance >=0.270 m."
+    },
+    {
+      "name": "battery_un383_t6_impact_mass_kg",
+      "value": 9.1,
+      "unit": "kg",
+      "conditions": "UN 38.3 T.6 cell abuse test drop mass from 0.61 m (shipping standard, NOT crashworthiness)",
+      "confidence": "VERIFIED_STANDARD",
+      "source_url": "https://unece.org/",
+      "notes": "Mandatory for lithium battery transport; insufficient for 3-5 m/s UAV crashworthiness alone.",
+      "rev2_impact": "Aircraft containment must design to RTCA DO-311A / EUROCAE ED-272A."
+    },
+    {
+      "name": "battery_do311a_min_cat_prob",
+      "value": 1e-09,
+      "unit": "1/h",
+      "conditions": "RTCA DO-311A / ARP4761 catastrophic failure probability benchmark for aircraft lithium battery systems",
+      "confidence": "VERIFIED_STANDARD",
+      "source_url": "https://www.rtca.org/",
+      "notes": "Section 2.4.5.5 mandates thermal runaway containment, fire barrier, and zero cell puncture intrusion.",
+      "rev2_impact": "Drives floating/isolated battery cage + intumescent liner + vent path inside hub."
+    }
+  ],
+  "hard_design_constraints": [
+    "5 m/s 5g stopping stroke (0.255 m) EXCEEDS Rev 2 payload ground clearance (0.200 m); cap hard-landing design to 4.0 m/s (0.163 m stroke) or raise payload clearance to >=0.270 m + 50 mm honeycomb crush pad.",
+    "One-way blade FSI MUST use CalculiX C3D8I 3D solid elements for the Rohacell 52 core (not thin shell-only) to accurately extract transverse shear tau_13/tau_23 against 0.90 MPa ultimate.",
+    "OpenFOAM and SU2 are NOT currently installed on this macOS host; use Docker OpenFOAM (arm64/x86) or cloud HPC for 6-10M-cell AMI crosswind runs while running CalculiX 2.23 locally."
+  ],
+  "open_gaps": [
+    "Install OpenFOAM (via Docker container) or allocate cloud VM before running Phase 2 3D rotor CFD cases.",
+    "Coupon-test actual Delrin/POM and notched Al 6061-T6 shear pins in double-shear fixture to verify breakaway scatter within 4.5-5.5 g.",
+    "Verify physical Rohacell 52-to-T700/T800 adhesive bond shear strength and autoclave/infusion thickness profile along blade root cuff."
+  ]
+}

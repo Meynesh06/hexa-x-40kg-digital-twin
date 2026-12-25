@@ -1,4 +1,13 @@
 # PX4 Autopilot parameters — hexa_x_10kg_india Rev 2 (Config_2)
+# Frame conversion: Gazebo/CAD FLU (x, y, z) -> PX4 FRD (x, -y, -z)
+#   Prop plane: Z_FLU = +0.1540 m -> CA_ROTOR0..5_PZ = -0.1540 m | Yaw sign: +KM = CW, -KM = CCW
+# Motor Index Mapping (SDF/PX4 rotor_0..5 <-> physical arm <-> CAD SYS_AUTOSTART=6001 M1..M6):
+#   rotor_0 | Front-Left  | az= 30 deg FLU | M3_FrontLeft  | CW  | FRD=(+0.7621, -0.4400, -0.1540)
+#   rotor_1 | Back-Right  | az=210 deg FLU | M4_BackRight  | CCW | FRD=(-0.7621, +0.4400, -0.1540)
+#   rotor_2 | Left        | az= 90 deg FLU | M2_Left       | CCW | FRD=(+0.0000, -0.8800, -0.1540)
+#   rotor_3 | Right       | az=270 deg FLU | M1_Right      | CW  | FRD=(+0.0000, +0.8800, -0.1540)
+#   rotor_4 | Back-Left   | az=150 deg FLU | M6_BackLeft   | CW  | FRD=(-0.7621, -0.4400, -0.1540)
+#   rotor_5 | Front-Right | az=330 deg FLU | M5_FrontRight | CCW | FRD=(+0.7621, +0.4400, -0.1540)
 SYS_AUTOSTART 6001
 CA_AIRFRAME 0
 CA_ROTOR_COUNT 6
@@ -27,26 +36,26 @@ GF_MAX_VER_DIST 120.0
 GF_ACTION 2
 CA_ROTOR0_PX 0.7621
 CA_ROTOR0_PY -0.4400
-CA_ROTOR0_PZ -0.1200
+CA_ROTOR0_PZ -0.1540
 CA_ROTOR0_KM 0.03741
 CA_ROTOR1_PX -0.7621
 CA_ROTOR1_PY 0.4400
-CA_ROTOR1_PZ -0.1200
+CA_ROTOR1_PZ -0.1540
 CA_ROTOR1_KM -0.03741
 CA_ROTOR2_PX 0.0000
 CA_ROTOR2_PY -0.8800
-CA_ROTOR2_PZ -0.1200
+CA_ROTOR2_PZ -0.1540
 CA_ROTOR2_KM -0.03741
 CA_ROTOR3_PX 0.0000
 CA_ROTOR3_PY 0.8800
-CA_ROTOR3_PZ -0.1200
+CA_ROTOR3_PZ -0.1540
 CA_ROTOR3_KM 0.03741
 CA_ROTOR4_PX -0.7621
 CA_ROTOR4_PY -0.4400
-CA_ROTOR4_PZ -0.1200
+CA_ROTOR4_PZ -0.1540
 CA_ROTOR4_KM 0.03741
 CA_ROTOR5_PX 0.7621
 CA_ROTOR5_PY 0.4400
-CA_ROTOR5_PZ -0.1200
+CA_ROTOR5_PZ -0.1540
 CA_ROTOR5_KM -0.03741
 UXRCE_DDS_CFG 1000

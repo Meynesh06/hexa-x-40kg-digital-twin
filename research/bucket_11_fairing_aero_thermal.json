@@ -1,0 +1,195 @@
+{
+  "bucket": "bucket_11_fairing_aero_thermal",
+  "phase": "phase_2_react_research",
+  "rev2_baseline_ref": {
+    "hub_flat_to_flat_m": 0.46,
+    "bare_cda_frontal_m2": 0.336,
+    "bare_cda_side_m2": 0.42,
+    "hover_power_w": 4728.7,
+    "hover_bus_current_a": 91.3,
+    "battery_bank_ir_ohm": 0.014,
+    "pdb_harness_ir_ohm": 0.008,
+    "avionics_power_w": 43.0,
+    "delhi_45c_density_kg_m3": 1.0814,
+    "wpc_bands_mhz": "865-867, 2400-2483.5, 5725-5875"
+  },
+  "react_summary": "Compared E-glass, Kevlar-49, Quartz, and carbon fiber composites across WPC India RF bands (866 MHz, 2.4 GHz, 5.8 GHz) and GNSS. Selected 1.0 mm E-glass/epoxy shell over internal T800 CF structural ring frames with a Quartz/epoxy RF window for 5.8 GHz antennas (excluding Kevlar due to monsoon moisture absorption). Sized a <=1.0 kg ring-stiffened fairing cutting CdA from 0.336 to ~0.14 m^2 (+15-25% cruise endurance). Quantified 491.9 W total hover heat load (326.4 W hub+payload) at 45 C Delhi ambient and sized dual NACA flush intakes (40.5 cm^2 total) + IP55 louver/ePTFE filter + 35 L/s hover blower.",
+  "parameters": [
+    {
+      "name": "eglass_epoxy_dk",
+      "value": 4.5,
+      "unit": "dimensionless",
+      "conditions": "Relative permittivity (dielectric constant) of E-glass/epoxy laminate (range 4.2-4.8)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.toraytac.com/",
+      "notes": "Low moisture uptake; good cost/performance ratio for main fairing shell.",
+      "rev2_impact": "Safe around 866 MHz telemetry and GNSS (<0.1 dB); moderate reflection (0.5-1.0 dB) at 5.8 GHz."
+    },
+    {
+      "name": "eglass_epoxy_loss_tangent",
+      "value": 0.015,
+      "unit": "dimensionless",
+      "conditions": "Dielectric loss tangent tan(delta) at RF/microwave frequencies (range 0.010-0.020)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.toraytac.com/",
+      "notes": "Attenuation ~0.3 dB at 2.4 GHz, 0.5-1.0 dB at 5.8 GHz for 1.0 mm wall.",
+      "rev2_impact": "Primary outer fairing shell material; pair with Quartz window if 5.8 GHz antenna is enclosed."
+    },
+    {
+      "name": "quartz_epoxy_dk",
+      "value": 3.35,
+      "unit": "dimensionless",
+      "conditions": "Relative permittivity of Quartz/epoxy radome laminate (range 3.2-3.5)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.toraytac.com/",
+      "notes": "Best-in-class RF transparency across 866 MHz, GNSS, 2.4 GHz, and 5.8 GHz.",
+      "rev2_impact": "Use as localized radome cap/window over internal 5.8 GHz HM30 or RTK GNSS antennas."
+    },
+    {
+      "name": "quartz_epoxy_loss_tangent",
+      "value": 0.006,
+      "unit": "dimensionless",
+      "conditions": "Dielectric loss tangent of Quartz/epoxy laminate (range 0.003-0.010)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.toraytac.com/",
+      "notes": "Attenuation <0.1 dB at 866 MHz/GNSS, ~0.15 dB at 2.4 GHz, <0.3 dB at 5.8 GHz.",
+      "rev2_impact": "Minimizes link-budget margin loss at 5.8 GHz WPC band (G.S.R. 1048(E))."
+    },
+    {
+      "name": "kevlar49_epoxy_loss_tangent",
+      "value": 0.022,
+      "unit": "dimensionless",
+      "conditions": "Dielectric loss tangent of Kevlar-49/epoxy (range 0.015-0.030; Dk 3.6-4.0)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.toraytac.com/",
+      "notes": "Aramid absorbs atmospheric moisture, severely spiking tan(delta) >2 GHz in humid Indian monsoon.",
+      "rev2_impact": "EXCLUDED for RF fairing shell unless hermetically moisture-sealed."
+    },
+    {
+      "name": "fairing_shell_thickness_m",
+      "value": 0.001,
+      "unit": "m",
+      "conditions": "Thin E-glass/epoxy aerodynamic shell (range 0.8-1.5 mm) over ring stiffeners",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Derived from aerospace ring-stiffened fairing sizing (rho = 1,900 kg/m^3, ring spacing <= 0.18 m)",
+      "notes": "Manufacturer unit: 1.0 mm nominal (4 plies 200 gsm E-glass weave); 6-8x Dzus quarter-turn fasteners.",
+      "rev2_impact": "Target fairing assembly mass <= 1.0 kg (2.45% of MTOW), offset by Phase 2 SIMP bracket savings."
+    },
+    {
+      "name": "fairing_mass_max_kg",
+      "value": 1.0,
+      "unit": "kg",
+      "conditions": "Complete aerodynamic fairing shell + internal ring frames + Dzus fasteners + NACA ducts + louver/filter",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Derived from ~0.50 m^2 surface area * 1.9 kg/m^2 shell + 0.05 kg rings/fasteners/ducts",
+      "notes": "Costs only ~1.8% hover power while saving 18-28% cruise power at 15 m/s.",
+      "rev2_impact": "Preserves net endurance gain across mixed hover+transit missions."
+    },
+    {
+      "name": "fairing_design_dyn_pressure_pa",
+      "value": 750.3,
+      "unit": "Pa",
+      "conditions": "Peak combined dynamic pressure: 20 m/s forward + 15 m/s headwind gust (V=35 m/s) at MSL rho=1.225 kg/m^3",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Derived: q = 0.5 * 1.225 * 35^2 = 750.3 Pa",
+      "notes": "Skin buckling check requires SF >= 4.0 under q_max = 750.3 Pa.",
+      "rev2_impact": "Governs internal ring-frame spacing (<=0.18 m) and rib depth."
+    },
+    {
+      "name": "cda_faired_target_m2",
+      "value": 0.14,
+      "unit": "m^2",
+      "conditions": "Streamlined faired hub + payload skirt equivalent drag area (target range 0.10-0.16 m^2)",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Derived from Rev 2 bare frontal CdA (0.336 m^2) with 58% streamlining reduction",
+      "notes": "Bare utility hexacopters typically 0.25-0.60 m^2; faired hubs reach 0.05-0.15 m^2.",
+      "rev2_impact": "Cuts cruise parasite power by ~58% at 15 m/s -> +15-25% net range/endurance gain."
+    },
+    {
+      "name": "heat_load_hover_total_w",
+      "value": 491.9,
+      "unit": "W",
+      "conditions": "Total hover waste heat: ESC (165.5 W) + 3P Batt (116.7 W) + PDB (66.7 W) + Avio (43.0 W) + Payload (100.0 W)",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Derived from Rev 2 hover bus (4,728.7 W, 91.3 A), 96.5% ESC eff, R_batt=0.014 Ohm, R_pdb=0.008 Ohm",
+      "notes": "ESCs are boom-mounted in direct rotor downwash; enclosed hub+payload bay heat load = 326.4 W.",
+      "rev2_impact": "Drives thermal mass-flow sizing at Delhi 45 C (318.15 K) ambient."
+    },
+    {
+      "name": "heat_load_hub_payload_w",
+      "value": 326.4,
+      "unit": "W",
+      "conditions": "Enclosed waste heat inside hub+payload fairing (excl. 165.5 W boom-mounted ESCs)",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Derived: 116.7 (batt) + 66.7 (PDB) + 43.0 (avionics) + 100.0 (payload) = 326.4 W",
+      "notes": "Hub-only (excl. external payload) = 226.4 W.",
+      "rev2_impact": "Primary forced-airflow requirement for fairing internal NACA ducting."
+    },
+    {
+      "name": "thermal_air_cp_j_kg_k",
+      "value": 1007.0,
+      "unit": "J/(kg*K)",
+      "conditions": "Specific heat capacity of dry air at 318-333 K (45-60 C)",
+      "confidence": "VERIFIED_STANDARD",
+      "source_url": "https://www.nist.gov/",
+      "notes": "Standard NIST thermophysical property of dry air.",
+      "rev2_impact": "Used in m_dot = Q / (cp * dT) cooling verification script."
+    },
+    {
+      "name": "thermal_mass_flow_total_dt15_kg_s",
+      "value": 0.0326,
+      "unit": "kg/s",
+      "conditions": "Required cooling airflow for 491.9 W total heat at dT = 15 K (45 C in -> 60 C out)",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Derived: 491.9 / (1007 * 15) = 0.03256 kg/s (30.1 L/s at rho = 1.0814 kg/m^3)",
+      "notes": "Hub+payload (326.4 W) requires 0.0216 kg/s (20.0 L/s) at dT = 15 K.",
+      "rev2_impact": "Sizing basis for dual NACA flush ducts + 35 L/s hover blower."
+    },
+    {
+      "name": "naca_duct_ramp_angle_rad",
+      "value": 0.1222,
+      "unit": "rad",
+      "conditions": "Standard NACA flush inlet ramp angle (7.0 deg; wall divergence 7.0 deg; W/h = 4.0)",
+      "confidence": "VERIFIED_STANDARD",
+      "source_url": "https://www.simscale.com/",
+      "notes": "Manufacturer/aero unit: 7 deg ramp for attached boundary layer vortex capture; PR = 0.75-0.90.",
+      "rev2_impact": "Low-drag recessed intake placed on forward fairing nose before flow separation."
+    },
+    {
+      "name": "naca_duct_pressure_recovery",
+      "value": 0.8,
+      "unit": "ratio",
+      "conditions": "Typical NACA flush intake total pressure recovery (range 0.75-0.90)",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "https://www.simscale.com/",
+      "notes": "Lower than protruding ram scoop but eliminates bluff-body drag spike.",
+      "rev2_impact": "Applied as velocity/area sizing margin for dual 90 x 22.5 mm throat intakes."
+    },
+    {
+      "name": "naca_dual_throat_area_m2",
+      "value": 0.00405,
+      "unit": "m^2",
+      "conditions": "Total capture throat area of 2x forward NACA flush intakes (each 0.090 m wide x 0.0225 m deep), sized for enclosed hub+payload heat load (326.4 W)",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Derived for enclosed hub+payload load (326.4 W -> 20.0 L/s at dT=15 K -> 31.2 cm^2 at 8 m/s with PR=0.80; 40.5 cm^2 gives +30% margin). Boom-mounted ESCs (165.5 W) stay in rotor downwash; enclosing all 491.9 W would require 47.1 cm^2.",
+      "notes": "Pair with 1.3x rear low-pressure exhaust louvers (~53 cm^2) + drainable IP55 baffle + ePTFE hydrophobic mesh.",
+      "rev2_impact": "Keeps battery and avionics <=60 C during 45 C Delhi summer hover and cruise."
+    }
+  ],
+  "material_rf_matrix": [
+    {"material": "E-glass / Epoxy", "dk": "4.2-4.8", "tan_delta": "0.010-0.020", "atten_866_gnss_db": "<0.1", "atten_2400_db": "0.2-0.4", "atten_5800_db": "0.5-1.0", "role": "Primary outer fairing shell"},
+    {"material": "Quartz / Epoxy", "dk": "3.2-3.5", "tan_delta": "0.003-0.010", "atten_866_gnss_db": "<0.1", "atten_2400_db": "0.1-0.2", "atten_5800_db": "<0.3", "role": "5.8 GHz / GNSS radome window"},
+    {"material": "Kevlar-49 / Epoxy", "dk": "3.6-4.0", "tan_delta": "0.015-0.030", "atten_866_gnss_db": "<0.1", "atten_2400_db": "0.4-0.8 (wet)", "atten_5800_db": "1.0+ (wet)", "role": "EXCLUDED (monsoon moisture uptake)"},
+    {"material": "T800 Carbon / Epoxy", "dk": "conductive", "tan_delta": "shielding", "atten_866_gnss_db": ">20-40", "atten_2400_db": ">20-40", "atten_5800_db": ">20-40", "role": "Internal ring stiffeners ONLY"}
+  ],
+  "hard_design_constraints": [
+    "Keep 866 MHz, 2.4 GHz, 5.8 GHz, and RTK GNSS antennas clear of carbon fiber shielding; mount external masts or enclose strictly beneath E-glass/Quartz radome panels.",
+    "Fairing mass MUST stay <= 1.0 kg (2.45% MTOW) with 6-8 tool-less Dzus quarter-turn fasteners for <60 s 3-pack battery swaps.",
+    "Do NOT route raw NACA duct air onto PCBs: enforce NACA inlet -> drainable chevron louver/water trap -> hydrophobic ePTFE dust mesh -> 24 V IP55 hover blower (>=35 L/s) -> bay."
+  ],
+  "open_gaps": [
+    "Run RANS CFD on streamlined fairing + boom junctions to verify actual CdA reduction (target <=0.15 m^2) and pitch-moment trim shift in 15 m/s crosswinds.",
+    "Bench-test IP55 pressurized water-jet spray resistance and pressure drop across hydrophobic ePTFE filter media with 35 L/s blower.",
+    "Verify internal battery surface temperature rise at 45 C ambient during sustained 50 min hover (zero forward airspeed) with active blower running."
+  ]
+}

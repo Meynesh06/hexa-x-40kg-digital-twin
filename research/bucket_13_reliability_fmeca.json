@@ -1,0 +1,195 @@
+{
+  "bucket": "bucket_13_reliability_fmeca",
+  "phase": "phase_2_react_research",
+  "rev2_baseline_ref": {
+    "dgca_category": "Medium UAS (>25 kg to <=150 kg)",
+    "mtow_kg": 40.84,
+    "battery_config": "14S3P 33 Ah (58.8 V max, 51.8 V nom)",
+    "hover_bus_current_a": 91.3,
+    "propulsion_config": "6x BLDC + 6x 100A 14S ESC (Hexa-X OMO-4/5 capable)",
+    "flight_controller": "Cube Orange+ (triple-redundant IMU) + Dual Here4 RTK GNSS"
+  },
+  "react_summary": "Established MTBF/FIT benchmarks and top-10 FMECA risk matrix across propulsion, ESC, 14S3P battery, GNSS, IMU, and bolted joints. Caught a CRITICAL ELECTRICAL SAFETY CONFLICT: standard 58 V DC automotive MIDI fuses are under-rated for a fully charged 14S pack (58.8 V); specified Littelfuse MIDI/MEGA 70V (2,500 A AIC) per parallel string. Verified ballistic parachute sizing by terminal velocity physics: IFC-120 (6.38 m/s MSL) and IFC-144 (5.32 m/s MSL) exceed the 4.0-5.0 m/s hard-landing cap for 40.84 kg MTOW; selected Fruity Chutes Iris Ultra IFC-192-S (4.88 m dia, 3.99 m/s MSL, 4.25 m/s Delhi 45 C) with IFC-168-S (4.56 m/s MSL) as compact option. Verified DGCA/QCI CSUAS mandatory physical 1.5x static load test (FEA alone rejected for Medium-category composite airframes).",
+  "parameters": [
+    {
+      "name": "mtbf_bldc_motor_h",
+      "value": 2500.0,
+      "unit": "h",
+      "conditions": "Typical industrial UAV BLDC motor MTBF (range 1,000-5,000 h; 400,000 FIT)",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "https://store.tmotor.com/",
+      "notes": "T-Motor U12 II rated 1,000 h continuous industrial life; failure modes: bearing seizure, winding short, demag.",
+      "rev2_impact": "Enforce sealed bearing inspection and scheduled replacement at 500 h intervals."
+    },
+    {
+      "name": "mtbf_esc_industrial_h",
+      "value": 7500.0,
+      "unit": "h",
+      "conditions": "Industrial 14S ESC MTBF (range 5,000-10,000 h; ~133,333 FIT)",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Industry reliability benchmark (MIL-HDBK-217F power electronics scaling for IP55 UAV ESCs)",
+      "notes": "Primary drivers: MOSFET thermal runaway, electrolytic cap aging, solder fatigue.",
+      "rev2_impact": "Keep ESCs boom-mounted in direct rotor downwash and derate current (40 A gust vs 100 A rating)."
+    },
+    {
+      "name": "battery_pack_cycle_life_count",
+      "value": 250.0,
+      "unit": "count",
+      "conditions": "Typical heavy-lift LiPo/semi-solid pack life to 80% SoH (range 150-300 cycles)",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "https://www.genstattu.com/",
+      "notes": "Retire pack early if DC IR rises >30% above baseline or delta-V exceeds 30 mV/cell at rest.",
+      "rev2_impact": "Mandatory pre-flight IR & cell-balance screening reduces internal-short hazard."
+    },
+    {
+      "name": "mtbf_gnss_hw_h",
+      "value": 50000.0,
+      "unit": "h",
+      "conditions": "Dual Here4 RTK GNSS hardware MTBF (~20,000 FIT; excl. RF jamming/multipath)",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "https://docs.px4.io/main/en/gps_compass/rtk_gps_here4.html",
+      "notes": "External jamming/multipath frequency is much higher than silicon failure.",
+      "rev2_impact": "Dual-GPS yaw/redundancy + optical-flow/dead-reckoning fallback mitigates loss of lock."
+    },
+    {
+      "name": "mtbf_mems_imu_single_h",
+      "value": 30000.0,
+      "unit": "h",
+      "conditions": "Single MEMS IMU hardware MTBF (range 20,000-50,000 h; ~33,333 FIT)",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Industry MEMS inertial reliability benchmark (Triple Modular Redundant Cube Orange+)",
+      "notes": "Vibration aliasing/saturation is main operational failure mechanism rather than silicon fault.",
+      "rev2_impact": "Cube Orange+ triple-IMU voting + PX4 dynamic notch filter at 43.75/87.5 Hz closes risk."
+    },
+    {
+      "name": "lambda_bolted_joint_1_h",
+      "value": 0.000001,
+      "unit": "1/h",
+      "conditions": "Preloaded structural joint with positive locking (<=1,000 FIT)",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "https://www.nord-lock.com/",
+      "notes": "Nord-Lock wedge-locking washers (on hardened steel interface) + Loctite 243 + dual-shear clevis.",
+      "rev2_impact": "Do NOT place Nord-Lock serrations directly onto soft bare CF without hardened steel washer."
+    },
+    {
+      "name": "fuse_voltage_rating_v",
+      "value": 70.0,
+      "unit": "V",
+      "conditions": "Littelfuse MIDI 70V (SF36) or MEGA 70V (SF51) DC bolt-down fuse voltage rating",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.littelfuse.com/",
+      "notes": "Standard 58 V MIDI fuses are 0.8 V UNDER-RATED for 14S full charge (58.8 V); 70 V provides +11.2 V margin.",
+      "rev2_impact": "HARD SAFETY CONSTRAINT: install 3x 70 V DC string fuses (100-125 A/pack) before common busbar."
+    },
+    {
+      "name": "fuse_interrupt_rating_a",
+      "value": 2500.0,
+      "unit": "A",
+      "conditions": "Littelfuse MIDI 70V / MEGA 70V DC interrupting rating (AIC) at 70 V DC",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.littelfuse.com/",
+      "notes": "Manufacturer unit: 2,500 A @ 70 V DC; operating temp -40 C to +125 C (398.15 K). ISO 20934 compliant.",
+      "rev2_impact": "Clears dead-shorted 33 Ah semi-solid pack cleanly without sustaining arc; remaining 2P sustains ~91 A hover."
+    },
+    {
+      "name": "parachute_ifc120_diam_m",
+      "value": 3.05,
+      "unit": "m",
+      "conditions": "Fruity Chutes Iris Ultra IFC-120 toroidal canopy diameter (120 in; Cd >= 2.2)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://fruitychutes.com/",
+      "notes": "Manufacturer unit: 120 in (3.05 m), canopy mass 0.624 kg (22 oz). Exact terminal velocity at 40.84 kg: 6.38 m/s MSL (830.7 J) / 6.79 m/s Delhi 45 C.",
+      "rev2_impact": "TOO FAST for 40.84 kg MTOW (exceeds 5.0 m/s drop envelope and 4.6 m/s safety benchmark)."
+    },
+    {
+      "name": "parachute_ifc144_diam_m",
+      "value": 3.66,
+      "unit": "m",
+      "conditions": "Fruity Chutes Iris Ultra IFC-144 toroidal canopy diameter (144 in; Cd >= 2.2)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://fruitychutes.com/",
+      "notes": "Manufacturer unit: 144 in (3.66 m), canopy mass 0.878 kg (31 oz). Exact terminal velocity at 40.84 kg: 5.32 m/s MSL (576.9 J) / 5.66 m/s Delhi 45 C.",
+      "rev2_impact": "MARGINALLY FAST (exceeds 5.0 m/s hard-landing cap and 200 mm 5g stroke limit); prefer IFC-168-S or IFC-192-S."
+    },
+    {
+      "name": "parachute_ifc168_diam_m",
+      "value": 4.27,
+      "unit": "m",
+      "conditions": "Fruity Chutes Iris Ultra IFC-168-S toroidal canopy diameter (168 in; Cd >= 2.2, rated 39.5 kg @ 4.6 m/s)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://fruitychutes.com/",
+      "notes": "Manufacturer unit: 168 in (4.27 m), canopy mass 1.70 kg (60 oz). Exact terminal velocity at 40.84 kg: 4.56 m/s MSL (423.8 J) / 4.85 m/s Delhi 45 C.",
+      "rev2_impact": "Compact ~4.6 m/s option; requires raising payload clearance >=0.215 m or honeycomb pad for 5g stroke."
+    },
+    {
+      "name": "parachute_ifc192_diam_m",
+      "value": 4.88,
+      "unit": "m",
+      "conditions": "Fruity Chutes Iris Ultra IFC-192-S toroidal canopy diameter (192 in; Cd >= 2.2, rated 51.7 kg @ 4.6 m/s)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://fruitychutes.com/",
+      "notes": "Manufacturer unit: 192 in (4.88 m), canopy mass 1.70 kg (60 oz); complete w/ CO2 Peregrine launcher + FTS ~2.5-3.0 kg. Exact vt at 40.84 kg: 3.99 m/s MSL (324.5 J) / 4.24 m/s Delhi 45 C.",
+      "rev2_impact": "RECOMMENDED recovery canopy: 3.99 m/s MSL fits inside 4.0 m/s 5g hard-landing stroke limit (163.2 mm < 200 mm)."
+    },
+    {
+      "name": "parachute_cd",
+      "value": 2.2,
+      "unit": "dimensionless",
+      "conditions": "Fruity Chutes Iris Ultra annular/toroidal drag coefficient (Cd >= 2.2)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://fruitychutes.com/",
+      "notes": "Verified against Fruity Chutes specification tables.",
+      "rev2_impact": "Used in phase2_research_checks.py terminal descent velocity calculation."
+    },
+    {
+      "name": "parachute_min_deploy_alt_m",
+      "value": 45.0,
+      "unit": "m",
+      "conditions": "Conservative minimum ballistic deployment altitude (range 30-45 m / 100-150 ft AGL, ASTM F3322)",
+      "confidence": "VERIFIED_STANDARD",
+      "source_url": "https://fruitychutes.com/",
+      "notes": "Manufacturer chart: 100-150 ft clear vertical fall for line stretch, inflation, and stabilization.",
+      "rev2_impact": "Leaves 75 m effective band below DGCA 120 m AGL ceiling; verify via ASTM F3322 drop tests."
+    },
+    {
+      "name": "dgca_static_load_test_factor",
+      "value": 1.5,
+      "unit": "ratio",
+      "conditions": "QCI CSUAS mandatory physical static load test factor over max flight limit load at MTOW",
+      "confidence": "VERIFIED_REGULATION",
+      "source_url": "https://qci.org.in/",
+      "notes": "FEA alone is NOT accepted for Medium (>25-150 kg) composite airframes; physical witnessed test required.",
+      "rev2_impact": "Requires physical sandbag/hydraulic arm+hub load test rig at 1.5x limit load before Type Certification."
+    }
+  ],
+  "fmeca_top_10": [
+    {"rank": 1, "subsystem": "IMU / FC", "failure_mode": "MEMS gyro saturation / vibration aliasing at 1P/2P", "effect": "Attitude divergence and immediate loss of control", "S": 10, "O": 3, "D": 9, "rpn": 270, "mitigation": "Cube Orange+ triple-IMU voting + soft foam mount + PX4 dynamic notch filters (43.75/87.5 Hz)"},
+    {"rank": 2, "subsystem": "BLDC Motor", "failure_mode": "Bearing seizure (dust/monsoon ingress)", "effect": "Instant rotor loss; Hexa-X yaw/roll imbalance", "S": 9, "O": 4, "D": 7, "rpn": 252, "mitigation": "IP55/IPX7 labyrinth motors + 500 h replacement + OMO-4/5 controller allocation"},
+    {"rank": 3, "subsystem": "ESC (14S)", "failure_mode": "MOSFET short circuit / thermal runaway", "effect": "Motor loss, smoke/fire, potential bus brownout", "S": 10, "O": 3, "D": 8, "rpn": 240, "mitigation": "Boom-mounted downwash cooling + 100 A rating vs 40 A gust + per-ESC current/temp telemetry"},
+    {"rank": 4, "subsystem": "Boom Clamp", "failure_mode": "Compliant clamp slips / lowers f1 into 43.75 Hz 1P", "effect": "Resonance excitation, bolt loosening, fatigue fracture", "S": 9, "O": 4, "D": 6, "rpn": 216, "mitigation": "Dual-plate gusseted clamp (k_rot >= 500 kN*m/rad) + bonded Al crush sleeve + Nord-Lock + torque stripe"},
+    {"rank": 5, "subsystem": "Battery (14S3P)", "failure_mode": "Single-pack internal short pulling down 14S bus", "effect": "Total power loss or thermal runaway fire", "S": 10, "O": 2, "D": 8, "rpn": 160, "mitigation": "3x independent Littelfuse MIDI/MEGA 70V (2500 A AIC) fuses + DO-311A barrier + pre-flight IR check"},
+    {"rank": 6, "subsystem": "GNSS / RTK", "failure_mode": "RF jamming / multipath / sky occlusion", "effect": "Position drift or erratic loiter transition", "S": 6, "O": 6, "D": 4, "rpn": 144, "mitigation": "Dual Here4 multiband diversity + mast EMI spacing (287 mm) + optical-flow/dead-reckoning fallback"},
+    {"rank": 7, "subsystem": "Payload Thermal", "failure_mode": "Sensor overheat (>40 C) in 45-48 C Delhi summer", "effect": "Mid-flight LiDAR/HSI shutdown or calibration drift", "S": 5, "O": 6, "D": 4, "rpn": 120, "mitigation": "White reflective shroud + dual NACA ducts + 35 L/s hover blower + cabin temp telemetry alert"},
+    {"rank": 8, "subsystem": "Propeller", "failure_mode": "Rohacell 52 core shear delamination / leading-edge erosion", "effect": "Severe 1P imbalance or in-flight blade liberation", "S": 10, "O": 2, "D": 6, "rpn": 120, "mitigation": "C3D8I FSI core shear SF >= 2.0 + pre-flight tap test + protective PU leading-edge tape"},
+    {"rank": 9, "subsystem": "Landing Skid", "failure_mode": "Hard landing (>4 m/s) fractures hub/battery tray", "effect": "Lithium cell puncture and post-impact fire", "S": 9, "O": 3, "D": 4, "rpn": 108, "mitigation": "5g sacrificial shear pins + crush pad + DO-311A battery cage with zero intrusion clearance"},
+    {"rank": 10, "subsystem": "C2 / RF Link", "failure_mode": "5.8 GHz attenuation via CF shielding or moisture", "effect": "Video/C2 loss triggering failsafe RTH", "S": 6, "O": 4, "D": 4, "rpn": 96, "mitigation": "Quartz radome window or external mast + redundant 866 MHz (WPC) + 2.4 GHz RC + NPNT RTH"}
+  ],
+  "dgca_qci_csuas_checklist": [
+    "Form D-1 application & design dossier on Digital Sky platform (Medium UAS >25 to <=150 kg).",
+    "QCI-accredited Certification Body / ATE assignment (e.g., NTH, TQ Cert, UL India, Bureau Veritas).",
+    "Physical witnessed static load test at 1.5x max flight limit load (MTOW = 40.84 kg) + post-test mount inspection.",
+    "NPNT compliance module restricting takeoff without signed Digital Sky permission artifact.",
+    "Independent FTS (motor cut-off + optional ballistic parachute) & geofence containment verification.",
+    "Complete logged Flight Test Schedule at MTOW (hover, endurance, wind tolerance, C2/GNSS loss, low-batt RTH)."
+  ],
+  "hard_design_constraints": [
+    "Replace any 58 V automotive fuse design with Littelfuse MIDI 70V (SF36) or MEGA 70V (SF51), 2,500 A AIC — 1 per parallel 33 Ah string.",
+    "Budget ~2.5-3.0 kg mass allowance (or trade payload/endurance) if ballistic parachute + FTS (IFC-192-S recommended, 3.99 m/s MSL) is required for populated-area operations.",
+    "Plan physical 1.5x static load test fixture for arms/hub/skids prior to QCI/DGCA Type Certification submission."
+  ],
+  "open_gaps": [
+    "Confirm exact short-circuit current I_sc of Tattu 14S 33 Ah semi-solid pack (<2,500 A vs >2,500 A) to verify whether MIDI/MEGA 70V AIC suffices or Class T fuse is required.",
+    "Verify whether DGCA/QCI mandates ballistic parachute for the specific mission corridor (BVLOS / populated vs rural agricultural/survey).",
+    "Establish formal FRACAS (Failure Reporting, Analysis, and Corrective Action System) log template prior to prototype flight test campaign."
+  ]
+}

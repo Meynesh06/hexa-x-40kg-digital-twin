@@ -2,11 +2,11 @@
 <rect width="100%" height="100%" fill="#0f172a"/>
 <text x="630" y="28" text-anchor="middle" fill="#f8fafc" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="bold">30x10.5 in 20-Station BEMT Propeller Design  |  Hover: 66.75 N @ 2,625 RPM  |  FM = 0.773  |  kF = 8.834e-04</text>
 <rect x="60" y="55" width="340" height="295" fill="#1e293b" stroke="#334155" stroke-width="1"/>
-<text x="230.0" y="45" text-anchor="middle" fill="#e2e8f0" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold">(a) Chord & Twist vs r/R</text>
+<text x="230.0" y="45" text-anchor="middle" fill="#e2e8f0" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold">(a) Chord &amp; Twist vs r/R</text>
 <rect x="465" y="55" width="340" height="295" fill="#1e293b" stroke="#334155" stroke-width="1"/>
-<text x="635.0" y="45" text-anchor="middle" fill="#e2e8f0" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold">(b) Spanwise Loading & L/D</text>
+<text x="635.0" y="45" text-anchor="middle" fill="#e2e8f0" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold">(b) Spanwise Loading &amp; L/D</text>
 <rect x="870" y="55" width="340" height="295" fill="#1e293b" stroke="#334155" stroke-width="1"/>
-<text x="1040.0" y="45" text-anchor="middle" fill="#e2e8f0" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold">(c) Thrust & Shaft Power vs RPM</text>
+<text x="1040.0" y="45" text-anchor="middle" fill="#e2e8f0" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold">(c) Thrust &amp; Shaft Power vs RPM</text>
 <line x1="60" y1="55.0" x2="400" y2="55.0" stroke="#334155" stroke-width="0.6"/>
 <line x1="60" y1="128.8" x2="400" y2="128.8" stroke="#334155" stroke-width="0.6"/>
 <line x1="60" y1="202.5" x2="400" y2="202.5" stroke="#334155" stroke-width="0.6"/>

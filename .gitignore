@@ -24,3 +24,8 @@ cad/fem/*.frd
 cad/fem/*.geo_unrolled*
 cad/fem/arm_static.dat
 cad/fem/arm_mesh.inp
+cad/fem_rev3/*.12d
+cad/fem_rev3/*.cvg
+cad/fem_rev3/*.sta
+cad/fem_rev3/*.frd
+cad/fem_rev3/coupled_arm_clamp_static.dat

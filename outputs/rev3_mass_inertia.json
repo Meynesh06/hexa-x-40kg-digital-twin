@@ -1,0 +1,2043 @@
+{
+  "rev": "Rev3_HexaX_42kg",
+  "loaded_with_parachute": {
+    "mass_kg": 42.8839,
+    "cg_m": [
+      2.5e-05,
+      5.2e-05,
+      -0.011559
+    ],
+    "inertia_about_cg_kgm2": {
+      "ixx": 3.99763,
+      "iyy": 3.87509,
+      "izz": 6.21405,
+      "ixy": -0.00055,
+      "ixz": 0.01523,
+      "iyz": -0.00024
+    },
+    "inertia_about_origin_kgm2": {
+      "ixx": 4.00336,
+      "iyy": 3.88082,
+      "izz": 6.21405,
+      "ixy": -0.00055,
+      "ixz": 0.01524,
+      "iyz": -0.00022
+    }
+  },
+  "empty_with_parachute": {
+    "mass_kg": 32.8839,
+    "cg_m": [
+      3.3e-05,
+      6.8e-05,
+      0.045159
+    ],
+    "inertia_about_cg_kgm2": {
+      "ixx": 3.45379,
+      "iyy": 3.30834,
+      "izz": 6.08697,
+      "ixy": -0.00055,
+      "ixz": 0.01529,
+      "iyz": -0.00012
+    },
+    "inertia_about_origin_kgm2": {
+      "ixx": 3.52085,
+      "iyy": 3.3754,
+      "izz": 6.08697,
+      "ixy": -0.00055,
+      "ixz": 0.01524,
+      "iyz": -0.00022
+    }
+  },
+  "survey_no_parachute": {
+    "mass_kg": 40.7339,
+    "cg_m": [
+      0.002138,
+      5.5e-05,
+      -0.025101
+    ],
+    "inertia_about_cg_kgm2": {
+      "ixx": 3.84066,
+      "iyy": 3.7145,
+      "izz": 6.20421,
+      "ixy": -0.00055,
+      "ixz": -0.00802,
+      "iyz": -0.00027
+    },
+    "inertia_about_origin_kgm2": {
+      "ixx": 3.86632,
+      "iyy": 3.74035,
+      "izz": 6.2044,
+      "ixy": -0.00055,
+      "ixz": -0.00583,
+      "iyz": -0.00022
+    }
+  },
+  "base_link_loaded_for_gazebo": {
+    "mass_kg": 41.5999,
+    "cg_m": [
+      2.6e-05,
+      5.4e-05,
+      -0.016988
+    ],
+    "inertia_about_cg_kgm2": {
+      "ixx": 3.43918,
+      "iyy": 3.31742,
+      "izz": 5.17987,
+      "ixy": 0.00011,
+      "ixz": 0.01522,
+      "iyz": -0.00026
+    },
+    "inertia_about_origin_kgm2": {
+      "ixx": 3.45118,
+      "iyy": 3.32943,
+      "izz": 5.17987,
+      "ixy": 0.00011,
+      "ixz": 0.01524,
+      "iyz": -0.00022
+    }
+  },
+  "category_mass_kg": {
+    "avionics": 0.62,
+    "avionics_tray": 0.075,
+    "battery": 16.4595,
+    "battery_cage": 0.145,
+    "boom": 2.0054,
+    "center_plate": 0.8966,
+    "clamp": 0.7017,
+    "crush_sleeve": 0.8491,
+    "electrical_safety": 0.15,
+    "esc": 0.834,
+    "fairing": 0.78,
+    "fasteners_wiring_epoxy": 0.095,
+    "gnss_mast": 0.0346,
+    "landing_skid": 0.631,
+    "motor": 3.9,
+    "motor_mount": 0.3594,
+    "parachute": 2.15,
+    "payload": 10.0,
+    "payload_mount": 0.345,
+    "pdb": 0.31,
+    "propeller": 1.284,
+    "shear_pin": 0.018,
+    "skid_clevis": 0.14,
+    "standoff": 0.1006
+  },
+  "clearances_and_fov": {
+    "skid_stance_cl_mm": 780.0,
+    "skid_splay_deg": 26.89,
+    "z_opt_mm": -282.0,
+    "payload_ground_clearance_mm": 200.0,
+    "fov_clear_runner_deg": 126.02,
+    "fov_clear_tee_deg": 126.26,
+    "fov_clear_true_tangent_deg": 120.42,
+    "fov_clear_top_edge_at_z265_deg": 121.97,
+    "fov_clear_tangent_at_z265_deg": 116.65,
+    "fov_cone_skid_overlap_mm3": 0.0,
+    "fov_occlusion_pct": 0.0,
+    "blade_tip_gap_mm": 118.0,
+    "blade_tip_gap_pct_d": 15.49,
+    "gnss_to_pdb_emi_mm": 301.9,
+    "prop_disk_overlap_mm3": 0.0,
+    "parachute_cone_overlap_mm3": 0.0
+  },
+  "boolean_collisions": [],
+  "flight_and_safety_rev3": {
+    "motor": "MAD CO 8318 IPE KV100 (14S, Rm=0.036 Ohm, 17.5 kgf peak)",
+    "hover_rpm": 2689.6,
+    "hover_power_w": 5163.2,
+    "hover_bus_current_a": 99.7,
+    "hover_1p_hz": 44.83,
+    "hover_2p_hz": 89.65,
+    "coupled_f1_hz": 53.37,
+    "f1_margin_above_rev3_1p_pct": 19.06,
+    "endurance_80dod_min": 46.03,
+    "gust_15ms_matrix": [
+      {
+        "config": "Rev3_MAD8318_14S3P",
+        "case": "ISA_MSL_15C",
+        "payload_kg": 10.0,
+        "mtow_kg": 42.88,
+        "density_kg_m3": 1.225,
+        "gust_m_s": 15.0,
+        "drag_total_n": 37.6,
+        "tilt_deg": 5.1,
+        "t_peak_motor_n": 100.8,
+        "t_max_eod_motor_n": 138.7,
+        "upwind_throttle_pct": 72.7,
+        "motor_saturated": false,
+        "esc_peak_i_a": 41.6,
+        "esc_limit_ok": true,
+        "bus_peak_i_a": 134.4,
+        "v_cell_load_eod": 3.389,
+        "pass_3_30v": true,
+        "pass_3_50v": false,
+        "twr_eod": 1.978,
+        "omo4_twr_eod": 1.319
+      },
+      {
+        "config": "Rev3_MAD8318_14S3P",
+        "case": "Delhi_216m_45C",
+        "payload_kg": 10.0,
+        "mtow_kg": 42.88,
+        "density_kg_m3": 1.0814,
+        "gust_m_s": 15.0,
+        "drag_total_n": 34.1,
+        "tilt_deg": 4.6,
+        "t_peak_motor_n": 100.7,
+        "t_max_eod_motor_n": 123.8,
+        "upwind_throttle_pct": 81.4,
+        "motor_saturated": false,
+        "esc_peak_i_a": 41.6,
+        "esc_limit_ok": true,
+        "bus_peak_i_a": 143.1,
+        "v_cell_load_eod": 3.375,
+        "pass_3_30v": true,
+        "pass_3_50v": false,
+        "twr_eod": 1.766,
+        "omo4_twr_eod": 1.177
+      },
+      {
+        "config": "Rev3_MAD8318_14S3P",
+        "case": "Bengaluru_920m_34C",
+        "payload_kg": 10.0,
+        "mtow_kg": 42.88,
+        "density_kg_m3": 1.0293,
+        "gust_m_s": 15.0,
+        "drag_total_n": 32.8,
+        "tilt_deg": 4.5,
+        "t_peak_motor_n": 100.7,
+        "t_max_eod_motor_n": 118.3,
+        "upwind_throttle_pct": 85.1,
+        "motor_saturated": false,
+        "esc_peak_i_a": 41.6,
+        "esc_limit_ok": true,
+        "bus_peak_i_a": 146.7,
+        "v_cell_load_eod": 3.369,
+        "pass_3_30v": true,
+        "pass_3_50v": false,
+        "twr_eod": 1.688,
+        "omo4_twr_eod": 1.125
+      },
+      {
+        "config": "Rev3_MAD8318_14S3P",
+        "case": "HighAlt_2000m_17C",
+        "payload_kg": 10.0,
+        "mtow_kg": 42.88,
+        "density_kg_m3": 0.9545,
+        "gust_m_s": 15.0,
+        "drag_total_n": 30.9,
+        "tilt_deg": 4.2,
+        "t_peak_motor_n": 100.7,
+        "t_max_eod_motor_n": 110.4,
+        "upwind_throttle_pct": 91.2,
+        "motor_saturated": false,
+        "esc_peak_i_a": 41.6,
+        "esc_limit_ok": true,
+        "bus_peak_i_a": 152.4,
+        "v_cell_load_eod": 3.36,
+        "pass_3_30v": true,
+        "pass_3_50v": false,
+        "twr_eod": 1.575,
+        "omo4_twr_eod": 1.05
+      }
+    ],
+    "gust_saturated_count": 0,
+    "parachute_ifc192s": {
+      "diameter_m": 4.88,
+      "cd": 2.2,
+      "vt_msl_m_s": 4.08,
+      "vt_delhi_45c_m_s": 4.35,
+      "stroke_5g_msl_mm": 170.2,
+      "stroke_5g_delhi_mm": 192.7,
+      "payload_ground_clearance_mm": 200.0,
+      "stroke_pass_msl": true,
+      "stroke_pass_delhi": true
+    },
+    "shear_pin_al6061_t6_5g": {
+      "material": "Notched Al 6061-T6 (tau_u = 207 MPa)",
+      "pin_body_od_mm": 6.0,
+      "skid_splay_deg": 26.89,
+      "f_5g_total_n": 2102.7,
+      "f_leg_vert_n": 525.7,
+      "f_leg_axial_n": 589.4,
+      "neck_diam_double_shear_mm": 1.35,
+      "neck_diam_single_shear_eq_mm": 1.9,
+      "verified_breakaway_g": 5.0
+    }
+  },
+  "dxf_exports_entities": {
+    "center_plate_upper_rev3.dxf": 875,
+    "center_plate_lower_rev3.dxf": 71,
+    "boom_clamp_gusset_rev3.dxf": 8,
+    "motor_mount_plate_rev3.dxf": 8
+  },
+  "stl_exports_m_flu": {
+    "fairing_rev3.stl": {
+      "file": "sim/hexa_x_10kg_india/meshes_rev3/fairing_rev3.stl",
+      "facets": 2960,
+      "points": 1510,
+      "is_solid": true,
+      "open_edges": 0,
+      "non_manifold_edges": 0,
+      "bbox_min_m": [
+        -0.2325,
+        -0.232,
+        -0.0435
+      ],
+      "bbox_max_m": [
+        0.2501,
+        0.232,
+        0.161
+      ],
+      "size_bytes": 148084
+    },
+    "wide_skids_rev3.stl": {
+      "file": "sim/hexa_x_10kg_india/meshes_rev3/wide_skids_rev3.stl",
+      "facets": 3696,
+      "points": 1856,
+      "is_solid": true,
+      "open_edges": 0,
+      "non_manifold_edges": 0,
+      "bbox_min_m": [
+        -0.32,
+        -0.407,
+        -0.505
+      ],
+      "bbox_max_m": [
+        0.32,
+        0.407,
+        -0.0491
+      ],
+      "size_bytes": 184884
+    },
+    "center_hub_rev3.stl": {
+      "file": "sim/hexa_x_10kg_india/meshes_rev3/center_hub_rev3.stl",
+      "facets": 29176,
+      "points": 14304,
+      "is_solid": true,
+      "open_edges": 0,
+      "non_manifold_edges": 0,
+      "bbox_min_m": [
+        -0.2542,
+        -0.275,
+        -0.0475
+      ],
+      "bbox_max_m": [
+        0.2542,
+        0.275,
+        0.102
+      ],
+      "size_bytes": 1458884
+    },
+    "prop_30in_cw_rev3.stl": {
+      "file": "sim/hexa_x_10kg_india/meshes_rev3/prop_30in_cw_rev3.stl",
+      "facets": 7248,
+      "points": 3616,
+      "is_solid": true,
+      "open_edges": 0,
+      "non_manifold_edges": 0,
+      "bbox_min_m": [
+        -0.3809,
+        -0.0528,
+        -0.0146
+      ],
+      "bbox_max_m": [
+        0.3809,
+        0.0528,
+        0.0075
+      ],
+      "size_bytes": 362484
+    },
+    "prop_30in_ccw_rev3.stl": {
+      "file": "sim/hexa_x_10kg_india/meshes_rev3/prop_30in_ccw_rev3.stl",
+      "facets": 7258,
+      "points": 3621,
+      "is_solid": true,
+      "open_edges": 0,
+      "non_manifold_edges": 0,
+      "bbox_min_m": [
+        -0.3809,
+        -0.0528,
+        -0.0146
+      ],
+      "bbox_max_m": [
+        0.3809,
+        0.0528,
+        0.0075
+      ],
+      "size_bytes": 362984
+    },
+    "base_frame_rev3.stl": {
+      "file": "sim/hexa_x_10kg_india/meshes_rev3/base_frame_rev3.stl",
+      "facets": 43898,
+      "points": 21709,
+      "is_solid": true,
+      "open_edges": 0,
+      "non_manifold_edges": 0,
+      "bbox_min_m": [
+        -0.807,
+        -0.925,
+        -0.505
+      ],
+      "bbox_max_m": [
+        0.807,
+        0.925,
+        0.382
+      ],
+      "size_bytes": 2194984
+    },
+    "payload_10kg_rev3.stl": {
+      "file": "sim/hexa_x_10kg_india/meshes_rev3/payload_10kg_rev3.stl",
+      "facets": 12,
+      "points": 8,
+      "is_solid": true,
+      "open_edges": 0,
+      "non_manifold_edges": 0,
+      "bbox_min_m": [
+        -0.15,
+        -0.125,
+        -0.1069
+      ],
+      "bbox_max_m": [
+        0.15,
+        0.125,
+        0.1069
+      ],
+      "size_bytes": 684
+    }
+  },
+  "gates": {
+    "mtow_le_43_0kg": true,
+    "cg_xy_lt_5mm": true,
+    "fairing_le_1_0kg": true,
+    "zero_boolean_collisions": true,
+    "fov_clear_ge_120deg": true,
+    "prop_disk_no_collision": true,
+    "parachute_cone_clear": true,
+    "gnss_emi_ge_287mm": true,
+    "blade_tip_gap_ge_115mm": true,
+    "stl_zero_non_manifold": true,
+    "gust_zero_saturation": true,
+    "parachute_stroke_pass": true
+  },
+  "all_gates_pass": true,
+  "components": [
+    {
+      "name": "CenterPlate_Upper_SIMP",
+      "category": "center_plate",
+      "material": "T700_T800_CF",
+      "mass_mode": "density",
+      "volume_cm3": 269.95,
+      "mass_kg": 0.42652,
+      "com_m": [
+        0.0,
+        -0.0,
+        0.04625
+      ],
+      "i_com_kgm2": {
+        "ixx": 0.007457,
+        "iyy": 0.007301,
+        "izz": 0.014757,
+        "ixy": -0.0,
+        "ixz": -0.0,
+        "iyz": -0.0
+      }
+    },
+    {
+      "name": "CenterPlate_Lower_SIMP",
+      "category": "center_plate",
+      "material": "T700_T800_CF",
+      "mass_mode": "density",
+      "volume_cm3": 297.5,
+      "mass_kg": 0.47004,
+      "com_m": [
+        -0.0,
+        0.0,
+        -0.04625
+      ],
+      "i_com_kgm2": {
+        "ixx": 0.007901,
+        "iyy": 0.007707,
+        "izz": 0.015607,
+        "ixy": 0.0,
+        "ixz": 0.0,
+        "iyz": -0.0
+      }
+    },
+    {
+      "name": "Hub_Standoffs_12x",
+      "category": "standoff",
+      "material": "Al_7075_T6",
+      "mass_mode": "density",
+      "volume_cm3": 35.79,
+      "mass_kg": 0.10057,
+      "com_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "i_com_kgm2": {
+        "ixx": 0.002329,
+        "iyy": 0.002329,
+        "izz": 0.004522,
+        "ixy": -0.0,
+        "ixz": 0.0,
+        "iyz": -0.0
+      }
+    },
+    {
+      "name": "BoomClamp_0",
+      "category": "clamp",
+      "material": "Al_7075_T6",
+      "mass_mode": "density",
+      "volume_cm3": 41.62,
+      "mass_kg": 0.11694,
+      "com_m": [
+        0.0,
+        -0.21696,
+        0.04602
+      ],
+      "i_com_kgm2": {
+        "ixx": 0.00027,
+        "iyy": 0.0002,
+        "izz": 0.000161,
+        "ixy": -0.0,
+        "ixz": 0.0,
+        "iyz": 1.7e-05
+      }
+    },
+    {
+      "name": "BoomClamp_1",
+      "category": "clamp",
+      "material": "Al_7075_T6",
+      "mass_mode": "density",
+      "volume_cm3": 41.62,
+      "mass_kg": 0.11694,
+      "com_m": [
+        0.0,
+        0.21696,
+        0.04602
+      ],
+      "i_com_kgm2": {
+        "ixx": 0.00027,
+        "iyy": 0.0002,
+        "izz": 0.000161,
+        "ixy": -0.0,
+        "ixz": 0.0,
+        "iyz": -1.7e-05
+      }
+    },
+    {
+      "name": "BoomClamp_2",
+      "category": "clamp",
+      "material": "Al_7075_T6",
+      "mass_mode": "density",
+      "volume_cm3": 41.62,
+      "mass_kg": 0.11694,
+      "com_m": [
+        0.18789,
+        0.10848,
+        0.04602
+      ],
+      "i_com_kgm2": {
+        "ixx": 0.000218,
+        "iyy": 0.000253,
+        "izz": 0.000161,
+        "ixy": -3e-05,
+        "ixz": -1.5e-05,
+        "iyz": -9e-06
+      }
+    },
+    {
+      "name": "BoomClamp_3",
+      "category": "clamp",
+      "material": "Al_7075_T6",
+      "mass_mode": "density",
+      "volume_cm3": 41.62,
+      "mass_kg": 0.11694,
+      "com_m": [
+        -0.18789,
+        -0.10848,
+        0.04602
+      ],
+      "i_com_kgm2": {
+        "ixx": 0.000218,
+        "iyy": 0.000253,
+        "izz": 0.000161,
+        "ixy": -3e-05,
+        "ixz": 1.5e-05,
+        "iyz": 9e-06
+      }
+    },
+    {
+      "name": "BoomClamp_4",
+      "category": "clamp",
+      "material": "Al_7075_T6",
+      "mass_mode": "density",
+      "volume_cm3": 41.62,
+      "mass_kg": 0.11694,
+      "com_m": [
+        0.18789,
+        -0.10848,
+        0.04602
+      ],
+      "i_com_kgm2": {
+        "ixx": 0.000218,
+        "iyy": 0.000253,
+        "izz": 0.000161,
+        "ixy": 3e-05,
+        "ixz": -1.5e-05,
+        "iyz": 9e-06
+      }
+    },
+    {
+      "name": "BoomClamp_5",
+      "category": "clamp",
+      "material": "Al_7075_T6",
+      "mass_mode": "density",
+      "volume_cm3": 41.62,
+      "mass_kg": 0.11694,
+      "com_m": [
+        -0.18789,
+        0.10848,
+        0.04602
+      ],
+      "i_com_kgm2": {
+        "ixx": 0.000218,
+        "iyy": 0.000253,
+        "izz": 0.000161,
+        "ixy": 3e-05,
+        "ixz": 1.5e-05,
+        "iyz": -9e-06
+      }
+    },
+    {
+      "name": "FuseBlock_3x_MIDI_70V_2500AIC",
+      "category": "electrical_safety",
+      "material": "Cu_Polymer",
+      "mass_mode": "lumped",
+      "volume_cm3": 64.77,
+      "mass_kg": 0.065,
+      "com_m": [
+        0.118,
+        0.0,
+        0.0556
+      ],
+      "i_com_kgm2": {
+        "ixx": 1.2e-05,
+        "iyy": 4.7e-05,
+        "izz": 5.6e-05,
+        "ixy": 0.0,
+        "ixz": -0.0,
+        "iyz": -0.0
+      }
+    },
+    {
+      "name": "DCDC_14S_to_24V_200W_Isolated",
+      "category": "electrical_safety",
+      "material": "Al_Electronics",
+      "mass_mode": "lumped",
+      "volume_cm3": 73.87,
+      "mass_kg": 0.085,
+      "com_m": [
+        -0.118,
+        0.0,
+        0.0566
+      ],
+      "i_com_kgm2": {
+        "ixx": 2.3e-05,
+        "iyy": 4.3e-05,
+        "izz": 6.2e-05,
+        "ixy": 0.0,
+        "ixz": -0.0,
+        "iyz": -0.0
+      }
+    },
+    {
+      "name": "Boom_T800_0",
+      "category": "boom",
+      "material": "T800_UD_CF",
+      "mass_mode": "density",
+      "volume_cm3": 215.64,
+      "mass_kg": 0.33424,
+      "com_m": [
+        -0.0,
+        -0.5225,
+        0.074
+      ],
+      "i_com_kgm2": {
+        "ixx": 0.014336,
+        "iyy": 0.000193,
+        "izz": 0.014336,
+        "ixy": -0.0,
+        "ixz": 0.0,
+        "iyz": -0.0
+      }
+    },
+    {
+      "name": "CrushSleeve_Al6061_0",
+      "category": "crush_sleeve",
+      "material": "Al_6061_T6",
+      "mass_mode": "density",
+      "volume_cm3": 52.41,
+      "mass_kg": 0.14152,
+      "com_m": [
+        -0.0,
+        -0.23,
+        0.074
+      ],
+      "i_com_kgm2": {
+        "ixx": 0.000232,
+        "iyy": 6.5e-05,
+        "izz": 0.000232,
+        "ixy": -0.0,
+        "ixz": 0.0,
+        "iyz": -0.0
+      }
+    },
+    {
+      "name": "MotorMount_MAD8318_0",
+      "category": "motor_mount",
+      "material": "Al_7075_T6",
+      "mass_mode": "density",
+      "volume_cm3": 21.32,
+      "mass_kg": 0.05991,
+      "com_m": [
+        -0.0,
+        -0.87829,
+        0.08736
+      ],
+      "i_com_kgm2": {
+        "ixx": 4.9e-05,
+        "iyy": 5.7e-05,
+        "izz": 5.3e-05,
+        "ixy": 0.0,
+        "ixz": -0.0,
+        "iyz": 4e-06
+      }
+    },
+    {
+      "name": "Motor_MAD8318_0",
+      "category": "motor",
+      "material": "Motor_Assy",
+      "mass_mode": "lumped",
+      "volume_cm3": 261.29,
+      "mass_kg": 0.65,
+      "com_m": [
+        -0.0,
+        -0.88,
+        0.1278
+      ],
+      "i_com_kgm2": {
+        "ixx": 0.000417,
+        "iyy": 0.000417,
+        "izz": 0.000644,
+        "ixy": 0.0,
+        "ixz": -0.0,
+        "iyz": -0.0
+      }
+    },
+    {
+      "name": "ESC_100A_14S_0",
+      "category": "esc",
+      "material": "ESC_Assy",
+      "mass_mode": "lumped",
+      "volume_cm3": 111.79,
+      "mass_kg": 0.139,
+      "com_m": [
+        -0.0,
+        -0.848,
+        0.032
+      ],
+      "i_com_kgm2": {
+        "ixx": 9.3e-05,
+        "iyy": 4.1e-05,
+        "izz": 0.00012,
+        "ixy": 0.0,
+        "ixz": -0.0,
+        "iyz": -0.0
+      }
+    },
+    {
+      "name": "Prop_30x105_M1_Right_CW",
+      "category": "propeller",
+      "material": "CF_Rohacell52",
+      "mass_mode": "lumped",
+      "volume_cm3": 213.51,
+      "mass_kg": 0.214,
+      "com_m": [
+        -1e-05,
+        -0.88,
+        0.16432
+      ],
+      "i_com_kgm2": {
+        "ixx": 0.000697,
+        "iyy": 0.00595,
+        "izz": 0.006638,
+        "ixy": -0.001961,
+        "ixz": -0.0,
+        "iyz": -0.0
+      }
+    },
+    {
+      "name": "Boom_T800_1",
+      "category": "boom",
+      "material": "T800_UD_CF",
+      "mass_mode": "density",
+      "volume_cm3": 215.64,
+      "mass_kg": 0.33424,
+      "com_m": [
+        0.0,
+        0.5225,
+        0.074
+      ],
+      "i_com_kgm2": {
+        "ixx": 0.014336,
+        "iyy": 0.000193,
+        "izz": 0.014336,
+        "ixy": -0.0,
+        "ixz": -0.0,
+        "iyz": -0.0
+      }
+    },
+    {
+      "name": "CrushSleeve_Al6061_1",
+      "category": "crush_sleeve",
+      "material": "Al_6061_T6",
+      "mass_mode": "density",
+      "volume_cm3": 52.41,
+      "mass_kg": 0.14152,
+      "com_m": [
+        0.0,
+        0.23,
+        0.074
+      ],
+      "i_com_kgm2": {
+        "ixx": 0.000232,
+        "iyy": 6.5e-05,
+        "izz": 0.000232,
+        "ixy": 0.0,
+        "ixz": 0.0,
+        "iyz": -0.0
+      }
+    },
+    {
+      "name": "MotorMount_MAD8318_1",
+      "category": "motor_mount",
+      "material": "Al_7075_T6",
+      "mass_mode": "density",
+      "volume_cm3": 21.32,
+      "mass_kg": 0.05991,
+      "com_m": [
+        0.0,
+        0.87829,
+        0.08736
+      ],
+      "i_com_kgm2": {
+        "ixx": 4.9e-05,
+        "iyy": 5.7e-05,
+        "izz": 5.3e-05,
+        "ixy": -0.0,
+        "ixz": 0.0,
+        "iyz": -4e-06
+      }
+    },
+    {
+      "name": "Motor_MAD8318_1",
+      "category": "motor",
+      "material": "Motor_Assy",
+      "mass_mode": "lumped",
+      "volume_cm3": 261.29,
+      "mass_kg": 0.65,
+      "com_m": [
+        0.0,
+        0.88,
+        0.1278
+      ],
+      "i_com_kgm2": {
+        "ixx": 0.000417,
+        "iyy": 0.000417,
+        "izz": 0.000644,
+        "ixy": -0.0,
+        "ixz": -0.0,
+        "iyz": 0.0
+      }
+    },
+    {
+      "name": "ESC_100A_14S_1",
+      "category": "esc",
+      "material": "ESC_Assy",
+      "mass_mode": "lumped",
+      "volume_cm3": 111.79,
+      "mass_kg": 0.139,
+      "com_m": [
+        0.0,
+        0.848,
+        0.032
+      ],
+      "i_com_kgm2": {
+        "ixx": 9.3e-05,
+        "iyy": 4.1e-05,
+        "izz": 0.00012,
+        "ixy": -0.0,
+        "ixz": -0.0,
+        "iyz": 0.0
+      }
+    },
+    {
+      "name": "Prop_30x105_M2_Left_CCW",
+      "category": "propeller",
+      "material": "CF_Rohacell52",
+      "mass_mode": "lumped",
+      "volume_cm3": 213.63,
+      "mass_kg": 0.214,
+      "com_m": [
+        -1e-05,
+        0.87999,
+        0.16432
+      ],
+      "i_com_kgm2": {
+        "ixx": 0.002943,
+        "iyy": 0.003712,
+        "izz": 0.006646,
+        "ixy": -0.003259,
+        "ixz": -0.0,
+        "iyz": -0.0
+      }
+    },
+    {
+      "name": "Boom_T800_2",
+      "category": "boom",
+      "material": "T800_UD_CF",
+      "mass_mode": "density",
+      "volume_cm3": 215.64,
+      "mass_kg": 0.33424,
+      "com_m": [
+        0.4525,
+        0.26125,
+        0.074
+      ],
+      "i_com_kgm2": {
+        "ixx": 0.003729,
+        "iyy": 0.0108,
+        "izz": 0.014336,
+        "ixy": -0.006124,
+        "ixz": -0.0,
+        "iyz": -0.0
+      }
+    },
+    {
+      "name": "CrushSleeve_Al6061_2",
+      "category": "crush_sleeve",
+      "material": "Al_6061_T6",
+      "mass_mode": "density",
+      "volume_cm3": 52.41,
+      "mass_kg": 0.14152,
+      "com_m": [
+        0.19919,
+        0.115,
+        0.074
+      ],
+      "i_com_kgm2": {
+        "ixx": 0.000107,
+        "iyy": 0.00019,
+        "izz": 0.000232,
+        "ixy": -7.2e-05,
+        "ixz": 0.0,
+        "iyz": -0.0
+      }
+    },
+    {
+      "name": "MotorMount_MAD8318_2",
+      "category": "motor_mount",
+      "material": "Al_7075_T6",
+      "mass_mode": "density",
+      "volume_cm3": 21.32,
+      "mass_kg": 0.05991,
+      "com_m": [
+        0.76062,
+        0.43914,
+        0.08736
+      ],
+      "i_com_kgm2": {
+        "ixx": 5.5e-05,
+        "iyy": 5.1e-05,
+        "izz": 5.3e-05,
+        "ixy": 3e-06,
+        "ixz": -4e-06,
+        "iyz": -2e-06
+      }
+    },
+    {
+      "name": "Motor_MAD8318_2",
+      "category": "motor",
+      "material": "Motor_Assy",
+      "mass_mode": "lumped",
+      "volume_cm3": 261.29,
+      "mass_kg": 0.65,
+      "com_m": [
+        0.7621,
+        0.44,
+        0.1278
+      ],
+      "i_com_kgm2": {
+        "ixx": 0.000417,
+        "iyy": 0.000417,
+        "izz": 0.000644,
+        "ixy": 0.0,
+        "ixz": 0.0,
+        "iyz": 0.0
+      }
+    },
+    {
+      "name": "ESC_100A_14S_2",
+      "category": "esc",
+      "material": "ESC_Assy",
+      "mass_mode": "lumped",
+      "volume_cm3": 111.79,
+      "mass_kg": 0.139,
+      "com_m": [
+        0.73439,
+        0.424,
+        0.032
+      ],
+      "i_com_kgm2": {
+        "ixx": 5.4e-05,
+        "iyy": 8e-05,
+        "izz": 0.00012,
+        "ixy": -2.3e-05,
+        "ixz": -0.0,
+        "iyz": 0.0
+      }
+    },
+    {
+      "name": "Prop_30x105_M3_FrontLeft_CW",
+      "category": "propeller",
+      "material": "CF_Rohacell52",
+      "mass_mode": "lumped",
+      "volume_cm3": 213.51,
+      "mass_kg": 0.214,
+      "com_m": [
+        0.7621,
+        0.43999,
+        0.16432
+      ],
+      "i_com_kgm2": {
+        "ixx": 0.006335,
+        "iyy": 0.000312,
+        "izz": 0.006638,
+        "ixy": -0.001294,
+        "ixz": -0.0,
+        "iyz": -0.0
+      }
+    },
+    {
+      "name": "Boom_T800_3",
+      "category": "boom",
+      "material": "T800_UD_CF",
+      "mass_mode": "density",
+      "volume_cm3": 215.64,
+      "mass_kg": 0.33424,
+      "com_m": [
+        -0.4525,
+        -0.26125,
+        0.074
+      ],
+      "i_com_kgm2": {
+        "ixx": 0.003729,
+        "iyy": 0.0108,
+        "izz": 0.014336,
+        "ixy": -0.006124,
+        "ixz": -0.0,
+        "iyz": 0.0
+      }
+    },
+    {
+      "name": "CrushSleeve_Al6061_3",
+      "category": "crush_sleeve",
+      "material": "Al_6061_T6",
+      "mass_mode": "density",
+      "volume_cm3": 52.41,
+      "mass_kg": 0.14152,
+      "com_m": [
+        -0.19919,
+        -0.115,
+        0.074
+      ],
+      "i_com_kgm2": {
+        "ixx": 0.000107,
+        "iyy": 0.00019,
+        "izz": 0.000232,
+        "ixy": -7.2e-05,
+        "ixz": 0.0,
+        "iyz": 0.0
+      }
+    },
+    {
+      "name": "MotorMount_MAD8318_3",
+      "category": "motor_mount",
+      "material": "Al_7075_T6",
+      "mass_mode": "density",
+      "volume_cm3": 21.32,
+      "mass_kg": 0.05991,
+      "com_m": [
+        -0.76062,
+        -0.43914,
+        0.08736
+      ],
+      "i_com_kgm2": {
+        "ixx": 5.5e-05,
+        "iyy": 5.1e-05,
+        "izz": 5.3e-05,
+        "ixy": 3e-06,
+        "ixz": 4e-06,
+        "iyz": 2e-06
+      }
+    },
+    {
+      "name": "Motor_MAD8318_3",
+      "category": "motor",
+      "material": "Motor_Assy",
+      "mass_mode": "lumped",
+      "volume_cm3": 261.29,
+      "mass_kg": 0.65,
+      "com_m": [
+        -0.7621,
+        -0.44,
+        0.1278
+      ],
+      "i_com_kgm2": {
+        "ixx": 0.000417,
+        "iyy": 0.000417,
+        "izz": 0.000644,
+        "ixy": 0.0,
+        "ixz": -0.0,
+        "iyz": -0.0
+      }
+    },
+    {
+      "name": "ESC_100A_14S_3",
+      "category": "esc",
+      "material": "ESC_Assy",
+      "mass_mode": "lumped",
+      "volume_cm3": 111.79,
+      "mass_kg": 0.139,
+      "com_m": [
+        -0.73439,
+        -0.424,
+        0.032
+      ],
+      "i_com_kgm2": {
+        "ixx": 5.4e-05,
+        "iyy": 8e-05,
+        "izz": 0.00012,
+        "ixy": -2.3e-05,
+        "ixz": -0.0,
+        "iyz": 0.0
+      }
+    },
+    {
+      "name": "Prop_30x105_M4_BackRight_CCW",
+      "category": "propeller",
+      "material": "CF_Rohacell52",
+      "mass_mode": "lumped",
+      "volume_cm3": 213.63,
+      "mass_kg": 0.214,
+      "com_m": [
+        -0.7621,
+        -0.44001,
+        0.16432
+      ],
+      "i_com_kgm2": {
+        "ixx": 0.006343,
+        "iyy": 0.000312,
+        "izz": 0.006646,
+        "ixy": 0.001296,
+        "ixz": 0.0,
+        "iyz": -0.0
+      }
+    },
+    {
+      "name": "Boom_T800_4",
+      "category": "boom",
+      "material": "T800_UD_CF",
+      "mass_mode": "density",
+      "volume_cm3": 215.64,
+      "mass_kg": 0.33424,
+      "com_m": [
+        0.4525,
+        -0.26125,
+        0.074
+      ],
+      "i_com_kgm2": {
+        "ixx": 0.003729,
+        "iyy": 0.0108,
+        "izz": 0.014336,
+        "ixy": 0.006124,
+        "ixz": 0.0,
+        "iyz": -0.0
+      }
+    },
+    {
+      "name": "CrushSleeve_Al6061_4",
+      "category": "crush_sleeve",
+      "material": "Al_6061_T6",
+      "mass_mode": "density",
+      "volume_cm3": 52.41,
+      "mass_kg": 0.14152,
+      "com_m": [
+        0.19919,
+        -0.115,
+        0.074
+      ],
+      "i_com_kgm2": {
+        "ixx": 0.000107,
+        "iyy": 0.00019,
+        "izz": 0.000232,
+        "ixy": 7.2e-05,
+        "ixz": 0.0,
+        "iyz": 0.0
+      }
+    },
+    {
+      "name": "MotorMount_MAD8318_4",
+      "category": "motor_mount",
+      "material": "Al_7075_T6",
+      "mass_mode": "density",
+      "volume_cm3": 21.32,
+      "mass_kg": 0.05991,
+      "com_m": [
+        0.76062,
+        -0.43914,
+        0.08736
+      ],
+      "i_com_kgm2": {
+        "ixx": 5.5e-05,
+        "iyy": 5.1e-05,
+        "izz": 5.3e-05,
+        "ixy": -3e-06,
+        "ixz": -4e-06,
+        "iyz": 2e-06
+      }
+    },
+    {
+      "name": "Motor_MAD8318_4",
+      "category": "motor",
+      "material": "Motor_Assy",
+      "mass_mode": "lumped",
+      "volume_cm3": 261.29,
+      "mass_kg": 0.65,
+      "com_m": [
+        0.7621,
+        -0.44,
+        0.1278
+      ],
+      "i_com_kgm2": {
+        "ixx": 0.000417,
+        "iyy": 0.000417,
+        "izz": 0.000644,
+        "ixy": 0.0,
+        "ixz": 0.0,
+        "iyz": -0.0
+      }
+    },
+    {
+      "name": "ESC_100A_14S_4",
+      "category": "esc",
+      "material": "ESC_Assy",
+      "mass_mode": "lumped",
+      "volume_cm3": 111.79,
+      "mass_kg": 0.139,
+      "com_m": [
+        0.73439,
+        -0.424,
+        0.032
+      ],
+      "i_com_kgm2": {
+        "ixx": 5.4e-05,
+        "iyy": 8e-05,
+        "izz": 0.00012,
+        "ixy": 2.3e-05,
+        "ixz": -0.0,
+        "iyz": -0.0
+      }
+    },
+    {
+      "name": "Prop_30x105_M5_FrontRight_CCW",
+      "category": "propeller",
+      "material": "CF_Rohacell52",
+      "mass_mode": "lumped",
+      "volume_cm3": 213.63,
+      "mass_kg": 0.214,
+      "com_m": [
+        0.76211,
+        -0.44001,
+        0.16432
+      ],
+      "i_com_kgm2": {
+        "ixx": 0.003712,
+        "iyy": 0.002943,
+        "izz": 0.006646,
+        "ixy": 0.003259,
+        "ixz": 0.0,
+        "iyz": -0.0
+      }
+    },
+    {
+      "name": "Boom_T800_5",
+      "category": "boom",
+      "material": "T800_UD_CF",
+      "mass_mode": "density",
+      "volume_cm3": 215.64,
+      "mass_kg": 0.33424,
+      "com_m": [
+        -0.4525,
+        0.26125,
+        0.074
+      ],
+      "i_com_kgm2": {
+        "ixx": 0.003729,
+        "iyy": 0.0108,
+        "izz": 0.014336,
+        "ixy": 0.006124,
+        "ixz": 0.0,
+        "iyz": -0.0
+      }
+    },
+    {
+      "name": "CrushSleeve_Al6061_5",
+      "category": "crush_sleeve",
+      "material": "Al_6061_T6",
+      "mass_mode": "density",
+      "volume_cm3": 52.41,
+      "mass_kg": 0.14152,
+      "com_m": [
+        -0.19919,
+        0.115,
+        0.074
+      ],
+      "i_com_kgm2": {
+        "ixx": 0.000107,
+        "iyy": 0.00019,
+        "izz": 0.000232,
+        "ixy": 7.2e-05,
+        "ixz": 0.0,
+        "iyz": -0.0
+      }
+    },
+    {
+      "name": "MotorMount_MAD8318_5",
+      "category": "motor_mount",
+      "material": "Al_7075_T6",
+      "mass_mode": "density",
+      "volume_cm3": 21.32,
+      "mass_kg": 0.05991,
+      "com_m": [
+        -0.76062,
+        0.43914,
+        0.08736
+      ],
+      "i_com_kgm2": {
+        "ixx": 5.5e-05,
+        "iyy": 5.1e-05,
+        "izz": 5.3e-05,
+        "ixy": -3e-06,
+        "ixz": 4e-06,
+        "iyz": -2e-06
+      }
+    },
+    {
+      "name": "Motor_MAD8318_5",
+      "category": "motor",
+      "material": "Motor_Assy",
+      "mass_mode": "lumped",
+      "volume_cm3": 261.29,
+      "mass_kg": 0.65,
+      "com_m": [
+        -0.7621,
+        0.44,
+        0.1278
+      ],
+      "i_com_kgm2": {
+        "ixx": 0.000417,
+        "iyy": 0.000417,
+        "izz": 0.000644,
+        "ixy": 0.0,
+        "ixz": -0.0,
+        "iyz": 0.0
+      }
+    },
+    {
+      "name": "ESC_100A_14S_5",
+      "category": "esc",
+      "material": "ESC_Assy",
+      "mass_mode": "lumped",
+      "volume_cm3": 111.79,
+      "mass_kg": 0.139,
+      "com_m": [
+        -0.73439,
+        0.424,
+        0.032
+      ],
+      "i_com_kgm2": {
+        "ixx": 5.4e-05,
+        "iyy": 8e-05,
+        "izz": 0.00012,
+        "ixy": 2.3e-05,
+        "ixz": -0.0,
+        "iyz": -0.0
+      }
+    },
+    {
+      "name": "Prop_30x105_M6_BackLeft_CW",
+      "category": "propeller",
+      "material": "CF_Rohacell52",
+      "mass_mode": "lumped",
+      "volume_cm3": 213.51,
+      "mass_kg": 0.214,
+      "com_m": [
+        -0.76209,
+        0.44,
+        0.16432
+      ],
+      "i_com_kgm2": {
+        "ixx": 0.000312,
+        "iyy": 0.006335,
+        "izz": 0.006638,
+        "ixy": 0.001294,
+        "ixz": 0.0,
+        "iyz": -0.0
+      }
+    },
+    {
+      "name": "Fairing_Upper_EGlass_Dome",
+      "category": "fairing",
+      "material": "EGlass_Epoxy",
+      "mass_mode": "lumped",
+      "volume_cm3": 236.6,
+      "mass_kg": 0.34,
+      "com_m": [
+        0.0029,
+        -0.0,
+        0.14711
+      ],
+      "i_com_kgm2": {
+        "ixx": 0.006163,
+        "iyy": 0.005271,
+        "izz": 0.011235,
+        "ixy": 0.0,
+        "ixz": 8.5e-05,
+        "iyz": -0.0
+      }
+    },
+    {
+      "name": "Fairing_Quartz_RF_Window",
+      "category": "fairing",
+      "material": "Quartz_Epoxy",
+      "mass_mode": "lumped",
+      "volume_cm3": 13.98,
+      "mass_kg": 0.028,
+      "com_m": [
+        0.105,
+        -0.0,
+        0.1605
+      ],
+      "i_com_kgm2": {
+        "ixx": 3.8e-05,
+        "iyy": 2.8e-05,
+        "izz": 6.6e-05,
+        "ixy": -0.0,
+        "ixz": -0.0,
+        "iyz": 0.0
+      }
+    },
+    {
+      "name": "Fairing_Mid_EGlass_Petals_6x",
+      "category": "fairing",
+      "material": "EGlass_Epoxy",
+      "mass_mode": "lumped",
+      "volume_cm3": 80.49,
+      "mass_kg": 0.14,
+      "com_m": [
+        -0.0,
+        0.0,
+        -0.0
+      ],
+      "i_com_kgm2": {
+        "ixx": 0.003872,
+        "iyy": 0.003872,
+        "izz": 0.007568,
+        "ixy": 0.0,
+        "ixz": -0.0,
+        "iyz": -0.0
+      }
+    },
+    {
+      "name": "Fairing_Internal_T800_Rings",
+      "category": "fairing",
+      "material": "T800_UD_CF",
+      "mass_mode": "lumped",
+      "volume_cm3": 46.02,
+      "mass_kg": 0.095,
+      "com_m": [
+        0.01494,
+        -0.0,
+        0.13061
+      ],
+      "i_com_kgm2": {
+        "ixx": 0.0022,
+        "iyy": 0.001883,
+        "izz": 0.00397,
+        "ixy": -0.0,
+        "ixz": 3.3e-05,
+        "iyz": 0.0
+      }
+    },
+    {
+      "name": "Fairing_NACA_Flush_Intakes_2x",
+      "category": "fairing",
+      "material": "EGlass_Epoxy",
+      "mass_mode": "lumped",
+      "volume_cm3": 8.68,
+      "mass_kg": 0.045,
+      "com_m": [
+        0.232,
+        0.0,
+        0.124
+      ],
+      "i_com_kgm2": {
+        "ixx": 0.000274,
+        "iyy": 8e-06,
+        "izz": 0.000274,
+        "ixy": 0.0,
+        "ixz": 0.0,
+        "iyz": 0.0
+      }
+    },
+    {
+      "name": "Fairing_Exhaust_Louver_Blower",
+      "category": "fairing",
+      "material": "EGlass_IP55",
+      "mass_mode": "lumped",
+      "volume_cm3": 24.43,
+      "mass_kg": 0.112,
+      "com_m": [
+        -0.20219,
+        -0.0,
+        0.126
+      ],
+      "i_com_kgm2": {
+        "ixx": 0.000187,
+        "iyy": 7.1e-05,
+        "izz": 0.000196,
+        "ixy": 0.0,
+        "ixz": 0.0,
+        "iyz": 0.0
+      }
+    },
+    {
+      "name": "Fairing_Dzus_Bosses_8x",
+      "category": "fairing",
+      "material": "Al_7075_T6",
+      "mass_mode": "lumped",
+      "volume_cm3": 1.27,
+      "mass_kg": 0.02,
+      "com_m": [
+        0.0,
+        0.0,
+        0.10725
+      ],
+      "i_com_kgm2": {
+        "ixx": 0.000559,
+        "iyy": 0.000559,
+        "izz": 0.001119,
+        "ixy": 0.0,
+        "ixz": -0.0,
+        "iyz": -0.0
+      }
+    },
+    {
+      "name": "Battery_14S_33Ah_0",
+      "category": "battery",
+      "material": "SemiSolid_LiIon",
+      "mass_mode": "lumped",
+      "volume_cm3": 2204.16,
+      "mass_kg": 5.4865,
+      "com_m": [
+        0.0045,
+        -0.12,
+        0.0
+      ],
+      "i_com_kgm2": {
+        "ixx": 0.008809,
+        "iyy": 0.029409,
+        "izz": 0.03207,
+        "ixy": 0.0,
+        "ixz": 0.0,
+        "iyz": 0.0
+      }
+    },
+    {
+      "name": "Battery_14S_33Ah_1",
+      "category": "battery",
+      "material": "SemiSolid_LiIon",
+      "mass_mode": "lumped",
+      "volume_cm3": 2204.16,
+      "mass_kg": 5.4865,
+      "com_m": [
+        0.0045,
+        0.0,
+        0.0
+      ],
+      "i_com_kgm2": {
+        "ixx": 0.008809,
+        "iyy": 0.029409,
+        "izz": 0.03207,
+        "ixy": -0.0,
+        "ixz": 0.0,
+        "iyz": -0.0
+      }
+    },
+    {
+      "name": "Battery_14S_33Ah_2",
+      "category": "battery",
+      "material": "SemiSolid_LiIon",
+      "mass_mode": "lumped",
+      "volume_cm3": 2204.16,
+      "mass_kg": 5.4865,
+      "com_m": [
+        0.0045,
+        0.12,
+        0.0
+      ],
+      "i_com_kgm2": {
+        "ixx": 0.008809,
+        "iyy": 0.029409,
+        "izz": 0.03207,
+        "ixy": 0.0,
+        "ixz": 0.0,
+        "iyz": 0.0
+      }
+    },
+    {
+      "name": "Battery_Cage_DO311A_Liner",
+      "category": "battery_cage",
+      "material": "CF_Ceramic_DO311A",
+      "mass_mode": "lumped",
+      "volume_cm3": 309.67,
+      "mass_kg": 0.145,
+      "com_m": [
+        0.0045,
+        0.0,
+        -0.03037
+      ],
+      "i_com_kgm2": {
+        "ixx": 0.001297,
+        "iyy": 0.000802,
+        "izz": 0.001944,
+        "ixy": 0.0,
+        "ixz": 0.0,
+        "iyz": -0.0
+      }
+    },
+    {
+      "name": "WideSkid_Right",
+      "category": "landing_skid",
+      "material": "T800_UD_CF",
+      "mass_mode": "density",
+      "volume_cm3": 203.54,
+      "mass_kg": 0.31549,
+      "com_m": [
+        -0.0,
+        -0.32854,
+        -0.3668
+      ],
+      "i_com_kgm2": {
+        "ixx": 0.007426,
+        "iyy": 0.012596,
+        "izz": 0.008246,
+        "ixy": 0.0,
+        "ixz": -0.0,
+        "iyz": -0.002969
+      }
+    },
+    {
+      "name": "WideSkid_Left",
+      "category": "landing_skid",
+      "material": "T800_UD_CF",
+      "mass_mode": "density",
+      "volume_cm3": 203.54,
+      "mass_kg": 0.31549,
+      "com_m": [
+        -0.0,
+        0.32854,
+        -0.3668
+      ],
+      "i_com_kgm2": {
+        "ixx": 0.007426,
+        "iyy": 0.012596,
+        "izz": 0.008246,
+        "ixy": 0.0,
+        "ixz": -0.0,
+        "iyz": 0.002969
+      }
+    },
+    {
+      "name": "Skid_DualShear_Clevises_4x",
+      "category": "skid_clevis",
+      "material": "Al_7075_T6",
+      "mass_mode": "lumped",
+      "volume_cm3": 62.4,
+      "mass_kg": 0.14,
+      "com_m": [
+        0.0,
+        0.0,
+        -0.05858
+      ],
+      "i_com_kgm2": {
+        "ixx": 0.004311,
+        "iyy": 0.002236,
+        "izz": 0.006529,
+        "ixy": 0.0,
+        "ixz": 0.0,
+        "iyz": 0.0
+      }
+    },
+    {
+      "name": "ShearPins_Al6061_T6_5g_4x",
+      "category": "shear_pin",
+      "material": "Al_6061_T6",
+      "mass_mode": "lumped",
+      "volume_cm3": 5.43,
+      "mass_kg": 0.018,
+      "com_m": [
+        0.0,
+        0.0,
+        -0.064
+      ],
+      "i_com_kgm2": {
+        "ixx": 0.000551,
+        "iyy": 0.000285,
+        "izz": 0.000836,
+        "ixy": 0.0,
+        "ixz": -0.0,
+        "iyz": 0.0
+      }
+    },
+    {
+      "name": "Payload_QR_UpperPlate",
+      "category": "payload_mount",
+      "material": "Al_7075_T6",
+      "mass_mode": "lumped",
+      "volume_cm3": 179.2,
+      "mass_kg": 0.115,
+      "com_m": [
+        -0.0,
+        -0.0,
+        -0.05305
+      ],
+      "i_com_kgm2": {
+        "ixx": 0.000188,
+        "iyy": 0.000246,
+        "izz": 0.000433,
+        "ixy": 0.0,
+        "ixz": 0.0,
+        "iyz": 0.0
+      }
+    },
+    {
+      "name": "Enidine_WireRope_Isolators_4x",
+      "category": "payload_mount",
+      "material": "SS316_WireRope",
+      "mass_mode": "lumped",
+      "volume_cm3": 42.27,
+      "mass_kg": 0.085,
+      "com_m": [
+        0.0,
+        0.0,
+        -0.07105
+      ],
+      "i_com_kgm2": {
+        "ixx": 0.000238,
+        "iyy": 0.000335,
+        "izz": 0.000562,
+        "ixy": 0.0,
+        "ixz": 0.0,
+        "iyz": 0.0
+      }
+    },
+    {
+      "name": "IMU_LiDAR_Rigid_SubPlate",
+      "category": "payload_mount",
+      "material": "Al_7075_T6",
+      "mass_mode": "lumped",
+      "volume_cm3": 162.0,
+      "mass_kg": 0.145,
+      "com_m": [
+        0.0,
+        0.0,
+        -0.08805
+      ],
+      "i_com_kgm2": {
+        "ixx": 0.000272,
+        "iyy": 0.000392,
+        "izz": 0.000663,
+        "ixy": -0.0,
+        "ixz": -0.0,
+        "iyz": 0.0
+      }
+    },
+    {
+      "name": "Payload_10kg_Envelope",
+      "category": "payload",
+      "material": "Payload_Assy",
+      "mass_mode": "lumped",
+      "volume_cm3": 16038.75,
+      "mass_kg": 10.0,
+      "com_m": [
+        0.0,
+        0.0,
+        -0.19807
+      ],
+      "i_com_kgm2": {
+        "ixx": 0.090193,
+        "iyy": 0.11311,
+        "izz": 0.127083,
+        "ixy": -0.0,
+        "ixz": 0.0,
+        "iyz": 0.0
+      }
+    },
+    {
+      "name": "PDB_14S_Busbar",
+      "category": "pdb",
+      "material": "Cu_FR4_Assy",
+      "mass_mode": "lumped",
+      "volume_cm3": 230.1,
+      "mass_kg": 0.31,
+      "com_m": [
+        -0.0,
+        -0.0,
+        0.0551
+      ],
+      "i_com_kgm2": {
+        "ixx": 0.000366,
+        "iyy": 0.000442,
+        "izz": 0.000796,
+        "ixy": 0.0,
+        "ixz": -0.0,
+        "iyz": 0.0
+      }
+    },
+    {
+      "name": "Avionics_Isolated_Tray",
+      "category": "avionics_tray",
+      "material": "T700_T800_CF",
+      "mass_mode": "lumped",
+      "volume_cm3": 57.6,
+      "mass_kg": 0.075,
+      "com_m": [
+        0.0,
+        -0.0,
+        0.074
+      ],
+      "i_com_kgm2": {
+        "ixx": 0.00016,
+        "iyy": 0.000203,
+        "izz": 0.000362,
+        "ixy": -0.0,
+        "ixz": 0.0,
+        "iyz": 0.0
+      }
+    },
+    {
+      "name": "FC_Cube_Orange_Plus",
+      "category": "avionics",
+      "material": "Electronics",
+      "mass_mode": "lumped",
+      "volume_cm3": 91.96,
+      "mass_kg": 0.125,
+      "com_m": [
+        0.0,
+        -0.0,
+        0.0862
+      ],
+      "i_com_kgm2": {
+        "ixx": 2.5e-05,
+        "iyy": 9.9e-05,
+        "izz": 0.000114,
+        "ixy": -0.0,
+        "ixz": 0.0,
+        "iyz": -0.0
+      }
+    },
+    {
+      "name": "Companion_Jetson_Orin_NX",
+      "category": "avionics",
+      "material": "Electronics",
+      "mass_mode": "lumped",
+      "volume_cm3": 163.15,
+      "mass_kg": 0.22,
+      "com_m": [
+        -0.0,
+        0.044,
+        0.0862
+      ],
+      "i_com_kgm2": {
+        "ixx": 0.000104,
+        "iyy": 0.000203,
+        "izz": 0.00029,
+        "ixy": -0.0,
+        "ixz": -0.0,
+        "iyz": 0.0
+      }
+    },
+    {
+      "name": "Telemetry_RFD868ux_IND",
+      "category": "avionics",
+      "material": "Electronics",
+      "mass_mode": "lumped",
+      "volume_cm3": 22.23,
+      "mass_kg": 0.045,
+      "com_m": [
+        -0.035,
+        -0.048,
+        0.0817
+      ],
+      "i_com_kgm2": {
+        "ixx": 4e-06,
+        "iyy": 1.3e-05,
+        "izz": 1.6e-05,
+        "ixy": 0.0,
+        "ixz": 0.0,
+        "iyz": -0.0
+      }
+    },
+    {
+      "name": "Datalink_SIYI_HM30",
+      "category": "avionics",
+      "material": "Electronics",
+      "mass_mode": "lumped",
+      "volume_cm3": 61.6,
+      "mass_kg": 0.11,
+      "com_m": [
+        0.035,
+        -0.048,
+        0.0832
+      ],
+      "i_com_kgm2": {
+        "ixx": 3e-05,
+        "iyy": 4.7e-05,
+        "izz": 7.3e-05,
+        "ixy": 0.0,
+        "ixz": 0.0,
+        "iyz": 0.0
+      }
+    },
+    {
+      "name": "Parachute_IFC192S_Canister",
+      "category": "parachute",
+      "material": "CF_Nylon_CO2",
+      "mass_mode": "lumped",
+      "volume_cm3": 2994.06,
+      "mass_kg": 2.15,
+      "com_m": [
+        -0.04,
+        0.0,
+        0.245
+      ],
+      "i_com_kgm2": {
+        "ixx": 0.007982,
+        "iyy": 0.007982,
+        "izz": 0.006209,
+        "ixy": 0.0,
+        "ixz": -0.0,
+        "iyz": -0.0
+      }
+    },
+    {
+      "name": "GNSS_Dual_RTK_Mast",
+      "category": "gnss_mast",
+      "material": "T800_UD_CF",
+      "mass_mode": "density",
+      "volume_cm3": 22.32,
+      "mass_kg": 0.03459,
+      "com_m": [
+        0.12,
+        0.0,
+        0.30809
+      ],
+      "i_com_kgm2": {
+        "ixx": 0.000201,
+        "iyy": 0.000142,
+        "izz": 6e-05,
+        "ixy": -0.0,
+        "ixz": 0.0,
+        "iyz": -0.0
+      }
+    },
+    {
+      "name": "GNSS_Here4_0",
+      "category": "avionics",
+      "material": "Electronics",
+      "mass_mode": "lumped",
+      "volume_cm3": 28.95,
+      "mass_kg": 0.06,
+      "com_m": [
+        0.12,
+        -0.105,
+        0.374
+      ],
+      "i_com_kgm2": {
+        "ixx": 1e-05,
+        "iyy": 1e-05,
+        "izz": 1.7e-05,
+        "ixy": -0.0,
+        "ixz": 0.0,
+        "iyz": -0.0
+      }
+    },
+    {
+      "name": "GNSS_Here4_1",
+      "category": "avionics",
+      "material": "Electronics",
+      "mass_mode": "lumped",
+      "volume_cm3": 28.95,
+      "mass_kg": 0.06,
+      "com_m": [
+        0.12,
+        0.105,
+        0.374
+      ],
+      "i_com_kgm2": {
+        "ixx": 1e-05,
+        "iyy": 1e-05,
+        "izz": 1.7e-05,
+        "ixy": 0.0,
+        "ixz": 0.0,
+        "iyz": 0.0
+      }
+    },
+    {
+      "name": "Misc_M6_NordLock_DP460_Harness",
+      "category": "fasteners_wiring_epoxy",
+      "material": "SS_Steel_Cu_DP460",
+      "mass_mode": "lumped",
+      "volume_cm3": 0.0,
+      "mass_kg": 0.095,
+      "com_m": [
+        0.008,
+        0.0,
+        0.015
+      ],
+      "i_com_kgm2": {
+        "ixx": 0.0012,
+        "iyy": 0.0012,
+        "izz": 0.002,
+        "ixy": 0.0,
+        "ixz": 0.0,
+        "iyz": 0.0
+      }
+    }
+  ]
+}

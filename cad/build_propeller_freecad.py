@@ -45,7 +45,15 @@ MESH_DIR = ROOT / "sim" / "hexa_x_10kg_india" / "meshes"
 MESH_DIR.mkdir(parents=True, exist_ok=True)
 
 
-def make_station_wire_ccw(st: dict) -> Part.Wire:
+def make_station_wire_ccw(
+    st: dict,
+    *,
+    r_override_mm: float | None = None,
+    chord_scale: float = 1.0,
+    twist_override_deg: float | None = None,
+    tc_scale: float = 1.0,
+    x_pivot: float = 0.25,
+) -> Part.Wire:
     """
     Build closed smooth BSplineCurve airfoil wire at station radius r (mm) along +X.
     Handedness check for **CCW** rotor viewed from above (+Z up):
@@ -53,54 +61,55 @@ def make_station_wire_ccw(st: dict) -> Part.Wire:
       - CCW motion moves leading edge in **+Y** direction!
       - Positive pitch twist beta tilts LE UP (+Z) and TE DOWN (-Z)!
     Coordinate mapping from normalized airfoil (x_c in [0..1], y_c up):
-      - Quarter-chord pitch axis at x_c = 0.25 -> local_y = (0.25 - x_c) * c_mm
+      - Pitch axis at x_c = x_pivot (default 0.25 quarter-chord) -> local_y = (x_pivot - x_c) * c_mm
         (so LE x_c=0 is at +0.25*c in +Y; TE x_c=1 is at -0.75*c in -Y!)
-      - local_z = y_c * c_mm (camber/suction side UP +Z!)
+      - local_z = y_c * c_mm * tc_scale (camber/suction side UP +Z!)
       - Pitch twist by +beta around +X? Check right-hand rule:
         Rotating (+Y -> +Z) is +angle around +X! So rotation around +X by +beta
         lifts LE (+Y) UP (+Z) and lowers TE (-Y) DOWN (-Z)! Exact CCW pitch!
     """
-    r_mm = float(st["r_m"]) * 1000.0
-    c_mm = float(st["chord_m"]) * 1000.0
-    beta = math.radians(float(st["twist_deg"]))
+    r_mm = float(st["r_m"]) * 1000.0 if r_override_mm is None else r_override_mm
+    c_mm = float(st["chord_m"]) * 1000.0 * chord_scale
+    beta = math.radians(float(st["twist_deg"]) if twist_override_deg is None else twist_override_deg)
     cb, sb = math.cos(beta), math.sin(beta)
 
     pts = []
     coords = st["airfoil_coords_xy_norm"]
-    # Remove duplicate closing point if present; close curve smoothly via periodic/explicit wrap
-    raw_pts = coords[:-1] if (len(coords) > 2 and abs(coords[0][0] - coords[-1][0]) < 1e-6 and abs(coords[0][1] - coords[-1][1]) < 1e-6) else coords
-    for xc, yc in raw_pts:
-        ly = (0.25 - float(xc)) * c_mm
-        lz = float(yc) * c_mm
+    for xc, yc in coords:
+        ly = (x_pivot - float(xc)) * c_mm
+        lz = float(yc) * c_mm * tc_scale
         # Rotate around +X by +beta (lifts +Y LE up toward +Z)
         py = ly * cb - lz * sb
         pz = ly * sb + lz * cb
         pts.append(App.Vector(r_mm, py, pz))
 
     bs = Part.BSplineCurve()
-    bs.interpolate(pts, PeriodicFlag=True)
-    return Part.Wire([bs.toShape()])
+    bs.interpolate(pts, PeriodicFlag=False)
+    e_airfoil = bs.toShape()
+    if pts[0].distanceToPoint(pts[-1]) > 1e-4:
+        e_te = Part.makeLine(pts[-1], pts[0])
+        return Part.Wire([e_airfoil, e_te])
+    return Part.Wire([e_airfoil])
 
 
 def build_single_blade_ccw(stations: list[dict]) -> Part.Shape:
     wires = [make_station_wire_ccw(st) for st in stations]
-    # Add clean root transition ellipse inside hub boss (r = 21 mm -> overlaps 45 mm OD hub cleanly!)
-    r_first = stations[0]
-    w_root_in = make_station_wire_ccw({
-        **r_first,
-        "r_m": 0.021,
-        "chord_m": float(r_first["chord_m"]) * 0.85,
-        "twist_deg": float(r_first["twist_deg"]) * 0.85,
-    })
-    # Smooth rounded tip cap closing right at exact R = 381.0 mm (D = 762.0 mm)
-    r_last = stations[-1]
-    w_tip_cap = make_station_wire_ccw({
-        **r_last,
-        "r_m": 0.3809,
-        "chord_m": float(r_last["chord_m"]) * 0.45,
-        "twist_deg": float(r_last["twist_deg"]),
-    })
-    loft = Part.makeLoft([w_root_in] + wires + [w_tip_cap], True, False)
+    # Add clean root transition section completely inside the R = 22.5 mm hub boss
+    w_root_in = make_station_wire_ccw(
+        stations[0],
+        r_override_mm=15.0,
+        chord_scale=0.65,
+        twist_override_deg=10.0,
+        tc_scale=0.90,
+        x_pivot=0.45,
+    )
+    # Smooth rounded tip cap closing right at exact R = 380.9 mm (D = 761.8 mm)
+    w_tip_cap = make_station_wire_ccw(
+        stations[-1],
+        r_override_mm=380.9,
+        chord_scale=0.45,
+    )
+    loft = Part.makeLoft([w_root_in] + wires + [w_tip_cap], True, True)
     return loft
 
 
@@ -116,9 +125,8 @@ def build_ccw_prop_solid(stations: list[dict]) -> Part.Shape:
     for k in range(4):
         ang = math.radians(45.0 + 90.0 * k)
         bolts.append(Part.makeCylinder(2.1, 14.0, App.Vector(15.0 * math.cos(ang), 15.0 * math.sin(ang), -7.0), App.Vector(0, 0, 1)))
-    hub = hub_outer.cut(Part.makeCompound([bore_center] + bolts))
-
-    prop_ccw = hub.fuse(blade1).fuse(blade2)
+    cutters = Part.makeCompound([bore_center] + bolts)
+    prop_ccw = hub_outer.fuse(blade1).fuse(blade2).cut(cutters)
     prop_ccw = prop_ccw.removeSplitter()
     return prop_ccw
 
@@ -138,7 +146,7 @@ def export_stl_m(shape: Part.Shape, out_path: Path, lin_defl_mm: float = 1.5, an
     mesh.write(str(out_path))
     bb = mesh.BoundBox
     return {
-        "file": str(out_path),
+        "file": str(out_path.relative_to(ROOT)),
         "facets": int(mesh.CountFacets),
         "points": int(mesh.CountPoints),
         "is_solid": bool(mesh.isSolid()),
@@ -188,8 +196,8 @@ def main() -> None:
     save_standalone_prop("Prop_30x105_CW", prop_cw, cw_fcstd, cw_step)
 
     # Export watertight Gazebo Harmonic STL meshes (meters, FLU)
-    ccw_stl_info = export_stl_m(prop_ccw, MESH_DIR / "prop_30in_ccw.stl", lin_defl_mm=1.2, ang_defl=0.35)
-    cw_stl_info = export_stl_m(prop_cw, MESH_DIR / "prop_30in_cw.stl", lin_defl_mm=1.2, ang_defl=0.35)
+    ccw_stl_info = export_stl_m(prop_ccw, MESH_DIR / "prop_30in_ccw.stl", lin_defl_mm=0.25, ang_defl=0.25)
+    cw_stl_info = export_stl_m(prop_cw, MESH_DIR / "prop_30in_cw.stl", lin_defl_mm=0.25, ang_defl=0.25)
     print(f"[STL] prop_30in_ccw.stl: {ccw_stl_info['facets']} facets, solid={ccw_stl_info['is_solid']}, {ccw_stl_info['size_bytes']/1024:.1f} KB")
     print(f"[STL] prop_30in_cw.stl : {cw_stl_info['facets']} facets, solid={cw_stl_info['is_solid']}, {cw_stl_info['size_bytes']/1024:.1f} KB")
 
@@ -199,9 +207,13 @@ def main() -> None:
     assy_path = CAD_DIR / "hexa_x_40kg_rev2.FCStd"
     doc = App.openDocument(str(assy_path))
 
-    # Remove previously inserted lofted props if re-running
+    # Remove previously inserted lofted props & group(s) if re-running (FreeCAD prefixes digit-leading names with '_')
     for obj in list(doc.Objects):
-        if obj.Name.startswith("Prop_30x105_M") or obj.Name == "08_Lofted_Propellers":
+        if (
+            obj.Name.startswith("Prop_30x105_")
+            or "Lofted_Propellers" in obj.Name
+            or "Lofted_Propellers" in getattr(obj, "Label", "")
+        ):
             doc.removeObject(obj.Name)
 
     # Hide old flat placeholder disks inside 07_Clearance_Envelopes (keep intact for audit)
@@ -236,19 +248,35 @@ def main() -> None:
         obj = doc.addObject("Part::Feature", f"Prop_30x105_{label}_{spin}")
         obj.Shape = s
         obj.addProperty("App::PropertyString", "SpinDirection", "Propeller", "CW or CCW")
+        obj.addProperty("App::PropertyString", "Category", "Engineering", "Subsystem category")
+        obj.addProperty("App::PropertyString", "MassMode", "Engineering", "density or lumped")
+        obj.addProperty("App::PropertyFloat", "MassKgOverride", "Engineering", "Exact datasheet mass (kg)")
         obj.SpinDirection = spin
+        obj.Category = "lofted_propeller"
+        obj.MassMode = "lumped"
+        obj.MassKgOverride = 0.0
         grp_props.addObject(obj)
 
     doc.recompute()
     doc.saveAs(str(assy_path))
     print(f"[CAD] Updated {assy_path} with 3 CW + 3 CCW lofted 3D propellers (PX4 6001 FLU).")
 
+    # Re-export full STEP assembly including the 6 lofted propellers (excluding reference envelopes)
+    step_path = CAD_DIR / "hexa_x_40kg_rev2.step"
+    step_objs = [
+        o for o in doc.Objects
+        if o.isDerivedFrom("Part::Feature") and getattr(o, "Category", "") != "reference_envelope"
+    ]
+    Part.export(step_objs, str(step_path))
+    print(f"[CAD] Re-exported STEP assembly ({len(step_objs)} objects incl. 6 lofted props): {step_path}")
+    App.closeDocument(doc.Name)
+
     # Save export summary JSON
     prop_meta = {
-        "ccw_fcstd": str(ccw_fcstd),
-        "cw_fcstd": str(cw_fcstd),
-        "ccw_step": str(ccw_step),
-        "cw_step": str(cw_step),
+        "ccw_fcstd": str(ccw_fcstd.relative_to(ROOT)),
+        "cw_fcstd": str(cw_fcstd.relative_to(ROOT)),
+        "ccw_step": str(ccw_step.relative_to(ROOT)),
+        "cw_step": str(cw_step.relative_to(ROOT)),
         "ccw_stl": ccw_stl_info,
         "cw_stl": cw_stl_info,
         "ccw_volume_cm3": round(prop_ccw.Volume / 1e3, 2),

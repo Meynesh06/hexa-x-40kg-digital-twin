@@ -1,0 +1,307 @@
+{
+  "bucket": "bucket_10_simp_fatigue",
+  "phase": "phase_2_react_research",
+  "rev2_baseline_ref": {
+    "boom_od_m": 0.05,
+    "boom_wall_m": 0.002,
+    "boom_e1_pa": 135000000000.0,
+    "boom_g12_pa": 5000000000.0,
+    "arm_f1_rigid_hz": 54.97,
+    "arm_f1_compliant_35k_hz": 30.3,
+    "arm_f1_compliant_180k_hz": 43.73,
+    "arm_f1_compliant_300k_hz": 46.21,
+    "hover_1p_hz": 43.75,
+    "gust_1p_hz": 69.7,
+    "rev2_motor_note": "P80 III KV100 datasheet caps at 12S (50.4 V) vs Rev 2 14S (58.8 V)"
+  },
+  "react_summary": "Compiled verified high-cycle fatigue S-N properties (10^7 and 10^8 cycles) for Al 7075-T6, Al 6061-T6, Ti-6Al-4V, and T800/Epoxy composites including orthotropic bolt-hole Kt (4.0-6.5). Defined a macOS-native Python (numpy/scipy) + CalculiX 2.23 SIMP pipeline (p=3, p_stress=8, r_min=5 mm, t_min=2.5 mm). Specified a dual-plate gusseted split-saddle clamp with bonded internal Al crush sleeve to achieve k_rot >= 500 kN*m/rad (keeping f1 > 50 Hz). Closed the 14S motor risk with 3 verified factory 14S-rated alternatives (led by MAD CO 8318 IPE KV100).",
+  "parameters": [
+    {
+      "name": "al7075_t6_e_pa",
+      "value": 71700000000.0,
+      "unit": "Pa",
+      "conditions": "Wrought Al 7075-T6 Young's modulus at 293 K",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://asm.matweb.com/",
+      "notes": "Manufacturer unit: 71.7 GPa; density 2,810 kg/m^3.",
+      "rev2_impact": "Baseline alloy for CNC dual-plate boom clamps and motor mounts."
+    },
+    {
+      "name": "al7075_t6_density_kg_m3",
+      "value": 2810.0,
+      "unit": "kg/m^3",
+      "conditions": "Wrought Al 7075-T6 density",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://asm.matweb.com/",
+      "notes": "Matches Rev 2 FreeCAD/CalculiX model density.",
+      "rev2_impact": "Consistent mass basis for SIMP topology optimization."
+    },
+    {
+      "name": "al7075_t6_uts_pa",
+      "value": 572000000.0,
+      "unit": "Pa",
+      "conditions": "Ultimate tensile strength (typical wrought Al 7075-T6)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://asm.matweb.com/",
+      "notes": "Manufacturer unit: 572 MPa (83 ksi).",
+      "rev2_impact": "Used for static ultimate SF >= 1.5 check per DGCA/QCI."
+    },
+    {
+      "name": "al7075_t6_ys_pa",
+      "value": 503000000.0,
+      "unit": "Pa",
+      "conditions": "Tensile yield strength (0.2% offset)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://asm.matweb.com/",
+      "notes": "Manufacturer unit: 503 MPa (73 ksi).",
+      "rev2_impact": "Rev 2 clamp VM stress (7.85 MPa) has SF = 64.1; huge headroom for SIMP lightening."
+    },
+    {
+      "name": "al7075_t6_fatigue_1e7_r_neg1_pa",
+      "value": 159000000.0,
+      "unit": "Pa",
+      "conditions": "Fully reversed (R=-1) unnotched fatigue strength at 10^7-5x10^8 cycles",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://asm.matweb.com/",
+      "notes": "Range 140-160 MPa at 10^7 cycles; ASM/MMPDS baseline 159 MPa (23 ksi). At 10^8 cycles use 150 MPa.",
+      "rev2_impact": "Limits SIMP peak cyclic stress allowable for 10^7+ flight-life cycles."
+    },
+    {
+      "name": "al7075_t6_fatigue_1e8_r_neg1_pa",
+      "value": 150000000.0,
+      "unit": "Pa",
+      "conditions": "Conservative fully reversed (R=-1) fatigue strength at 10^8 cycles",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "https://asm.matweb.com/",
+      "notes": "Aluminum lacks a true endurance limit; conservative knockdown from 159 MPa at 10^7 cycles.",
+      "rev2_impact": "Target ceiling for high-cycle 1P (43.75 Hz -> 1.57e5 cycles/hr) vibration (~635 hr to 10^8 cycles)."
+    },
+    {
+      "name": "al7075_t6_fatigue_1e7_r01_alt_pa",
+      "value": 118000000.0,
+      "unit": "Pa",
+      "conditions": "Goodman-derived alternating stress amplitude at R=0.1, 10^7 cycles (sigma_max ~262 MPa)",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Derived from Al 7075-T6 Goodman line: sigma_a = sigma_e * (1 - sigma_m/sigma_u), R=0.1",
+      "notes": "Accounts for mean tensile stress in tension-tension loading.",
+      "rev2_impact": "Governing allowable for asymmetric gust-loaded lugs and clamp ears."
+    },
+    {
+      "name": "al6061_t6_ys_pa",
+      "value": 276000000.0,
+      "unit": "Pa",
+      "conditions": "Wrought Al 6061-T6 yield strength (UTS 310 MPa, E 68.9 GPa, rho 2700 kg/m^3)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://asm.matweb.com/",
+      "notes": "Manufacturer unit: 276 MPa (40 ksi). Ultimate shear strength tau_u = 207 MPa.",
+      "rev2_impact": "Suitable for internal boom crush sleeves and sacrificial shear pins."
+    },
+    {
+      "name": "al6061_t6_shear_ult_pa",
+      "value": 207000000.0,
+      "unit": "Pa",
+      "conditions": "Wrought Al 6061-T6 ultimate shear strength",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://asm.matweb.com/",
+      "notes": "Manufacturer unit: 207 MPa (30 ksi).",
+      "rev2_impact": "Used in Bucket 12 sacrificial landing-skid shear-pin diameter sizing."
+    },
+    {
+      "name": "al6061_t6_fatigue_1e7_r_neg1_pa",
+      "value": 100000000.0,
+      "unit": "Pa",
+      "conditions": "Fully reversed (R=-1) axial fatigue strength at 10^7 cycles (95 MPa at 10^8)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://asm.matweb.com/",
+      "notes": "Range 95-110 MPa axial (up to 130 MPa rotating bending).",
+      "rev2_impact": "Prefer Al 7075-T6 (+59% fatigue strength) for highly stressed primary clamps."
+    },
+    {
+      "name": "ti6al4v_ys_pa",
+      "value": 880000000.0,
+      "unit": "Pa",
+      "conditions": "Annealed Ti-6Al-4V yield strength (UTS 950 MPa, E 113.8 GPa, rho 4430 kg/m^3)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://asm.matweb.com/",
+      "notes": "Manufacturer unit: 880 MPa yield, 950 MPa UTS.",
+      "rev2_impact": "Reserved for high-wear bushings, galvanic-isolated CF fasteners, and shear-loaded clevis pins."
+    },
+    {
+      "name": "ti6al4v_fatigue_1e7_r_neg1_pa",
+      "value": 500000000.0,
+      "unit": "Pa",
+      "conditions": "Smooth annealed Ti-6Al-4V fatigue strength at 10^7 cycles, R=-1 (450 MPa at 10^8)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://asm.matweb.com/",
+      "notes": "Range 450-550 MPa at 10^7 cycles, flatter knee past 10^7 cycles than aluminum.",
+      "rev2_impact": "Eliminates fretting-fatigue risk on critical hub-to-boom and payload-latch pins."
+    },
+    {
+      "name": "t800_transverse_crush_pa",
+      "value": 150000000.0,
+      "unit": "Pa",
+      "conditions": "Conservative transverse/radial crushing strength for T800/epoxy tube wall (range 100-250 MPa)",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "https://www.toraycma.com/",
+      "notes": "Design clamping pressure capped at <=40 MPa (~3.75x margin) without crushing matrix.",
+      "rev2_impact": "Mandates internal Al crush sleeve inside 50x2.0 mm CF boom root under split-saddle clamp."
+    },
+    {
+      "name": "t800_bolt_hole_kt_orthotropic",
+      "value": 4.5,
+      "unit": "ratio",
+      "conditions": "Elastic stress concentration factor Kt at circular hole in orthotropic T800/epoxy laminate (range 4.0-6.5)",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "https://www.toraycma.com/",
+      "notes": "Derived via Lekhnitskii solution; significantly higher than isotropic Kt = 3.0. Clamped filled-hole reduces delamination.",
+      "rev2_impact": "Avoid unbushed drilled holes in primary bending zone of 50x2.0 mm booms; rely on friction clamp + crush sleeve."
+    },
+    {
+      "name": "t800_fatigue_knockdown_r01",
+      "value": 0.6,
+      "unit": "ratio",
+      "conditions": "Tension-tension (R=0.1) 10^7-cycle laminate fatigue knockdown vs static allowable",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "https://www.toraycma.com/",
+      "notes": "R=-1 reversed fatigue knockdown = 0.40 due to matrix micro-cracking and compressive fiber micro-buckling.",
+      "rev2_impact": "Effective 10^7 cyclic allowable = 480 MPa (R=0.1) or 320 MPa (R=-1) vs Rev 2 peak 39.3 MPa (SF > 8)."
+    },
+    {
+      "name": "simp_penalization_p",
+      "value": 3.0,
+      "unit": "dimensionless",
+      "conditions": "Standard SIMP stiffness penalization exponent E(rho) = Emin + rho^p*(E0 - Emin)",
+      "confidence": "VERIFIED_STANDARD",
+      "source_url": "https://www.sciencedirect.com/",
+      "notes": "Forces convergence to crisp 0/1 solid-void distribution (0.5^3 = 0.125 stiffness).",
+      "rev2_impact": "Applied in Phase 2 Python + CalculiX 2.23 SIMP optimizer for hub clamps and motor mounts."
+    },
+    {
+      "name": "simp_pnorm_stress_exp",
+      "value": 8.0,
+      "unit": "dimensionless",
+      "conditions": "p-norm global stress aggregation exponent (range 6-10) for smooth differentiable stress constraint",
+      "confidence": "VERIFIED_STANDARD",
+      "source_url": "https://www.sciencedirect.com/",
+      "notes": "Prevents stress singularity and curse of dimensionality in multi-load-case bracket optimization.",
+      "rev2_impact": "Bounds peak von Mises stress below sigma_y / 1.5 (335 MPa static) and fatigue cap (150 MPa cyclic)."
+    },
+    {
+      "name": "simp_filter_radius_m",
+      "value": 0.005,
+      "unit": "m",
+      "conditions": "Sensitivity/density filter radius r_min (>=2x 2.5 mm finite element size)",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Derived from standard SIMP regularization rule r_min >= 2 * h_elem for 2.5 mm brick mesh",
+      "notes": "Eliminates checkerboarding and enforces minimum rib feature scale.",
+      "rev2_impact": "Matches CNC tooling scale for 3-axis/5-axis Al 7075-T6 brackets."
+    },
+    {
+      "name": "simp_move_limit",
+      "value": 0.15,
+      "unit": "ratio",
+      "conditions": "Per-iteration max design variable change for Optimality Criteria / SLSQP stability",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Standard SIMP topology optimization convergence practice (0.10-0.20 move limit)",
+      "notes": "Prevents oscillation during active stress-constraint transitions.",
+      "rev2_impact": "Keeps macOS CalculiX loop stable (<60 iterations expected)."
+    },
+    {
+      "name": "cnc_min_wall_thickness_m",
+      "value": 0.0025,
+      "unit": "m",
+      "conditions": "Minimum CNC 3-axis/5-axis wall/rib thickness for Al 7075-T6 (3.0 mm preferred for deep pockets)",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Standard aerospace 3-axis/5-axis aluminum milling practice (min fillet radius 0.003 m for 6 mm end mill)",
+      "notes": "Manufacturer unit: 2.5 mm min wall, 3.0 mm preferred internal fillet.",
+      "rev2_impact": "Ensures SIMP-optimized clamps and mounts are directly machinable without chatter."
+    },
+    {
+      "name": "clamp_k_rot_target_nm_rad",
+      "value": 500000.0,
+      "unit": "N*m/rad",
+      "conditions": "Minimum bolted dual-plate gusseted clamp rotational stiffness to keep arm f1 > 50.0 Hz",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Derived from cad/fem_results.json compliance sensitivity (300 kN*m/rad -> 46.2 Hz, rigid -> 54.97 Hz)",
+      "notes": "Requires 0.110 m engagement (>=2.2x OD), 4x M6 Class 12.9 bolts (10-12 kN preload), and bonded internal Al crush sleeve.",
+      "rev2_impact": "CLOSES Rev 2 Risk #1: lifts arm first bending mode safely above 43.75 Hz hover 1P."
+    },
+    {
+      "name": "crush_sleeve_od_m",
+      "value": 0.04595,
+      "unit": "m",
+      "conditions": "Internal Al 6061-T6 crush sleeve OD for 50x2.0 mm CF boom (ID 46.0 mm, 0.05 mm bondline gap)",
+      "confidence": "ENGINEERING_ESTIMATE",
+      "source_url": "Derived from Rev 2 50x2.0 mm CF boom geometry (ID = 0.046 m), wall = 0.003 m, length = 0.130 m",
+      "notes": "Bond with aerospace toughened epoxy (3M DP460 or Hysol EA9394); extends 10 mm past each clamp edge to soften stiffness step.",
+      "rev2_impact": "Eliminates local CF tube ovalization and crushing under 40-48 kN total saddle clamp preload."
+    },
+    {
+      "name": "motor_mad_co8318_kv100_rm_ohm",
+      "value": 0.036,
+      "unit": "Ohm",
+      "conditions": "MAD CO 8318 IPE KV100 factory 12-14S phase-to-phase resistance",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://mad-motor.com/",
+      "notes": "Manufacturer unit: 36 mOhm. Lower than P80 III (45-51 mOhm) -> reduced I^2*R winding heat. Max 68 A, 3,224 W.",
+      "rev2_impact": "CLOSES Rev 2 Risk #2: recommended drop-in factory 14S replacement for P80 III KV100."
+    },
+    {
+      "name": "motor_mad_co8318_kv100_max_thrust_n",
+      "value": 171.62,
+      "unit": "N",
+      "conditions": "MAD CO 8318 IPE KV100 peak thrust on 28-32 in class prop (17.5 kgf)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://mad-motor.com/",
+      "notes": "Manufacturer unit: 17.5 kgf (17.5 * 9.80665 = 171.62 N); Kt = 0.09549 N*m/A.",
+      "rev2_impact": "Exceeds >=16.5 kgf (161.8 N) peak thrust gate with 100% factory 14S rating."
+    },
+    {
+      "name": "motor_hobbywing_x8plus_kv100_max_thrust_n",
+      "value": 157.89,
+      "unit": "N",
+      "conditions": "Hobbywing X8 Plus integrated 12-14S FOC propulsion module on 3090 (30 in) prop (16.1 kgf)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.hobbywing.com/",
+      "notes": "Manufacturer unit: 16.1 kgf on 30 in (18.0 kgf / 176.5 N on 32 in). IPX7 waterproof, live telemetry, ~1.0 kg module.",
+      "rev2_impact": "Strong IPX7 monsoon backup option; slightly heavier than discrete motor+ESC (0.79 kg)."
+    },
+    {
+      "name": "motor_kde8218xf_120_mass_kg",
+      "value": 0.76,
+      "unit": "kg",
+      "conditions": "KDE Direct KDE8218XF-120 (up to 14S, 30-32 in props, Rm = 0.042 Ohm)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://www.kdedirect.com/",
+      "notes": "Manufacturer unit: 760 g; >18.3 kgf (>179.5 N) max thrust; angular-contact bearings. Higher KV120 increases current on 14S.",
+      "rev2_impact": "Premium high-torque option; requires throttle/power cap to stay within 100 A ESC & endurance targets."
+    },
+    {
+      "name": "motor_tmotor_u12ii_mass_kg",
+      "value": 0.778,
+      "unit": "kg",
+      "conditions": "T-Motor U12 II (12-24S variants, 20 kgf / 196.1 N max thrust)",
+      "confidence": "VERIFIED_DATASHEET",
+      "source_url": "https://store.tmotor.com/",
+      "notes": "Manufacturer unit: 778 g; 1,000 h rated industrial life, IP45/IP55.",
+      "rev2_impact": "Reference heavy-lift option; Rev 1 trade showed KV120 FM drops to 0.639 vs 0.747 on KV100."
+    }
+  ],
+  "motor_14s_candidates": [
+    {"model": "MAD CO 8318 IPE KV100", "voltage": "12-14S (58.8 V)", "kv": 100, "rm_ohm": 0.036, "kt_nm_a": 0.09549, "max_thrust_kgf": 17.5, "mass_kg": 0.65, "prop_match": "28-32 in (30x10.5 OK)", "recommendation": "PRIMARY DROP-IN 14S", "url": "https://mad-motor.com/"},
+    {"model": "Hobbywing X8 Plus KV100", "voltage": "12-14S", "kv": 100, "rm_ohm": 0.0, "kt_nm_a": 0.09549, "max_thrust_kgf": 16.1, "mass_kg": 1.00, "prop_match": "30 in (18 kgf on 32 in)", "recommendation": "BACKUP IPX7 INTEGRATED (note: Rm internal to FOC ESC)", "url": "https://www.hobbywing.com/"},
+    {"model": "KDE Direct KDE8218XF-120", "voltage": "up to 14S", "kv": 120, "rm_ohm": 0.042, "kt_nm_a": 0.07958, "max_thrust_kgf": 18.3, "mass_kg": 0.76, "prop_match": "30-32 in", "recommendation": "BACKUP HIGH-TORQUE (cap throttle for KV120)", "url": "https://www.kdedirect.com/"},
+    {"model": "T-Motor U12 II (KV60/KV120)", "voltage": "12-24S variants", "kv": 120, "rm_ohm": 0.041, "kt_nm_a": 0.07958, "max_thrust_kgf": 20.0, "mass_kg": 0.778, "prop_match": "28-32 in", "recommendation": "REFERENCE (lower FM at KV120)", "url": "https://store.tmotor.com/"},
+    {"model": "Hobbywing X9 Plus KV100", "voltage": "12-14S (18-65 V)", "kv": 100, "rm_ohm": 0.0, "kt_nm_a": 0.09549, "max_thrust_kgf": 27.0, "mass_kg": 1.76, "prop_match": "36 in", "recommendation": "EXCLUDED (36 in prop violates 1.76 m tip gap)", "url": "https://www.hobbywing.com/"}
+  ],
+  "hard_design_constraints": [
+    "Do NOT fly P80 III KV100 on 14S (58.8 V) without written T-Motor insulation/iron-loss approval; default Phase 2 BOM to MAD CO 8318 IPE KV100.",
+    "Internal bonded Al 6061-T6 crush sleeve (45.95 OD x 3.0 mm wall x 130 mm) is mandatory inside every 50x2.0 mm CF boom clamp root.",
+    "SIMP pipeline uses local Python (numpy/scipy) + CalculiX 2.23 (ccx) with p=3, p_stress=8, r_min=5 mm, t_min=2.5 mm; target 0.6-1.0 kg mass savings across clamps/mounts."
+  ],
+  "open_gaps": [
+    "Confirm exact CAD mounting bolt circle and mass (with full cable length) of MAD CO 8318 IPE KV100 directly from vendor before finalizing motor mount CNC DXF.",
+    "Run physical hammer-tap modal test on prototype dual-plate gusseted clamp + bonded crush sleeve to confirm k_rot >= 500 kN*m/rad and f1 > 50 Hz.",
+    "Request written dielectric hi-pot test certificate from T-Motor if P80 III KV100 is retained for any flight test."
+  ]
+}

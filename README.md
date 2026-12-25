@@ -71,11 +71,16 @@ End-to-end physics, wind/gust loads, parametric **FreeCAD 26.3** CAD assembly, *
 │   │   └── meshes/                     # Meters-scaled FLU STLs (base_frame, payload_10kg, prop_30in_{cw,ccw})
 │   ├── worlds/india_monsoon_gust.sdf   # 12 m/s base + 15 m/s gust world
 │   └── hexa_x_10kg_india.params        # PX4 parameters (Rev 1 backup preserved)
-└── outputs/                            # Reports, JSON/CSV datasets, SVGs & checkpoint log
-    ├── engineering_report_rev2.md      # Rev 2 trade study & monsoon gust report
-    ├── cad_fem_report_rev2.md          # CAD clearances, inertia comparison & CalculiX FEM report
-    ├── propeller_design_report.md      # BEMT, structural, Jr & CW/CCW loft report
-    └── checkpoint_cad_fem_prop_log.md  # Full session checkpoint log
+├── outputs/                            # Reports, JSON/CSV datasets & SVGs
+│   ├── engineering_report_rev2.md      # Rev 2 trade study & monsoon gust report
+│   ├── cad_fem_report_rev2.md          # CAD clearances, inertia comparison & CalculiX FEM report
+│   └── propeller_design_report.md      # BEMT, structural, Jr & CW/CCW loft report
+└── checkpoints/                        # Collected session checkpoints, audit scripts & ReAct prompt
+    ├── README.md                       # Checkpoint index & reusable skill blueprints
+    ├── checkpoint_01_cad_fem_prop_log.md
+    ├── checkpoint_02_repo_review_and_react_log.md
+    ├── react_fix_prompt_v2.md
+    └── scripts/                        # Reusable CAD/STL/DXF/FEM/SDF verification scripts
 ```
 
 ---
@@ -123,4 +128,4 @@ python3 cad/update_sdf_prop_report.py
 - [Rev 2 Wind/Gust & Trade Study Report](outputs/engineering_report_rev2.md)
 - [CAD, Mass Properties & CalculiX FEM Report](outputs/cad_fem_report_rev2.md)
 - [30×10.5 in Propeller BEMT & Structural Report](outputs/propeller_design_report.md)
-- [CAD/FEM/Propeller Checkpoint Log](outputs/checkpoint_cad_fem_prop_log.md)
+- [Checkpoints & Skill Extraction Archive](checkpoints/README.md) ([CAD/FEM/Propeller Log](checkpoints/checkpoint_01_cad_fem_prop_log.md) · [Repo Review & ReAct Log](checkpoints/checkpoint_02_repo_review_and_react_log.md))

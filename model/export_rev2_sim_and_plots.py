@@ -43,26 +43,32 @@ def export_sim_files(trade: dict, rev1: dict) -> None:
     WORLD_DIR.mkdir(parents=True, exist_ok=True)
 
     r_arm = px["arm_radius_m"]
-    z_prop = px["prop_z_offset_m"]
+    cad_meta_path = ROOT / "cad" / "assembly_metadata.json"
+    if cad_meta_path.exists():
+        cad_meta = json.loads(cad_meta_path.read_text(encoding="utf-8"))
+        z_prop = float(cad_meta["geometry_mm"]["z_prop_mm"]) * 1e-3  # +0.1540 m (FLU)
+    else:
+        z_prop = px["prop_z_offset_m"]
     r_prop = 0.5 * px["prop_diam_m"]
     prop_mass = rev1["mass_breakdown_kg"]["props_6x_g30x105"] / 6.0
     base_mass = inert["total_mass_kg"] - 6.0 * prop_mass
     ixx, iyy, izz = inert["ixx_kg_m2"], inert["iyy_kg_m2"], inert["izz_kg_m2"]
     cg_x, cg_y, cg_z = inert["cg_m"]
 
+    # (rotor_idx, azimuth_deg_FLU, spin_true_FLU, arm_label, cad_px4_6001_label)
     rotors = [
-        (0, 30.0, "ccw"),
-        (1, -150.0, "cw"),
-        (2, 90.0, "cw"),
-        (3, -90.0, "ccw"),
-        (4, 150.0, "ccw"),
-        (5, -30.0, "cw"),
+        (0,   30.0, "cw",  "Front-Left",  "M3_FrontLeft"),
+        (1, -150.0, "ccw", "Back-Right",  "M4_BackRight"),
+        (2,   90.0, "ccw", "Left",        "M2_Left"),
+        (3,  -90.0, "cw",  "Right",       "M1_Right"),
+        (4,  150.0, "cw",  "Back-Left",   "M6_BackLeft"),
+        (5,  -30.0, "ccw", "Front-Right", "M5_FrontRight"),
     ]
 
     visual_arms = []
     rotor_blocks = []
     plugin_blocks = []
-    for idx, ang_d, spin in rotors:
+    for idx, ang_d, spin, *_ in rotors:
         ang = math.radians(ang_d)
         px_m = r_arm * math.cos(ang)
         py_m = r_arm * math.sin(ang)
@@ -182,7 +188,10 @@ def export_sim_files(trade: dict, rev1: dict) -> None:
   </model>
 </sdf>
 """
-    (MODEL_DIR / "model.sdf").write_text(sdf_xml, encoding="utf-8")
+    if not (MODEL_DIR / "model_rev2_pre_cad.sdf").exists():
+        (MODEL_DIR / "model.sdf").write_text(sdf_xml, encoding="utf-8")
+    else:
+        print("[SDF] Preserved CAD-updated model.sdf (managed by cad/update_sdf_and_report.py).")
 
     model_cfg = f"""<?xml version="1.0"?>
 <model>
@@ -284,6 +293,15 @@ def export_sim_files(trade: dict, rev1: dict) -> None:
     # Updated PX4 params (Rev 2 winner: 14S3P, conservative 3.50 V/cell floor, EKF2 drag/wind fusion)
     lines = [
         f"# PX4 Autopilot parameters — hexa_x_10kg_india Rev 2 ({winner['config_id']})",
+        "# Frame conversion: Gazebo/CAD FLU (x, y, z) -> PX4 FRD (x, -y, -z)",
+        f"#   Prop plane: Z_FLU = +{z_prop:.4f} m -> CA_ROTOR0..5_PZ = {-z_prop:.4f} m | Yaw sign: +KM = CW, -KM = CCW",
+        "# Motor Index Mapping (SDF/PX4 rotor_0..5 <-> physical arm <-> CAD SYS_AUTOSTART=6001 M1..M6):",
+        "#   rotor_0 | Front-Left  | az= 30 deg FLU | M3_FrontLeft  | CW  | FRD=(+0.7621, -0.4400, -0.1540)",
+        "#   rotor_1 | Back-Right  | az=210 deg FLU | M4_BackRight  | CCW | FRD=(-0.7621, +0.4400, -0.1540)",
+        "#   rotor_2 | Left        | az= 90 deg FLU | M2_Left       | CCW | FRD=(+0.0000, -0.8800, -0.1540)",
+        "#   rotor_3 | Right       | az=270 deg FLU | M1_Right      | CW  | FRD=(+0.0000, +0.8800, -0.1540)",
+        "#   rotor_4 | Back-Left   | az=150 deg FLU | M6_BackLeft   | CW  | FRD=(-0.7621, -0.4400, -0.1540)",
+        "#   rotor_5 | Front-Right | az=330 deg FLU | M5_FrontRight | CCW | FRD=(+0.7621, +0.4400, -0.1540)",
         f"SYS_AUTOSTART {px['SYS_AUTOSTART']}",
         "CA_AIRFRAME 0",
         "CA_ROTOR_COUNT 6",
@@ -314,11 +332,11 @@ def export_sim_files(trade: dict, rev1: dict) -> None:
         "GF_MAX_VER_DIST 120.0",
         "GF_ACTION 2",
     ]
-    for idx, ang_d, spin in rotors:
+    for idx, ang_d, spin, *_ in rotors:
         ang = math.radians(ang_d)
         px_frd = r_arm * math.cos(ang)
         py_frd = -r_arm * math.sin(ang)
-        km = winner["moment_constant"] if spin == "ccw" else -winner["moment_constant"]
+        km = winner["moment_constant"] if spin == "cw" else -winner["moment_constant"]
         lines.append(f"CA_ROTOR{idx}_PX {px_frd:.4f}")
         lines.append(f"CA_ROTOR{idx}_PY {py_frd:.4f}")
         lines.append(f"CA_ROTOR{idx}_PZ {-z_prop:.4f}")

@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>40.84 kg Hexa-X Digital Twin — Executive Review &amp; Path Forward</title>
+  <style>
+    :root {
+      --navy: #0f172a;
+      --navy-2: #1e293b;
+      --slate: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --blue: #0284c7;
+      --blue-soft: #e0f2fe;
+      --green: #059669;
+      --green-soft: #d1fae5;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --red: #dc2626;
+      --red-soft: #fee2e2;
+      --violet: #6d28d9;
+      --violet-soft: #ede9fe;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--navy);
+      background: var(--bg);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Header / Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(10px);
+      color: #f8fafc;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: #10b981;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.22);
+    }
+    .nav-links {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+    .mode-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn {
+      font-family: var(--sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn:hover { background: rgba(255, 255, 255, 0.18); }
+    .btn-primary {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+    .btn-primary:hover { background: #0369a1; }
+
+    /* Progress bar for Slide Mode */
+    .progress-track {
+      height: 3px;
+      background: rgba(148, 163, 184, 0.15);
+      width: 100%;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 14.28%;
+      background: linear-gradient(90deg, #38bdf8, #10b981);
+      transition: width 0.25s ease;
+    }
+
+    /* Main container */
+    main {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 28px 24px 72px;
+    }
+
+    /* Slide / Section framing */
+    .slide {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 34px 36px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 76px;
+    }
+    .slide-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 58%, #0c4a6e 100%);
+      color: #f8fafc;
+      border-color: #1e293b;
+      padding: 40px 40px 36px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--blue);
+      margin-bottom: 10px;
+    }
+    .slide-hero .eyebrow { color: #38bdf8; }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(26px, 3.2vw, 38px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+    h2 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      letter-spacing: -0.015em;
+      color: var(--navy);
+    }
+    h3 {
+      margin: 0 0 8px;
+      font-size: 15.5px;
+      color: var(--navy);
+    }
+    .subtitle {
+      margin: 0 0 22px;
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 820px;
+    }
+    .slide-hero .subtitle { color: #cbd5e1; }
+
+    /* Hero split */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+    }
+    .kpi {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .kpi-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #94a3b8;
+      font-weight: 600;
+    }
+    .kpi-value {
+      font-family: var(--mono);
+      font-size: 21px;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 4px 0 2px;
+    }
+    .kpi-sub {
+      font-size: 11.5px;
+      color: #7dd3fc;
+    }
+    .kpi.kpi-good .kpi-sub { color: #6ee7b7; }
+    .spec-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .spec-pill {
+      font-size: 12px;
+      font-family: var(--mono);
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #e0f2fe;
+    }
+
+    /* Rotor map frame */
+    .rotor-card {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 16px;
+      padding: 16px 16px 12px;
+      text-align: center;
+    }
+    .rotor-card svg {
+      width: 100%;
+      max-width: 390px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .rotor-caption {
+      font-size: 11.5px;
+      color: #94a3b8;
+      margin-top: 6px;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .b-pass { background: var(--green-soft); color: #065f46; }
+    .b-p0 { background: var(--red-soft); color: #991b1b; }
+    .b-p1 { background: var(--amber-soft); color: #92400e; }
+    .b-p2 { background: var(--blue-soft); color: #075985; }
+    .b-p3 { background: var(--violet-soft); color: #5b21b6; }
+    .b-high { background: var(--red-soft); color: #991b1b; }
+    .b-med { background: var(--amber-soft); color: #92400e; }
+    .b-low { background: var(--blue-soft); color: #075985; }
+
+    /* Subsystem Cards */
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .sub-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .sub-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+    }
+    .sub-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .sub-card p {
+      margin: 0 0 12px;
+      font-size: 13px;
+      color: var(--slate);
+    }
+    .metric-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 12px;
+      border-top: 1px solid var(--border);
+    }
+    .metric-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 0;
+      border-bottom: 1px dashed #e2e8f0;
+      font-size: 12.5px;
+    }
+    .metric-list .k { color: var(--muted); }
+    .metric-list .v { font-family: var(--mono); font-weight: 600; color: var(--navy); text-align: right; }
+    .card-link {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--blue);
+      text-decoration: none;
+    }
+    .card-link:hover { text-decoration: underline; }
+
+    /* Plot Tabs */
+    .tab-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f1f5f9;
+      color: var(--slate);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+    .plot-panel {
+      display: none;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 18px;
+      background: #ffffff;
+    }
+    .plot-panel.visible { display: block; }
+    .plot-frame {
+      padding: 16px;
+      background: #ffffff;
+      text-align: center;
+    }
+    .plot-frame.dark {
+      background: #0f172a;
+    }
+    .plot-frame img {
+      width: 100%;
+      max-width: 1060px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .plot-meta {
+      padding: 14px 20px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--slate);
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    thead th {
+      text-align: left;
+      padding: 10px 12px;
+      background: #f1f5f9;
+      color: var(--slate);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 2px solid var(--border);
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #f8fafc; }
+    .mono { font-family: var(--mono); font-size: 12px; }
+    .before-txt { color: #991b1b; background: #fef2f2; padding: 2px 6px; border-radius: 5px; display: inline-block; }
+    .after-txt { color: #065f46; background: #ecfdf5; padding: 2px 6px; border-radius: 5px; display: inline-block; font-weight: 600; }
+
+    /* Regression pills */
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .reg-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+
+    /* Risk Cards */
+    .risk-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .risk-card {
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--amber);
+      border-radius: 12px;
+      padding: 16px 18px;
+      background: #ffffff;
+    }
+    .risk-card.sev-high { border-left-color: var(--red); }
+    .risk-card.sev-low { border-left-color: var(--blue); }
+    .risk-card.full { grid-column: 1 / -1; }
+    .risk-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+    .risk-card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--slate);
+    }
+    .risk-action {
+      margin-top: 8px !important;
+      font-size: 12.5px !important;
+      color: var(--navy) !important;
+      background: #f8fafc;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    /* Roadmap Timeline */
+    .roadmap-bar {
+      display: grid;
+      grid-template-columns: 2fr 3fr 4fr 5fr;
+      gap: 6px;
+      margin: 18px 0 22px;
+    }
+    .rm-seg {
+      height: 10px;
+      border-radius: 999px;
+    }
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .phase-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .phase-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    .phase-wk {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .phase-card ul {
+      margin: 8px 0 12px;
+      padding-left: 17px;
+      font-size: 12.5px;
+      color: var(--slate);
+    }
+    .phase-card li { margin-bottom: 5px; }
+    .exit-gate {
+      font-size: 12px;
+      padding: 9px 11px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: var(--navy);
+      border: 1px solid var(--border);
+    }
+    .exit-gate strong { color: var(--green); }
+
+    /* Next Actions & Index */
+    .split-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+    }
+    .action-item {
+      display: flex;
+      gap: 14px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 12px;
+      background: #f8fafc;
+    }
+    .action-num {
+      flex: 0 0 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: #fff;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+    }
+    .action-item h4 { margin: 0 0 4px; font-size: 14.5px; }
+    .action-item p { margin: 0; font-size: 13px; color: var(--slate); }
+
+    .doc-list {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .doc-list a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      text-decoration: none;
+      color: var(--navy);
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      transition: background 0.15s;
+    }
+    .doc-list a:last-child { border-bottom: none; }
+    .doc-list a:hover { background: #f1f5f9; }
+    .doc-list span.meta { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+
+    /* Slide Mode Overrides */
+    body.slide-mode { background: #0b1120; }
+    body.slide-mode main {
+      min-height: calc(100vh - 60px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: 22px;
+      padding-bottom: 76px;
+    }
+    body.slide-mode .slide {
+      display: none;
+      margin-bottom: 0;
+    }
+    body.slide-mode .slide.current {
+      display: block;
+      animation: fadeSlide 0.2s ease;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .slide-footer {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(15, 23, 42, 0.96);
+      border-top: 1px solid rgba(148, 163, 184, 0.2);
+      padding: 10px 24px;
+      z-index: 100;
+      color: #cbd5e1;
+      font-size: 13px;
+    }
+    body.slide-mode .slide-footer { display: block; }
+    .slide-footer-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    footer.page-foot {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 8px;
+    }
+    body.slide-mode footer.page-foot { display: none; }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .hero-grid, .split-2 { grid-template-columns: 1fr; }
+      .cards-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .roadmap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .risk-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .slide, .slide-hero { padding: 24px 20px; }
+      .cards-3, .roadmap-grid, .kpi-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+    @media print {
+      .topbar, .slide-footer, .tab-bar { display: none !important; }
+      body, body.slide-mode { background: #fff !important; }
+      body.slide-mode .slide { display: block !important; page-break-after: always; }
+      .plot-panel { display: block !important; }
+      .slide { box-shadow: none; border-color: #cbd5e1; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>Hexa-X 40.84 kg Digital Twin · Executive Review</span>
+      </div>
+      <nav class="nav-links" aria-label="Presentation sections">
+        <a href="#s1">Snapshot</a>
+        <a href="#s2">Readiness</a>
+        <a href="#s3">Plots</a>
+        <a href="#s4">QA Fixes</a>
+        <a href="#s5">Risks</a>
+        <a href="#s6">Roadmap</a>
+        <a href="#s7">Next Steps</a>
+      </nav>
+      <div class="mode-controls">
+        <button class="btn" id="modeToggle" type="button" title="Toggle between scroll view and slide deck">Slide Mode</button>
+        <button class="btn" type="button" onclick="window.print()">Print / PDF</button>
+      </div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </header>
+
+  <main>
+
+    <!-- SLIDE 1: HERO / EXECUTIVE SNAPSHOT -->
+    <section class="slide slide-hero current" id="s1" data-title="Executive Snapshot">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Rev 2 · Config 2 Locked Baseline · India DGCA Medium</div>
+          <h1>40.84 kg Heavy-Lift Hexa-X Digital Twin</h1>
+          <p class="subtitle">
+            End-to-end physics, 15 m/s monsoon gust loads, parametric 3D FreeCAD assembly, orthotropic CalculiX 2.23 FEA, 20-station BEMT propellers, and Gazebo Harmonic + PX4 handoff — hardened with <strong>8/8 P0–P3 defects closed</strong>.
+          </p>
+
+          <div class="spec-strip">
+            <span class="spec-pill">SYS_AUTOSTART=6001</span>
+            <span class="spec-pill">1.760 m Wheelbase</span>
+            <span class="spec-pill">14S3P 33 Ah (5,128 Wh)</span>
+            <span class="spec-pill">50×2.0 mm T800 UD</span>
+            <span class="spec-pill">30×10.5 in CF Props</span>
+            <span class="spec-pill">866 MHz WPC Telemetry</span>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi">
+              <div class="kpi-label">MTOW / Payload</div>
+              <div class="kpi-value">40.84 kg</div>
+              <div class="kpi-sub">10.0 kg payload · 30.84 kg empty</div>
+            </div>
+            <div class="kpi kpi-good">
+              <div class="kpi-label">Hover Endurance</div>
+              <div class="kpi-value">50.5 min</div>
+              <div class="kpi-sub">80% DoD (3.30 V) · 38.2 min (3.50 V)</div>
+            </div>
+            <div class="kpi kpi-good">
+              <div class="kpi-label">Hot/High EOD TWR</div>
+              <div class="kpi-value">1.78 / 1.86</div>
+              <div class="kpi-sub">BLR 920 m / Delhi 45 °C · 0 sat</div>
+            </div>
+            <div class="kpi kpi-good">
+              <div class="kpi-label">Boom 1st Mode f₁</div>
+              <div class="kpi-value">54.97 Hz</div>
+              <div class="kpi-sub">Orthotropic CCX vs 54.76 Hz Timo</div>
+            </div>
+            <div class="kpi kpi-good">
+              <div class="kpi-label">QA Hardening</div>
+              <div class="kpi-value">8 / 8 PASS</div>
+              <div class="kpi-sub">All P0 → P3 defects closed</div>
+            </div>
+            <div class="kpi kpi-good">
+              <div class="kpi-label">Data &amp; XML Health</div>
+              <div class="kpi-value">0 Errors</div>
+              <div class="kpi-sub">18 JSON · 8 SVG · 5 SDF · 83 links</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Inline SVG Hexa-X FLU Rotor Map -->
+        <div class="rotor-card">
+          <svg viewBox="0 0 380 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hexa-X FLU Rotor Layout and Spin Directions">
+            <defs>
+              <marker id="arrCw" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 8 5 L 0 9 z" fill="#38bdf8"/>
+              </marker>
+              <marker id="arrCcw" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 8 5 L 0 9 z" fill="#fb923c"/>
+              </marker>
+            </defs>
+
+            <!-- Frame axes (+X Forward UP, +Y Left LEFT in top-down FLU view) -->
+            <line x1="190" y1="185" x2="190" y2="28" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,4"/>
+            <text x="190" y="19" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="700">+X FWD (Nose)</text>
+            <line x1="190" y1="185" x2="36" y2="185" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,4"/>
+            <text x="20" y="176" text-anchor="start" fill="#94a3b8" font-size="10" font-weight="600">+Y LEFT</text>
+
+            <!-- Tip-gap callout arc -->
+            <line x1="250" y1="81" x2="294" y2="128" stroke="#10b981" stroke-width="1.4" stroke-dasharray="3,2"/>
+            <text x="315" y="110" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="700">118 mm</text>
+            <text x="315" y="121" text-anchor="middle" fill="#6ee7b7" font-size="9">tip gap</text>
+
+            <!-- 6 Carbon Booms (R_arm = 112 px) -->
+            <!-- Top-down FLU: screen_x = 190 - r*sin(az), screen_y = 185 - r*cos(az) -->
+            <!-- 30° FL (r0/M3 CW): (134, 88) -->
+            <!-- 90° L  (r2/M2 CCW): (78, 185) -->
+            <!-- 150° BL (r4/M6 CW): (134, 282) -->
+            <!-- 210° BR (r1/M4 CCW): (246, 282) -->
+            <!-- 270° R  (r3/M1 CW): (302, 185) -->
+            <!-- 330° FR (r5/M5 CCW): (246, 88) -->
+            <g stroke="#94a3b8" stroke-width="5" stroke-linecap="round">
+              <line x1="190" y1="185" x2="134" y2="88"/>
+              <line x1="190" y1="185" x2="78" y2="185"/>
+              <line x1="190" y1="185" x2="134" y2="282"/>
+              <line x1="190" y1="185" x2="246" y2="282"/>
+              <line x1="190" y1="185" x2="302" y2="185"/>
+              <line x1="190" y1="185" x2="246" y2="88"/>
+            </g>
+
+            <!-- Center Octagon Hub -->
+            <polygon points="205,149 226,170 226,200 205,221 175,221 154,200 154,170 175,149" fill="#0f172a" stroke="#e2e8f0" stroke-width="2"/>
+            <polygon points="190,159 197,172 183,172" fill="#38bdf8"/>
+            <text x="190" y="191" text-anchor="middle" fill="#f8fafc" font-size="9.5" font-weight="700">460 mm</text>
+            <text x="190" y="203" text-anchor="middle" fill="#94a3b8" font-size="8.5">CF Hub</text>
+
+            <!-- Rotor discs & spin arcs (R = 45 px) -->
+            <!-- r0 / M3 Front-Left 30° CW -->
+            <circle cx="134" cy="88" r="45" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="1.6"/>
+            <path d="M 106,88 A 28,28 0 0,1 160,76" fill="none" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrCw)"/>
+            <text x="134" y="84" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">r0 · M3</text>
+            <text x="134" y="98" text-anchor="middle" fill="#7dd3fc" font-size="9.5" font-weight="700">CW · 30°</text>
+
+            <!-- r5 / M5 Front-Right 330° CCW -->
+            <circle cx="246" cy="88" r="45" fill="rgba(251,146,60,0.12)" stroke="#fb923c" stroke-width="1.6"/>
+            <path d="M 274,88 A 28,28 0 0,0 220,76" fill="none" stroke="#fb923c" stroke-width="2" marker-end="url(#arrCcw)"/>
+            <text x="246" y="84" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">r5 · M5</text>
+            <text x="246" y="98" text-anchor="middle" fill="#fdba74" font-size="9.5" font-weight="700">CCW · 330°</text>
+
+            <!-- r2 / M2 Left 90° CCW -->
+            <circle cx="78" cy="185" r="45" fill="rgba(251,146,60,0.12)" stroke="#fb923c" stroke-width="1.6"/>
+            <path d="M 106,185 A 28,28 0 0,0 52,173" fill="none" stroke="#fb923c" stroke-width="2" marker-end="url(#arrCcw)"/>
+            <text x="78" y="181" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">r2 · M2</text>
+            <text x="78" y="195" text-anchor="middle" fill="#fdba74" font-size="9.5" font-weight="700">CCW · 90°</text>
+
+            <!-- r3 / M1 Right 270° CW -->
+            <circle cx="302" cy="185" r="45" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="1.6"/>
+            <path d="M 274,185 A 28,28 0 0,1 328,173" fill="none" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrCw)"/>
+            <text x="302" y="181" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">r3 · M1</text>
+            <text x="302" y="195" text-anchor="middle" fill="#7dd3fc" font-size="9.5" font-weight="700">CW · 270°</text>
+
+            <!-- r4 / M6 Back-Left 150° CW -->
+            <circle cx="134" cy="282" r="45" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="1.6"/>
+            <path d="M 106,282 A 28,28 0 0,1 160,270" fill="none" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrCw)"/>
+            <text x="134" y="278" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">r4 · M6</text>
+            <text x="134" y="292" text-anchor="middle" fill="#7dd3fc" font-size="9.5" font-weight="700">CW · 150°</text>
+
+            <!-- r1 / M4 Back-Right 210° CCW -->
+            <circle cx="246" cy="282" r="45" fill="rgba(251,146,60,0.12)" stroke="#fb923c" stroke-width="1.6"/>
+            <path d="M 274,282 A 28,28 0 0,0 220,270" fill="none" stroke="#fb923c" stroke-width="2" marker-end="url(#arrCcw)"/>
+            <text x="246" y="278" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">r1 · M4</text>
+            <text x="246" y="292" text-anchor="middle" fill="#fdba74" font-size="9.5" font-weight="700">CCW · 210°</text>
+
+            <!-- Legend -->
+            <g transform="translate(88, 344)">
+              <circle cx="0" cy="-4" r="5" fill="#38bdf8"/>
+              <text x="10" y="0" fill="#e2e8f0" font-size="10.5">CW (+KM FRD)</text>
+              <circle cx="112" cy="-4" r="5" fill="#fb923c"/>
+              <text x="122" y="0" fill="#e2e8f0" font-size="10.5">CCW (−KM FRD)</text>
+            </g>
+          </svg>
+          <div class="rotor-caption">
+            Top-down FLU mapping · <code>rotor_0..5</code> (Gazebo/PX4) ↔ <code>M1..M6</code> (CAD 6001) · Prop plane <code>Z_FLU = +0.154 m</code> → <code>PZ = −0.154 m</code>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: DIGITAL TWIN READINESS MATRIX -->
+    <section class="slide" id="s2" data-title="Digital Twin Readiness">
+      <div class="eyebrow">Section 01 · What's Done</div>
+      <h2>Verified Digital Twin Stack (6 / 6 Subsystems Ready)</h2>
+      <p class="subtitle">Every engineering domain from component grounding to simulation handoff is scripted, reproducible, and verified against quantitative pass gates.</p>
+
+      <div class="cards-3">
+        <article class="sub-card">
+          <div>
+            <div class="sub-head">
+              <h3>1. Research &amp; Spec Database</h3>
+              <span class="badge b-pass">PASS</span>
+            </div>
+            <p>Validated component datasheets, mass budgets, and India DGCA / WPC compliance rules across 8 structured JSON buckets.</p>
+            <ul class="metric-list">
+              <li><span class="k">Parameters verified</span><span class="v">123</span></li>
+              <li><span class="k">Buckets checked</span><span class="v">7 + Rev 2</span></li>
+              <li><span class="k">Open gaps logged</span><span class="v">26 tracked</span></li>
+              <li><span class="k">Schema / SI errors</span><span class="v">0</span></li>
+            </ul>
+          </div>
+          <a class="card-link" href="../model/validate_research.py">Open validate_research.py →</a>
+        </article>
+
+        <article class="sub-card">
+          <div>
+            <div class="sub-head">
+              <h3>2. Wind, Gust &amp; Trade Study</h3>
+              <span class="badge b-pass">PASS</span>
+            </div>
+            <p>60 s MIL-HDBK-1797 Dryden turbulence + discrete 15 m/s monsoon gusts across 5 Indian cities/altitudes; Config 2 wins every gate.</p>
+            <ul class="metric-list">
+              <li><span class="k">Hover power / thr</span><span class="v">4,729 W · 0.4071</span></li>
+              <li><span class="k">BLR 15 m/s upwind thr</span><span class="v">82.5% (no sat)</span></li>
+              <li><span class="k">OMO-4 EOD (MSL / BLR)</span><span class="v">1.39 / 1.19</span></li>
+              <li><span class="k">Payload mount SF</span><span class="v">17.56</span></li>
+            </ul>
+          </div>
+          <a class="card-link" href="engineering_report_rev2.md">Read engineering_report_rev2.md →</a>
+        </article>
+
+        <article class="sub-card">
+          <div>
+            <div class="sub-head">
+              <h3>3. 20-Station BEMT Propeller</h3>
+              <span class="badge b-pass">PASS</span>
+            </div>
+            <p>NACA 0018 → Clark Y 11.7% airfoil stack with Prandtl tip/hub loss, structural root sizing, rotor inertia J<sub>r</sub>, and motor lag τ<sub>m</sub>.</p>
+            <ul class="metric-list">
+              <li><span class="k">Hover T / FM (2,625 RPM)</span><span class="v">66.751 N · 0.7733</span></li>
+              <li><span class="k">k<sub>F</sub> / k<sub>Q</sub></span><span class="v">8.8336e-4 / 3.2120e-5</span></li>
+              <li><span class="k">Blade SF @ 4,182 RPM</span><span class="v">7.16 (≥ 4.0)</span></li>
+              <li><span class="k">J<sub>r</sub> / τ<sub>up</sub> / τ<sub>dn</sub></span><span class="v">0.00677 · 0.0476 / 0.1154 s</span></li>
+            </ul>
+          </div>
+          <a class="card-link" href="propeller_design_report.md">Read propeller_design_report.md →</a>
+        </article>
+
+        <article class="sub-card">
+          <div>
+            <div class="sub-head">
+              <h3>4. Parametric CAD &amp; CNC DXFs</h3>
+              <span class="badge b-pass">PASS</span>
+            </div>
+            <p>FreeCAD 26.3 assembly with 92 solids (incl. 6 ruled-loft CW/CCW props), matched STEP export, and differentiated upper/lower DXFs.</p>
+            <ul class="metric-list">
+              <li><span class="k">Blade-tip gap</span><span class="v">118.0 mm (15.5% D)</span></li>
+              <li><span class="k">GNSS-to-DC bus EMI</span><span class="v">287.0 mm</span></li>
+              <li><span class="k">Ground clearance (hub/PL)</span><span class="v">456 / 200 mm</span></li>
+              <li><span class="k">Plate webs (upper/lower)</span><span class="v">18.4 / 37.7 mm</span></li>
+            </ul>
+          </div>
+          <a class="card-link" href="cad_fem_report_rev2.md">Read cad_fem_report_rev2.md →</a>
+        </article>
+
+        <article class="sub-card">
+          <div>
+            <div class="sub-head">
+              <h3>5. Orthotropic 3D FEA</h3>
+              <span class="badge b-pass">PASS</span>
+            </div>
+            <p>CalculiX 2.23 C3D8I hex boom (E<sub>1</sub>=135 GPa, G=5 GPa, 0 neg. Jacobians) + B32R 4g skid, cross-checked at matched 605 mm span.</p>
+            <ul class="metric-list">
+              <li><span class="k">Boom f₁ (CCX / Timo)</span><span class="v">54.97 / 54.76 Hz (+0.38%)</span></li>
+              <li><span class="k">Tip defl (CCX / Timo)</span><span class="v">1.55 / 1.53 mm (+1.07%)</span></li>
+              <li><span class="k">Boom VM / Tsai-Hill SF</span><span class="v">19.47 / 18.41</span></li>
+              <li><span class="k">Skid 4g SF (str / buck)</span><span class="v">39.68 / 424.36</span></li>
+            </ul>
+          </div>
+          <a class="card-link" href="../cad/fem_results.json">Open fem_results.json →</a>
+        </article>
+
+        <article class="sub-card">
+          <div>
+            <div class="sub-head">
+              <h3>6. Gazebo Harmonic + PX4</h3>
+              <span class="badge b-pass">PASS</span>
+            </div>
+            <p>Ready-to-launch SDF model, 12–15 m/s monsoon wind world, watertight meter-scaled FLU STLs, and FRD-synced PX4 parameters.</p>
+            <ul class="metric-list">
+              <li><span class="k">SDF mass / ΔI vs CAD</span><span class="v">40.8391 kg · 0.000000</span></li>
+              <li><span class="k">Collision ground pen</span><span class="v">0.00 mm (+200 mm base)</span></li>
+              <li><span class="k">PX4 |ΔFRD| (all 6)</span><span class="v">(0, 0, 0.0000) m</span></li>
+              <li><span class="k">Mesh URIs / STL defects</span><span class="v">8/8 exist · 0</span></li>
+            </ul>
+          </div>
+          <a class="card-link" href="../sim/hexa_x_10kg_india/model.sdf">Open model.sdf →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: ENGINEERING PLOTS -->
+    <section class="slide" id="s3" data-title="Key Engineering Plots">
+      <div class="eyebrow">Section 02 · Visual Evidence</div>
+      <h2>Live Engineering Plots</h2>
+      <p class="subtitle">Switch between the three key Rev 2 charts or view them all together. Every SVG passes strict XML validation (8/8).</p>
+
+      <div class="tab-bar" role="tablist">
+        <button class="tab-btn active" type="button" data-plot="trade">Rev 2 Upgrade Trade (Plot 7)</button>
+        <button class="tab-btn" type="button" data-plot="gust">Wind &amp; Gust Loads (Plot 6)</button>
+        <button class="tab-btn" type="button" data-plot="bemt">BEMT Propeller Design (Plot 8)</button>
+        <button class="tab-btn" type="button" data-plot="all">Show All 3</button>
+      </div>
+
+      <div class="plot-panel visible" data-plot-panel="trade">
+        <div class="plot-frame">
+          <img src="plot_7_rev2_upgrade_trade.svg" alt="Rev 2 Upgrade Trade Study: Configs 0–3 Against Acceptance Gates" />
+        </div>
+        <div class="plot-meta">
+          <span><strong>Takeaway:</strong> Config 2 (14S3P + 50×2.0 mm T800 UD) is the <em>only</em> configuration passing endurance (50.5 min), Bengaluru TWR (1.78:1), OMO-4 (1.19:1), and rigid-root modal frequency (&gt; 50 Hz).</span>
+          <a class="card-link" href="plot_7_rev2_upgrade_trade.svg">Open full SVG →</a>
+        </div>
+      </div>
+
+      <div class="plot-panel" data-plot-panel="gust">
+        <div class="plot-frame">
+          <img src="plot_6_wind_gust_loads.svg" alt="60 s Severe Dryden Turbulence and Discrete 1-Cosine Gusts" />
+        </div>
+        <div class="plot-meta">
+          <span><strong>Takeaway:</strong> Rev 1 (40×2 T700) saturates at 105.9% throttle in 15 m/s Bengaluru gusts. Upgrading to 14S + 50×2 T800 keeps throttle ≤ 82.5% and cuts boom stress by −38%.</span>
+          <a class="card-link" href="plot_6_wind_gust_loads.svg">Open full SVG →</a>
+        </div>
+      </div>
+
+      <div class="plot-panel" data-plot-panel="bemt">
+        <div class="plot-frame dark">
+          <img src="plot_8_propeller_bemt.svg" alt="30x10.5 in 20-Station BEMT Propeller Design" />
+        </div>
+        <div class="plot-meta">
+          <span><strong>Takeaway:</strong> Smooth 20-station blade hits 66.751 N @ 2,625 RPM (FM = 0.7733), closely matching P80 III bench thrust (k<sub>F</sub> −0.02%, k<sub>Q</sub> −2.81%). XML fixed in Item 7.</span>
+          <a class="card-link" href="plot_8_propeller_bemt.svg">Open full SVG →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: QA HARDENING CLOSURE -->
+    <section class="slide" id="s4" data-title="QA Hardening (8/8 Fixed)">
+      <div class="eyebrow">Section 03 · Quality Assurance</div>
+      <h2>All 8 Verified Defects Closed (P0 → P3)</h2>
+      <p class="subtitle">Every defect was fixed in its source generator script (never hand-patched), regenerated end-to-end, and confirmed with quantitative checks while preserving all backup files.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Priority</th>
+              <th>Defect Resolved</th>
+              <th>Before</th>
+              <th>After (Verified)</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono"><strong>#1</strong></td>
+              <td><span class="badge b-p0">P0</span></td>
+              <td>Propeller loft overshoot &amp; broken STLs</td>
+              <td><span class="before-txt">164.5k facets · nm=3,074 · +92.2 mm dy err</span></td>
+              <td><span class="after-txt">10.9k / 13.0k watertight · 0 defects · 0.24 mm err</span></td>
+              <td><span class="badge b-pass">PASS</span></td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>#2</strong></td>
+              <td><span class="badge b-p0">P0</span></td>
+              <td>Center plate webs &amp; identical lower plate</td>
+              <td><span class="before-txt">0.70 mm web · upper == lower DXF</span></td>
+              <td><span class="after-txt">18.4 / 37.7 mm webs · 8 payload + 8 skid holes</span></td>
+              <td><span class="badge b-pass">PASS</span></td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>#3</strong></td>
+              <td><span class="badge b-p0">P0</span></td>
+              <td>Duplicate groups, stale STEP &amp; base STL</td>
+              <td><span class="before-txt">2 empty groups · 0 splines · Z<sub>min</sub> −0.5079 m · nm=12</span></td>
+              <td><span class="after-txt">0 empty · 504 B-splines (0.00 mm Δ) · Z<sub>min</sub> −0.5050 m · 0 defects</span></td>
+              <td><span class="badge b-pass">PASS</span></td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>#4</strong></td>
+              <td><span class="badge b-p1">P1</span></td>
+              <td>Gazebo <code>base_collision</code> &amp; inertia sync</td>
+              <td><span class="before-txt">−2.50 mm ground pen · stale inertia</span></td>
+              <td><span class="after-txt">+200.0 mm clearance · 0.00 mm skid pen · ΔI = 0</span></td>
+              <td><span class="badge b-pass">PASS</span></td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>#5</strong></td>
+              <td><span class="badge b-p1">P1</span></td>
+              <td>PX4 <code>CA_ROTOR*_PZ</code> &amp; motor mapping</td>
+              <td><span class="before-txt">PZ = −0.1200 (34 mm off) · no map</span></td>
+              <td><span class="after-txt">PZ = −0.1540 · |ΔFRD| = 0 · r0–r5 ↔ M1–M6</span></td>
+              <td><span class="badge b-pass">PASS</span></td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>#6</strong></td>
+              <td><span class="badge b-p2">P2</span></td>
+              <td>Orthotropic CCX boom &amp; FEM schema</td>
+              <td><span class="before-txt">Isotropic G=51.9 GPa (+13.7% f₁) · c3d4/b31</span></td>
+              <td><span class="after-txt">Ortho G=5.0 GPa (+0.38% f₁, +1.07% defl) · c3d8i/b32r</span></td>
+              <td><span class="badge b-pass">PASS</span></td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>#7</strong></td>
+              <td><span class="badge b-p3">P3</span></td>
+              <td>Invalid XML in <code>plot_8_propeller_bemt.svg</code></td>
+              <td><span class="before-txt">7 / 8 valid SVGs · truncated k<sub>F</sub>/k<sub>Q</sub></span></td>
+              <td><span class="after-txt">8 / 8 valid SVGs · 8.8336e-4 / 3.2120e-5</span></td>
+              <td><span class="badge b-pass">PASS</span></td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>#8</strong></td>
+              <td><span class="badge b-p3">P3</span></td>
+              <td>Hardcoded paths, broken links &amp; typos</td>
+              <td><span class="before-txt">67 /Users/ lines · 75 broken · tab typo</span></td>
+              <td><span class="after-txt">0 /Users/ · 0/83 broken · 0 tabs/warnings</span></td>
+              <td><span class="badge b-pass">PASS</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pill-row">
+        <span class="reg-pill">✓ validate_research.py: PASS (0 errors)</span>
+        <span class="reg-pill">✓ JSON parse: 18 / 18 OK</span>
+        <span class="reg-pill">✓ SVG XML: 8 / 8 OK</span>
+        <span class="reg-pill">✓ SDF XML: 5 / 5 OK</span>
+        <span class="reg-pill">✓ Hardcoded /Users/: 0</span>
+        <span class="reg-pill">✓ Markdown links: 83 / 83 valid</span>
+        <span class="reg-pill">✓ FreeCAD assembly opened OK</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: OPEN RISKS -->
+    <section class="slide" id="s5" data-title="Open Engineering Risks">
+      <div class="eyebrow">Section 04 · Risks Before Hardware Freeze</div>
+      <h2>Open Engineering Risks &amp; Required Mitigations</h2>
+      <p class="subtitle">The digital twin is clean — these 5 physical/hardware items must be retired before committing to full airframe production.</p>
+
+      <div class="risk-grid">
+        <div class="risk-card sev-high">
+          <div class="risk-head">
+            <h3>1. Motor 14S Voltage Qualification</h3>
+            <span class="badge b-high">HIGH</span>
+          </div>
+          <p>Published T-Motor <code>P80 III KV100</code> datasheet rates <strong>6–12S</strong> (≤ 50.4 V), while Config 2 runs <strong>14S (58.8 V peak)</strong>.</p>
+          <p class="risk-action"><strong>Action:</strong> Get written T-Motor sign-off for 14S insulation &amp; core saturation, or swap to a factory 14S <code>KV85–KV95</code> stator before ordering.</p>
+        </div>
+
+        <div class="risk-card sev-high">
+          <div class="risk-head">
+            <h3>2. Bolted Boom-Clamp Joint Stiffness</h3>
+            <span class="badge b-high">HIGH</span>
+          </div>
+          <p>Rigid-root FEA hits <strong>54.97 Hz</strong>, but compliant bolted single-plate clamps (<code>35–180 kN·m/rad</code>) drop f₁ to <strong>30.3–43.7 Hz</strong> — overlapping the 43.8 Hz hover 1P.</p>
+          <p class="risk-action"><strong>Action:</strong> Build <strong>gusseted dual-plate shear-clamps</strong> (<code>k_rot ≥ 500 kN·m/rad</code>) and validate with a physical hammer-tap modal test.</p>
+        </div>
+
+        <div class="risk-card">
+          <div class="risk-head">
+            <h3>3. PX4 Rate-Controller Retuning</h3>
+            <span class="badge b-med">MEDIUM</span>
+          </div>
+          <p>Real 3D CAD inertia (<code>[4.078, 3.963, 6.622] kg·m²</code>) is <strong>+11% to +15%</strong> higher than the initial Rev 2 point-mass estimate.</p>
+          <p class="risk-action"><strong>Action:</strong> Retune PX4 rate PID &amp; gyro/notch filters in Gazebo Harmonic SITL against the synced <code>model.sdf</code> before maiden flight.</p>
+        </div>
+
+        <div class="risk-card">
+          <div class="risk-head">
+            <h3>4. Battery Pack Physical Dimensions</h3>
+            <span class="badge b-med">MEDIUM</span>
+          </div>
+          <p>Tattu 14S 33 Ah soft-pack envelope (<code>240 × 112 × 82 mm</code>) is estimated from mass (<code>5.4865 kg</code>) and ~2.3 kg/L pouch density.</p>
+          <p class="risk-action"><strong>Action:</strong> Confirm exact supplier <code>L×W×H</code> &amp; lead exit geometry before CNC cutting the 460 mm center plates.</p>
+        </div>
+
+        <div class="risk-card sev-low full">
+          <div class="risk-head">
+            <h3>5. Conservative 3.50 V/cell Gust Floor + Minor README Sync</h3>
+            <span class="badge b-low">LOW</span>
+          </div>
+          <p>At 3.60 V/cell EOD OCV, a full 15 m/s gust dips to 3.37–3.40 V/cell (passes 3.30 V hard cutoff, below 3.50 V soft floor). Separately, <code>README.md</code> summary table still quotes pre-Item-6 FEM/inertia figures (<code>58.29 Hz</code> / <code>4.084</code> vs updated <code>54.97 Hz</code> / <code>4.078</code>).</p>
+          <p class="risk-action"><strong>Action:</strong> Keep PX4 <code>BAT_LOW_THR = 0.28</code> (~3.72 V/cell OCV RTL trigger) operationally, and run a 2-minute refresh of <code>README.md</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: 4-PHASE ROADMAP -->
+    <section class="slide" id="s6" data-title="Path Forward Roadmap">
+      <div class="eyebrow">Section 05 · Path Forward</div>
+      <h2>14-Week Execution Roadmap (Digital Twin → Flight Test)</h2>
+      <p class="subtitle">Sequenced to validate flight control in simulation immediately while de-risking the two high-severity hardware items before fabrication.</p>
+
+      <div class="roadmap-bar" aria-hidden="true">
+        <div class="rm-seg" style="background:#0284c7;"></div>
+        <div class="rm-seg" style="background:#7c3aed;"></div>
+        <div class="rm-seg" style="background:#d97706;"></div>
+        <div class="rm-seg" style="background:#059669;"></div>
+      </div>
+
+      <div class="roadmap-grid">
+        <div class="phase-card">
+          <div>
+            <span class="phase-tag" style="background:#0284c7;">Phase 1 · Immediate</span>
+            <div class="phase-wk">Weeks 1–2</div>
+            <h3>PX4 + Gazebo SITL</h3>
+            <ul>
+              <li>Launch <code>model.sdf</code> in <code>india_monsoon_gust.sdf</code> (PX4 <code>6001</code>)</li>
+              <li>Tune rate/attitude PIDs &amp; EKF2 drag fusion</li>
+              <li>Run hover, 15 m/s gust step &amp; OMO-4 motor-cut tests</li>
+            </ul>
+          </div>
+          <div class="exit-gate"><strong>Exit Gate:</strong> Hover RMS &lt; 0.2 m, stable 15 m/s hold, controlled OMO-4 landing, 0 saturation.</div>
+        </div>
+
+        <div class="phase-card">
+          <div>
+            <span class="phase-tag" style="background:#7c3aed;">Phase 2 · De-Risk</span>
+            <div class="phase-wk">Weeks 2–5</div>
+            <h3>Vendor Lock &amp; Bench</h3>
+            <ul>
+              <li>Close 14S motor sign-off (or swap 14S stator)</li>
+              <li>Verify Tattu 14S 33 Ah pack <code>L×W×H</code></li>
+              <li>Single-arm thrust stand (<code>k_F, k_Q, τ_m</code>, 45 °C soak)</li>
+              <li>Hammer-tap test gusseted 50×2 T800 arm</li>
+            </ul>
+          </div>
+          <div class="exit-gate"><strong>Exit Gate:</strong> Bench <code>k_F/k_Q</code> within 5% of BEMT; arm <code>f₁ &gt; 50 Hz</code>; temps in spec.</div>
+        </div>
+
+        <div class="phase-card">
+          <div>
+            <span class="phase-tag" style="background:#d97706;">Phase 3 · Build</span>
+            <div class="phase-wk">Weeks 5–9</div>
+            <h3>Detail CAD &amp; Prototype</h3>
+            <ul>
+              <li>Finalize fastener BOM, clamp drawings &amp; harness routing</li>
+              <li>Canopy, IP-rated avionics bay &amp; PDB thermal check</li>
+              <li>CNC cut 4 mm CF plates from verified DXFs</li>
+              <li>Assemble, weigh &amp; swing-test CG / inertia</li>
+            </ul>
+          </div>
+          <div class="exit-gate"><strong>Exit Gate:</strong> Dry mass ±2%, CG ±10 mm vs CAD; clean compass EMI at full load.</div>
+        </div>
+
+        <div class="phase-card">
+          <div>
+            <span class="phase-tag" style="background:#059669;">Phase 4 · Qualify</span>
+            <div class="phase-wk">Weeks 9–14</div>
+            <h3>Flight Test &amp; DGCA</h3>
+            <ul>
+              <li>Tethered hover &amp; FFT vibration audit</li>
+              <li>Envelope ramp: 0 kg → 5 kg → 10 kg payload</li>
+              <li>12–15 m/s crosswind &amp; simulated motor-out test</li>
+              <li>Compile DGCA Medium / UIN compliance dossier</li>
+            </ul>
+          </div>
+          <div class="exit-gate"><strong>Exit Gate:</strong> 10 kg endurance, gust hold &amp; vibration gates signed off.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: IMMEDIATE NEXT STEPS & INDEX -->
+    <section class="slide" id="s7" data-title="Next Decisions & Artifacts">
+      <div class="eyebrow">Section 06 · Ready to Execute</div>
+      <h2>Recommended Immediate Next Steps</h2>
+      <p class="subtitle">Three high-leverage actions we can execute right now to move from verified digital twin into active simulation and procurement.</p>
+
+      <div class="split-2">
+        <div>
+          <div class="action-item">
+            <div class="action-num">1</div>
+            <div>
+              <h4>Kick Off Phase 1 — Automated PX4 + Gazebo SITL Harness</h4>
+              <p>Use the verified <code>model.sdf</code>, <code>india_monsoon_gust.sdf</code>, and FRD-synced <code>hexa_x_10kg_india.params</code> to run automated hover, 15 m/s gust step, and OMO-4 fault-injection flights with PID retuning.</p>
+            </div>
+          </div>
+          <div class="action-item">
+            <div class="action-num">2</div>
+            <div>
+              <h4>Send Parallel Vendor RFQs (Critical Path)</h4>
+              <p>Request written 14S voltage rating confirmation from T-Motor (or quote a 14S <code>KV85–95</code> alternative) and exact soft-pack <code>L×W×H</code> drawings for the Tattu 14S 33 Ah batteries.</p>
+            </div>
+          </div>
+          <div class="action-item">
+            <div class="action-num">3</div>
+            <div>
+              <h4>Refresh <code>README.md</code> Front-Page Summary</h4>
+              <p>Update the 4 stale pre-Item-6 table cells in <code>README.md</code> (<code>54.97 Hz</code>, <code>39.3 MPa</code>, skid SF <code>39.68</code>, inertia <code>4.078 / 3.963 / 6.622 kg·m²</code>) so every doc matches today's verified outputs.</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3 style="margin-bottom:10px;">Verified Documentation &amp; Key Files</h3>
+          <div class="doc-list">
+            <a href="../README.md"><span>Repository Overview</span><span class="meta">README.md</span></a>
+            <a href="../REPORT.md"><span>Rev 1 Baseline Report</span><span class="meta">REPORT.md</span></a>
+            <a href="engineering_report_rev2.md"><span>Rev 2 Wind/Gust &amp; Trade Report</span><span class="meta">engineering_report_rev2.md</span></a>
+            <a href="cad_fem_report_rev2.md"><span>CAD, Inertia &amp; CalculiX FEM</span><span class="meta">cad_fem_report_rev2.md</span></a>
+            <a href="propeller_design_report.md"><span>30×10.5 in BEMT &amp; Loft Report</span><span class="meta">propeller_design_report.md</span></a>
+            <a href="../cad/hexa_x_40kg_rev2.step"><span>Full 3D STEP (92 solids)</span><span class="meta">cad/hexa_x_40kg_rev2.step</span></a>
+            <a href="../sim/hexa_x_10kg_india/model.sdf"><span>Gazebo Harmonic SDF</span><span class="meta">model.sdf</span></a>
+            <a href="../sim/hexa_x_10kg_india.params"><span>PX4 Params (FRD-Synced)</span><span class="meta">hexa_x_10kg_india.params</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="page-foot">
+      Rev 2 Config 2 · 40.84 kg Heavy-Lift Hexa-X Digital Twin · All metrics pulled directly from verified repo outputs · Use <strong>Slide Mode</strong> + ← / → arrow keys to step through slides
+    </footer>
+  </main>
+
+  <div class="slide-footer">
+    <div class="slide-footer-inner">
+      <button class="btn" id="prevBtn" type="button">← Previous</button>
+      <span id="slideCounter">Slide 1 / 7 · Executive Snapshot</span>
+      <button class="btn btn-primary" id="nextBtn" type="button">Next →</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      const navLinks = Array.from(document.querySelectorAll(".nav-links a"));
+      const modeToggle = document.getElementById("modeToggle");
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      const slideCounter = document.getElementById("slideCounter");
+      const progressFill = document.getElementById("progressFill");
+      let currentIdx = 0;
+
+      function updateProgress(idx) {
+        const pct = ((idx + 1) / slides.length) * 100;
+        progressFill.style.width = pct.toFixed(2) + "%";
+        slideCounter.textContent = "Slide " + (idx + 1) + " / " + slides.length + " · " + (slides[idx].dataset.title || "");
+        navLinks.forEach((a, i) => a.classList.toggle("active", i === idx));
+      }
+
+      function showSlide(idx) {
+        currentIdx = Math.max(0, Math.min(slides.length - 1, idx));
+        slides.forEach((s, i) => s.classList.toggle("current", i === currentIdx));
+        updateProgress(currentIdx);
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+
+      modeToggle.addEventListener("click", () => {
+        const on = document.body.classList.toggle("slide-mode");
+        modeToggle.textContent = on ? "Scroll View" : "Slide Mode";
+        modeToggle.classList.toggle("btn-primary", on);
+        if (on) showSlide(currentIdx);
+      });
+
+      prevBtn.addEventListener("click", () => showSlide(currentIdx - 1));
+      nextBtn.addEventListener("click", () => showSlide(currentIdx + 1));
+
+      navLinks.forEach((a, i) => {
+        a.addEventListener("click", (e) => {
+          if (document.body.classList.contains("slide-mode")) {
+            e.preventDefault();
+            showSlide(i);
+          } else {
+            currentIdx = i;
+            updateProgress(i);
+          }
+        });
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (!document.body.classList.contains("slide-mode")) return;
+        if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") {
+          if (e.target.tagName === "BUTTON") return;
+          e.preventDefault();
+          showSlide(currentIdx + 1);
+        } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+          e.preventDefault();
+          showSlide(currentIdx - 1);
+        }
+      });
+
+      // Scroll-mode active nav highlight
+      const obs = new IntersectionObserver((entries) => {
+        if (document.body.classList.contains("slide-mode")) return;
+        entries.forEach((en) => {
+          if (en.isIntersecting) {
+            const idx = slides.indexOf(en.target);
+            if (idx >= 0) {
+              currentIdx = idx;
+              updateProgress(idx);
+            }
+          }
+        });
+      }, { rootMargin: "-35% 0px -55% 0px" });
+      slides.forEach((s) => obs.observe(s));
+
+      // Plot tabs
+      const tabBtns = Array.from(document.querySelectorAll(".tab-btn"));
+      const plotPanels = Array.from(document.querySelectorAll(".plot-panel"));
+      tabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.dataset.plot;
+          tabBtns.forEach((b) => b.classList.toggle("active", b === btn));
+          plotPanels.forEach((p) => {
+            const show = target === "all" || p.dataset.plotPanel === target;
+            p.classList.toggle("visible", show);
+          });
+        });
+      });
+
+      updateProgress(0);
+    })();
+  </script>
+</body>
+</html>

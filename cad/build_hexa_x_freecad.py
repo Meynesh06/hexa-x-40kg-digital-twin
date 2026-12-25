@@ -93,28 +93,17 @@ def make_octagonal_plate(
     relief_cutouts: bool = True,
     bolt_ring_r_mm: float = 212.0,
     bolt_angles_deg: list[float] | None = None,
+    plate_type: str = "upper",
+    skid_x_leg_mm: float = 125.0,
+    skid_y_top_mm: float = 165.0,
 ) -> Part.Shape:
     """Create CNC-ready 4 mm octagonal CF center plate with weight-relief slots & bolt holes."""
     outer_face = Part.Face(make_octagon_wire(flat_to_flat_mm, z_bottom_mm))
     plate = outer_face.extrude(App.Vector(0, 0, thickness_mm))
 
     if relief_cutouts:
-        # Aerospace weight-relief cutouts: outer ring of 6 large circular pockets + 6 mid pockets + inner ring
-        # Preserves solid load paths along the 6 Hexa-X boom clamp arms (30,90,150,210,270,330 deg)
         cut_shapes = []
-        # 6 large weight-relief holes between arm ribs (0, 60, 120, 180, 240, 300 deg)
-        for ang_deg in [0.0, 60.0, 120.0, 180.0, 240.0, 300.0]:
-            ang = math.radians(ang_deg)
-            cx1, cy1 = 148.0 * math.cos(ang), 148.0 * math.sin(ang)
-            cut_shapes.append(Part.makeCylinder(46.0, thickness_mm + 2.0, App.Vector(cx1, cy1, z_bottom_mm - 1.0)))
-        # 6 mid-radius lightening holes along arm axes (well inside R=165 clamp start)
-        for ang_deg in [30.0, 90.0, 150.0, 210.0, 270.0, 330.0]:
-            ang = math.radians(ang_deg)
-            cx2, cy2 = 108.0 * math.cos(ang), 108.0 * math.sin(ang)
-            cut_shapes.append(Part.makeCylinder(30.0, thickness_mm + 2.0, App.Vector(cx2, cy2, z_bottom_mm - 1.0)))
-        # Large central cable-routing / thermal vent bore
-        cut_shapes.append(Part.makeCylinder(42.0, thickness_mm + 2.0, App.Vector(0.0, 0.0, z_bottom_mm - 1.0)))
-        # Standoff M6 mounting holes (12x)
+        # Standoff M6 mounting holes (12x) common to upper & lower plates
         if bolt_angles_deg:
             for ang_deg in bolt_angles_deg:
                 ang = math.radians(ang_deg)
@@ -127,23 +116,71 @@ def make_octagonal_plate(
                     App.Vector(0, 0, 1),
                 )
                 cut_shapes.append(cyl)
-        # 6x boom-clamp M5 anchor bolt pattern (2x bolts per arm edge for top plate)
-        for ang_deg in [30.0, 90.0, 150.0, 210.0, 270.0, 330.0]:
-            ang = math.radians(ang_deg)
-            ux, uy = math.cos(ang), math.sin(ang)
-            vx, vy = -math.sin(ang), math.cos(ang)
-            for rr in (180.0, 210.0):
-                for lat in (-22.0, 22.0):
-                    cx = rr * ux + lat * vx
-                    cy = rr * uy + lat * vy
-                    if max(abs(cx), abs(cy)) < flat_to_flat_mm / 2.0 - 8.0 and (abs(cx) + abs(cy)) / math.sqrt(2.0) < flat_to_flat_mm / 2.0 - 8.0:
-                        cyl = Part.makeCylinder(
-                            2.6,
-                            thickness_mm + 2.0,
-                            App.Vector(cx, cy, z_bottom_mm - 1.0),
-                            App.Vector(0, 0, 1),
+
+        if plate_type == "upper":
+            # Upper plate: 6 outer + 6 mid lightening pockets with >= 18 mm webs, plus 24x boom-clamp M5 holes
+            for ang_deg in [0.0, 60.0, 120.0, 180.0, 240.0, 300.0]:
+                ang = math.radians(ang_deg)
+                cx1, cy1 = 154.0 * math.cos(ang), 154.0 * math.sin(ang)
+                cut_shapes.append(Part.makeCylinder(40.0, thickness_mm + 2.0, App.Vector(cx1, cy1, z_bottom_mm - 1.0)))
+            for ang_deg in [30.0, 90.0, 150.0, 210.0, 270.0, 330.0]:
+                ang = math.radians(ang_deg)
+                cx2, cy2 = 104.0 * math.cos(ang), 104.0 * math.sin(ang)
+                cut_shapes.append(Part.makeCylinder(24.0, thickness_mm + 2.0, App.Vector(cx2, cy2, z_bottom_mm - 1.0)))
+            # Central cable-routing / thermal vent bore
+            cut_shapes.append(Part.makeCylinder(44.0, thickness_mm + 2.0, App.Vector(0.0, 0.0, z_bottom_mm - 1.0)))
+            # 6x boom-clamp M5 anchor bolt pattern (4x bolts per arm on upper plate only)
+            for ang_deg in [30.0, 90.0, 150.0, 210.0, 270.0, 330.0]:
+                ang = math.radians(ang_deg)
+                ux, uy = math.cos(ang), math.sin(ang)
+                vx, vy = -math.sin(ang), math.cos(ang)
+                for rr in (180.0, 210.0):
+                    for lat in (-22.0, 22.0):
+                        cx = rr * ux + lat * vx
+                        cy = rr * uy + lat * vy
+                        if max(abs(cx), abs(cy)) < flat_to_flat_mm / 2.0 - 8.0 and (abs(cx) + abs(cy)) / math.sqrt(2.0) < flat_to_flat_mm / 2.0 - 8.0:
+                            cyl = Part.makeCylinder(
+                                2.6,
+                                thickness_mm + 2.0,
+                                App.Vector(cx, cy, z_bottom_mm - 1.0),
+                                App.Vector(0, 0, 1),
+                            )
+                            cut_shapes.append(cyl)
+        elif plate_type == "lower":
+            # Lower plate: removes boom-clamp M5 holes; adds payload quick-release + landing-skid bolt patterns
+            # Central cable-routing bore
+            cut_shapes.append(Part.makeCylinder(42.0, thickness_mm + 2.0, App.Vector(0.0, 0.0, z_bottom_mm - 1.0)))
+            # 4 cardinal weight-relief pockets (0, 90, 180, 270 deg)
+            for ang_deg in [0.0, 90.0, 180.0, 270.0]:
+                ang = math.radians(ang_deg)
+                cx1, cy1 = 152.0 * math.cos(ang), 152.0 * math.sin(ang)
+                cut_shapes.append(Part.makeCylinder(44.0, thickness_mm + 2.0, App.Vector(cx1, cy1, z_bottom_mm - 1.0)))
+            # 4 diagonal weight-relief pockets (45, 135, 225, 315 deg) clear of payload & skid brackets
+            for ang_deg in [45.0, 135.0, 225.0, 315.0]:
+                ang = math.radians(ang_deg)
+                cx2, cy2 = 138.0 * math.cos(ang), 138.0 * math.sin(ang)
+                cut_shapes.append(Part.makeCylinder(30.0, thickness_mm + 2.0, App.Vector(cx2, cy2, z_bottom_mm - 1.0)))
+            # 8x payload quick-release mount M5 holes (r = 2.75 mm) matching 160x140 dovetail flange
+            payload_holes = [
+                (-62.0, -52.0), (-62.0, 52.0), (62.0, -52.0), (62.0, 52.0),
+                (-68.0, 0.0), (68.0, 0.0), (0.0, -58.0), (0.0, 58.0),
+            ]
+            for px, py in payload_holes:
+                cut_shapes.append(Part.makeCylinder(2.75, thickness_mm + 2.0, App.Vector(px, py, z_bottom_mm - 1.0)))
+            # 8x landing-skid top-bracket M6 holes (r = 3.3 mm): 2 bolts per leg bracket (dx = +-14 mm)
+            for sx in (-1.0, 1.0):
+                for sy in (-1.0, 1.0):
+                    for dx in (-14.0, 14.0):
+                        cut_shapes.append(
+                            Part.makeCylinder(
+                                3.3,
+                                thickness_mm + 2.0,
+                                App.Vector(sx * skid_x_leg_mm + dx, sy * skid_y_top_mm, z_bottom_mm - 1.0),
+                            )
                         )
-                        cut_shapes.append(cyl)
+        else:
+            raise ValueError(f"Unknown plate_type: {plate_type}")
+
         if cut_shapes:
             plate = plate.cut(Part.makeCompound(cut_shapes))
     return plate
@@ -334,24 +371,27 @@ def export_plate_dxf(plate_shape: Part.Shape, z_face_mm: float, out_path: Path) 
 
 
 def export_stl_meters(shape: Part.Shape, out_path: Path, linear_deflection_mm: float = 1.5, angular_deflection: float = 0.35) -> dict:
-    """Tessellate FreeCAD shape (mm), scale by 1e-3 to meters (FLU), and write binary STL."""
-    scaled = shape.copy()
+    """Tessellate each B-Rep solid in native mm, scale mesh by 1e-3 to meters (FLU), and write binary STL."""
     mat = App.Matrix()
     mat.scale(0.001, 0.001, 0.001)
-    scaled = scaled.transformGeometry(mat)
-    mesh = MeshPart.meshFromShape(
-        Shape=scaled,
-        LinearDeflection=linear_deflection_mm * 0.001,
-        AngularDeflection=angular_deflection,
-        Relative=False,
-    )
-    mesh.write(str(out_path))
-    bb = mesh.BoundBox
+    combined = Mesh.Mesh()
+    solids = shape.Solids if shape.Solids else [shape]
+    for sol in solids:
+        m = MeshPart.meshFromShape(
+            Shape=sol,
+            LinearDeflection=linear_deflection_mm,
+            AngularDeflection=angular_deflection,
+            Relative=False,
+        )
+        m.transform(mat)
+        combined.addMesh(m)
+    combined.write(str(out_path))
+    bb = combined.BoundBox
     return {
-        "file": str(out_path),
-        "facets": int(mesh.CountFacets),
-        "points": int(mesh.CountPoints),
-        "is_solid": bool(mesh.isSolid()),
+        "file": str(out_path.relative_to(ROOT)),
+        "facets": int(combined.CountFacets),
+        "points": int(combined.CountPoints),
+        "is_solid": bool(combined.isSolid()),
         "bbox_min_m": [round(bb.XMin, 4), round(bb.YMin, 4), round(bb.ZMin, 4)],
         "bbox_max_m": [round(bb.XMax, 4), round(bb.YMax, 4), round(bb.ZMax, 4)],
         "size_bytes": out_path.stat().st_size,
@@ -413,13 +453,14 @@ def build_assembly() -> None:
 
     # Landing skids (Twin T-style 30 mm OD CF tubes)
     skid_od_mm = 30.0
+    skid_tee_od_mm = 36.0
     skid_wall_mm = 2.0
     z_ground_mm = -505.0                              # Hub bottom (-49) -> ground (-505) = 456 mm >= 450 mm!
-    skid_x_leg_mm = 155.0                             # Front & rear leg X stations
-    skid_y_top_mm = 190.0                             # Upper leg mount Y
+    skid_x_leg_mm = 125.0                             # Front & rear leg X stations (seated on 460 mm octagon)
+    skid_y_top_mm = 165.0                             # Upper leg mount Y (24.9 mm inside octagon edge)
     skid_y_bot_mm = 295.0                             # Flared skid stance (590 mm wide track!)
     skid_runner_len_mm = 640.0                        # Horizontal runner length along X
-    z_runner_center_mm = z_ground_mm + skid_od_mm / 2.0  # -490.0 mm
+    z_runner_center_mm = z_ground_mm + skid_tee_od_mm / 2.0  # -487.0 mm (tee collar bottom rests at exact z_ground_mm = -505.0 mm)
 
     # Avionics & GNSS Mast
     z_pdb_bot_mm = z_upper_top                        # +49.0 mm
@@ -451,10 +492,14 @@ def build_assembly() -> None:
     # 1. Center Hub Structure
     # ------------------------------------------------------------------
     plate_upper = make_octagonal_plate(
-        plate_flat_mm, plate_thick_mm, z_upper_bot, True, standoff_r_mm, standoff_angles_deg
+        plate_flat_mm, plate_thick_mm, z_upper_bot, True, standoff_r_mm, standoff_angles_deg,
+        plate_type="upper",
     )
     plate_lower = make_octagonal_plate(
-        plate_flat_mm, plate_thick_mm, z_lower_bot, True, standoff_r_mm, standoff_angles_deg
+        plate_flat_mm, plate_thick_mm, z_lower_bot, True, standoff_r_mm, standoff_angles_deg,
+        plate_type="lower",
+        skid_x_leg_mm=skid_x_leg_mm,
+        skid_y_top_mm=skid_y_top_mm,
     )
     add_part_object(doc, "CenterPlate_Upper", plate_upper, grp_hub, "structure", "T700_T800_CF", "density", density_kg_m3=1580.0)
     add_part_object(doc, "CenterPlate_Lower", plate_lower, grp_hub, "structure", "T700_T800_CF", "density", density_kg_m3=1580.0)
@@ -712,7 +757,7 @@ def build_assembly() -> None:
             # Lightweight hollow top CNC bracket collar
             brk = make_tube_along_axis(App.Vector(x_leg - 22.0, y_top, z_lower_bot - 14.0), App.Vector(1, 0, 0), 44.0, 36.0, 3.0)
             # Hollow bottom T-tee clamp collar (ID 30 mm)
-            tee = make_tube_along_axis(App.Vector(x_leg - 24.0, y_bot, z_runner_center_mm), App.Vector(1, 0, 0), 48.0, 36.0, 3.0)
+            tee = make_tube_along_axis(App.Vector(x_leg - 24.0, y_bot, z_runner_center_mm), App.Vector(1, 0, 0), 48.0, skid_tee_od_mm, 3.0)
             leg_shapes.extend([leg, brk, tee])
         # Horizontal runner tube + lightweight rubber end-caps
         runner = make_tube_along_axis(
@@ -819,7 +864,7 @@ def build_assembly() -> None:
 
     # Export Gazebo Harmonic STL meshes in meters (FLU)
     base_compound = Part.makeCompound(base_frame_shapes)
-    base_stl_info = export_stl_meters(base_compound, MESH_DIR / "base_frame.stl", linear_deflection_mm=2.0, angular_deflection=0.45)
+    base_stl_info = export_stl_meters(base_compound, MESH_DIR / "base_frame.stl", linear_deflection_mm=1.5, angular_deflection=0.35)
 
     prop_shape = make_solid_prop_blade_pair(prop_d_mm)
     prop_stl_info = export_stl_meters(prop_shape, MESH_DIR / "prop_30in.stl", linear_deflection_mm=1.0, angular_deflection=0.35)
@@ -871,10 +916,10 @@ def build_assembly() -> None:
         },
         "clearances": clearances,
         "exports": {
-            "fcstd": str(fcstd_path),
-            "step": str(step_path),
-            "dxf_upper": str(DXF_DIR / "center_plate_upper.dxf"),
-            "dxf_lower": str(DXF_DIR / "center_plate_lower.dxf"),
+            "fcstd": str(fcstd_path.relative_to(ROOT)),
+            "step": str(step_path.relative_to(ROOT)),
+            "dxf_upper": str((DXF_DIR / "center_plate_upper.dxf").relative_to(ROOT)),
+            "dxf_lower": str((DXF_DIR / "center_plate_lower.dxf").relative_to(ROOT)),
             "stl_base": base_stl_info,
             "stl_prop": prop_stl_info,
             "stl_payload": pl_stl_info,
