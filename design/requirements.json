@@ -29,5 +29,6 @@
   "motor_failure_may_yaw": {"value": true, "status": "decided", "source": "Owner approved 2026-12-25"},
   "hover_within_motor_rated_thrust": {"value": true, "status": "decided", "source": "Owner approved 2026-12-25"},
   "stress_within_allowable": {"value": true, "status": "decided", "source": "Owner approved 2026-12-25"},
-  "strength_safety_factor": {"value": 1.5, "status": "proposed", "source": "Proposed by Claude from ASTM F3298-18 (superseded edition, small fixed-wing). Confirm against the current standard and CSUAS"}
+  "strength_safety_factor": {"value": 1.5, "status": "proposed", "source": "Proposed by Claude from ASTM F3298-18 (superseded edition, small fixed-wing). Confirm against the current standard and CSUAS"},
+  "hover_loss_allowance_pct": {"value": 10.0, "status": "decided", "source": "Owner approved 2026-12-25; covers comparable real drones within 1%"}
 }
