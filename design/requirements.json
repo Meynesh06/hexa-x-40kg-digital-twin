@@ -20,5 +20,10 @@
   "payload_power_in_hover_time_w": {"value": 100.0, "status": "decided", "source": "Owner approved 2026-12-25"},
   "unit_cost_max_inr": {"value": null, "status": "undecided"},
   "service_life_h": {"value": null, "status": "undecided"},
-  "production_quantity": {"value": null, "status": "undecided"}
+  "production_quantity": {"value": null, "status": "undecided"},
+  "takeoff_mass_includes_supplier_tolerance": {"value": true, "status": "decided", "source": "Owner approved 2026-12-25"},
+  "temperature_at_altitude_max_c": {"value": 30.0, "status": "decided", "source": "Owner approved 2026-12-25"},
+  "hover_time_battery_state": {"value": "new", "status": "decided", "source": "Owner approved 2026-12-25"},
+  "motor_failure_lift_ratio_min": {"value": 1.1, "status": "decided", "source": "Owner approved 2026-12-25"},
+  "arm_frequency_outside_rotor_range": {"value": true, "status": "decided", "source": "Owner approved 2026-12-25"}
 }

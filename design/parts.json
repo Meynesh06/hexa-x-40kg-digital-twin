@@ -7,16 +7,26 @@
     "bench_voltage_v": 54.0,
     "bench_temperature_c": 25.0,
     "bench_table": {
-      "columns": ["throttle_pct", "current_a", "thrust_g", "rpm"],
+      "columns": ["throttle_pct", "current_a", "thrust_g", "torque_nm", "rpm"],
       "rows": [
-        [45, 10.23, 5286, 2294],
-        [50, 13.81, 6552, 2535],
-        [55, 18.08, 7895, 2773],
-        [60, 23.10, 9337, 3003],
-        [80, 49.48, 15363, 3815],
-        [100, 71.41, 19048, 4235]
+        [30, 3.21, 2245, 0.9, 1524],
+        [35, 4.99, 3127, 1.21, 1784],
+        [40, 7.29, 4150, 1.57, 2041],
+        [45, 10.23, 5286, 1.96, 2294],
+        [50, 13.81, 6552, 2.39, 2535],
+        [55, 18.08, 7895, 2.86, 2773],
+        [60, 23.10, 9337, 3.36, 3003],
+        [65, 28.78, 10805, 3.87, 3223],
+        [70, 35.15, 12339, 4.39, 3433],
+        [75, 42.14, 13871, 4.92, 3632],
+        [80, 49.48, 15363, 5.44, 3815],
+        [85, 56.83, 16736, 5.89, 3972],
+        [90, 63.89, 17915, 6.33, 4108],
+        [95, 70.83, 18988, 6.7, 4225],
+        [100, 71.41, 19048, 6.73, 4235]
       ]
     },
+    "rated_thrust_g": [5000, 7000],
     "mass_kg": 1.18,
     "mass_includes": "motor, controller, wires and propeller, +/-2%",
     "propeller_diameter_m": 0.784,
@@ -39,10 +49,23 @@
     "notes": "Manufacturer page, but unconfirmed because it states both 1C (36 A) and 3C (108 A) continuous. We need 37-39 A per pack. Mass is +/-0.2 kg, size +/-5 mm. Resistance, temperature limits and cycle life not published."
   },
   "arm_tube": {
-    "name": "Easy Composites CFT-WF-50-47 woven finish (reference only)",
-    "axial_modulus_mpa": 64000.0,
+    "name": "Rock West 46708 roll-wrapped, Tenax UTS50 / EHM32, plies 0/0/0/90/90/0/0/0 + 0/90 twill outside",
+    "count": 6,
+    "outside_diameter_mm": 40.0,
+    "inside_diameter_mm": 37.0,
+    "mass_kg_per_m": 0.277,
+    "axial_modulus_mpa": 97560.0,
+    "hoop_modulus_mpa": 44420.0,
+    "shear_modulus_mpa": 7757.0,
+    "axial_tensile_strength_mpa": 769.0,
+    "axial_compressive_strength_mpa": 965.0,
+    "hoop_tensile_strength_mpa": 320.0,
+    "hoop_compressive_strength_mpa": 467.0,
+    "shear_strength_mpa": 66.0,
+    "temperature_max_c": 135.0,
+    "stock_length_m": 2.0,
     "confirmed": false,
-    "source": "https://www.easycomposites.eu/50mm-woven-finish-carbon-fibre-tube",
-    "notes": "Replaces an earlier 90 GPa figure from a withdrawn product. Not chosen: the A8-X mounts on a 40 mm tube, so a 40 mm tube with published data is needed."
+    "source": "https://www.rockwestcomposites.com/46708.html",
+    "notes": "Maker's page, imperial units converted. Unconfirmed: the maker does not guarantee the properties, so bend-test a sample. No +/-45 plies: check twist and clamping. Shipping to India not confirmed."
   }
 }
