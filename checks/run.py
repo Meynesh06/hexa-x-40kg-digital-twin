@@ -65,6 +65,21 @@ loads       inputs: exactly design/options.json, design/requirements.json, desig
               extra: {name: number}}]   the ten names in LOADS. Twist is about the arm axis pointing outwards.
               parachute_landing extra: for each approved air, a name with "speed" (m/s) and one with "stroke" (_m or _mm)
 
+structure   inputs: exactly design/options.json, design/requirements.json, design/parts.json, model/rev5.py, model/structure.py
+            samples: {seed, count, order, first, last}   first and last: the 14 values of samples 1 and count
+            crosscheck: [{case, root_moment_nm, loads_json_nm}]   the names in SIZING_CASES
+            runs: [{name, limit_g, limit_needs_owner, by_limit: [{limit_g, mass_kg}], gear, root, chute, mass_kg: {part: kg, total},
+              budget_kg, within_budget, union_failures, utilisation: {name: {base, worst_allowed}}}]   the runs in SIZING_RUNS, in order
+              gear, root, chute: the option taken from each list, with the sizes and failures given by Sizing.describe.
+              utilisation: the names in SIZING_USES. stroke_needed_m is the worst one allowed.
+flight_sim  inputs: exactly design/options.json, design/requirements.json, design/parts.json, model/rev5.py, model/flight_sim.py
+            run: {flights, seed, dtype, cpu_gpu_max_difference}
+            validation: [{name, value, expected, tolerance, pass}]   names start as in expected_validation
+            scenarios: [{name, index, flights, not_landed, metrics: {name: {p50, p99, p999, max}}}]   names in SCENARIOS;
+              the two in LOWEST_COUNTS give {p50, "p0.1", min}
+            replay: {scenario: {metric: [one value for each of the first replay_flights flights]}}
+            proposed: {load assumption: {p50, p999, max, from: scenario}}
+
 Read directly: design/options.json, sim/hexa_x_rev5/hexa_x_rev5.params and sim/hexa_x_rev5/model.sdf.
 Still to be added to design/parts.json:
 parachute: {mass_kg, mass_tolerance_kg, descent_speed_m_s, at_mass_kg, at_density_kg_m3}, and
@@ -83,9 +98,11 @@ import copy
 import functools
 import graphlib
 import hashlib
+import heapq
 import itertools
 import json
 import math
+import random
 import re
 import statistics
 import subprocess
@@ -100,14 +117,20 @@ PARAMS = "sim/hexa_x_rev5/hexa_x_rev5.params"
 SDF = "sim/hexa_x_rev5/model.sdf"
 OPTIONS = "design/options.json"
 UPSTREAM = {"propulsion": [], "arm": [], "cad": [], "mass": ["cad"], "flight": ["propulsion", "mass", "cad"],
-            "arm_modes": ["arm", "mass", "cad"], "stress": ["cad", "loads"], "landing": ["mass"], "search": [], "loads": []}
+            "arm_modes": ["arm", "mass", "cad"], "stress": ["cad", "loads"], "landing": ["mass"], "search": [], "loads": [],
+            "structure": [], "flight_sim": []}
 DESIGN_INPUTS = ["design/requirements.json", "design/parts.json"]  # for every file except these:
 OWN_INPUTS = {"search": [OPTIONS, "design/requirements.json", "model/rev5.py", "model/search.py"],
-              "loads": [OPTIONS, *DESIGN_INPUTS, "model/rev5.py", "model/loads.py"]}
+              "loads": [OPTIONS, *DESIGN_INPUTS, "model/rev5.py", "model/loads.py"],
+              "structure": [OPTIONS, *DESIGN_INPUTS, "model/rev5.py", "model/structure.py"],
+              "flight_sim": [OPTIONS, *DESIGN_INPUTS, "model/rev5.py", "model/flight_sim.py"]}
 LOAD_CASES = ("hover", "gust", "motor_failure", "hard_landing", "parachute_opening", "handling")
 TUBE_STRENGTHS = ("axial_tensile", "axial_compressive", "hoop_tensile", "hoop_compressive", "shear")
 ENERGY_USE = 0.8  # requirements.json states this only in the source text of hover_time_min
 G = 9.80665
+REPLAY_TOLERANCE = 1e-6  # parachute flights, simulator against this file, as specified for the flight simulation
+STEP_TOLERANCE = 0.005  # the change that specification allows when the time step is halved
+SETTLED = ("sourced", "derived", "decided")  # any other status of a load input keeps results PROVISIONAL
 # Agreed in the search contract, but not yet in requirements.json or options.json. Listed in the docstring:
 REAL_DRONE_RATIO = (0.80, 1.05)  # predicted / published flight time
 REAL_DRONE_AVIONICS_W = 50.0
@@ -512,6 +535,586 @@ def parachute_descent(mass_kg, densities, use):
 
 def norm(v):
     return math.sqrt(sum(x * x for x in v))
+
+
+# --- Flight simulation: the parts that plain Python can repeat ---
+
+FLIGHT_METRICS = ("thrust_ratio", "total_thrust_ratio", "roll_pitch_rate_rad_s", "yaw_rate_rad_s", "motor_current_a", "pack_current_a",
+                  "position_error_m", "tilt_deg", "pack_voltage_min_v")
+LANDING_METRICS = ("touchdown_vertical_m_s", "touchdown_sideways_m_s", "touchdown_tilt_deg", "time_to_land_s")
+CHUTE_METRICS = ("speed_at_release_m_s", "peak_force_n", "opening_factor")
+SCENARIOS = {"hover_turbulence": FLIGHT_METRICS, "gust_from_mean": FLIGHT_METRICS, "gust_from_calm": FLIGHT_METRICS,
+             "landing": FLIGHT_METRICS + LANDING_METRICS, "parachute": CHUTE_METRICS,
+             "motor_failure_landing": (*FLIGHT_METRICS, *LANDING_METRICS, "motor_current_mean_a", "seconds_above_30a", "lift_margin")}
+SCENARIO_ORDER = ("hover_turbulence", "gust_from_mean", "gust_from_calm", "landing", "motor_failure_landing", "parachute")
+LOWEST_COUNTS = ("pack_voltage_min_v", "lift_margin")  # the worst value is the smallest
+PROPOSED = {"gust_thrust_ratio": ("thrust_ratio", ("hover_turbulence", "gust_from_mean", "gust_from_calm", "landing")),
+            "pitch_rate_rad_s": ("roll_pitch_rate_rad_s", ("hover_turbulence", "gust_from_mean", "gust_from_calm", "landing", "motor_failure_landing")),
+            "landing_speed_m_s": ("touchdown_vertical_m_s", ("landing", "motor_failure_landing")),
+            "parachute_opening_speed_m_s": ("speed_at_release_m_s", ("parachute",)), "parachute_opening_factor": ("opening_factor", ("parachute",))}
+MASK = (1 << 64) - 1
+
+
+def splitmix(seed, count):
+    """Number `count` (from 0) of the splitmix64 stream, as an integer."""
+    z = (seed + (count + 1) * 0x9E3779B97F4A7C15) & MASK
+    z = ((z ^ z >> 30) * 0xBF58476D1CE4E5B9) & MASK
+    z = ((z ^ z >> 27) * 0x94D049BB133111EB) & MASK
+    return z ^ z >> 31
+
+
+def flight_draw(sim, scenario, flight, channel):
+    """The number from 0 to 1 that decides one input of one flight."""
+    return (splitmix(sim["seed"] + SCENARIO_ORDER.index(scenario), (flight << 32) + channel) >> 11) * 2.0 ** -53
+
+
+def between(limits, u):
+    return limits[0] + u * (limits[1] - limits[0])
+
+
+def opening(mass_kg, density, body_m2, canopy_m2, delay_s, fill_s_per_speed, exponent, speed, steps=(12, 60)):
+    """(speed at release, peak force, opening factor) of a mass falling with its motors off, then under a filling canopy.
+    Steps end exactly at the release and at full inflation, where the drag changes its form."""
+    def fly(vx, vz, seconds, n, area):
+        h, forces = seconds / n, []
+
+        def pull(t, x, z):
+            k = -0.5 * density * area(t / seconds) / mass_kg * math.sqrt(x * x + z * z)
+            return k * x, k * z - G
+
+        for j in range(n):
+            t = j * h
+            a, b = pull(t, vx, vz)
+            c, d = pull(t + h / 2, vx + h / 2 * a, vz + h / 2 * b)
+            e, f = pull(t + h / 2, vx + h / 2 * c, vz + h / 2 * d)
+            p, q = pull(t + h, vx + h * e, vz + h * f)
+            vx, vz = vx + h / 6 * (a + 2 * c + 2 * e + p), vz + h / 6 * (b + 2 * d + 2 * f + q)
+            forces.append(0.5 * density * area((j + 1) / n) * (vx * vx + vz * vz))
+        return vx, vz, forces
+
+    vx, vz, _ = fly(speed, 0.0, delay_s, steps[0], lambda _: body_m2)
+    release = math.hypot(vx, vz)
+    _, _, forces = fly(vx, vz, fill_s_per_speed / release, steps[1], lambda share: canopy_m2 * share ** exponent)
+    k = max(range(len(forces)), key=forces.__getitem__)
+    peak = max(forces[k], mass_kg * G if forces[-1] < mass_kg * G else 0)  # a slow fall speeds up until drag equals weight
+    if 0 < k < len(forces) - 1 and peak == forces[k]:  # top of the parabola through three points
+        a, b, c = forces[k - 1:k + 2]
+        peak += (c - a) ** 2 / (8 * (2 * b - a - c))
+    return release, peak, peak / (0.5 * density * release ** 2 * canopy_m2)
+
+
+def opening_flight(sim, flight, airs, given, steps=(12, 60)):
+    """The parachute scenario of one flight, from the seed."""
+    def draw(channel):
+        return flight_draw(sim, "parachute", flight, channel)
+    c, across = sim["parachute"], given["parachute_diameter_m"]["value"]
+    return opening(between(sim["mass_kg"], draw(0)), airs[int(5 * draw(22))], between(sim["body_drag_area_m2"], draw(13)),
+                   given["parachute_drag_coefficient"]["value"] * math.pi / 4 * across ** 2, between(c["deploy_delay_s"], draw(23)),
+                   between(c["fill_constant"], draw(24)) * across, c["area_exponent"], between(c["start_speed_m_s"], draw(25)), steps)
+
+
+def quantile(values, q):
+    return sorted(values)[math.ceil(q * len(values) - 1e-9) - 1]
+
+
+def expected_validation(sim, given, motor, radius, req):
+    """{start of the name: (value by formula, largest tolerance allowed)}. Heaviest drone, mid-range settings, hover-time air."""
+    mass, rho, n = sim["mass_kg"][1], hover_density(req), motor["count"]
+    weight, half, bench_g = mass * G, {k: sum(v) / 2 for k, v in sim.items() if isinstance(v, list)}, 1000 * bench_density(motor) / rho
+    climbing = weight + 0.5 * rho * half["body_drag_area_m2"] * 3 ** 2
+    # One motor stopped, its opposite still turning: the next two turn the other way from the two after them.
+    near, far, last = (torque_and_speed(motor, share / 9 * weight, rho)[0] for share in (2.5, 1.5, 1))
+    c1, c2 = half["rotor_drag_per_thrust_s_m"] * weight * radius ** 2, half["yaw_drag_nms2"]
+    spin = (math.sqrt(c1 ** 2 + 4 * c2 * (2 * near - 2 * far + last)) - c1) / (2 * c2)
+    canopy = given["parachute_drag_coefficient"]["value"] * math.pi / 4 * given["parachute_diameter_m"]["value"] ** 2
+    feet, up = sim["turbulence_height_m"] / 0.3048, 0.1 * req("steady_wind_max_m_s")  # MIL-F-8785C, low altitude
+    side = up / (0.177 + 0.000823 * feet) ** 0.4
+    turbulence = {f"6 turbulence {name} {what}": wants for name, sigma, r in (("along", side, 1.0), ("across", side, 0.5), ("vertical", up, 0.5))
+                  for what, wants in (("variance", (sigma ** 2, 5 * sigma ** 2 * math.sqrt(2 / 256))), ("correlation", (r * math.exp(-1), 5 / 16)))}
+    return {"1 hover trim, rotor thrust": (weight / n, 1e-6),
+            "1 hover trim, table current": (interpolate(weight / n / G * bench_g, [(r["thrust_g"], r["current_a"]) for r in bench(motor)]), 1e-6),
+            "2 free fall": (G / 2 * 2 ** 2, 1e-9), "3 steady climb, total thrust": (climbing, 1e-4),
+            "3 steady climb, rotor thrust": (climbing / n, 1e-4), "4 torque-free spin, largest energy": (0, 1e-6),
+            "4 torque-free spin, largest angular momentum": (0, 1e-6), "5 four equal rotors": (0, 1e-9), "5 five rotors": (spin, 1e-4),
+            **turbulence, "7 parachute, opening factor": (1, 1e-3),
+            "7 parachute, final descent": (math.sqrt(2 * weight / rho / canopy), 1e-4), "8 step size": (0, 0.005)}
+
+
+# --- Structure sizing: recalculated from the design files, never from model/ ---
+
+SAMPLED_LOADS = ("gust_thrust_ratio", "handling_lift_factor", "pitch_rate_rad_s", "landing_speed_m_s", "landing_side_load_fraction",
+                 "landing_one_side_share", "parachute_opening_speed_m_s", "parachute_opening_factor", "centre_inertia_kg_m2",
+                 "other_mass_centre_height_m")
+SAMPLED_JOINTS = ("crush_strength_factor", "clamp_friction", "preload_loss_fraction", "preload_scatter_factor")
+SIZING_USES = {"gear": ("gear_stroke", "plunger_bending", "plunger_shear", "guide_bending", "guide_shear", "brace"),
+               "frame": ("tube_bending", "tube_shear", "clamp_slip", "bolt_separation", "bolt_strength"),
+               "plug": ("tube_wall_hoop", "plug_bending"), "web": ("web_shear", "web_bearing"),
+               "plate": ("plate_bearing", "plate_net_section", "plate_buckling"),
+               "chute": ("lug_pin_bearing", "lug_net_section", "lug_tear_out", "lug_bolts")}
+SIZING_RUNS = {"all_ranges": None, "base_only": None, "side_load_base": "landing_side_load_fraction",
+               "parachute_factor_base": "parachute_opening_factor", "friction_base": "clamp_friction"}  # the input held at its base value
+SIZING_CASES = {"gust": "gust", "full_thrust": "full_thrust", "yaw_and_pitch": "yaw_and_pitch", "motor_failure": "motor_failure",
+                "landing_one_side": "hard_landing_one_side", "parachute_opening": "parachute_opening", "handling": "handling_two_tips"}
+Gear = collections.namedtuple("Gear", "packing half_width guide plunger core core_mm stroke overlap height cos sin crush kg decel_g factors")
+Frame = collections.namedtuple("Frame", "kind outer inner width bolt grade preload length pitch stations kg plugs webs plates")
+Lug = collections.namedtuple("Lug", "angle lug_mm width bolt grade kg factors")
+
+
+def structure_samples(options):
+    """Sample 0 is the base case; the others are drawn from the seed, one number per input in a fixed order."""
+    q = options["structure_search"]
+    entries = [options["load_assumptions"][n] for n in SAMPLED_LOADS] + [q["sampled"][n] for n in SAMPLED_JOINTS]
+    rng = random.Random(q["seed"])
+    return [tuple(e["value"] for e in entries)] + [
+        tuple(e["range"][0] + rng.random() * (e["range"][1] - e["range"][0]) for e in entries) for _ in range(q["samples"])]
+
+
+def root_section(force, moment, arm, lever):
+    """(bending, shear, twist, axial) sizes at the clamp face, for the load at the tip of an arm pointing along (x, y)."""
+    (fx, fy, fz), (nx, ny, nz), (ex, ey) = force, moment, arm
+    qx, qy, qz = nx + lever * ey * fz, ny - lever * ex * fz, nz + lever * (ex * fy - ey * fx)
+    return math.hypot(qx * ey - qy * ex, qz), math.hypot(fx * ey - fy * ex, fz), abs(qx * ex + qy * ey), abs(fx * ex + fy * ey)
+
+
+def tube_section(outside_mm, inside_mm):
+    """(area, section modulus, second moment of area, peak / average shear stress) of a round tube, mm."""
+    a, b = outside_mm / 2, inside_mm / 2
+    second = math.pi / 4 * (a ** 4 - b ** 4)
+    return math.pi * (a * a - b * b), second / a, second, 4 / 3 * (a * a + a * b + b * b) / (a * a + b * b)
+
+
+def stop_distance(speed, net_deceleration):
+    return speed ** 2 / (2 * net_deceleration) if net_deceleration > 0 else math.inf
+
+
+class Sizing:
+    """Loads, stresses and masses of every option. N, mm and MPa in the parts; SI in the loads."""
+
+    def __init__(s, options, req, motor, battery, tube, materials):
+        s.q, s.o, s.tube, s.samples = options["structure_search"], options, tube, structure_samples(options)
+        s.data, given, s.materials, s.battery = options["structure_data"], options["load_assumptions"], materials, battery
+        s.fs, s.alu, s.hot = req("strength_safety_factor"), materials["al6061_t651_plate"], s.q["aluminium_hot_factor"]
+        s.count, s.motor_kg, s.mass = motor["count"], motor["mass_kg"], req("takeoff_mass_max_kg")
+        a = {k: v["value"] for k, v in options["assumptions"].items()}
+        s.root = a["arm_root_radius_m"]
+        s.radius = tip_gap_radius(motor["propeller_diameter_m"], s.count, a["tip_gap_min_fraction_of_diameter"])
+        s.arms = [(x / s.radius, y / s.radius) for x, y, _ in arm_tips(s.count, s.radius)]
+        airs, cold = approved_densities(req), air_density(0, req("temperature_min_c"))
+        s.full_n = max(r["thrust_g"] for r in bench(motor)) * G / 1000 * cold / bench_density(motor)
+        s.canopy = 0.5 * cold * given["parachute_drag_coefficient"]["value"] * math.pi / 4 * given["parachute_diameter_m"]["value"] ** 2
+        s.descent = given["parachute_rated_speed_m_s"]["value"] * math.sqrt(
+            s.mass / given["parachute_rated_mass_kg"]["value"] * air_density(0, 15) / min(airs))
+        s.rotor_inertia = given["rotor_inertia_kg_m2"]["value"]
+        s.table = [(r["thrust_g"], r["torque_nm"], r["rpm"] * math.pi / 30) for r in bench(motor)]
+        s.air_ratios = [rho / bench_density(motor) for rho in airs]
+        s.block = tube["outside_diameter_mm"] + 2 * s.q["clamp"]["crown_mm"]
+        s.arm_section = tube_section(tube["outside_diameter_mm"], tube["inside_diameter_mm"])
+        s.plate_limit_c = req("temperature_max_c") + SUN_HEATING_C + s.q["dark_surface_extra_c"]
+        s.edge = s.data["composite_joint_rules"]["edge_distance_over_diameter_min"]
+        s.prop_free = s.radius - motor["propeller_diameter_m"] / 2 - s.q["propeller_clearance_m"]
+        s.tip_min = math.radians(s.q["gear"]["tip_angle_min_deg"])
+        s.allowed, s.hard = s.q["allowed_failures"], {k: [] for k in s.q["allowed_failures"]}
+        s.air_loads, s.bodies = {}, [None] * len(s.samples)
+
+    # Loads
+
+    def spin_loads(s, share):
+        """Largest rotor torque and speed over the approved air at a share of the hover thrust."""
+        torque = speed = 0.0
+        for ratio in s.air_ratios:
+            grams = share * s.mass * 1000 / s.count / ratio
+            part, held, k = min(1, grams / s.table[0][0]), max(grams, s.table[0][0]), 1
+            if held > s.table[-1][0]:
+                raise Fault(f"{held:.0f} g per motor is above the test table")
+            while s.table[k][0] < held:
+                k += 1
+            (x0, q0, w0), (x1, q1, w1) = s.table[k - 1:k + 1]
+            along = (held - x0) / (x1 - x0)
+            torque, speed = max(torque, (q0 + (q1 - q0) * along) * part * ratio), max(speed, (w0 + (w1 - w0) * along) * part ** 0.5)
+        return torque, speed
+
+    def body(s, i):
+        """(roll inertia, yaw inertia, height of the centre of gravity)"""
+        if s.bodies[i] is None:
+            centre, high = s.samples[i][8:10]
+            tube_kg = s.tube["mass_kg_per_m"] * (s.radius - s.root)
+            ring = s.count * s.motor_kg * s.radius ** 2 + s.count * tube_kg * (
+                ((s.radius + s.root) / 2) ** 2 + ((s.radius - s.root) / 2) ** 2 / 3)
+            arms_kg = s.count * (s.motor_kg + tube_kg)
+            cg = (s.mass - arms_kg) * high / s.mass
+            s.bodies[i] = centre + ring / 2 + (s.mass - arms_kg) * (high - cg) ** 2 + arms_kg * cg ** 2, centre + ring, cg
+        return s.bodies[i]
+
+    def opening_n(s, i):
+        return s.samples[i][7] * s.canopy * s.samples[i][6] ** 2
+
+    def flying(s, i, outer):
+        """Worst (bending, shear, twist, axial) of the six arms, for each case that the landing gear does not change."""
+        key = i, outer
+        if key not in s.air_loads:
+            gust, handling, pitch = s.samples[i][:3]
+            weight, lever, n, part = s.mass * G, s.radius - outer, s.count, s.motor_kg / s.mass
+            # These loads are symmetrical, so the drone only accelerates upwards and every arm bends in one plane.
+            lifts = (gust * weight / n * (1 - n * part), s.full_n * (1 - n * part), max(weight / (n - 2) - part * weight, part * weight),
+                     handling * weight / 2 * max(1 - 2 * part, 2 * part), part * s.opening_n(i))
+            cases = [(lever * abs(f), abs(f), 0.0, 0.0) for f in lifts]
+            roll, yaw, cg = s.body(i)
+            shares = gust, 2 - gust
+            moments = [(-way * s.rotor_inertia * w * pitch, 0.0, -way * q) for way, (q, w) in zip((1, -1), map(s.spin_loads, shares))]
+            ax, az = (n / 2 * (moments[0][k] + moments[1][k]) / about for k, about in ((0, roll), (2, yaw)))
+            worst = [root_section((s.motor_kg * az * y * s.radius, -s.motor_kg * (az * x * s.radius + ax * cg),
+                                   shares[k % 2] * weight / n - s.motor_kg * (G + ax * y * s.radius)), moments[k % 2], (x, y), lever)
+                     for k, (x, y) in enumerate(s.arms)]
+            s.air_loads[key] = [*cases, tuple(map(max, *worst))]
+        return s.air_loads[key]
+
+    def landing(s, i, gear, outer):
+        """The same for a level landing and for one on the feet of one side."""
+        side, crush, lever, part = s.samples[i][4], gear.crush * s.samples[i][10], s.radius - outer, s.motor_kg / s.mass
+        if gear.cos <= side * gear.sin:
+            return [(math.inf,) * 4]
+        level, up = part * 4 * crush / gear.cos, 2 * crush / (gear.cos - side * gear.sin)
+        roll, _, cg = s.body(i)
+        ax = up * (gear.half_width + (gear.height + cg) * side) / roll
+        across = -part * side * up - s.motor_kg * ax * cg
+        worst = [root_section((0.0, across, -part * up - s.motor_kg * ax * y * s.radius), (0.0, 0.0, 0.0), (x, y), lever) for x, y in s.arms]
+        return [(lever * level, level, 0.0, 0.0), tuple(map(max, *worst))]
+
+    # Landing gear
+
+    def leg_tube(s, name):
+        """(outside mm, inside mm, kg/m, modulus, axial strength, shear strength)"""
+        missing = s.q["tube_strength_if_missing_mpa"]
+        t = s.data["leg_tubes"].get(name) or s.o["arm_tubes"][name]
+        axial, shear = t.get("axial_tensile_strength_mpa", missing["axial"]), missing["shear"]
+        if name == s.tube["option"]:
+            axial, shear = min(s.tube["axial_tensile_strength_mpa"], s.tube["axial_compressive_strength_mpa"]), s.tube["shear_strength_mpa"]
+        return t["outside_diameter_mm"], t["inside_diameter_mm"], t["mass_kg_per_m"], t["axial_modulus_mpa"], axial, shear
+
+    def make_gear(s, packing, half_width, guide, plunger, core, core_mm, stroke, overlap):
+        """The gear, or the reason it cannot be built."""
+        g, hub, gap = s.q["gear"], s.block / 2000, s.q["gear"]["end_gap_m"]
+        x, y = g["leg_node_x_m"], g["leg_node_y_m"]
+        pack = 0 if packing == "top" else (s.battery["size_mm"][2] + s.battery["size_tolerance_mm"] + s.q["pack_gap_mm"]) / 1000
+        height = hub + 0.003 + pack + s.q["mount_height_m"] + s.q["payload_box_m"][2] + s.q["payload_ground_clearance_m"] + stroke
+        out, in_, guide_kg, _, guide_axial, guide_shear = s.leg_tube(guide)
+        plunger_out, plunger_in, plunger_kg, _, axial, shear = s.leg_tube(plunger)
+        brace_out, brace_in, brace_kg, brace_e, brace_axial, _ = s.leg_tube(g["brace"])
+        length = math.hypot(half_width - y, height - hub)
+        cos, sin = (height - hub) / length, (half_width - y) / length
+        held, usable = length - stroke - gap, s.data["crushable_absorbers"]["stroke_fraction"]  # held: guide below the hub
+        guide_m = max(overlap + stroke / usable, held)
+        for bad, why in ((math.atan(half_width / height) < s.tip_min, "tips over too easily"), (held < 0.10, "guide too short"),
+                         (guide_m - held > g["guide_above_hub_max_m"], "guide too tall"), (core_mm > in_ - 1, "core does not fit"),
+                         (plunger_out > in_ - 1, "plunger does not fit"), (math.hypot(x, y) + out / 2000 > s.prop_free, "too near a propeller")):
+            if bad:
+                return why
+        strength, density = s.data["crushable_absorbers"][core]
+        core_mm2, brace_m, reach = math.pi / 4 * core_mm ** 2, math.hypot(y + held * sin, held * cos), stroke + gap
+        crush = strength * core_mm2
+        kg = 4 * (guide_m * guide_kg + (reach + overlap) * plunger_kg + brace_m * brace_kg + g["fitting_mass_kg"]
+                  + density * core_mm2 * 1e-6 * stroke / usable) + 4 * height * math.tan(s.tip_min) * brace_kg
+        area, z, _, peak = tube_section(plunger_out, plunger_in)
+        guide_area, guide_z, _, guide_peak = tube_section(out, in_)
+        brace_area, _, brace_i, _ = tube_section(brace_out, brace_in)
+        brace_max = min(brace_axial * brace_area, math.pi ** 2 * brace_e * brace_i / (1000 * brace_m) ** 2)
+        factors = [s.fs * v for v in (  # use per N across the leg (a, c, d, f, h) or along it (b, e)
+            reach * 1000 / z / axial, 1 / area / axial, peak * reach / overlap / area / shear, reach * 1000 / guide_z / guide_axial,
+            1 / guide_area / guide_axial, guide_peak * reach / held / guide_area / guide_shear, length * brace_m / (y * held * cos) / brace_max)]
+        return Gear(packing, half_width, guide, plunger, core, core_mm, stroke, overlap, height, cos, sin, crush, kg,
+                    4 * crush / cos / s.mass / G - 1, factors)
+
+    def gear_use(s, i, gear):
+        speed, side, crush, roll = s.samples[i][3], s.samples[i][4], gear.crush * s.samples[i][10], s.body(i)[0]
+        room, up = gear.stroke * gear.cos, gear.cos - side * gear.sin
+        if up <= 0:
+            return (math.inf,) * 6
+        turn = gear.half_width ** 2 / roll
+        ease = 1 / s.mass + turn
+        across, (a, b, c, d, e, f, h) = crush / up * (side * gear.cos + gear.sin), gear.factors
+        return (max(stop_distance(max(speed, s.descent), 4 * crush / gear.cos / s.mass - G),
+                    stop_distance(speed * max(1, 2 * turn / ease), 2 * crush / gear.cos * ease - G)) / room,
+                across * a + crush * b, across * c, across * d + crush * e, across * f, across * h)
+
+    def all_gears(s):
+        g = s.q["gear"]
+        cores = [k for k in s.data["crushable_absorbers"] if k.startswith("hexcel_")]
+        made = [s.make_gear(p, w, *pair, *rest) for p, w, pair, *rest in itertools.product(
+            g["packing"], g["foot_half_width_m"], g["guide_plunger"], cores, g["core_diameter_mm"], g["stroke_m"], g["overlap_m"])]
+        return sorted((x for x in made if isinstance(x, Gear)), key=lambda x: round(x.kg, 9))
+
+    # Arm root
+
+    def bolt(s, size, grade):
+        """(diameter mm, stress area mm2, assembly preload N, tensile strength, shear / tensile strength)"""
+        b = s.data["bolts"]
+        return (float(size[1:]), b[size]["tensile_area_mm2"], b[size][grade][0] * 1000,
+                s.materials[f"steel_bolt_{grade.replace('.', '_')}"]["strengths_mpa"]["bolt_tensile"], b["shear_to_tensile_ratio"][grade])
+
+    def offset(s, d):
+        """Distance from the tube's centre line to the bolts."""
+        return s.tube["outside_diameter_mm"] / 2 + s.q["clamp"]["bolt_gap_mm"] + s.q["clamp"]["hole_over_bolt"] * d / 2
+
+    def fastener_kg(s, d, grip):
+        return s.q["steel_density_kg_m3"] * 1e-9 * math.pi / 4 * d * d * (grip + 4.5 * d)
+
+    def plate_data(s, name):
+        """(edge distance / bolt diameter, strength at the bolt holes, bearing strength, modulus)"""
+        p = s.data["plates"][name]
+        strong = s.materials[p["material"]]["strengths_mpa"]
+        if "yield" in strong:
+            return 1.5, strong["yield"] * s.hot, strong["bearing"] * s.hot, p["modulus_mpa"]
+        return (s.edge, min(strong["axial_tensile"], strong["axial_compressive"]) * s.q["unnotched_open_hole_factor"][p["material"]],
+                s.q["carbon_bearing_mpa"], p["modulus_mpa"] or s.q["plate_modulus_if_missing_mpa"])
+
+    def pack_corner(s):
+        """Farthest corner of the packs lying flat in one row, long sides together."""
+        a, b = (v + s.battery["size_tolerance_mm"] for v in s.battery["size_mm"][:2])
+        n = s.battery["count"]
+        return math.hypot(a, n * b + (n - 1) * s.q["pack_gap_mm"]) / 2000
+
+    def make_frame(s, kind, outer, inner, width, size, grade, preload):
+        """The frame with the mass of every plug, web and plate that could go in it, or the reason it cannot be built."""
+        c, d, two = s.q["clamp"], float(size[1:]), kind == "two_station"
+        block_w, length = 2 * (s.offset(d) + 1.5 * d), 1000 * (outer - inner)
+        if 1000 * inner < math.sqrt(3) / 2 * block_w:
+            return "neighbouring blocks touch"
+        if two and (length - width < 2 * width - 1e-9 or width < 3 * d):
+            return "stations too close or too narrow"
+        stations = 2 if two else max(2, int(length / 40 + 1e-9) + 1)
+        width = width if two else length / stations
+        alu, solid = s.alu["density_kg_m3"] * 1e-9, 2 * width if two else length
+        bore, tube_out = s.tube["inside_diameter_mm"], s.tube["outside_diameter_mm"]
+        kg = {"blocks": 6 * alu * solid * (block_w * s.block - math.pi / 4 * tube_out ** 2),
+              "extra_tube": 6 * s.tube["mass_kg_per_m"] * (s.root - inner), "fasteners": 48 * s.fastener_kg(d, 12) if two else 0.0}
+        plugs = [(6 * alu * solid * math.pi / 4 * (bore ** 2 - (bore - 2 * t) ** 2), t) for t in c["plug_mm"]]
+        webs = [(12 * alu * t * s.block * length, t) for t in c["web_mm"]] if two else [(0.0, 0.0)]
+        node, plates = math.hypot(s.q["gear"]["leg_node_x_m"], s.q["gear"]["leg_node_y_m"]), []
+        for name, p in s.data["plates"].items():
+            if p["temperature_max_c"] < s.plate_limit_c:
+                continue
+            edge = d * s.plate_data(name)[0]
+            strip, end = 2 * (s.offset(d) + edge) / 1000, outer + max(0, edge - width / 2) / 1000
+            star, rim = 6 * strip * end - 1.5 * math.sqrt(3) * strip ** 2, max(end, node + 0.010, s.pack_corner())
+            area = star + c["plate_infill_fraction"] * (math.pi * rim ** 2 - star)
+            for k, t in enumerate(p["thickness_mm"]):
+                sheet = p["mass_kg_m2"][k] if "mass_kg_m2" in p else p["density_kg_m3"] * t / 1000
+                bolts_kg = 12 * stations * s.fastener_kg(d, s.block + 2 * t)
+                plates.append((2 * area * sheet + bolts_kg, name, t, bolts_kg, rim))
+        plates.sort(key=lambda x: round(x[0], 9))
+        if not plates:
+            return "no plate is allowed at this temperature"
+        return Frame(kind, outer, inner, width, size, grade, preload, length, length - width if two else length, stations, kg, plugs, webs, plates)
+
+    def all_frames(s):
+        c = s.q["clamp"]
+        made = [s.make_frame(*x) for x in itertools.product(c["kinds"], c["outer_radius_m"], c["inner_radius_m"], c["station_width_mm"],
+                                                          c["bolts"], c["grades"], c["preload_fraction"])
+                if x[0] == "two_station" or x[3] == c["station_width_mm"][0]]  # a long clamp has no station width
+        return [x for x in made if isinstance(x, Frame)]
+
+    def demand(s, i, frame, gear):
+        """Largest (clamp moment, tube shear, line load, outer reaction, twist, axial force) over the load cases, N and mm."""
+        out = [0.0] * 6
+        for m, v, t, n in s.flying(i, frame.outer) + (s.landing(i, gear, frame.outer) if gear else []):
+            if frame.kind == "two_station":
+                moment = 1000 * m + v * frame.width / 2
+                pull = moment / frame.pitch
+                now = moment, max(pull, v), (pull + v) / frame.width, pull + v, t, n
+            else:
+                long, moment = frame.length, 1000 * m + v * frame.length / 2
+                now = (moment, max(1.5 * moment / long - v / 2 + v * v * long / 24 / moment, v), v / long + 6 * moment / long ** 2,
+                       1.5 * moment / long, t, n)
+            out = list(map(max, out, now))
+        return out
+
+    def frame_use(s, i, frame, need):
+        moment, shear, _, pull, twist, axial = need
+        _, area, preload, strong, ratio = s.bolt(frame.bolt, frame.grade)
+        friction, loss, scatter = s.samples[i][11:]
+        bolts, t, (tube_area, z, _, peak) = 2 * frame.stations, s.tube, s.arm_section
+        least = preload * min(1, frame.preload * scatter) * (1 - loss)
+        ro, ri = t["outside_diameter_mm"] / 2, t["inside_diameter_mm"] / 2
+        return (s.fs * moment / z / min(t["axial_tensile_strength_mpa"], t["axial_compressive_strength_mpa"]),
+                s.fs * (peak * shear / tube_area + 1000 * twist / (2 * math.pi * ((ro + ri) / 2) ** 2 * (ro - ri))) / t["shear_strength_mpa"],
+                s.fs * math.hypot(1000 * twist / ro, axial) / (2 * friction * bolts * least), pull / 2 / least,
+                (s.fs * pull / 2 / (strong * area)) ** 2 + (s.fs * moment / (s.block * bolts) / (ratio * strong * area)) ** 2)
+
+    def plug_use(s, i, frame, need, plug):
+        t, preload = s.tube, s.bolt(frame.bolt, frame.grade)[2]
+        wall, r = (t["outside_diameter_mm"] - t["inside_diameter_mm"]) / 2, (t["outside_diameter_mm"] + t["inside_diameter_mm"]) / 4
+        hoop, alu = t["hoop_modulus_mpa"], s.alu["modulus_mpa"]
+        share = hoop * wall ** 3 / (hoop * wall ** 3 + alu * plug ** 3)
+        ring = s.fs * 6 * s.q["ring_moment_factor"] * need[2] * r
+        squeeze = 2 * preload * min(1, frame.preload * s.samples[i][13]) / (frame.width * t["outside_diameter_mm"])
+        return ((ring * share / wall ** 2 + squeeze * r * hoop / (hoop * wall + alu * plug)) / t["hoop_tensile_strength_mpa"],
+                ring * (1 - share) / plug ** 2 / (s.hot * s.alu["strengths_mpa"]["yield"]))
+
+    def web_use(s, i, frame, need, web):
+        if not web:
+            return 0.0, 0.0
+        strong, tall, wide, pull = s.alu["strengths_mpa"], s.block, frame.pitch, need[0] / frame.pitch
+        k, side = (5.34 + 4 * (tall / wide) ** 2, tall) if wide >= tall else (4 + 5.34 * (tall / wide) ** 2, wide)
+        buckling = k * math.pi ** 2 * s.alu["modulus_mpa"] / (12 * (1 - 0.33 ** 2)) * (web / side) ** 2
+        return (s.fs * pull / (2 * tall * web) / min(s.hot * strong["shear"], buckling),
+                s.fs * pull / 4 / (float(frame.bolt[1:]) * web) / (s.hot * strong["bearing"]))
+
+    def plate_use(s, i, frame, need, name, thick):
+        edge, strong, bearing, modulus = s.plate_data(name)
+        d = float(frame.bolt[1:])
+        strip = 2 * (s.offset(d) + d * edge)
+        force = s.fs * need[0] / (s.block + thick)
+        stress = force / ((strip - 2 * s.q["clamp"]["hole_over_bolt"] * d) * thick)
+        return (force / (2 * frame.stations * d * thick) / bearing, stress / strong,
+                stress / (4 * math.pi ** 2 * modulus / (12 * (1 - 0.3 ** 2)) * (thick / (2 * s.offset(d))) ** 2))
+
+    # Parachute lugs
+
+    def make_lug(s, angle, lug, width, size, grade, plate_mm):
+        c, strong, phi = s.q["chute"], s.alu["strengths_mpa"], math.radians(angle)
+        d, area, _, bolt_strong, ratio = s.bolt(size, grade)
+        n, pin, apart, high = c["lugs"], c["pin_mm"], width + 3.3 * d, width / 2 + 2
+        pull, across = s.fs / n / math.sin(phi), s.fs / n / math.tan(phi)  # per N of opening force
+        factors = (pull / (pin * lug) / (s.hot * strong["bearing"]), pull / ((width - pin - 0.5) * lug) / (s.hot * strong["yield"]),
+                   pull / (lug * (width - pin)) / (s.hot * strong["shear"]),
+                   ((s.fs / n / 2 + across * high / apart) / (bolt_strong * area)) ** 2 + (across / 2 / (ratio * bolt_strong * area)) ** 2)
+        kg = n * (s.alu["density_kg_m3"] * 1e-9 * lug * width * (high + width / 2 + apart + 3 * d)
+                  + 2 * s.fastener_kg(d, s.block + 2 * plate_mm + lug))
+        return Lug(angle, lug, width, size, grade, kg, factors)
+
+    def chute_use(s, i, lug):
+        f, (a, b, c, d) = s.opening_n(i), lug.factors
+        return f * a, f * b, f * c, f * f * d
+
+    def all_lugs(s, plate_mm):
+        c = s.q["chute"]
+        made = [s.make_lug(*x, plate_mm) for x in itertools.product(c["leg_angle_deg"], c["lug_mm"], c["lug_width_mm"], c["bolts"], c["grades"])]
+        return sorted(made, key=lambda x: round(x.kg, 9))
+
+    # Search
+
+    def holds(s, group, use, every=True):
+        """True if the base case passes and no more samples fail than allowed. The samples that failed earlier options go first,
+        so nearly every bad option is rejected after a few. every=False tries only those: then False is final and True is not."""
+        hard, bad = s.hard[group], 0
+        if max(use(0)) > 1:
+            return False
+        for n, i in enumerate(hard):
+            if max(use(i)) > 1:
+                bad += 1
+                if bad > s.allowed[group]:
+                    hard.insert(0, hard.pop(n))
+                    return False
+        if not every:
+            return True
+        seen, new = set(hard), []
+        for i in range(1, len(s.samples)):
+            if i not in seen and max(use(i)) > 1:
+                new.append(i)
+                if bad + len(new) > s.allowed[group]:
+                    break
+        hard[:0] = new
+        return bad + len(new) <= s.allowed[group]
+
+    def lightest_root(s, gear, frames, below=math.inf):
+        """(kg, frame, *entries of its plugs, webs and plates) of the lightest arm root under a mass, or None. Always tries the option with the least
+        possible mass next, so the first one that holds is the lightest."""
+        def entry(n, at):
+            f = frames[n]
+            return round(sum(f.kg.values()) + f.plugs[at[0]][0] + f.webs[at[1]][0] + f.plates[at[2]][0], 9), n, at
+
+        queue, needs = [entry(n, (0, 0, 0)) for n in range(len(frames))], collections.defaultdict(dict)
+        heapq.heapify(queue)
+        while queue and queue[0][0] < below:
+            kg, n, (a, b, c) = heapq.heappop(queue)
+            f = frames[n]
+            known = needs[f[:4]]
+
+            def need(i):
+                if i not in known:
+                    known[i] = s.demand(i, f, gear)
+                return known[i]
+
+            uses = {"frame": lambda i: s.frame_use(i, f, need(i)), "plug": lambda i: s.plug_use(i, f, need(i), f.plugs[a][1]),
+                    "web": lambda i: s.web_use(i, f, need(i), f.webs[b][1]), "plate": lambda i: s.plate_use(i, f, need(i), *f.plates[c][1:3])}
+            failed = next((g for every in (False, True) for g, use in uses.items() if not s.holds(g, use, every)), None)
+            if failed is None:
+                return kg, f, f.plugs[a], f.webs[b], f.plates[c]
+            a, b, c = a + (failed == "plug"), b + (failed == "web"), c + (failed == "plate")
+            if failed != "frame" and a < len(f.plugs) and b < len(f.webs) and c < len(f.plates):
+                heapq.heappush(queue, entry(n, (a, b, c)))
+        return None
+
+    def lightest_gears(s, limits):
+        """{deceleration limit in g: the lightest gear that holds, or None}"""
+        gears = s.all_gears()
+        return {g: next((x for x in gears if x.decel_g <= g and s.holds("gear", lambda i: s.gear_use(i, x))), None) for g in limits}
+
+    def lightest_design(s, limit_g):
+        """(gear, frame, plug, web, plate, lug) with the least mass, over every gear and not only the lightest few. An arm root
+        without landing loads is the least any gear can need, so gears too heavy to win even with that one are skipped."""
+        frames, best, least = s.all_frames(), None, math.inf
+        floor = s.lightest_root(None, frames)
+        for gear in s.all_gears():
+            if floor is None or gear.kg + floor[0] >= least:
+                break
+            if gear.decel_g > limit_g or not s.holds("gear", lambda i: s.gear_use(i, gear)):
+                continue
+            root = s.lightest_root(gear, frames, least - gear.kg)
+            lug = root and next((x for x in s.all_lugs(root[4][2]) if s.holds("chute", lambda i: s.chute_use(i, x))), None)
+            if lug and gear.kg + root[0] + lug.kg < least:
+                best, least = (gear, *root[1:], lug), gear.kg + root[0] + lug.kg
+        return best
+
+    def reported_design(s, run):
+        """The design a run of the evidence describes. Raises Fault if it is not one of the options or cannot be built."""
+        g, r, c = run["gear"], run["root"], run["chute"]
+        q, clamp, chute = s.q["gear"], s.q["clamp"], s.q["chute"]
+        two = r["kind"] == "two_station"
+        asked = [(g["packing"], q["packing"]), (g["foot_half_width_m"], q["foot_half_width_m"]), ([g["guide"], g["plunger"]], q["guide_plunger"]),
+                 (g["core_diameter_mm"], q["core_diameter_mm"]), (g["stroke_m"], q["stroke_m"]), (g["overlap_m"], q["overlap_m"]),
+                 (r["kind"], clamp["kinds"]), (r["outer_radius_m"], clamp["outer_radius_m"]), (r["inner_radius_m"], clamp["inner_radius_m"]),
+                 (r["bolt"], clamp["bolts"]), (r["grade"], clamp["grades"]), (r["preload_fraction"], clamp["preload_fraction"]),
+                 (r["plug_mm"], clamp["plug_mm"]), (r["web_mm"], clamp["web_mm"] if two else [0]), (c["leg_angle_deg"], chute["leg_angle_deg"]),
+                 (c["lug_mm"], chute["lug_mm"]), (c["lug_width_mm"], chute["lug_width_mm"]), (c["bolt"], chute["bolts"]), (c["grade"], chute["grades"])]
+        asked += [(r["station_width_mm"], clamp["station_width_mm"])] if two else []
+        if wrong := [str(v) for v, allowed in asked if v not in allowed]:
+            raise Fault(f"not in the search lists: {', '.join(wrong)}")
+        gear = s.make_gear(g["packing"], g["foot_half_width_m"], g["guide"], g["plunger"], g["core_grade"], g["core_diameter_mm"], g["stroke_m"], g["overlap_m"])
+        frame = s.make_frame(r["kind"], r["outer_radius_m"], r["inner_radius_m"], r["station_width_mm"] if two else 0, r["bolt"], r["grade"], r["preload_fraction"])
+        for part in (gear, frame):
+            if isinstance(part, str):
+                raise Fault(part)
+        plate = next((p for p in frame.plates if p[1:3] == (r["plate"], r["plate_mm"])), None)
+        if plate is None:
+            raise Fault(f"plate {r['plate']} {r['plate_mm']} mm is not an option rated for {s.plate_limit_c:g} C")
+        lug = s.make_lug(c["leg_angle_deg"], c["lug_mm"], c["lug_width_mm"], c["bolt"], c["grade"], plate[2])
+        return (gear, frame, next(p for p in frame.plugs if p[1] == r["plug_mm"]), next(w for w in frame.webs if w[1] == r["web_mm"]), plate, lug)
+
+    def describe(s, design):
+        """What the evidence must say about a design: sizes, masses, use of every strength and failures over all samples."""
+        gear, frame, plug, web, plate, lug = design
+        uses = {g: [] for g in SIZING_USES}
+        for i in range(len(s.samples)):
+            need = s.demand(i, frame, gear)
+            for g, use in (("gear", s.gear_use(i, gear)), ("frame", s.frame_use(i, frame, need)), ("plug", s.plug_use(i, frame, need, plug[1])),
+                           ("web", s.web_use(i, frame, need, web[1])), ("plate", s.plate_use(i, frame, need, *plate[1:3])),
+                           ("chute", s.chute_use(i, lug))):
+                uses[g].append(use)
+        failed = {g: {i for i, use in enumerate(u) if i and max(use) > 1} for g, u in uses.items()}
+        table = {}
+        for g, names in SIZING_USES.items():
+            for name, column in zip(names, zip(*uses[g])):
+                table[name] = {"base": column[0], "worst_allowed": sorted(column[1:] or column, reverse=True)[s.allowed[g] if column[1:] else 0]}
+        kg = {"gear": gear.kg, **frame.kg, "plugs": plug[0], "webs": web[0], "plates": plate[0] - plate[3], "lugs": lug.kg}
+        kg["fasteners"] += plate[3]
+        room = gear.stroke * gear.cos
+        return {"gear": {"height_m": gear.height, "crush_force_n": gear.crush, "deceleration_g": gear.decel_g, "stroke_available_m": room,
+                         "stroke_needed_m": table["gear_stroke"]["worst_allowed"] * room, "failures": len(failed["gear"]), "mass_kg": gear.kg},
+                "root": {"temperature_margin_c": s.data["plates"][plate[1]]["temperature_max_c"] - s.plate_limit_c, "plate_radius_m": plate[4],
+                         "failures": {g: len(failed[g]) for g in ("frame", "plug", "web", "plate")}},
+                "chute": {"failures": len(failed["chute"])}, "mass_kg": {**kg, "total": sum(kg.values())},
+                "union_failures": len(set().union(*failed.values())), "utilisation": table}
 
 
 # --- Rules: plain values in, list of faults out. Empty list means pass. ---
@@ -937,6 +1540,128 @@ def search_faults(designs, want):
 
 # --- Checks: read the real design files, then apply rules. d has req, part, material, part_names, ev, text and unsure. ---
 
+def same_faults(name, got, want):
+    """Every value in want must be in got, within 0.1%. Whole numbers must be equal."""
+    if isinstance(want, dict):
+        if not isinstance(got, dict):
+            return [f"{name} is missing"]
+        return [f for k, v in want.items() for f in same_faults(f"{name} {k}".strip(), got.get(k), v)]
+    if got is None:
+        return [f"{name} is missing"]
+    if got == want or isinstance(want, float) and math.isfinite(want) and abs(got - want) <= max(1e-3 * abs(want), 1e-5):
+        return []
+    return [f"{name} is {got:g}, recalculated {want:g}"]
+
+
+def sample_faults(reported, seed, samples):
+    """The samples must be the ones the seed gives; the first and last prove it."""
+    wants = {"seed": seed, "count": len(samples) - 1, "order": [*SAMPLED_LOADS, *SAMPLED_JOINTS]}
+    faults = [f"samples: {k} is {reported.get(k)}, should be {v}" for k, v in wants.items() if reported.get(k) != v]
+    for name, mine in (("first", samples[1]), ("last", samples[-1])):
+        got = reported.get(name) or []
+        if len(got) != len(mine) or any(abs(a - b) > 1e-6 for a, b in zip(got, mine)):
+            faults.append(f"samples: the {name} one is not what the seed gives")
+    return faults
+
+
+def allowance_faults(described, allowed):
+    """No strength may be exceeded in the base case, nor in more samples than allowed."""
+    failures = {"gear": described["gear"]["failures"], **described["root"]["failures"], "chute": described["chute"]["failures"]}
+    return [f"{k} is overloaded in the base case: {v['base']:.2f} times its limit" for k, v in described["utilisation"].items() if v["base"] > 1] + \
+        [f"{k} fails in {failures[k]} samples, {n} allowed" for k, n in allowed.items() if failures[k] > n] + \
+        at_most("samples in which anything fails", described["union_failures"], sum(allowed.values()), "")
+
+
+def budget_faults(total_kg, budget_kg, said_within):
+    faults = [f"structure is {total_kg - budget_kg:.2f} kg over its mass budget ({total_kg:.2f} kg, {budget_kg:.2f} kg available)"] \
+        if total_kg > budget_kg else []
+    return faults + ([f"within_budget is {said_within}, should be {not faults}"] if said_within is not (not faults) else [])
+
+
+def lighter_faults(total_kg, lightest_kg, what):
+    """1 g covers rounding."""
+    return [f"a lighter design holds: {lightest_kg:.3f} kg, not {total_kg:.3f} kg ({what})"] if total_kg > lightest_kg + 0.001 else []
+
+
+def crosscheck_faults(listed, cases):
+    """The structure's arm loads at the inputs of loads.json must equal the largest root moments in loads.json."""
+    got, faults = {c["case"]: c for c in listed}, []
+    for name, source in SIZING_CASES.items():
+        real = max((a["root_moment_nm"] for c in cases if c["name"] == source for a in c["arms"]), default=None)
+        if name not in got or real is None:
+            faults.append(f"crosscheck: no {name}")
+            continue
+        for key in ("root_moment_nm", "loads_json_nm"):
+            faults += off(f"crosscheck {name} {key}", got[name][key], real, 0.001)
+    return faults
+
+
+def flight_run_faults(run, sim):
+    faults = [f"{k} is {run.get(k)}, should be {v}" for k, v in (("seed", sim["seed"]), ("dtype", "float64")) if run.get(k) != v]
+    faults += at_least("flights", run["flights"], sim["flights"], "")
+    if run.get("cpu_gpu_max_difference") is None:
+        return faults + ["CPU and GPU results have not been compared"]
+    return faults + at_most("largest CPU to GPU difference", run["cpu_gpu_max_difference"], 1e-6, "")
+
+
+def validation_faults(listed, wants):
+    """The simulator's tests against known answers, judged by the answers and tolerances worked out here."""
+    faults = []
+    for name, (want, most) in wants.items():
+        found = [v for v in listed if v["name"].startswith(name)]
+        if len(found) != 1:
+            faults.append(f"validation '{name}' is listed {len(found)} times, should be 1")
+            continue
+        v = found[0]
+        if v["pass"] is not True or abs(v["value"] - v["expected"]) > v["tolerance"]:
+            faults.append(f"validation '{name}' fails")
+        faults += [f"validation '{name}' {k} is {v[k]:.6g}, should be {want:.6g}" for k in ("value", "expected") if abs(v[k] - want) > most]
+        faults += at_most(f"validation '{name}' tolerance", v["tolerance"], most, "")
+    return faults
+
+
+def scenario_faults(scenarios, replay, flights, replay_flights):
+    """Every scenario and quantity present, every flight counted and landed, and quantiles in order."""
+    if [(s["name"], s["index"]) for s in scenarios] != [(n, k) for k, n in enumerate(SCENARIO_ORDER)]:
+        return [f"scenarios are {[s['name'] for s in scenarios]}, should be {list(SCENARIO_ORDER)}"]
+    faults = []
+    for s in scenarios:
+        name = s["name"]
+        faults += [f"{name}: {s['flights']} flights, the run says {flights}"] if s["flights"] != flights else []
+        faults += [f"{name}: {s.get('not_landed')} flights did not land"] if s.get("not_landed") != 0 else []
+        for k in SCENARIOS[name]:
+            low, m, some = k in LOWEST_COUNTS, s["metrics"].get(k, {}), replay.get(name, {}).get(k, [])
+            row = [m.get(q) for q in (("min", "p0.1", "p50") if low else ("p50", "p99", "p999", "max"))]
+            if None in row or row != sorted(row):
+                faults.append(f"{name}: {k} quantiles are missing or out of order")
+            elif len(some) != replay_flights or (min(some) < row[0] if low else max(some) > row[-1]):
+                faults.append(f"{name}: {k} replay needs {replay_flights} flights within the reported extremes")
+    return faults
+
+
+def coverage_faults(proposed, scenarios, given):
+    """The load inputs must reach at least as high as the simulation. Loads grow with each of them, so lower is covered."""
+    by_name, faults = {s["name"]: s["metrics"] for s in scenarios}, []
+    for name, (metric, places) in PROPOSED.items():
+        p = proposed.get(name, {})
+        if p.get("from") not in places or any(p.get(q) != by_name[p["from"]][metric][q] for q in ("p50", "p999", "max")):
+            faults.append(f"proposed {name} is not what its scenario gives")
+        most, where = max((by_name[s][metric]["max"], s) for s in places)
+        if most > given[name]["range"][1]:
+            faults.append(f"{name} reaches {most:.3g} in {where}, above its range to {given[name]['range'][1]:g}: "
+                          "load input no longer covers the simulation")
+    return faults
+
+
+def nearly_faults(name, got, wants, tolerance):
+    """got and wants: lists of numbers. Reports only the worst difference."""
+    if len(got) != len(wants):
+        return [f"{name}: {len(got)} values, should be {len(wants)}"]
+    worst = max(range(len(wants)), key=lambda k: abs(got[k] - wants[k]) / abs(wants[k]))
+    difference = abs(got[worst] - wants[worst]) / abs(wants[worst])
+    return [f"{name} is {got[worst]:.9g}, recalculated {wants[worst]:.9g} (differs by {difference:.2g}, limit {tolerance:g})"] if difference > tolerance else []
+
+
 def motor_choice(d):
     m = d.part("motor")
     faults = voltage_faults(m["bench_voltage_v"], d.part("battery_pack")["nominal_voltage_v"])
@@ -1188,7 +1913,7 @@ def load_balance(d):
     a, given = {k: v["value"] for k, v in options["assumptions"].items()}, options["load_assumptions"]
 
     def use(name):
-        if given.get(name, {}).get("status") not in ("sourced", "derived"):
+        if given.get(name, {}).get("status") not in SETTLED:
             d.unsure(f"{name} (needs a source)")
         return given.get(name, {}).get("value")
 
@@ -1225,10 +1950,123 @@ def load_balance(d):
     return faults
 
 
+def structure_sizing(d):
+    """Recalculates every run from the design files, then searches every option for a lighter design that holds."""
+    data, options, m, b, tube = d.ev("structure"), design_options(d), d.part("motor"), d.part("battery_pack"), d.part("arm_tube")
+    q, given = options["structure_search"], options["load_assumptions"]
+    for name in [n for n in SAMPLED_LOADS if n != "landing_one_side_share"] + [
+            "rotor_inertia_kg_m2", "parachute_drag_coefficient", "parachute_diameter_m", "parachute_deceleration_limit_g"]:
+        if given[name].get("status") not in SETTLED:
+            d.unsure(f"{name} (needs a source)")
+    d.unsure("structure_search settings (need sources)")
+    materials = {k: {**v, "strengths_mpa": d.material(k)} for k, v in d.materials.items() if k in {
+        "al6061_t651_plate", *(f"steel_bolt_{g.replace('.', '_')}" for g in q["clamp"]["grades"]), *(p["material"] for p in options["structure_data"]["plates"].values())}}
+    key = m.get("option"), m["count"], b.get("option"), b["count"], tube.get("option")
+    designs = expected_designs(options, d.req, d.req("takeoff_mass_max_kg"))
+    if key not in designs:
+        return ["the chosen parts are not a design in the search, so there is no mass budget"]
+    budget = designs[key]["other_mass_budget_kg"] - sum(q["equipment_mass_kg"].values())
+    if [r["name"] for r in data["runs"]] != list(SIZING_RUNS):
+        return [f"runs are {[r['name'] for r in data['runs']]}, should be {list(SIZING_RUNS)}"]
+
+    faults = []
+    for run in data["runs"]:
+        name, changed = run["name"], {**options, "structure_search": {**q}, "load_assumptions": {**given}}
+        if held := SIZING_RUNS[name]:
+            group = changed["load_assumptions"] if held in given else changed["structure_search"]
+            entry = given[held] if held in given else q["sampled"][held]
+            entry = {**entry, "range": [entry["value"]] * 2}
+            if held in given:
+                group[held] = entry
+            else:
+                group["sampled"] = {**q["sampled"], held: entry}
+        if name == "base_only":
+            changed["structure_search"]["samples"] = 0
+        s = Sizing(changed, d.req, m, b, tube, materials)
+        found = []
+        try:
+            mine = s.describe(s.reported_design(run))
+            total = mine["mass_kg"]["total"]
+            found += budget_faults(total, budget, run["within_budget"]) if name == "all_ranges" else []
+            found += allowance_faults(mine, s.allowed) + same_faults("", run, {**mine, "budget_kg": budget})
+        except Fault as e:
+            found.append(str(e))
+            total = run["mass_kg"]["total"]
+        limit = given["parachute_deceleration_limit_g"]["value"]
+        limits = sorted({limit, *q["gear"]["deceleration_limits_g"]})
+        gears = s.lightest_gears(limits)
+        used = next((g for g in limits if g >= limit and gears[g]), None)
+        if used is None:
+            faults += [f"{name}: {f}" for f in [*found, "no landing gear holds at any limit"]]
+            continue
+        if run["limit_g"] != used or run["limit_needs_owner"] is not (used > limit):
+            found.append(f"limit {run['limit_g']} g, needs owner {run['limit_needs_owner']}; should be {used:g} g, {used > limit}")
+        if used > limit:
+            d.unsure(f"parachute landing at {used:g} g needs your decision ({limit:g} g cannot be met)")
+        found += at_most("parachute landing deceleration", run["gear"]["deceleration_g"], used, "g")
+        said = {x["limit_g"]: x["mass_kg"] for x in run["by_limit"]}
+        for g in q["gear"]["deceleration_limits_g"]:
+            if g not in said or (said[g] is None) != (gears[g] is None) or gears[g] and abs(said[g] - gears[g].kg) > 0.001:
+                found.append(f"lightest gear at {g} g is {said.get(g)} kg, recalculated {gears[g] and round(gears[g].kg, 3)}")
+        if best := s.lightest_design(used):
+            gear, frame, plug, web, plate, lug = best
+            least = gear.kg + sum(frame.kg.values()) + plug[0] + web[0] + plate[0] + lug.kg
+            found += lighter_faults(total, least, f"feet {gear.half_width:g} m, {gear.core} {gear.core_mm} mm, clamp {frame.outer:g} to {frame.inner:g} m, "
+                                                  f"{plate[1]} {plate[2]:g} mm")
+        else:
+            found.append("no design holds")
+        faults += [f"{name}: {f}" for f in found]
+    for group, names in (("plates", [r["root"]["plate"] for r in data["runs"]]), ("leg_tubes", [q["gear"]["brace"]])):
+        for n in names:
+            if options["structure_data"][group].get(n, {}).get("confirmed") is not True:
+                d.unsure(n)
+    return faults + sample_faults(data["samples"], q["seed"], structure_samples(options)) + \
+        crosscheck_faults(data["crosscheck"], d.ev("loads")["cases"])
+
+
+def flight_sim(d):
+    """Repeats the random numbers, the whole parachute scenario, the known answers and the lift after a motor failure. The other
+    flights need numpy, so their results are the simulator's own."""
+    data, options, m = d.ev("flight_sim"), design_options(d), d.part("motor")
+    sim, given, airs = options["flight_sim"], options["load_assumptions"], approved_densities(d.req)
+    radius = tip_gap_radius(m["propeller_diameter_m"], m["count"], options["assumptions"]["tip_gap_min_fraction_of_diameter"]["value"])
+    d.part("battery_pack")
+    d.unsure("flight_sim settings (need sources)")
+    d.unsure("flights other than the parachute (reported by the simulator, not recalculated)")
+    for name in ("centre_inertia_kg_m2", "other_mass_centre_height_m", "rotor_inertia_kg_m2", "parachute_drag_coefficient", "parachute_diameter_m"):
+        if given[name].get("status") not in SETTLED:
+            d.unsure(f"{name} (needs a source)")
+    replay, flights, few = data["replay"], data["run"]["flights"], sim["replay_flights"]
+    faults = flight_run_faults(data["run"], sim) + scenario_faults(data["scenarios"], replay, flights, few)
+    if any("scenarios are" in f or "quantiles" in f or "replay needs" in f for f in faults):
+        return faults
+    faults += coverage_faults(data["proposed"], data["scenarios"], given)
+    faults += validation_faults(data["validation"], expected_validation(sim, given, m, radius, d.req))
+
+    some = zip(*(opening_flight(sim, n, airs, given, (100, 1000)) for n in range(few)))
+    every = list(zip(*(opening_flight(sim, n, airs, given) for n in range(min(flights, sim["flights"])))))
+    for k, mine, values in zip(CHUTE_METRICS, some, every):
+        faults += nearly_faults(f"parachute replay {k}", replay["parachute"][k], mine, REPLAY_TOLERANCE)
+        row = data["scenarios"][-1]["metrics"][k]
+        faults += nearly_faults(f"parachute {k} over all flights", [row[q] for q in ("p50", "p99", "p999", "max")],
+                                [quantile(values, q) for q in (0.5, 0.99, 0.999, 1)], STEP_TOLERANCE)
+
+    after, margins, name = replay["motor_failure_landing"], [], "motor_failure_landing"
+    ring = [{"position_mm": [1000 * v for v in tip], "spin": 1 if k % 2 == 0 else -1} for k, tip in enumerate(arm_tips(m["count"], radius))]
+    for n, volts in enumerate(after["pack_voltage_min_v"]):
+        mass, x, y, air = (flight_draw(sim, name, n, c) for c in (0, 1, 2, 22))
+        limit = max_thrust_n(m, airs[int(5 * air)], volts) / between(sim["mass_kg"], mass) / G
+        margins.append((m["count"] - 2) * limit)
+        cg = [1000 * between(sim["cg_xy_m"], u) for u in (x, y)]
+        faults += at_least(f"flight {n} after a motor failure, at its lowest voltage: balanced lift / weight",
+                           sum(best_balanced_thrusts(ring, cg, 0, 1.0, True)) * limit, d.req("motor_failure_lift_ratio_min"), "")
+    return faults + nearly_faults("lift margin after a motor failure", after["lift_margin"], margins, 0.001)
+
+
 CHECKS = {f.__name__: f for f in (
     motor_choice, motor_data, motor_rating, motor_current, motor_failure, battery_size, battery_capacity, battery_current, weight,
     hover_time, arm_stiffness, vibration, parachute_landing, load_path, stress_geometry, equilibrium, mesh_quality, strength,
-    load_cases, load_balance, gazebo_motors, real_drones, design_search, chosen_design)}
+    load_cases, load_balance, structure_sizing, flight_sim, gazebo_motors, real_drones, design_search, chosen_design)}
 
 
 # --- Runner ---
@@ -1266,7 +2104,7 @@ def run_check(check, requirements, parts, ev=evidence, text=read_text):
 
     names = [k for k in parts if not k.startswith("_")]
     try:
-        faults = check(SimpleNamespace(req=req, part=part, material=material, part_names=names, ev=get, text=text,
+        faults = check(SimpleNamespace(req=req, part=part, material=material, materials=parts.get("_materials", {}), part_names=names, ev=get, text=text,
                                        unsure=unconfirmed.add))
     except Fault as e:
         faults = [str(e)]
@@ -1408,6 +2246,107 @@ def sample_loads(options, parts, requirements):
     return {"takeoff_mass_kg": mass, "geometry": {"arm_radius_m": 0.88, "clamp_end_radius_m": 0.27, "lever_m": lever}, "cases": cases}
 
 
+SAMPLE_RANGES = {"gust_thrust_ratio": [1.2, 1.6], "handling_lift_factor": [1.2, 1.8], "pitch_rate_rad_s": [1.0, 5.0], "landing_speed_m_s": [1.8, 2.2],
+                 "landing_side_load_fraction": [0.2, 0.6], "landing_one_side_share": [0.6, 1.0], "parachute_opening_speed_m_s": [10.0, 25.0],
+                 "parachute_opening_factor": [0.2, 1.4], "centre_inertia_kg_m2": [0.6, 1.2], "other_mass_centre_height_m": [-0.1, 0.1]}
+
+
+def sample_structure_options():
+    """Search lists short enough to try every combination by hand."""
+    def spread(value, low, high):
+        return {"value": value, "range": [low, high]}
+    data = {
+        "plates": {"metal": {"material": "al6061_t651_plate", "thickness_mm": [2.0, 4.0], "density_kg_m3": 2700.0, "modulus_mpa": 69000.0,
+                             "temperature_max_c": 75.0, "confirmed": True},
+                   "black": {"material": "laminate", "thickness_mm": [3.0, 4.0], "mass_kg_m2": [4.5, 6.0], "modulus_mpa": None,
+                             "temperature_max_c": 110.0, "confirmed": True}},
+        "bolts": {"m4": {"tensile_area_mm2": 8.78, "8.8": [4.4, 3.0]}, "m5": {"tensile_area_mm2": 14.2, "8.8": [7.2, 5.9]},
+                  "shear_to_tensile_ratio": {"8.8": 0.65}},
+        "composite_joint_rules": {"edge_distance_over_diameter_min": 3.0},
+        "leg_tubes": {"slim": {"outside_diameter_mm": 25.0, "inside_diameter_mm": 22.0, "mass_kg_per_m": 0.17, "axial_modulus_mpa": 64000.0,
+                               "axial_tensile_strength_mpa": 650.0, "confirmed": True}},
+        "crushable_absorbers": {"stroke_fraction": 0.7, "hexcel_soft": [0.8, 48], "hexcel_firm": [1.8, 72]}}
+    search = {
+        "seed": 7, "samples": 200, "allowed_failures": {"gear": 1, "frame": 1, "plug": 1, "web": 1, "plate": 1, "chute": 1},
+        "sampled": {"crush_strength_factor": spread(1.0, 0.9, 1.3), "clamp_friction": spread(0.2, 0.1, 0.3),
+                    "preload_loss_fraction": spread(0.2, 0.0, 0.4), "preload_scatter_factor": spread(1.0, 0.75, 1.25)},
+        "equipment_mass_kg": {"parachute": 2.5, "other": 1.0}, "carbon_bearing_mpa": 313.0, "unnotched_open_hole_factor": {"laminate": 0.6},
+        "aluminium_hot_factor": 0.93, "dark_surface_extra_c": 10.0, "plate_modulus_if_missing_mpa": 44000.0,
+        "tube_strength_if_missing_mpa": {"axial": 650.0, "shear": 66.0}, "steel_density_kg_m3": 7850.0, "ring_moment_factor": 0.1,
+        "clamp": {"kinds": ["two_station", "long"], "outer_radius_m": [0.24, 0.27], "inner_radius_m": [0.08, 0.12], "station_width_mm": [15, 20],
+                  "bolts": ["m4", "m5"], "grades": ["8.8"], "preload_fraction": [0.7, 1.0], "plug_mm": [2.0, 4.0, 5.0], "web_mm": [1.0, 2.0],
+                  "crown_mm": 4.0, "bolt_gap_mm": 2.0, "hole_over_bolt": 1.1, "plate_infill_fraction": 0.25},
+        "gear": {"packing": ["top", "below"], "foot_half_width_m": [0.30, 0.36], "guide_plunger": [["fits", "slim"]], "brace": "slim",
+                 "core_diameter_mm": [22, 33], "stroke_m": [0.2, 0.25], "overlap_m": [0.1, 0.15], "leg_node_x_m": 0.18, "leg_node_y_m": 0.20,
+                 "end_gap_m": 0.02, "guide_above_hub_max_m": 0.25, "fitting_mass_kg": 0.08, "tip_angle_min_deg": 30.0, "deceleration_limits_g": [5, 8]},
+        "payload_box_m": [0.3, 0.25, 0.214], "payload_ground_clearance_m": 0.05, "mount_height_m": 0.01, "pack_gap_mm": 5.0,
+        "propeller_clearance_m": 0.05,
+        "chute": {"lugs": 3, "leg_angle_deg": [45, 60], "lug_mm": [3, 5], "lug_width_mm": [20, 30], "bolts": ["m4", "m5"], "grades": ["8.8"], "pin_mm": 8.0}}
+    flight = {"seed": 9, "flights": 40, "replay_flights": 4, "mass_kg": [34.0, 44.0], "cg_xy_m": [-0.02, 0.02], "body_drag_area_m2": [0.2, 0.5],
+              "rotor_drag_per_thrust_s_m": [0.003, 0.015], "yaw_drag_nms2": [0.03, 0.12], "turbulence_height_m": 60.0,
+              "parachute": {"deploy_delay_s": [0.5, 2.5], "fill_constant": [1.0, 8.0], "area_exponent": 2.0, "start_speed_m_s": [5.0, 15.0]}}
+    return {"structure_data": data, "structure_search": search, "flight_sim": flight}
+
+
+def sample_sizing(options, parts, requirements, **search):
+    changed = {**options, "structure_search": {**options["structure_search"], **search}}
+    return Sizing(changed, lambda k, default=None: requirements[k]["value"], parts["motor"], parts["battery_pack"], parts["arm_tube"], parts["_materials"])
+
+
+def sample_structure(options, parts, requirements, loads):
+    """Evidence for the lightest design of every run."""
+    runs = []
+    key = "one", 6, "big", 3, "fits"
+    budget = expected_designs(options, lambda k, default=None: requirements.get(k, {"value": default})["value"], 44.0)[key]["other_mass_budget_kg"] - 3.5
+    for name, held in SIZING_RUNS.items():
+        o = copy.deepcopy(options)
+        if held:
+            entry = o["load_assumptions"].get(held) or o["structure_search"]["sampled"][held]
+            entry["range"] = [entry["value"]] * 2
+        s = sample_sizing(o, parts, requirements, **({"samples": 0} if name == "base_only" else {}))
+        gears = s.lightest_gears([5, 8])
+        design = gear, frame, plug, web, plate, lug = s.lightest_design(8)
+        mine = s.describe(design)
+        runs.append({**mine, "name": name, "limit_g": 8, "limit_needs_owner": True, "budget_kg": budget, "within_budget": True,
+                     "by_limit": [{"limit_g": g, "mass_kg": x and x.kg} for g, x in gears.items()],
+                     "gear": {**mine["gear"], "packing": gear.packing, "foot_half_width_m": gear.half_width, "guide": gear.guide, "plunger": gear.plunger,
+                              "core_grade": gear.core, "core_diameter_mm": gear.core_mm, "stroke_m": gear.stroke, "overlap_m": gear.overlap},
+                     "root": {**mine["root"], "kind": frame.kind, "outer_radius_m": frame.outer, "inner_radius_m": frame.inner, "station_width_mm": frame.width,
+                              "bolt": frame.bolt, "grade": frame.grade, "preload_fraction": frame.preload, "plug_mm": plug[1], "web_mm": web[1],
+                              "plate": plate[1], "plate_mm": plate[2]},
+                     "chute": {**mine["chute"], "leg_angle_deg": lug.angle, "lug_mm": lug.lug_mm, "lug_width_mm": lug.width, "bolt": lug.bolt, "grade": lug.grade}})
+    samples = structure_samples(options)
+    tops = {c["name"]: max(a["root_moment_nm"] for a in c["arms"]) for c in loads["cases"]}
+    return {"runs": runs, "crosscheck": [{"case": k, "root_moment_nm": tops[v], "loads_json_nm": tops[v]} for k, v in SIZING_CASES.items()],
+            "samples": {"seed": 7, "count": 200, "order": [*SAMPLED_LOADS, *SAMPLED_JOINTS], "first": list(samples[1]), "last": list(samples[-1])}}
+
+
+def sample_flight_sim(options, parts, requirements):
+    def req(key):
+        return requirements[key]["value"]
+    sim, given, m, airs = options["flight_sim"], options["load_assumptions"], parts["motor"], approved_densities(req)
+    few, name, scenarios, replay = sim["replay_flights"], "motor_failure_landing", [], {}
+    for n, scenario in enumerate(SCENARIO_ORDER):
+        metrics = {k: {"min": 1.0, "p0.1": 1.0, "p50": 1.2} if k in LOWEST_COUNTS else {"p50": 0.8, "p99": 1.1, "p999": 1.2, "max": 1.2}
+                   for k in SCENARIOS[scenario]}
+        replay[scenario] = {k: [1.0] * few for k in metrics}
+        scenarios.append({"name": scenario, "index": n, "flights": sim["flights"], "not_landed": 0, "metrics": metrics})
+    for k, some, every in zip(CHUTE_METRICS, zip(*(opening_flight(sim, n, airs, given, (100, 1000)) for n in range(few))),
+                              zip(*(opening_flight(sim, n, airs, given) for n in range(sim["flights"])))):
+        replay["parachute"][k] = list(some)
+        scenarios[-1]["metrics"][k] = {n: quantile(every, q) for n, q in (("p50", 0.5), ("p99", 0.99), ("p999", 0.999), ("max", 1))}
+    replay[name]["pack_voltage_min_v"], margins = [48.0] * few, []
+    for n in range(few):
+        mass, air = (flight_draw(sim, name, n, c) for c in (0, 22))
+        margins.append(4 * max_thrust_n(m, airs[int(5 * air)], 48.0) / between(sim["mass_kg"], mass) / G)
+    replay[name]["lift_margin"] = margins
+    scenarios[4]["metrics"]["pack_voltage_min_v"], by_name = {"min": 47.0, "p0.1": 47.0, "p50": 50.0}, {s["name"]: s["metrics"] for s in scenarios}
+    wants = expected_validation(sim, given, m, tip_gap_radius(0.8, 6, 0.1), req)
+    return {"run": {"flights": sim["flights"], "seed": sim["seed"], "dtype": "float64", "cpu_gpu_max_difference": 1e-9}, "scenarios": scenarios, "replay": replay,
+            "validation": [{"name": f"{k}, unit", "value": v, "expected": v, "tolerance": most, "pass": True} for k, (v, most) in wants.items()],
+            "proposed": {k: {**{q: by_name[places[0]][metric][q] for q in ("p50", "p999", "max")}, "from": places[0]} for k, (metric, places) in PROPOSED.items()}}
+
+
 @functools.cache
 def fixed_sample():
     """A small made-up design that passes every check. Numbers are for testing only, not for the real drone."""
@@ -1415,7 +2354,7 @@ def fixed_sample():
         return {"value": value, "status": "decided"}
 
     requirements = {k: decided(v) for k, v in {
-        "payload_mass_max_kg": 10.0, "takeoff_mass_max_kg": 44.0, "hover_time_min": 44.0, "gust_m_s": 15.0,
+        "payload_mass_max_kg": 10.0, "takeoff_mass_max_kg": 44.0, "hover_time_min": 44.0, "gust_m_s": 15.0, "steady_wind_max_m_s": 12.0,
         "temperature_max_c": 45.0, "temperature_min_c": 0.0, "altitude_max_m": 2000.0,
         "temperature_at_altitude_max_c": 30.0, "hover_time_condition": "Delhi_216m_45C",
         "payload_power_in_hover_time_w": 100.0, "hover_loss_allowance_pct": 10.0, "hover_time_battery_state": "new", "motor_failure_lift_ratio_min": 1.1,
@@ -1425,7 +2364,12 @@ def fixed_sample():
     rows = [[2000, 3.0, 0.8, 1400], [6000, 12.0, 2.2, 2400], [8000, 18.0, 2.9, 2800], [12000, 34.0, 4.3, 3400],
             [16000, 53.0, 5.6, 3900], [20000, 76.0, 7.0, 4400]]
     parts = {
-        "_about": "text", "_materials": {"alloy": {"strengths_mpa": {"yield": 450.0}, "confirmed": True}},
+        "_about": "text", "_materials": {
+            "alloy": {"strengths_mpa": {"yield": 450.0}, "confirmed": True},
+            "al6061_t651_plate": {"strengths_mpa": {"yield": 241.0, "shear": 186.0, "bearing": 345.0}, "modulus_mpa": 68900.0,
+                                  "density_kg_m3": 2700.0, "confirmed": True},
+            "steel_bolt_8_8": {"strengths_mpa": {"bolt_tensile": 800.0}, "confirmed": True},
+            "laminate": {"strengths_mpa": {"axial_tensile": 430.0, "axial_compressive": 380.0}, "confirmed": True}},
         "motor": {"count": 6, "bench_voltage_v": 54.0, "bench_temperature_c": 25.0, "mass_kg": 1.0, "mass_tolerance_kg": 0.02, "option": "one",
                   "bench_table": {"columns": ["thrust_g", "current_a", "torque_nm", "rpm"], "rows": rows},
                   "propeller_diameter_m": 0.8, "rated_thrust_g": [5000, 7500], "tube_mount_mm": 40.0, "ambient_c": [-20, 50],
@@ -1436,7 +2380,7 @@ def fixed_sample():
         "arm_tube": {"count": 6, "outside_diameter_mm": 40.0, "inside_diameter_mm": 37.0, "mass_kg_per_m": 0.3,
                      "axial_tensile_strength_mpa": 750.0, "axial_compressive_strength_mpa": 900.0, "hoop_tensile_strength_mpa": 300.0,
                      "hoop_compressive_strength_mpa": 450.0, "shear_strength_mpa": 60.0,
-                     "axial_modulus_mpa": 100000.0, "mass_tolerance_fraction": 0.04, "temperature_max_c": 135.0,
+                     "axial_modulus_mpa": 100000.0, "hoop_modulus_mpa": 44000.0, "mass_tolerance_fraction": 0.04, "temperature_max_c": 135.0,
                      "option": "fits", "confirmed": True},
         "parachute": {"mass_kg": 2.0, "mass_tolerance_kg": 0.1, "descent_speed_m_s": 4.0, "at_mass_kg": 44.0,
                       "at_density_kg_m3": 1.225, "confirmed": True}}
@@ -1477,6 +2421,11 @@ def fixed_sample():
                       "<motorConstant>9e-4</motorConstant><momentConstant>0.04</momentConstant>"
                       "<maxRotVelocity>440</maxRotVelocity></plugin>" for n in range(6))
     options, search = sample_search(rows, requirements)
+    options.update(sample_structure_options())
+    options["load_assumptions"]["landing_one_side_share"] = {"value": 1.0}
+    for k, limits in SAMPLE_RANGES.items():
+        options["load_assumptions"][k]["range"] = limits
+    loads = sample_loads(options, parts, requirements)
     (clamped_hz, tip_kg), states = clamped_arm(parts["arm_tube"], 1.0, 0.7), {}
     for state, total in (("full", 41.26), ("empty", 31.26)):
         hub = {"hub_mass_kg": total - 6 * tip_kg, "hub_roll_inertia_kg_m2": 0.7, "hub_pitch_inertia_kg_m2": 0.9}
@@ -1492,7 +2441,8 @@ def fixed_sample():
                                                              "flight_controller_m_s2": 30.0, "payload_m_s2": 10.0}},
                "stress": {"arm_tube": dict(tube), "analyses": analyses},
                "landing": {"available_stroke_mm": 260.0, "deceleration_g": 5.0, "absorber_efficiency": 0.9},
-               "search": search, "loads": sample_loads(options, parts, requirements)},
+               "search": search, "loads": loads, "structure": sample_structure(options, parts, requirements, loads),
+               "flight_sim": sample_flight_sim(options, parts, requirements)},
         "files": {PARAMS: "BAT1_CAPACITY 108000.0\n", SDF: f"<sdf>{plugins}</sdf>"}}
 
 
@@ -1529,6 +2479,8 @@ def model_table(name):
 
 CAD, MASS, FLIGHT, STRESS = ("ev", "cad"), ("ev", "mass", "items"), ("ev", "flight"), ("ev", "stress", "analyses")
 LOAD, MODES = ("ev", "loads", "cases"), ("ev", "arm_modes", "states", "full")
+RUN, SEARCH = ("ev", "structure", "runs", 0), ("options", "structure_search")
+SIM, FLOWN = ("ev", "flight_sim"), ("ev", "flight_sim", "scenarios")
 DRONES, FIRST = ("ev", "search", "real_drone_test"), ("ev", "search", "runs", 0, "designs")
 
 def heavier(arms, factor):
@@ -1821,6 +2773,74 @@ CASES = [
     ("design_search", ("req", "hover_loss_allowance_pct", "value"), 0.0, "hover_min is"),  # Rev 4 had no loss allowance
     ("design_search", ("options", "batteries", "big", "capacity_ah"), 40.0, "hover_min is"),
     ("design_search", ("options", "motors", "three"), {}, "KeyError"),
+    ("structure_sizing", ("options", "structure_search", "seed"), 8, "samples: seed is 7, should be 8"),
+    ("structure_sizing", ("ev", "structure", "samples", "count"), 100, "samples: count is 100"),
+    ("structure_sizing", ("ev", "structure", "samples", "order"), lambda x: x[::-1], "samples: order is"),
+    ("structure_sizing", ("ev", "structure", "samples", "first", 3), lambda v: v + 1e-5, "the first one is not what the seed gives"),
+    ("structure_sizing", ("ev", "structure", "samples", "first", 3), lambda v: v + 1e-7, None),
+    ("structure_sizing", ("ev", "structure", "samples", "last"), GONE, "the last one is not"),
+    ("structure_sizing", (*RUN, "mass_kg", "plates"), lambda v: v * 0.95, "mass_kg plates is"),
+    ("structure_sizing", (*RUN, "mass_kg", "plates"), lambda v: v * 1.0009, None),
+    ("structure_sizing", (*RUN, "mass_kg", "lugs"), GONE, "mass_kg lugs is missing"),
+    ("structure_sizing", (*RUN, "utilisation", "plate_bearing", "base"), lambda v: v * 313 / 1370, "plate_bearing base is"),  # bolt-torque dependent value
+    ("structure_sizing", (*SEARCH, "carbon_bearing_mpa"), 100.0, "plate fails in"),
+    ("structure_sizing", ("options", "structure_data", "plates", "black", "temperature_max_c"), 74.9, "not an option rated for 75 C"),
+    ("structure_sizing", ("options", "structure_data", "plates", "black", "temperature_max_c"), 75.0, "temperature_margin_c is"),  # still allowed
+    ("structure_sizing", (*RUN, "gear", "stroke_needed_m"), 0.30, "gear stroke_needed_m is 0.3"),
+    ("structure_sizing", ("options", "load_assumptions", "landing_side_load_fraction"), {"value": 0.5, "range": [0.2, 1.2]}, "gear fails in"),
+    ("structure_sizing", ("options", "load_assumptions", "parachute_rated_speed_m_s", "value"), 5.0, "overloaded in the base case"),
+    ("structure_sizing", (*RUN, "root", "failures", "frame"), 5, "root failures frame is 5"),
+    ("structure_sizing", (*RUN, "union_failures"), 17, "union_failures is 17"),
+    ("structure_sizing", ("options", "structure_data", "plates", "wonder"), {
+        "material": "laminate", "thickness_mm": [3.0], "mass_kg_m2": [2.0], "modulus_mpa": None, "temperature_max_c": 110.0}, "a lighter design holds"),
+    ("structure_sizing", (*SEARCH, "clamp", "web_mm"), [0.95, 1.0, 2.0], "a lighter design holds"),
+    ("structure_sizing", (*SEARCH, "gear", "tip_angle_min_deg"), 35.0, "tips over too easily"),
+    ("structure_sizing", (*RUN, "gear", "foot_half_width_m"), 0.25, "not in the search lists: 0.25"),  # 24 degrees
+    ("structure_sizing", (*SEARCH, "propeller_clearance_m"), 0.2, "too near a propeller"),
+    ("structure_sizing", (*RUN, "root", "station_width_mm"), 12, "not in the search lists: 12"),
+    ("structure_sizing", (*SEARCH, "equipment_mass_kg", "other"), 3.9, "over its mass budget"),
+    ("structure_sizing", (*RUN, "within_budget"), False, "within_budget is False, should be True"),
+    ("structure_sizing", (*RUN, "limit_needs_owner"), False, "should be 8 g, True"),
+    ("structure_sizing", (*RUN, "by_limit", 1, "mass_kg"), 1.5, "lightest gear at 8 g is 1.5 kg"),
+    ("structure_sizing", (*RUN, "by_limit", 0, "mass_kg"), 1.5, "lightest gear at 5 g is 1.5 kg"),
+    ("structure_sizing", (*RUN, "gear", "deceleration_g"), 8.1, "parachute landing deceleration 8.10 g"),
+    ("structure_sizing", ("ev", "structure", "runs"), lambda x: x[:4], "runs are"),
+    ("structure_sizing", ("ev", "structure", "crosscheck", 0, "root_moment_nm"), lambda v: v * 1.002, "crosscheck gust root_moment_nm"),
+    ("structure_sizing", ("ev", "structure", "crosscheck"), [], "crosscheck: no gust"),
+    ("flight_sim", (*SIM, "validation"), lambda x: x[1:], "is listed 0 times"),
+    ("flight_sim", (*SIM, "validation", 2, "expected"), 19.7, "'2 free fall' expected is 19.7"),
+    ("flight_sim", (*SIM, "validation", 2, "tolerance"), 0.1, "'2 free fall' tolerance"),
+    ("flight_sim", (*SIM, "validation", 2, "pass"), False, "'2 free fall' fails"),
+    ("flight_sim", (*SIM, "validation", 8, "value"), 1.0, "'5 five rotors' fails"),
+    ("flight_sim", (*SIM, "run", "seed"), 10, "seed is 10, should be 9"),
+    ("flight_sim", ("options", "flight_sim", "seed"), 10, "parachute replay speed_at_release_m_s is"),
+    ("flight_sim", (*SIM, "run", "flights"), 39, "flights 39.00, needs 40"),
+    ("flight_sim", (*SIM, "run", "dtype"), "float32", "dtype is float32"),
+    ("flight_sim", (*SIM, "run", "cpu_gpu_max_difference"), 1e-3, "largest CPU to GPU difference"),
+    ("flight_sim", (*SIM, "run", "cpu_gpu_max_difference"), 1e-6, None),
+    ("flight_sim", (*SIM, "run", "cpu_gpu_max_difference"), None, "have not been compared"),
+    ("flight_sim", (*FLOWN, 0, "metrics", "tilt_deg", "p99"), 1.3, "tilt_deg quantiles are missing or out of order"),
+    ("flight_sim", (*FLOWN, 0, "metrics", "tilt_deg", "p99"), 1.2, None),
+    ("flight_sim", (*FLOWN, 0, "metrics", "pack_voltage_min_v", "p50"), 0.9, "pack_voltage_min_v quantiles"),
+    ("flight_sim", (*FLOWN, 0, "metrics", "tilt_deg"), GONE, "tilt_deg quantiles are missing"),
+    ("flight_sim", (*FLOWN, 3, "not_landed"), 1, "landing: 1 flights did not land"),
+    ("flight_sim", (*FLOWN, 3, "not_landed"), GONE, "None flights did not land"),
+    ("flight_sim", (*FLOWN, 3, "flights"), 20, "landing: 20 flights"),
+    ("flight_sim", FLOWN, lambda x: x[:5], "scenarios are"),
+    ("flight_sim", (*SIM, "replay", "landing", "tilt_deg"), [1.0], "tilt_deg replay needs 4 flights"),
+    ("flight_sim", (*SIM, "replay", "landing", "tilt_deg", 2), 1.21, "within the reported extremes"),
+    ("flight_sim", (*SIM, "replay", "parachute", "opening_factor", 0), 0.43, "opening_factor replay needs 4 flights within"),  # Rev 5 first guess, typed in
+    ("flight_sim", (*SIM, "replay", "parachute", "opening_factor", 0), lambda v: v * 0.9, "parachute replay opening_factor is"),
+    ("flight_sim", (*SIM, "replay", "parachute", "peak_force_n", 0), lambda v: v * (1 + 5e-7), None),
+    ("flight_sim", (*SIM, "replay", "parachute", "peak_force_n", 0), lambda v: v * (1 + 2e-6), "parachute replay peak_force_n"),
+    ("flight_sim", (*FLOWN, 5, "metrics", "peak_force_n", "p50"), lambda v: v * 1.004, None),
+    ("flight_sim", (*FLOWN, 5, "metrics", "peak_force_n", "p50"), lambda v: v * 1.006, "parachute peak_force_n over all flights"),
+    ("flight_sim", ("options", "load_assumptions", "gust_thrust_ratio", "range"), [1.1, 1.2], None),
+    ("flight_sim", ("options", "load_assumptions", "gust_thrust_ratio", "range"), [1.1, 1.19], "gust_thrust_ratio reaches 1.2"),
+    ("flight_sim", (*SIM, "proposed", "gust_thrust_ratio", "max"), 1.1, "proposed gust_thrust_ratio is not what"),
+    ("flight_sim", (*SIM, "proposed", "gust_thrust_ratio", "from"), "motor_failure_landing", "proposed gust_thrust_ratio is not what"),
+    ("flight_sim", (*SIM, "replay", "motor_failure_landing", "lift_margin", 0), lambda v: v * 1.002, "lift margin after a motor failure"),
+    ("flight_sim", ("req", "motor_failure_lift_ratio_min", "value"), 9.0, "after a motor failure, at its lowest voltage"),
 ]
 
 
@@ -1977,6 +2997,105 @@ def self_test():
     short = reasons(motors__one__tables=[{"voltage_v": 54.0, "rows": motor["tables"][0]["rows"][:2]}])[key]
     assert short["pack_current_a"] is short["hover_current_a"] is short["rotor_hz"] is None and {"motor failure", "motor above rating"} <= set(short["rejected"])
 
+    # Structure, by hand. 334 Nm held over 90 mm shears a 40/37 mm tube at about 41 MPa.
+    area, _, _, peak = tube_section(40.0, 37.0)
+    assert math.isclose(334000 / 90 * peak / area, 41, abs_tol=0.2)
+    s = sample_design()
+    o, p, load_inputs = s["options"], s["parts"], s["options"]["load_assumptions"]
+    z = sample_sizing(o, p, s["req"])
+    assert z.samples[0][:2] == (1.4, 1.5) and len(z.samples) == 201
+    assert z.samples[1][0] == 1.2 + random.Random(7).random() * (1.6 - 1.2) and structure_samples(o) == z.samples
+    assert stop_distance(3, 0) == stop_distance(3, -1) == math.inf and stop_distance(3, 9) == 0.5
+    for i in (0, 1, 50):  # the short load formulas against the general rigid-body ones, which load_balance uses
+        gust, handling, pitch, _, side, _, _, _, centre, high = z.samples[i][:10]
+        given = {k: v["value"] for k, v in load_inputs.items()} | {
+            "gust_thrust_ratio": gust, "handling_lift_factor": handling, "pitch_rate_rad_s": pitch}
+        general = expected_loads(z.mass, p["motor"], z.radius, lambda k: s["req"][k]["value"], given.__getitem__)
+        body = z.mass, 1.0, 0.3 * (z.radius - z.root), z.root, z.radius, 6, centre, high
+        gear = next(g for g in z.all_gears())
+        crush = gear.crush * z.samples[i][10]
+        up, at = 2 * crush / (gear.cos - side * gear.sin), (0, gear.half_width, -gear.height)
+        rest = [((0, 0, z.opening_n(i)), (0, 0, 0), (0, 0, 0))], [((0, 0, 4 * crush / gear.cos), (0, 0, 0), (0, 0, 0))], [((0, side * up, up), (0, 0, 0), at)]
+        wants = [general[k][-1 if k == "yaw_and_pitch" else 0] for k in ("gust", "full_thrust", "motor_failure", "handling_two_tips")]
+        turn = next(x for x in general["yaw_and_pitch"] if x[0][1][0] < 0 and x[0][1][2] < 0)
+        for mine, loads in zip(z.flying(i, 0.25) + z.landing(i, gear, 0.25), [*wants, rest[0], turn, *rest[1:]], strict=True):
+            tips = [root_section(f, m, arm, z.radius - 0.25) for (f, m), arm in zip(tip_loads(loads, *body), z.arms)]
+            assert all(math.isclose(a, b, rel_tol=1e-9, abs_tol=1e-6) for a, b in zip(mine, map(max, *tips))), (i, mine, tips)
+    # A brace holds the leg against F at the foot: moments about the hub pin give brace force x its distance = F x leg length.
+    x, y, node = gear.half_width - 0.2, gear.height - z.block / 2000, 0.2
+    leg = math.hypot(x, y)
+    held = leg - gear.stroke - 0.02
+    end = node + held * x / leg, -held * y / leg  # where the brace meets the guide; its other end is at the centre
+    distance = abs(node * end[1]) / math.hypot(*end)
+    area, _, second, _ = tube_section(25.0, 22.0)
+    most = min(650 * area, math.pi ** 2 * 64000 * second / (1000 * math.hypot(*end)) ** 2)
+    assert math.isclose(gear.factors[-1], 1.5 * leg / distance / most, rel_tol=1e-9)
+    # The star of six 100 mm strips reaching 250 mm: strips of 25000 mm2, less the overlap of a hexagon 100 mm across.
+    frame = next(f for f in z.all_frames() if f.bolt == "m4" and f.outer == 0.24 and f.width == 15 and f.kind == "two_station")
+    strip, end = 2 * (24.2 + 3 * 4), 240 + 3 * 4 - 15 / 2
+    star = 6 * (strip * end - strip ** 2 * math.sqrt(3) / 2) + 6 * strip ** 2 * math.sqrt(3) / 4  # six strips from the hexagon's faces, plus it
+    rim = 1000 * (math.hypot(0.18, 0.20) + 0.010)
+    black = next(q for q in frame.plates if q[1:3] == ("black", 3.0))
+    assert math.isclose(black[0] - black[3], 2 * 4.5e-6 * (star + 0.25 * (math.pi * rim ** 2 - star)), rel_tol=1e-9)
+    assert z.make_frame("two_station", 0.24, 0.19, 20, "m4", "8.8", 1.0) == "stations too close or too narrow"
+    assert z.make_frame("two_station", 0.24, 0.05, 20, "m4", "8.8", 1.0) == "neighbouring blocks touch"
+    assert z.make_gear("below", 0.30, "fits", "slim", "hexcel_firm", 22, 0.25, 0.1) == "tips over too easily"  # 25 degrees
+    assert z.make_gear("top", 0.36, "fits", "slim", "hexcel_firm", 37, 0.25, 0.1) == "core does not fit"
+
+    # The search must agree with trying every combination in full, sample by sample.
+    def passes_all(use):
+        return max(use(0)) <= 1 and sum(max(use(i)) > 1 for i in range(1, 41)) <= 1
+    short = sample_sizing(o, p, s["req"], samples=40)
+    least = math.inf
+    for gear in short.all_gears():
+        if gear.decel_g > 8 or not passes_all(lambda i: short.gear_use(i, gear)):
+            continue
+        for f in short.all_frames():
+            need = [short.demand(i, f, gear) for i in range(41)]
+            if passes_all(lambda i: short.frame_use(i, f, need[i])):
+                fits = [[x[0] for x in options if passes_all(lambda i: use(i, f, need[i], *pick(x)))] for options, use, pick in (
+                    (f.plugs, short.plug_use, lambda x: x[1:]), (f.webs, short.web_use, lambda x: x[1:]), (f.plates, short.plate_use, lambda x: x[1:3]))]
+                if all(fits):
+                    least = min(least, gear.kg + sum(f.kg.values()) + sum(map(min, fits)))
+    gear, frame, plug, web, plate, _ = short.lightest_design(8)
+    assert math.isclose(least, gear.kg + sum(frame.kg.values()) + plug[0] + web[0] + plate[0], abs_tol=1e-6), least
+    assert short.lightest_design(5) is None
+
+    # Allowances and budget at their edges.
+    described = {"gear": {"failures": 4}, "root": {"failures": {"frame": 4, "plug": 2, "web": 2, "plate": 2}}, "chute": {"failures": 2},
+                 "union_failures": 16, "utilisation": {"brace": {"base": 1.0}}}
+    allowed = {"gear": 4, "frame": 4, "plug": 2, "web": 2, "plate": 2, "chute": 2}
+    assert not allowance_faults(described, allowed)
+    assert "anything fails" in allowance_faults({**described, "union_failures": 17}, allowed)[0]
+    assert "gear fails in 5 samples, 4 allowed" in allowance_faults({**described, "gear": {"failures": 5}}, allowed)
+    assert "base case" in allowance_faults({**described, "utilisation": {"brace": {"base": 1.001}}}, allowed)[0]
+    assert not budget_faults(3.0, 3.0, True) and "1.88 kg over" in budget_faults(4.86, 2.98, False)[0]
+    assert len(budget_faults(4.86, 2.98, True)) == 2  # says it fits when it does not
+    assert not lighter_faults(3.001, 3.0, "") and lighter_faults(3.002, 3.0, "")
+
+    # A limit that nothing can meet is named for the owner; a decided one that can be met is settled.
+    def structure_result(**limit):
+        x = sample_design()
+        x["options"]["load_assumptions"]["parachute_deceleration_limit_g"].update(limit)
+        for r in x["ev"]["structure"]["runs"]:
+            r["limit_needs_owner"] = limit.get("value") != 8.0
+        return run_check(structure_sizing, x["req"], x["parts"], lambda n: (x["ev"][n], []), {**x["files"], OPTIONS: json.dumps(x["options"])}.__getitem__)
+    always = {"structure_search settings (need sources)", "battery_pack", "motor_failure_may_yaw (undecided)"}
+    assert structure_result() == ([], always | {"parachute landing at 8 g needs your decision (5 g cannot be met)"})
+    assert structure_result(value=8.0, status="decided") == ([], always)
+    assert "parachute_deceleration_limit_g (needs a source)" in structure_result(status="needs a source")[1]
+
+    # Flight simulation, by hand. The published first number of splitmix64 for this seed; then falls with known answers.
+    assert splitmix(1234567, 0) == 6457827717110365317
+    assert flight_draw({"seed": 1234562}, "parachute", 0, 0) == (6457827717110365317 >> 11) / 2 ** 53
+    release, _, factor = opening(1e7, 1.2, 0.0, 40.0, 2.0, 0.001, 2.0, 3000.0)
+    assert math.isclose(release, math.hypot(3000, 2 * G)) and math.isclose(factor, 1, abs_tol=0.001)  # too heavy to slow down
+    _, peak, _ = opening(40.0, 1.2, 0.0, 40.0, 0.01, 0.0001, 2.0, 0.0)
+    assert peak == 40 * G  # opened almost at rest, the drag only climbs to the weight
+    coarse, fine = (opening(41.0, 1.2, 0.35, 41.15, 1.7, 19.5, 2.0, 7.0, n) for n in ((100, 1000), (400, 8000)))
+    assert all(math.isclose(a, b, rel_tol=1e-7) for a, b in zip(coarse, fine))
+    assert [quantile(range(1, 1001), q) for q in (0.5, 0.99, 0.999, 1)] == [500, 990, 999, 1000]
+
     # Tampered evidence files.
     good = {"design/parts.json": "a", "cad/rev5/x.py": "b"}
     assert not input_faults(good, ["design/parts.json"], good)
@@ -1989,7 +3108,9 @@ def self_test():
     assert OWN_INPUTS["search"] == [OPTIONS, "design/requirements.json", "model/rev5.py", "model/search.py"]
     assert len(input_faults({"model/rev5.py": "a"}, OWN_INPUTS["search"], {"model/rev5.py": "a"})) == 3
     assert OWN_INPUTS["loads"] == [OPTIONS, *DESIGN_INPUTS, "model/rev5.py", "model/loads.py"]
-    assert set(OWN_INPUTS) == {"search", "loads"}  # every other file must still list design/parts.json
+    assert OWN_INPUTS["structure"] == [OPTIONS, *DESIGN_INPUTS, "model/rev5.py", "model/structure.py"]
+    assert OWN_INPUTS["flight_sim"] == [OPTIONS, *DESIGN_INPUTS, "model/rev5.py", "model/flight_sim.py"]
+    assert set(OWN_INPUTS) == {"search", "loads", "structure", "flight_sim"}  # every other file must still list design/parts.json
     for bad in ("NaN", "Infinity", "1e999"):
         try:
             json.loads(bad, parse_float=finite, parse_constant=finite)

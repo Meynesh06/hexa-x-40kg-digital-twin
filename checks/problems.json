@@ -22,7 +22,7 @@
 {"id": 21, "area": "Power", "title": "Battery resistance is an estimate", "needs": []},
 {"id": 22, "area": "Weight", "title": "Takeoff weight is not shown to meet the limit at worst-case tolerances", "needs": [12, 13, 17, 23, 25, 26, 50], "check": "weight"},
 {"id": 23, "area": "Weight", "title": "Weights mix datasheet values and estimates", "needs": []},
-{"id": 24, "area": "Weight", "title": "Parts are not sized to their loads", "needs": [2]},
+{"id": 24, "area": "Weight", "title": "Parts are not sized to their loads", "needs": [2, 73], "check": "structure_sizing"},
 {"id": 25, "area": "Weight", "title": "Wiring, connectors, glue and fasteners are roughly estimated", "needs": []},
 {"id": 26, "area": "Structure", "title": "Arm sizing is not shown to use the chosen tube's stiffness and size", "needs": [], "check": "arm_stiffness"},
 {"id": 27, "area": "Structure", "title": "Vibration reaching the flight controller and payload is not shown to be within limits", "needs": [12, 22, 26], "check": "vibration"},
@@ -71,5 +71,6 @@
 {"id": 70, "area": "Trust", "title": "Not every design option has been tried, or the ranking is not reproducible", "needs": [69], "check": "design_search"},
 {"id": 71, "area": "Trust", "title": "The chosen parts are not shown to be a design the search accepts", "needs": [70], "check": "chosen_design"},
 {"id": 72, "area": "Propulsion", "title": "Motor current is not shown to stay within its rating in hover and after a motor failure", "needs": [12, 21, 22], "check": "motor_current"},
-{"id": 73, "area": "Structure", "title": "Load cases are not shown to balance", "needs": [2, 71], "check": "load_balance"}
+{"id": 73, "area": "Structure", "title": "Load cases are not shown to balance", "needs": [2, 71], "check": "load_balance"},
+{"id": 74, "area": "Flight control", "title": "Loads in gusts, after a motor failure and under the parachute are not shown by a trusted flight simulation", "needs": [2, 71], "check": "flight_sim"}
 ]

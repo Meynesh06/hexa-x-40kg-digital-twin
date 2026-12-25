@@ -1,0 +1,1426 @@
+{
+ "comparison": {
+  "bought_clamps_kg": 0.726,
+  "no_web_plate_stress_mpa": 532.568162,
+  "spring_mass_kg": 5.073238
+ },
+ "crosscheck": [
+  {
+   "case": "gust",
+   "loads_json_nm": 64.075674,
+   "root_moment_nm": 64.075674
+  },
+  {
+   "case": "full_thrust",
+   "loads_json_nm": 164.838963,
+   "root_moment_nm": 164.838963
+  },
+  {
+   "case": "yaw_and_pitch",
+   "loads_json_nm": 77.455887,
+   "root_moment_nm": 77.455887
+  },
+  {
+   "case": "motor_failure",
+   "loads_json_nm": 72.807179,
+   "root_moment_nm": 72.807179
+  },
+  {
+   "case": "landing_one_side",
+   "loads_json_nm": 333.482367,
+   "root_moment_nm": 333.482367
+  },
+  {
+   "case": "parachute_opening",
+   "loads_json_nm": 107.531951,
+   "root_moment_nm": 107.531928
+  },
+  {
+   "case": "handling",
+   "loads_json_nm": 235.206338,
+   "root_moment_nm": 235.206338
+  }
+ ],
+ "inputs": {
+  "design/options.json": "f966d6eb6ca7988032a90f573f578cd578e70399a398009833098c079599e626",
+  "design/parts.json": "dcd2c4021b3a61c4be181d4ae752d0e6f7426e547ffcecfee8468ca299da8f55",
+  "design/requirements.json": "199571dcf8a3b0cf6fcbc03ea610e0b7f012640fbe66bd4ac6cb9e43c69cefd1",
+  "model/rev5.py": "4865783561d6a74af97fab672120b1c92259e6f4f20caa5d9b1f8affde4cd2f6",
+  "model/structure.py": "4d87b45b4a1249e1abdbb96bf8cce307c56e0ca38d0a80e1e5eb4d138fa654e9"
+ },
+ "not_checked": [
+  "Contact pressure and ovalisation of the tube in a real, imperfect clamp; the inner 0-degree plies may crack when the wall bends.",
+  "How load is shared between plates, webs and blocks; local block stresses; pull-through of bolts in the carbon.",
+  "Buckling of plates with cut-outs, and the hub twisting between arms.",
+  "Leg tubes jamming or binding while sliding, and honeycomb crushed at an angle.",
+  "Fatigue, and loss of bolt preload over time beyond the sampled range.",
+  "Forward or drag loads on landing, and sideways drift under the parachute.",
+  "Load reversal in the brace.",
+  "Battery tray and payload mount (they must hold the parachute deceleration and are not sized here).",
+  "Cut from the search: aluminium leg tubes, pocketed blocks, clamps bonded without bolts."
+ ],
+ "runs": [
+  {
+   "budget_kg": 2.982431,
+   "by_limit": [
+    {
+     "gear": null,
+     "limit_g": 5,
+     "mass_kg": null
+    },
+    {
+     "gear": {
+      "brace": "ec_woven_25_22",
+      "brace_length_m": 0.384072,
+      "core_diameter_mm": 22,
+      "core_grade": "hexcel_5052_4.5",
+      "crush_force_n": 680.437553,
+      "deceleration_g": 5.261179,
+      "foot_half_width_m": 0.36,
+      "guide": "rockwest_45536",
+      "guide_length_m": 0.528571,
+      "height_m": 0.601,
+      "leg_angle_deg": 15.498501,
+      "leg_length_m": 0.598773,
+      "mass_kg": 2.16227,
+      "node_to_guide_end_m": 0.278773,
+      "overlap_m": 0.1,
+      "packing": "top",
+      "plunger": "rockwest_46708",
+      "stroke_available_m": 0.289091,
+      "stroke_m": 0.3
+     },
+     "limit_g": 6,
+     "mass_kg": 2.16227
+    },
+    {
+     "gear": {
+      "brace": "ec_woven_25_22",
+      "brace_length_m": 0.374903,
+      "core_diameter_mm": 36,
+      "core_grade": "hexcel_5052_3.0",
+      "crush_force_n": 844.837096,
+      "deceleration_g": 6.715811,
+      "foot_half_width_m": 0.33,
+      "guide": "rockwest_45536",
+      "guide_length_m": 0.457143,
+      "height_m": 0.551,
+      "leg_angle_deg": 13.857035,
+      "leg_length_m": 0.542797,
+      "mass_kg": 1.990969,
+      "node_to_guide_end_m": 0.272797,
+      "overlap_m": 0.1,
+      "packing": "top",
+      "plunger": "rockwest_46708",
+      "stroke_available_m": 0.242724,
+      "stroke_m": 0.25
+     },
+     "limit_g": 7,
+     "mass_kg": 1.990969
+    },
+    {
+     "gear": {
+      "brace": "ec_woven_25_22",
+      "brace_length_m": 0.374903,
+      "core_diameter_mm": 25,
+      "core_grade": "hexcel_5052_4.5",
+      "crush_force_n": 878.664195,
+      "deceleration_g": 7.024751,
+      "foot_half_width_m": 0.33,
+      "guide": "rockwest_45536",
+      "guide_length_m": 0.457143,
+      "height_m": 0.551,
+      "leg_angle_deg": 13.857035,
+      "leg_length_m": 0.542797,
+      "mass_kg": 1.971662,
+      "node_to_guide_end_m": 0.272797,
+      "overlap_m": 0.1,
+      "packing": "top",
+      "plunger": "rockwest_46708",
+      "stroke_available_m": 0.242724,
+      "stroke_m": 0.25
+     },
+     "limit_g": 8,
+     "mass_kg": 1.971662
+    }
+   ],
+   "chute": {
+    "bolt": "m4",
+    "failures": 0,
+    "grade": "8.8",
+    "leg_angle_deg": 60,
+    "lug_mm": 5,
+    "lug_width_mm": 20
+   },
+   "counts": {
+    "chute_hold": 1450,
+    "chute_tried": 2250,
+    "frame_hold": 2640,
+    "frame_tried": 21600,
+    "gear_hold": 57,
+    "gear_tried": 43200
+   },
+   "gear": {
+    "brace": "ec_woven_25_22",
+    "brace_length_m": 0.374903,
+    "core_diameter_mm": 44,
+    "core_grade": "hexcel_5052_2.3",
+    "crush_force_n": 790.676039,
+    "deceleration_g": 6.221164,
+    "failures": 0,
+    "foot_half_width_m": 0.33,
+    "guide": "rockwest_45536",
+    "guide_length_m": 0.457143,
+    "height_m": 0.551,
+    "leg_angle_deg": 13.857035,
+    "leg_length_m": 0.542797,
+    "mass_kg": 2.001543,
+    "node_to_guide_end_m": 0.272797,
+    "overlap_m": 0.1,
+    "packing": "top",
+    "plunger": "rockwest_46708",
+    "stroke_available_m": 0.242724,
+    "stroke_m": 0.25,
+    "stroke_needed_m": 0.234027
+   },
+   "limit_g": 8.0,
+   "limit_needs_owner": false,
+   "mass_kg": {
+    "blocks": 0.638628,
+    "extra_tube": 0.17451,
+    "fasteners": 0.312511,
+    "gear": 2.001543,
+    "lugs": 0.100006,
+    "plates": 1.166803,
+    "plugs": 0.195432,
+    "total": 4.861594,
+    "webs": 0.27216
+   },
+   "name": "all_ranges",
+   "root": {
+    "bolt": "m4",
+    "bolts_per_arm": 4,
+    "clamp_length_mm": 175.0,
+    "failures": {
+     "frame": 0,
+     "plate": 0,
+     "plug": 0,
+     "web": 0
+    },
+    "grade": "8.8",
+    "inner_radius_m": 0.06,
+    "kind": "two_station",
+    "outer_radius_m": 0.235,
+    "plate": "toray_2510_laminate",
+    "plate_mm": 3.0,
+    "plate_radius_m": 0.279072,
+    "plug_mm": 5.0,
+    "preload_fraction": 1.0,
+    "station_spacing_mm": 163.0,
+    "station_width_mm": 12,
+    "temperature_margin_c": 41.0,
+    "web_mm": 1.0
+   },
+   "union_failures": 0,
+   "utilisation": {
+    "bolt_separation": {
+     "base": 0.257654,
+     "worst_allowed": 0.725438
+    },
+    "bolt_strength": {
+     "base": 0.221547,
+     "worst_allowed": 0.865232
+    },
+    "brace": {
+     "base": 0.069914,
+     "worst_allowed": 0.221615
+    },
+    "clamp_slip": {
+     "base": 0.124463,
+     "worst_allowed": 0.587683
+    },
+    "gear_stroke": {
+     "base": 0.852429,
+     "worst_allowed": 0.96417
+    },
+    "guide_bending": {
+     "base": 0.091246,
+     "worst_allowed": 0.276027
+    },
+    "guide_shear": {
+     "base": 0.072515,
+     "worst_allowed": 0.229862
+    },
+    "lug_bolts": {
+     "base": 0.074123,
+     "worst_allowed": 0.960689
+    },
+    "lug_net_section": {
+     "base": 0.204871,
+     "worst_allowed": 0.737554
+    },
+    "lug_pin_bearing": {
+     "base": 0.205724,
+     "worst_allowed": 0.740627
+    },
+    "lug_tear_out": {
+     "base": 0.25439,
+     "worst_allowed": 0.915829
+    },
+    "plate_bearing": {
+     "base": 0.48889,
+     "worst_allowed": 0.983654
+    },
+    "plate_buckling": {
+     "base": 0.063134,
+     "worst_allowed": 0.127027
+    },
+    "plate_net_section": {
+     "base": 0.169587,
+     "worst_allowed": 0.341212
+    },
+    "plug_bending": {
+     "base": 0.467988,
+     "worst_allowed": 0.9416
+    },
+    "plunger_bending": {
+     "base": 0.139445,
+     "worst_allowed": 0.426051
+    },
+    "plunger_shear": {
+     "base": 0.282826,
+     "worst_allowed": 0.896512
+    },
+    "tube_bending": {
+     "base": 0.289387,
+     "worst_allowed": 0.571889
+    },
+    "tube_shear": {
+     "base": 0.445397,
+     "worst_allowed": 0.849086
+    },
+    "tube_wall_hoop": {
+     "base": 0.182554,
+     "worst_allowed": 0.243593
+    },
+    "web_bearing": {
+     "base": 0.447669,
+     "worst_allowed": 0.900717
+    },
+    "web_shear": {
+     "base": 0.152513,
+     "worst_allowed": 0.306858
+    }
+   },
+   "within_budget": false
+  },
+  {
+   "budget_kg": 2.982431,
+   "by_limit": [
+    {
+     "gear": {
+      "brace": "ec_woven_25_22",
+      "brace_length_m": 0.500088,
+      "core_diameter_mm": 20,
+      "core_grade": "hexcel_5052_4.5",
+      "crush_force_n": 562.345085,
+      "deceleration_g": 4.273727,
+      "foot_half_width_m": 0.45,
+      "guide": "rockwest_46708",
+      "guide_length_m": 0.56,
+      "height_m": 0.75,
+      "leg_angle_deg": 19.001281,
+      "leg_length_m": 0.767839,
+      "mass_kg": 1.904449,
+      "node_to_guide_end_m": 0.397839,
+      "overlap_m": 0.06,
+      "packing": "below",
+      "plunger": "ec_woven_25_22",
+      "stroke_available_m": 0.330929,
+      "stroke_m": 0.35
+     },
+     "limit_g": 5,
+     "mass_kg": 1.904449
+    },
+    {
+     "gear": {
+      "brace": "ec_woven_25_22",
+      "brace_length_m": 0.374903,
+      "core_diameter_mm": 33,
+      "core_grade": "hexcel_5052_3.0",
+      "crush_force_n": 709.897838,
+      "deceleration_g": 5.483425,
+      "foot_half_width_m": 0.33,
+      "guide": "rockwest_46708",
+      "guide_length_m": 0.417143,
+      "height_m": 0.551,
+      "leg_angle_deg": 13.857035,
+      "leg_length_m": 0.542797,
+      "mass_kg": 1.530361,
+      "node_to_guide_end_m": 0.272797,
+      "overlap_m": 0.06,
+      "packing": "top",
+      "plunger": "ec_woven_25_22",
+      "stroke_available_m": 0.242724,
+      "stroke_m": 0.25
+     },
+     "limit_g": 6,
+     "mass_kg": 1.530361
+    },
+    {
+     "gear": {
+      "brace": "ec_woven_25_22",
+      "brace_length_m": 0.365281,
+      "core_diameter_mm": 25,
+      "core_grade": "hexcel_5052_4.5",
+      "crush_force_n": 878.664195,
+      "deceleration_g": 6.960573,
+      "foot_half_width_m": 0.3,
+      "guide": "rockwest_46708",
+      "guide_length_m": 0.345714,
+      "height_m": 0.501,
+      "leg_angle_deg": 11.84022,
+      "leg_length_m": 0.487369,
+      "mass_kg": 1.373319,
+      "node_to_guide_end_m": 0.267369,
+      "overlap_m": 0.06,
+      "packing": "top",
+      "plunger": "ec_woven_25_22",
+      "stroke_available_m": 0.195745,
+      "stroke_m": 0.2
+     },
+     "limit_g": 7,
+     "mass_kg": 1.373319
+    },
+    {
+     "gear": {
+      "brace": "ec_woven_25_22",
+      "brace_length_m": 0.365281,
+      "core_diameter_mm": 25,
+      "core_grade": "hexcel_5052_4.5",
+      "crush_force_n": 878.664195,
+      "deceleration_g": 6.960573,
+      "foot_half_width_m": 0.3,
+      "guide": "rockwest_46708",
+      "guide_length_m": 0.345714,
+      "height_m": 0.501,
+      "leg_angle_deg": 11.84022,
+      "leg_length_m": 0.487369,
+      "mass_kg": 1.373319,
+      "node_to_guide_end_m": 0.267369,
+      "overlap_m": 0.06,
+      "packing": "top",
+      "plunger": "ec_woven_25_22",
+      "stroke_available_m": 0.195745,
+      "stroke_m": 0.2
+     },
+     "limit_g": 8,
+     "mass_kg": 1.373319
+    }
+   ],
+   "chute": {
+    "bolt": "m4",
+    "failures": 0,
+    "grade": "8.8",
+    "leg_angle_deg": 45,
+    "lug_mm": 3,
+    "lug_width_mm": 20
+   },
+   "counts": {
+    "chute_hold": 2250,
+    "chute_tried": 2250,
+    "frame_hold": 14285,
+    "frame_tried": 21600,
+    "gear_hold": 767,
+    "gear_tried": 43200
+   },
+   "gear": {
+    "brace": "ec_woven_25_22",
+    "brace_length_m": 0.365281,
+    "core_diameter_mm": 25,
+    "core_grade": "hexcel_5052_4.5",
+    "crush_force_n": 878.664195,
+    "deceleration_g": 6.960573,
+    "failures": 0,
+    "foot_half_width_m": 0.3,
+    "guide": "rockwest_46708",
+    "guide_length_m": 0.345714,
+    "height_m": 0.501,
+    "leg_angle_deg": 11.84022,
+    "leg_length_m": 0.487369,
+    "mass_kg": 1.373319,
+    "node_to_guide_end_m": 0.267369,
+    "overlap_m": 0.06,
+    "packing": "top",
+    "plunger": "ec_woven_25_22",
+    "stroke_available_m": 0.195745,
+    "stroke_m": 0.2,
+    "stroke_needed_m": 0.184926
+   },
+   "limit_g": 8.0,
+   "limit_needs_owner": false,
+   "mass_kg": {
+    "blocks": 0.638628,
+    "extra_tube": 0.0,
+    "fasteners": 0.307776,
+    "gear": 1.373319,
+    "lugs": 0.075866,
+    "plates": 0.817017,
+    "plugs": 0.195432,
+    "total": 3.548006,
+    "webs": 0.139968
+   },
+   "name": "base_only",
+   "root": {
+    "bolt": "m4",
+    "bolts_per_arm": 4,
+    "clamp_length_mm": 90.0,
+    "failures": {
+     "frame": 0,
+     "plate": 0,
+     "plug": 0,
+     "web": 0
+    },
+    "grade": "8.8",
+    "inner_radius_m": 0.165,
+    "kind": "two_station",
+    "outer_radius_m": 0.255,
+    "plate": "toray_2510_laminate",
+    "plate_mm": 2.0,
+    "plate_radius_m": 0.279072,
+    "plug_mm": 5.0,
+    "preload_fraction": 0.7,
+    "station_spacing_mm": 78.0,
+    "station_width_mm": 12,
+    "temperature_margin_c": 41.0,
+    "web_mm": 1.0
+   },
+   "union_failures": 0,
+   "utilisation": {
+    "bolt_separation": {
+     "base": 0.684512,
+     "worst_allowed": 0.684512
+    },
+    "bolt_strength": {
+     "base": 0.30814,
+     "worst_allowed": 0.30814
+    },
+    "brace": {
+     "base": 0.059849,
+     "worst_allowed": 0.059849
+    },
+    "clamp_slip": {
+     "base": 0.17782,
+     "worst_allowed": 0.17782
+    },
+    "gear_stroke": {
+     "base": 0.94473,
+     "worst_allowed": 0.94473
+    },
+    "guide_bending": {
+     "base": 0.118102,
+     "worst_allowed": 0.118102
+    },
+    "guide_shear": {
+     "base": 0.087775,
+     "worst_allowed": 0.087775
+    },
+    "lug_bolts": {
+     "base": 0.141345,
+     "worst_allowed": 0.141345
+    },
+    "lug_net_section": {
+     "base": 0.418191,
+     "worst_allowed": 0.418191
+    },
+    "lug_pin_bearing": {
+     "base": 0.419933,
+     "worst_allowed": 0.419933
+    },
+    "lug_tear_out": {
+     "base": 0.519272,
+     "worst_allowed": 0.519272
+    },
+    "plate_bearing": {
+     "base": 0.729084,
+     "worst_allowed": 0.729084
+    },
+    "plate_buckling": {
+     "base": 0.211843,
+     "worst_allowed": 0.211843
+    },
+    "plate_net_section": {
+     "base": 0.252906,
+     "worst_allowed": 0.252906
+    },
+    "plug_bending": {
+     "base": 0.870315,
+     "worst_allowed": 0.870315
+    },
+    "plunger_bending": {
+     "base": 0.370692,
+     "worst_allowed": 0.370692
+    },
+    "plunger_shear": {
+     "base": 0.639716,
+     "worst_allowed": 0.639716
+    },
+    "tube_bending": {
+     "base": 0.282068,
+     "worst_allowed": 0.282068
+    },
+    "tube_shear": {
+     "base": 0.843008,
+     "worst_allowed": 0.843008
+    },
+    "tube_wall_hoop": {
+     "base": 0.201309,
+     "worst_allowed": 0.201309
+    },
+    "web_bearing": {
+     "base": 0.911854,
+     "worst_allowed": 0.911854
+    },
+    "web_shear": {
+     "base": 0.28189,
+     "worst_allowed": 0.28189
+    }
+   },
+   "within_budget": false
+  },
+  {
+   "budget_kg": 2.982431,
+   "by_limit": [
+    {
+     "gear": {
+      "brace": "ec_woven_25_22",
+      "brace_length_m": 0.500088,
+      "core_diameter_mm": 30,
+      "core_grade": "hexcel_5052_3.0",
+      "crush_force_n": 586.692428,
+      "deceleration_g": 4.502059,
+      "foot_half_width_m": 0.45,
+      "guide": "rockwest_46708",
+      "guide_length_m": 0.6,
+      "height_m": 0.75,
+      "leg_angle_deg": 19.001281,
+      "leg_length_m": 0.767839,
+      "mass_kg": 1.998348,
+      "node_to_guide_end_m": 0.397839,
+      "overlap_m": 0.1,
+      "packing": "below",
+      "plunger": "ec_woven_25_22",
+      "stroke_available_m": 0.330929,
+      "stroke_m": 0.35
+     },
+     "limit_g": 5,
+     "mass_kg": 1.998348
+    },
+    {
+     "gear": {
+      "brace": "ec_woven_25_22",
+      "brace_length_m": 0.384072,
+      "core_diameter_mm": 22,
+      "core_grade": "hexcel_5052_4.5",
+      "crush_force_n": 680.437553,
+      "deceleration_g": 5.261179,
+      "foot_half_width_m": 0.36,
+      "guide": "rockwest_46708",
+      "guide_length_m": 0.528571,
+      "height_m": 0.601,
+      "leg_angle_deg": 15.498501,
+      "leg_length_m": 0.598773,
+      "mass_kg": 1.72839,
+      "node_to_guide_end_m": 0.278773,
+      "overlap_m": 0.1,
+      "packing": "top",
+      "plunger": "ec_woven_25_22",
+      "stroke_available_m": 0.289091,
+      "stroke_m": 0.3
+     },
+     "limit_g": 6,
+     "mass_kg": 1.72839
+    },
+    {
+     "gear": {
+      "brace": "ec_woven_25_22",
+      "brace_length_m": 0.374903,
+      "core_diameter_mm": 36,
+      "core_grade": "hexcel_5052_3.0",
+      "crush_force_n": 844.837096,
+      "deceleration_g": 6.715811,
+      "foot_half_width_m": 0.33,
+      "guide": "rockwest_46708",
+      "guide_length_m": 0.457143,
+      "height_m": 0.551,
+      "leg_angle_deg": 13.857035,
+      "leg_length_m": 0.542797,
+      "mass_kg": 1.612789,
+      "node_to_guide_end_m": 0.272797,
+      "overlap_m": 0.1,
+      "packing": "top",
+      "plunger": "ec_woven_25_22",
+      "stroke_available_m": 0.242724,
+      "stroke_m": 0.25
+     },
+     "limit_g": 7,
+     "mass_kg": 1.612789
+    },
+    {
+     "gear": {
+      "brace": "ec_woven_25_22",
+      "brace_length_m": 0.374903,
+      "core_diameter_mm": 25,
+      "core_grade": "hexcel_5052_4.5",
+      "crush_force_n": 878.664195,
+      "deceleration_g": 7.024751,
+      "foot_half_width_m": 0.33,
+      "guide": "rockwest_46708",
+      "guide_length_m": 0.457143,
+      "height_m": 0.551,
+      "leg_angle_deg": 13.857035,
+      "leg_length_m": 0.542797,
+      "mass_kg": 1.593482,
+      "node_to_guide_end_m": 0.272797,
+      "overlap_m": 0.1,
+      "packing": "top",
+      "plunger": "ec_woven_25_22",
+      "stroke_available_m": 0.242724,
+      "stroke_m": 0.25
+     },
+     "limit_g": 8,
+     "mass_kg": 1.593482
+    }
+   ],
+   "chute": {
+    "bolt": "m4",
+    "failures": 0,
+    "grade": "8.8",
+    "leg_angle_deg": 60,
+    "lug_mm": 5,
+    "lug_width_mm": 20
+   },
+   "counts": {
+    "chute_hold": 1450,
+    "chute_tried": 2250,
+    "frame_hold": 6295,
+    "frame_tried": 21600,
+    "gear_hold": 353,
+    "gear_tried": 43200
+   },
+   "gear": {
+    "brace": "ec_woven_25_22",
+    "brace_length_m": 0.374903,
+    "core_diameter_mm": 25,
+    "core_grade": "hexcel_5052_4.5",
+    "crush_force_n": 878.664195,
+    "deceleration_g": 7.024751,
+    "failures": 0,
+    "foot_half_width_m": 0.33,
+    "guide": "rockwest_46708",
+    "guide_length_m": 0.457143,
+    "height_m": 0.551,
+    "leg_angle_deg": 13.857035,
+    "leg_length_m": 0.542797,
+    "mass_kg": 1.593482,
+    "node_to_guide_end_m": 0.272797,
+    "overlap_m": 0.1,
+    "packing": "top",
+    "plunger": "ec_woven_25_22",
+    "stroke_available_m": 0.242724,
+    "stroke_m": 0.25,
+    "stroke_needed_m": 0.206826
+   },
+   "limit_g": 8.0,
+   "limit_needs_owner": false,
+   "mass_kg": {
+    "blocks": 0.638628,
+    "extra_tube": 0.04155,
+    "fasteners": 0.310143,
+    "gear": 1.593482,
+    "lugs": 0.099415,
+    "plates": 1.076574,
+    "plugs": 0.195432,
+    "total": 4.165176,
+    "webs": 0.209952
+   },
+   "name": "side_load_base",
+   "root": {
+    "bolt": "m4",
+    "bolts_per_arm": 4,
+    "clamp_length_mm": 135.0,
+    "failures": {
+     "frame": 0,
+     "plate": 0,
+     "plug": 0,
+     "web": 0
+    },
+    "grade": "8.8",
+    "inner_radius_m": 0.14,
+    "kind": "two_station",
+    "outer_radius_m": 0.275,
+    "plate": "toray_2510_laminate",
+    "plate_mm": 2.5,
+    "plate_radius_m": 0.281,
+    "plug_mm": 5.0,
+    "preload_fraction": 1.0,
+    "station_spacing_mm": 123.0,
+    "station_width_mm": 12,
+    "temperature_margin_c": 41.0,
+    "web_mm": 1.0
+   },
+   "union_failures": 0,
+   "utilisation": {
+    "bolt_separation": {
+     "base": 0.312806,
+     "worst_allowed": 0.784296
+    },
+    "bolt_strength": {
+     "base": 0.221991,
+     "worst_allowed": 0.662112
+    },
+    "brace": {
+     "base": 0.077694,
+     "worst_allowed": 0.100991
+    },
+    "clamp_slip": {
+     "base": 0.124476,
+     "worst_allowed": 0.587686
+    },
+    "gear_stroke": {
+     "base": 0.754916,
+     "worst_allowed": 0.852105
+    },
+    "guide_bending": {
+     "base": 0.154963,
+     "worst_allowed": 0.20143
+    },
+    "guide_shear": {
+     "base": 0.115213,
+     "worst_allowed": 0.149762
+    },
+    "lug_bolts": {
+     "base": 0.074123,
+     "worst_allowed": 0.960689
+    },
+    "lug_net_section": {
+     "base": 0.204871,
+     "worst_allowed": 0.737554
+    },
+    "lug_pin_bearing": {
+     "base": 0.205724,
+     "worst_allowed": 0.740627
+    },
+    "lug_tear_out": {
+     "base": 0.25439,
+     "worst_allowed": 0.915829
+    },
+    "plate_bearing": {
+     "base": 0.562509,
+     "worst_allowed": 0.976672
+    },
+    "plate_buckling": {
+     "base": 0.104603,
+     "worst_allowed": 0.181621
+    },
+    "plate_net_section": {
+     "base": 0.195124,
+     "worst_allowed": 0.33879
+    },
+    "plug_bending": {
+     "base": 0.568163,
+     "worst_allowed": 0.986489
+    },
+    "plunger_bending": {
+     "base": 0.490237,
+     "worst_allowed": 0.637241
+    },
+    "plunger_shear": {
+     "base": 0.514042,
+     "worst_allowed": 0.668185
+    },
+    "tube_bending": {
+     "base": 0.274749,
+     "worst_allowed": 0.474498
+    },
+    "tube_shear": {
+     "base": 0.544397,
+     "worst_allowed": 0.895789
+    },
+    "tube_wall_hoop": {
+     "base": 0.196124,
+     "worst_allowed": 0.250242
+    },
+    "web_bearing": {
+     "base": 0.563245,
+     "worst_allowed": 0.977951
+    },
+    "web_shear": {
+     "base": 0.183427,
+     "worst_allowed": 0.318481
+    }
+   },
+   "within_budget": false
+  },
+  {
+   "budget_kg": 2.982431,
+   "by_limit": [
+    {
+     "gear": null,
+     "limit_g": 5,
+     "mass_kg": null
+    },
+    {
+     "gear": {
+      "brace": "ec_woven_25_22",
+      "brace_length_m": 0.384072,
+      "core_diameter_mm": 22,
+      "core_grade": "hexcel_5052_4.5",
+      "crush_force_n": 680.437553,
+      "deceleration_g": 5.261179,
+      "foot_half_width_m": 0.36,
+      "guide": "rockwest_45536",
+      "guide_length_m": 0.528571,
+      "height_m": 0.601,
+      "leg_angle_deg": 15.498501,
+      "leg_length_m": 0.598773,
+      "mass_kg": 2.16227,
+      "node_to_guide_end_m": 0.278773,
+      "overlap_m": 0.1,
+      "packing": "top",
+      "plunger": "rockwest_46708",
+      "stroke_available_m": 0.289091,
+      "stroke_m": 0.3
+     },
+     "limit_g": 6,
+     "mass_kg": 2.16227
+    },
+    {
+     "gear": {
+      "brace": "ec_woven_25_22",
+      "brace_length_m": 0.374903,
+      "core_diameter_mm": 36,
+      "core_grade": "hexcel_5052_3.0",
+      "crush_force_n": 844.837096,
+      "deceleration_g": 6.715811,
+      "foot_half_width_m": 0.33,
+      "guide": "rockwest_45536",
+      "guide_length_m": 0.457143,
+      "height_m": 0.551,
+      "leg_angle_deg": 13.857035,
+      "leg_length_m": 0.542797,
+      "mass_kg": 1.990969,
+      "node_to_guide_end_m": 0.272797,
+      "overlap_m": 0.1,
+      "packing": "top",
+      "plunger": "rockwest_46708",
+      "stroke_available_m": 0.242724,
+      "stroke_m": 0.25
+     },
+     "limit_g": 7,
+     "mass_kg": 1.990969
+    },
+    {
+     "gear": {
+      "brace": "ec_woven_25_22",
+      "brace_length_m": 0.374903,
+      "core_diameter_mm": 25,
+      "core_grade": "hexcel_5052_4.5",
+      "crush_force_n": 878.664195,
+      "deceleration_g": 7.024751,
+      "foot_half_width_m": 0.33,
+      "guide": "rockwest_45536",
+      "guide_length_m": 0.457143,
+      "height_m": 0.551,
+      "leg_angle_deg": 13.857035,
+      "leg_length_m": 0.542797,
+      "mass_kg": 1.971662,
+      "node_to_guide_end_m": 0.272797,
+      "overlap_m": 0.1,
+      "packing": "top",
+      "plunger": "rockwest_46708",
+      "stroke_available_m": 0.242724,
+      "stroke_m": 0.25
+     },
+     "limit_g": 8,
+     "mass_kg": 1.971662
+    }
+   ],
+   "chute": {
+    "bolt": "m4",
+    "failures": 0,
+    "grade": "8.8",
+    "leg_angle_deg": 45,
+    "lug_mm": 3,
+    "lug_width_mm": 20
+   },
+   "counts": {
+    "chute_hold": 2250,
+    "chute_tried": 2250,
+    "frame_hold": 2640,
+    "frame_tried": 21600,
+    "gear_hold": 57,
+    "gear_tried": 43200
+   },
+   "gear": {
+    "brace": "ec_woven_25_22",
+    "brace_length_m": 0.374903,
+    "core_diameter_mm": 44,
+    "core_grade": "hexcel_5052_2.3",
+    "crush_force_n": 790.676039,
+    "deceleration_g": 6.221164,
+    "failures": 0,
+    "foot_half_width_m": 0.33,
+    "guide": "rockwest_45536",
+    "guide_length_m": 0.457143,
+    "height_m": 0.551,
+    "leg_angle_deg": 13.857035,
+    "leg_length_m": 0.542797,
+    "mass_kg": 2.001543,
+    "node_to_guide_end_m": 0.272797,
+    "overlap_m": 0.1,
+    "packing": "top",
+    "plunger": "rockwest_46708",
+    "stroke_available_m": 0.242724,
+    "stroke_m": 0.25,
+    "stroke_needed_m": 0.234027
+   },
+   "limit_g": 8.0,
+   "limit_needs_owner": false,
+   "mass_kg": {
+    "blocks": 0.638628,
+    "extra_tube": 0.17451,
+    "fasteners": 0.312511,
+    "gear": 2.001543,
+    "lugs": 0.07705,
+    "plates": 1.166803,
+    "plugs": 0.195432,
+    "total": 4.838637,
+    "webs": 0.27216
+   },
+   "name": "parachute_factor_base",
+   "root": {
+    "bolt": "m4",
+    "bolts_per_arm": 4,
+    "clamp_length_mm": 175.0,
+    "failures": {
+     "frame": 0,
+     "plate": 0,
+     "plug": 0,
+     "web": 0
+    },
+    "grade": "8.8",
+    "inner_radius_m": 0.06,
+    "kind": "two_station",
+    "outer_radius_m": 0.235,
+    "plate": "toray_2510_laminate",
+    "plate_mm": 3.0,
+    "plate_radius_m": 0.279072,
+    "plug_mm": 5.0,
+    "preload_fraction": 1.0,
+    "station_spacing_mm": 163.0,
+    "station_width_mm": 12,
+    "temperature_margin_c": 41.0,
+    "web_mm": 1.0
+   },
+   "union_failures": 0,
+   "utilisation": {
+    "bolt_separation": {
+     "base": 0.257654,
+     "worst_allowed": 0.725438
+    },
+    "bolt_strength": {
+     "base": 0.221547,
+     "worst_allowed": 0.865232
+    },
+    "brace": {
+     "base": 0.069914,
+     "worst_allowed": 0.221615
+    },
+    "clamp_slip": {
+     "base": 0.124463,
+     "worst_allowed": 0.587683
+    },
+    "gear_stroke": {
+     "base": 0.852429,
+     "worst_allowed": 0.96417
+    },
+    "guide_bending": {
+     "base": 0.091246,
+     "worst_allowed": 0.276027
+    },
+    "guide_shear": {
+     "base": 0.072515,
+     "worst_allowed": 0.229862
+    },
+    "lug_bolts": {
+     "base": 0.141345,
+     "worst_allowed": 0.344957
+    },
+    "lug_net_section": {
+     "base": 0.418191,
+     "worst_allowed": 0.653306
+    },
+    "lug_pin_bearing": {
+     "base": 0.419933,
+     "worst_allowed": 0.656028
+    },
+    "lug_tear_out": {
+     "base": 0.519272,
+     "worst_allowed": 0.811217
+    },
+    "plate_bearing": {
+     "base": 0.48889,
+     "worst_allowed": 0.983654
+    },
+    "plate_buckling": {
+     "base": 0.063134,
+     "worst_allowed": 0.127027
+    },
+    "plate_net_section": {
+     "base": 0.169587,
+     "worst_allowed": 0.341212
+    },
+    "plug_bending": {
+     "base": 0.467988,
+     "worst_allowed": 0.9416
+    },
+    "plunger_bending": {
+     "base": 0.139445,
+     "worst_allowed": 0.426051
+    },
+    "plunger_shear": {
+     "base": 0.282826,
+     "worst_allowed": 0.896512
+    },
+    "tube_bending": {
+     "base": 0.289387,
+     "worst_allowed": 0.571889
+    },
+    "tube_shear": {
+     "base": 0.445397,
+     "worst_allowed": 0.849086
+    },
+    "tube_wall_hoop": {
+     "base": 0.182554,
+     "worst_allowed": 0.243593
+    },
+    "web_bearing": {
+     "base": 0.447669,
+     "worst_allowed": 0.900717
+    },
+    "web_shear": {
+     "base": 0.152513,
+     "worst_allowed": 0.306858
+    }
+   },
+   "within_budget": false
+  },
+  {
+   "budget_kg": 2.982431,
+   "by_limit": [
+    {
+     "gear": null,
+     "limit_g": 5,
+     "mass_kg": null
+    },
+    {
+     "gear": {
+      "brace": "ec_woven_25_22",
+      "brace_length_m": 0.384072,
+      "core_diameter_mm": 22,
+      "core_grade": "hexcel_5052_4.5",
+      "crush_force_n": 680.437553,
+      "deceleration_g": 5.261179,
+      "foot_half_width_m": 0.36,
+      "guide": "rockwest_45536",
+      "guide_length_m": 0.528571,
+      "height_m": 0.601,
+      "leg_angle_deg": 15.498501,
+      "leg_length_m": 0.598773,
+      "mass_kg": 2.16227,
+      "node_to_guide_end_m": 0.278773,
+      "overlap_m": 0.1,
+      "packing": "top",
+      "plunger": "rockwest_46708",
+      "stroke_available_m": 0.289091,
+      "stroke_m": 0.3
+     },
+     "limit_g": 6,
+     "mass_kg": 2.16227
+    },
+    {
+     "gear": {
+      "brace": "ec_woven_25_22",
+      "brace_length_m": 0.374903,
+      "core_diameter_mm": 36,
+      "core_grade": "hexcel_5052_3.0",
+      "crush_force_n": 844.837096,
+      "deceleration_g": 6.715811,
+      "foot_half_width_m": 0.33,
+      "guide": "rockwest_45536",
+      "guide_length_m": 0.457143,
+      "height_m": 0.551,
+      "leg_angle_deg": 13.857035,
+      "leg_length_m": 0.542797,
+      "mass_kg": 1.990969,
+      "node_to_guide_end_m": 0.272797,
+      "overlap_m": 0.1,
+      "packing": "top",
+      "plunger": "rockwest_46708",
+      "stroke_available_m": 0.242724,
+      "stroke_m": 0.25
+     },
+     "limit_g": 7,
+     "mass_kg": 1.990969
+    },
+    {
+     "gear": {
+      "brace": "ec_woven_25_22",
+      "brace_length_m": 0.374903,
+      "core_diameter_mm": 25,
+      "core_grade": "hexcel_5052_4.5",
+      "crush_force_n": 878.664195,
+      "deceleration_g": 7.024751,
+      "foot_half_width_m": 0.33,
+      "guide": "rockwest_45536",
+      "guide_length_m": 0.457143,
+      "height_m": 0.551,
+      "leg_angle_deg": 13.857035,
+      "leg_length_m": 0.542797,
+      "mass_kg": 1.971662,
+      "node_to_guide_end_m": 0.272797,
+      "overlap_m": 0.1,
+      "packing": "top",
+      "plunger": "rockwest_46708",
+      "stroke_available_m": 0.242724,
+      "stroke_m": 0.25
+     },
+     "limit_g": 8,
+     "mass_kg": 1.971662
+    }
+   ],
+   "chute": {
+    "bolt": "m4",
+    "failures": 0,
+    "grade": "8.8",
+    "leg_angle_deg": 60,
+    "lug_mm": 5,
+    "lug_width_mm": 20
+   },
+   "counts": {
+    "chute_hold": 1450,
+    "chute_tried": 2250,
+    "frame_hold": 2648,
+    "frame_tried": 21600,
+    "gear_hold": 57,
+    "gear_tried": 43200
+   },
+   "gear": {
+    "brace": "ec_woven_25_22",
+    "brace_length_m": 0.374903,
+    "core_diameter_mm": 44,
+    "core_grade": "hexcel_5052_2.3",
+    "crush_force_n": 790.676039,
+    "deceleration_g": 6.221164,
+    "failures": 0,
+    "foot_half_width_m": 0.33,
+    "guide": "rockwest_45536",
+    "guide_length_m": 0.457143,
+    "height_m": 0.551,
+    "leg_angle_deg": 13.857035,
+    "leg_length_m": 0.542797,
+    "mass_kg": 2.001543,
+    "node_to_guide_end_m": 0.272797,
+    "overlap_m": 0.1,
+    "packing": "top",
+    "plunger": "rockwest_46708",
+    "stroke_available_m": 0.242724,
+    "stroke_m": 0.25,
+    "stroke_needed_m": 0.234027
+   },
+   "limit_g": 8.0,
+   "limit_needs_owner": false,
+   "mass_kg": {
+    "blocks": 0.638628,
+    "extra_tube": 0.17451,
+    "fasteners": 0.312511,
+    "gear": 2.001543,
+    "lugs": 0.100006,
+    "plates": 1.166803,
+    "plugs": 0.195432,
+    "total": 4.861594,
+    "webs": 0.27216
+   },
+   "name": "friction_base",
+   "root": {
+    "bolt": "m4",
+    "bolts_per_arm": 4,
+    "clamp_length_mm": 175.0,
+    "failures": {
+     "frame": 0,
+     "plate": 0,
+     "plug": 0,
+     "web": 0
+    },
+    "grade": "8.8",
+    "inner_radius_m": 0.06,
+    "kind": "two_station",
+    "outer_radius_m": 0.235,
+    "plate": "toray_2510_laminate",
+    "plate_mm": 3.0,
+    "plate_radius_m": 0.279072,
+    "plug_mm": 5.0,
+    "preload_fraction": 1.0,
+    "station_spacing_mm": 163.0,
+    "station_width_mm": 12,
+    "temperature_margin_c": 41.0,
+    "web_mm": 1.0
+   },
+   "union_failures": 0,
+   "utilisation": {
+    "bolt_separation": {
+     "base": 0.257654,
+     "worst_allowed": 0.725438
+    },
+    "bolt_strength": {
+     "base": 0.221547,
+     "worst_allowed": 0.865232
+    },
+    "brace": {
+     "base": 0.069914,
+     "worst_allowed": 0.221615
+    },
+    "clamp_slip": {
+     "base": 0.124463,
+     "worst_allowed": 0.376818
+    },
+    "gear_stroke": {
+     "base": 0.852429,
+     "worst_allowed": 0.96417
+    },
+    "guide_bending": {
+     "base": 0.091246,
+     "worst_allowed": 0.276027
+    },
+    "guide_shear": {
+     "base": 0.072515,
+     "worst_allowed": 0.229862
+    },
+    "lug_bolts": {
+     "base": 0.074123,
+     "worst_allowed": 0.960689
+    },
+    "lug_net_section": {
+     "base": 0.204871,
+     "worst_allowed": 0.737554
+    },
+    "lug_pin_bearing": {
+     "base": 0.205724,
+     "worst_allowed": 0.740627
+    },
+    "lug_tear_out": {
+     "base": 0.25439,
+     "worst_allowed": 0.915829
+    },
+    "plate_bearing": {
+     "base": 0.48889,
+     "worst_allowed": 0.983654
+    },
+    "plate_buckling": {
+     "base": 0.063134,
+     "worst_allowed": 0.127027
+    },
+    "plate_net_section": {
+     "base": 0.169587,
+     "worst_allowed": 0.341212
+    },
+    "plug_bending": {
+     "base": 0.467988,
+     "worst_allowed": 0.9416
+    },
+    "plunger_bending": {
+     "base": 0.139445,
+     "worst_allowed": 0.426051
+    },
+    "plunger_shear": {
+     "base": 0.282826,
+     "worst_allowed": 0.896512
+    },
+    "tube_bending": {
+     "base": 0.289387,
+     "worst_allowed": 0.571889
+    },
+    "tube_shear": {
+     "base": 0.445397,
+     "worst_allowed": 0.849086
+    },
+    "tube_wall_hoop": {
+     "base": 0.182554,
+     "worst_allowed": 0.243593
+    },
+    "web_bearing": {
+     "base": 0.447669,
+     "worst_allowed": 0.900717
+    },
+    "web_shear": {
+     "base": 0.152513,
+     "worst_allowed": 0.306858
+    }
+   },
+   "within_budget": false
+  }
+ ],
+ "samples": {
+  "count": 16384,
+  "first": [
+   1.913104,
+   1.945647,
+   4.983278,
+   2.749102,
+   0.392308,
+   0.668224,
+   12.53636,
+   0.355535,
+   1.022077,
+   -0.024241,
+   1.068537,
+   0.258007,
+   0.344741,
+   0.871152
+  ],
+  "last": [
+   1.68743,
+   1.80038,
+   2.653933,
+   2.971874,
+   0.563829,
+   0.980563,
+   12.975604,
+   0.900036,
+   1.030529,
+   -0.034981,
+   1.278117,
+   0.22809,
+   0.00993,
+   1.23891
+  ],
+  "order": [
+   "gust_thrust_ratio",
+   "handling_lift_factor",
+   "pitch_rate_rad_s",
+   "landing_speed_m_s",
+   "landing_side_load_fraction",
+   "landing_one_side_share",
+   "parachute_opening_speed_m_s",
+   "parachute_opening_factor",
+   "centre_inertia_kg_m2",
+   "other_mass_centre_height_m",
+   "crush_strength_factor",
+   "clamp_friction",
+   "preload_loss_fraction",
+   "preload_scatter_factor"
+  ],
+  "seed": 20261225
+ }
+}
