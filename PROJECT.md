@@ -19,7 +19,10 @@ Design and test a survey drone entirely in simulation, to the point where it is 
 - **Parts:** the frame may be custom-made (CNC and carbon fibre). Everything else is bought, including the propellers.
 - **Payloads:** modular and swappable.
 - **Autonomy:** the drone flies planned surveys. Given an area and a payload, it plans the path, takes off, follows terrain, avoids obstacles, collects data, returns and lands. It also handles low battery, lost signal and motor failure. Changing the plan mid-flight based on sensor data comes later.
-- **Limits (Rev 4 brief):** 10 kg payload, takeoff weight at most 44.0 kg (target 43.5 kg), at least 44 min hover at 80% battery use.
+- **Limits:** 10 kg payload, takeoff weight at most 46 kg including supplier tolerances, and at least 44 min hover at 80% battery use in Delhi at 45 °C with 100 W of payload power. All limits are in [design/requirements.json](design/requirements.json).
+- **Motor failure:** the drone may turn slowly, and must land promptly.
+- **Vibration:** limited by the level reaching the flight controller and payload, not by keeping arm frequencies away from the rotors.
+- **Strength:** safety factor 1.5 on every part.
 - **Operating conditions:** India, including 45 °C heat, high-altitude sites, 15 m/s gusts, DGCA drone rules and WPC radio rules (no 915 MHz).
 
 **Working rules**
@@ -30,7 +33,23 @@ Design and test a survey drone entirely in simulation, to the point where it is 
 - Work on one item at a time.
 - Capture repeatable processes as reusable skills.
 
-## 3. Current state: Rev 4
+## 3. Current state
+
+Rev 5 is being designed from load cases. Rev 4 stays frozen as a reference; its structural results should not be relied on, because its stress models did not use its CAD geometry and several of its parts were not joined to anything.
+
+### Rev 5 so far
+
+| Item | Choice | Still to confirm |
+|---|---|---|
+| Motor units | 6 × Hobbywing X9 G2L with 36 in propellers | Dust protection |
+| Batteries | 3 × Tattu 14S 36 Ah | Continuous current above 36 A |
+| Arm tubes | Rock West 46708, 40/37 mm | Bend test, shipping to India |
+| Calculated hover, Delhi 45 °C | 46.4 min | |
+| Weight left for everything else | 8.2 kg, against about 7.7 kg needed | |
+
+The design search and its results are in [outputs/rev5/search.svg](outputs/rev5/search.svg). `python3 checks/run.py` shows which problems are solved.
+
+### Rev 4 reference
 
 A flat six-motor airframe, 1.760 m motor to motor, with a 14S3P battery (5,128 Wh). Everything below is calculated. The repo contains no physical test data.
 
@@ -43,9 +62,7 @@ A flat six-motor airframe, 1.760 m motor to motor, with a 14S3P battery (5,128 W
 | Parachute landing stroke, Delhi 45 °C | 196.5 mm | ≤ 200 mm |
 | Automated checks | 83 of 83 pass | all |
 
-Weight, hover time and parachute stroke have almost no margin left. Any added mass needs a matching saving.
-
-### Known problems
+### Rev 4 known problems
 
 1. **Rev 4 cannot fly in Gazebo.** `model_rev4.sdf` has no plugins, so nothing drives its motors. The Rev 2 `model.sdf` has six.
 2. **Battery capacity is wrong in two places.** `hexa_x_rev4.params` sets `BAT1_CAPACITY` to 33000 mAh, but three 33 Ah packs in parallel make 99000. The master parts list calls each pack 11 Ah, though its stated energy requires 33 Ah. The Colab notebook also uses 33 Ah, so check whether it means one pack or the whole bank.
@@ -60,8 +77,8 @@ Weight, hover time and parachute stroke have almost no margin left. Any added ma
 
 | # | Milestone | Done when |
 |---|---|---|
-| 1 | Fix the known errors and choose propellers that can be bought | Battery values agree everywhere, and the Rev 4 checks pass with the new propeller |
-| 2 | Fly Rev 4 in PX4 and Gazebo with a plain 10 kg payload | Stable hover, 15 m/s gusts and a single motor failure all handled |
+| 1 | Choose real parts and rebuild the structure as Rev 5, from load cases to CAD to stress analysis | Every structural and performance check passes |
+| 2 | Fly Rev 5 in PX4 and Gazebo with a plain 10 kg payload | Stable hover, 15 m/s gusts and a single motor failure all handled |
 | 3 | Define one payload connection, then model the construction and crop modules | Both modules fit the same mounting, power and data connection within 10 kg |
 | 4 | Fly construction and crop surveys autonomously | Full surveys completed from takeoff to landing, including injected faults |
 | 5 | Add the hanging magnetometer and fly the mineral survey | Stable with the swinging load, and motor interference is acceptable at the sensor |

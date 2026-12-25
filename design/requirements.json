@@ -1,7 +1,7 @@
 {
   "_about": "Limits the design must meet. Only the project owner changes these. status: decided | proposed | undecided.",
   "payload_mass_max_kg": {"value": 10.0, "status": "decided", "source": "Rev 4 brief"},
-  "takeoff_mass_max_kg": {"value": 44.0, "status": "decided", "source": "Rev 4 brief"},
+  "takeoff_mass_max_kg": {"value": 46.0, "status": "decided", "source": "Owner approved 2026-12-25, raised from 44 kg so the frame weight fits"},
   "hover_time_min": {"value": 44.0, "status": "decided", "source": "Rev 4 brief, at 80% battery use"},
   "gust_m_s": {"value": 15.0, "status": "decided", "source": "Rev 4 brief"},
   "temperature_max_c": {"value": 45.0, "status": "decided", "source": "Rev 4 brief"},
@@ -25,10 +25,13 @@
   "temperature_at_altitude_max_c": {"value": 30.0, "status": "decided", "source": "Owner approved 2026-12-25"},
   "hover_time_battery_state": {"value": "new", "status": "decided", "source": "Owner approved 2026-12-25"},
   "motor_failure_lift_ratio_min": {"value": 1.1, "status": "decided", "source": "Owner approved 2026-12-25"},
-  "arm_frequency_outside_rotor_range": {"value": true, "status": "decided", "source": "Owner approved 2026-12-25"},
   "motor_failure_may_yaw": {"value": true, "status": "decided", "source": "Owner approved 2026-12-25"},
   "hover_within_motor_rated_thrust": {"value": true, "status": "decided", "source": "Owner approved 2026-12-25"},
   "stress_within_allowable": {"value": true, "status": "decided", "source": "Owner approved 2026-12-25"},
-  "strength_safety_factor": {"value": 1.5, "status": "proposed", "source": "Proposed by Claude from ASTM F3298-18 (superseded edition, small fixed-wing). Confirm against the current standard and CSUAS"},
-  "hover_loss_allowance_pct": {"value": 10.0, "status": "decided", "source": "Owner approved 2026-12-25; covers comparable real drones within 1%"}
+  "strength_safety_factor": {"value": 1.5, "status": "decided", "source": "Owner approved 2026-12-25. From ASTM F3298-18 (superseded edition, small fixed-wing); confirm against the current standard and CSUAS"},
+  "hover_loss_allowance_pct": {"value": 10.0, "status": "decided", "source": "Owner approved 2026-12-25; covers comparable real drones within 1%"},
+  "vibration_limited_by_level": {"value": true, "status": "decided", "source": "Owner approved 2026-12-25. Replaces keeping arm frequencies out of the rotor range, which no free-flying design can meet"},
+  "vibration_max_flight_controller_m_s2": {"value": null, "status": "undecided"},
+  "vibration_max_payload_m_s2": {"value": null, "status": "undecided"},
+  "motor_failure_action": {"value": "land_promptly", "status": "decided", "source": "Owner approved 2026-12-25"}
 }

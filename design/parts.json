@@ -1,41 +1,55 @@
 {
   "_about": "Real-world data for bought parts. confirmed is true only when the values come from a manufacturer datasheet or a measurement, never from a retailer listing or an estimate.",
   "motor": {
-    "name": "T-Motor A8-X KV115 with 14S FOC 80A controller and MF3119P 31 in propeller",
+    "name": "Hobbywing X9 G2L, MFP 36x11 (motor, controller and propeller in one unit)",
+    "option": "hobbywing_x9_g2l",
     "count": 6,
-    "bench_constant": null,
     "bench_voltage_v": 54.0,
     "bench_temperature_c": 25.0,
     "bench_table": {
       "columns": ["throttle_pct", "current_a", "thrust_g", "torque_nm", "rpm"],
       "rows": [
-        [30, 3.21, 2245, 0.9, 1524],
-        [35, 4.99, 3127, 1.21, 1784],
-        [40, 7.29, 4150, 1.57, 2041],
-        [45, 10.23, 5286, 1.96, 2294],
-        [50, 13.81, 6552, 2.39, 2535],
-        [55, 18.08, 7895, 2.86, 2773],
-        [60, 23.10, 9337, 3.36, 3003],
-        [65, 28.78, 10805, 3.87, 3223],
-        [70, 35.15, 12339, 4.39, 3433],
-        [75, 42.14, 13871, 4.92, 3632],
-        [80, 49.48, 15363, 5.44, 3815],
-        [85, 56.83, 16736, 5.89, 3972],
-        [90, 63.89, 17915, 6.33, 4108],
-        [95, 70.83, 18988, 6.7, 4225],
-        [100, 71.41, 19048, 6.73, 4235]
+        [33, 9.1, 5311, 2.11, 1799],
+        [35, 10.4, 5866, 2.32, 1892],
+        [37, 11.9, 6460, 2.54, 1988],
+        [39, 13.5, 7084, 2.78, 2084],
+        [42, 16.3, 8059, 3.15, 2227],
+        [45, 19.3, 9063, 3.54, 2366],
+        [48, 22.7, 10082, 3.93, 2498],
+        [51, 26.2, 11110, 4.32, 2626],
+        [54, 29.9, 12143, 4.72, 2747],
+        [57, 33.9, 13184, 5.11, 2865],
+        [60, 38.0, 14235, 5.51, 2980],
+        [63, 42.4, 15300, 5.91, 3093],
+        [66, 47.0, 16383, 6.31, 3206],
+        [69, 51.9, 17487, 6.72, 3320],
+        [72, 57.2, 18611, 7.14, 3435],
+        [75, 62.8, 19750, 7.57, 3553],
+        [78, 68.8, 20895, 7.99, 3672],
+        [81, 75.1, 22030, 8.41, 3793],
+        [84, 81.6, 23130, 8.81, 3913],
+        [87, 88.2, 24162, 9.17, 4030],
+        [90, 94.4, 25084, 9.5, 4137],
+        [100, 99.8, 25839, 9.75, 4228]
       ]
     },
-    "rated_thrust_g": [5000, 7000],
-    "mass_kg": 1.18,
-    "mass_includes": "motor, controller, wires and propeller, +/-2%",
-    "propeller_diameter_m": 0.784,
+    "low_voltage_v": 48.0,
+    "low_voltage_max_thrust_g": 23997,
+    "rated_thrust_g": [7000, 12000],
+    "continuous_current_a": 30.0,
+    "peak_current_3s_a": 120.0,
+    "rated_output_w": 1370.0,
+    "mass_kg": 1.532,
+    "mass_tolerance_kg": 0.031,
+    "mass_includes": "motor, controller, wires and propeller, tolerance not stated by the maker, +/-2% assumed",
+    "propeller_diameter_m": 0.9271,
     "tube_mount_mm": 40.0,
-    "ambient_c": [-30.0, 50.0],
+    "ambient_c": [-20, 50],
     "water_rating": "IPX6",
     "confirmed": true,
-    "source": "https://uav-en.tmotor.com/2024/a_series_0801/1218.html",
-    "notes": "bench_constant stays null until this table is used by the design scripts. The maker suggests hexacopters of 30-42 kg, below our 44 kg limit: ask T-Motor. IPX6 does not rate dust. No hot, high-altitude or low-battery test data."
+    "source": "https://www.hobbywing.com/en/products/x9-g2l",
+    "notes": "IPX6 does not rate dust. After a motor failure the others need about 34 to 40 A, above the 30 A continuous rating, so land promptly. The maker labels the 48 V and 54 V tables as 12S and 14S versions but lists one KV: confirm they are the same motor. The propeller sheet limits it to 4150 rpm and 25 kg; the 54 V table ends at 4228 rpm and 25.8 kg, so full throttle on a full battery exceeds the propeller limit slightly. https://www.hobbywing.com/en/uploads/file/20260104/0cf2d407187123c0fbc6e2dae8ebfc8e.pdf",
+    "propeller_rpm_max": 4150
   },
   "battery_pack": {
     "name": "Tattu 14S1P 36 Ah semi-solid 380 Wh/kg, TARBG3836K14S10X",
@@ -46,7 +60,12 @@
     "size_mm": [211.5, 148.5, 89.0],
     "confirmed": false,
     "source": "https://www.grepow.com/semi-solid-state-battery/380wh-kg-series-high-energy-density-battery-pack.html",
-    "notes": "Manufacturer page, but unconfirmed because it states both 1C (36 A) and 3C (108 A) continuous. We need 37-39 A per pack. Mass is +/-0.2 kg, size +/-5 mm. Resistance, temperature limits and cycle life not published."
+    "notes": "Manufacturer page, but unconfirmed because it states both 1C (36 A) and 3C (108 A) continuous. The lower figure is used until Grepow confirms. Hover needs about 41 A per pack near the end of a flight. Mass is +/-0.2 kg, size +/-5 mm. Resistance, temperature limits and cycle life not published.",
+    "option": "tattu_380_36",
+    "mass_tolerance_kg": 0.2,
+    "size_tolerance_mm": 5.0,
+    "continuous_current_a": 36.0,
+    "continuous_current_highest_claim_a": 108.0
   },
   "arm_tube": {
     "name": "Rock West 46708 roll-wrapped, Tenax UTS50 / EHM32, plies 0/0/0/90/90/0/0/0 + 0/90 twill outside",
@@ -66,6 +85,8 @@
     "stock_length_m": 2.0,
     "confirmed": false,
     "source": "https://www.rockwestcomposites.com/46708.html",
-    "notes": "Maker's page, imperial units converted. Unconfirmed: the maker does not guarantee the properties, so bend-test a sample. No +/-45 plies: check twist and clamping. Shipping to India not confirmed."
+    "notes": "Maker's page, imperial units converted. Unconfirmed: the maker does not guarantee the properties, so bend-test a sample. No +/-45 plies: check twist and clamping. Shipping to India not confirmed. Mass tolerance not stated, +/-5% assumed.",
+    "option": "rockwest_46708",
+    "mass_tolerance_fraction": 0.05
   }
 }

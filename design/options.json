@@ -1,20 +1,70 @@
 {
   "_about": "Everything the design search may choose from, and real drones used to test the method. confirmed is true only for manufacturer figures without conflicts. null means the maker does not state it.",
   "assumptions": {
-    "avionics_power_w": {"value": 55.0, "source": "Rev 4 estimate: computer, radios, cameras and lights"},
-    "usable_energy_fraction": {"value": 0.8, "source": "Rev 4 brief: 80% battery use"},
-    "tip_gap_min_fraction_of_diameter": {"value": 0.10, "source": "Rev 1 design rule in REPORT.md"},
-    "arm_root_radius_m": {"value": 0.165, "source": "Rev 4 CAD: where the tube starts"},
-    "arm_clamp_end_radius_m": {"value": 0.275, "source": "Rev 4 CAD: where the tube leaves its clamp"},
-    "end_of_flight_voltage_v": {"value": 46.2, "source": "3.30 V per cell, the Rev 2 hard floor"},
-    "thrust_voltage_exponent_if_one_table": {"value": 2.0, "source": "Cautious: rpm proportional to voltage. Measured 0.63 on the X9 G2L and 0.95 on the X8 G2"},
-    "gust_thrust_ratio": {"value": [0.57, 1.43], "source": "Rev 4 gust table: 102 N peak on 71.4 N hover at 15 m/s, taken as symmetrical"},
-    "unknown_mass_tolerance_fraction": {"value": {"motor": 0.02, "battery": 0.04, "arm_tube": 0.05}, "source": "Matches makers that do state one; the tube figure is an estimate"},
-    "rev4_other_mass_kg": {"value": 8.51, "source": "Rev 4 takeoff mass 43.713 less payload 10, propulsion 6.738, batteries 16.460 and arm tubes 2.005. Includes a 2.15 kg parachute"},
-    "other_mass_min_kg": {"value": 4.25, "source": "Rev 4 equipment alone: parachute 2.15, avionics 0.734, payload mount 0.345, power board 0.310, electrical safety 0.242, battery cage 0.145, wiring 0.145, avionics tray 0.075, lights 0.068, mast 0.038. Leaves nothing for hub, clamps, landing gear or fairing, so a passing design still needs mass above this"},
-    "motor_counts": {"value": [6, 8], "source": "Four motors cannot survive a motor failure"},
-    "pack_counts": {"value": [2, 3, 4], "source": "Range to search"},
-    "what_if_takeoff_mass_kg": {"value": 46.0, "source": "Comparison only. The limit stays in requirements.json"}
+    "avionics_power_w": {
+      "value": 55.0,
+      "source": "Rev 4 estimate: computer, radios, cameras and lights"
+    },
+    "usable_energy_fraction": {
+      "value": 0.8,
+      "source": "Rev 4 brief: 80% battery use"
+    },
+    "tip_gap_min_fraction_of_diameter": {
+      "value": 0.1,
+      "source": "Rev 1 design rule in REPORT.md"
+    },
+    "arm_root_radius_m": {
+      "value": 0.165,
+      "source": "Rev 4 CAD: where the tube starts"
+    },
+    "arm_clamp_end_radius_m": {
+      "value": 0.275,
+      "source": "Rev 4 CAD: where the tube leaves its clamp"
+    },
+    "end_of_flight_voltage_v": {
+      "value": 46.2,
+      "source": "3.30 V per cell, the Rev 2 hard floor"
+    },
+    "thrust_voltage_exponent_if_one_table": {
+      "value": 2.0,
+      "source": "Cautious: rpm proportional to voltage. Measured 0.63 on the X9 G2L and 0.95 on the X8 G2"
+    },
+    "gust_thrust_ratio": {
+      "value": [0.57, 1.43],
+      "source": "Rev 4 gust table: 102 N peak on 71.4 N hover at 15 m/s, taken as symmetrical"
+    },
+    "unknown_mass_tolerance_fraction": {
+      "value": {
+        "motor": 0.02,
+        "battery": 0.04,
+        "arm_tube": 0.05
+      },
+      "source": "Matches makers that do state one; the tube figure is an estimate"
+    },
+    "rev4_other_mass_kg": {
+      "value": 8.51,
+      "source": "Rev 4 takeoff mass 43.713 less payload 10, propulsion 6.738, batteries 16.460 and arm tubes 2.005. Includes a 2.15 kg parachute"
+    },
+    "other_mass_min_kg": {
+      "value": 7.65,
+      "source": "Estimate from the 2026-12-25 review: parachute system 2.5, avionics, tray, mast and lights 0.9, power board, fuses, connectors and converters 0.55, payload mount 0.35, battery restraint and wiring 0.5, hub plates and standoffs 0.9, arm clamps 0.7, landing gear 0.7, covers 0.4, fasteners 0.15"
+    },
+    "motor_counts": {
+      "value": [6, 8],
+      "source": "Four motors cannot survive a motor failure"
+    },
+    "pack_counts": {
+      "value": [2, 3, 4],
+      "source": "Range to search"
+    },
+    "what_if_takeoff_mass_kg": {
+      "value": 44.0,
+      "source": "Comparison only: the earlier limit. The limit stays in requirements.json"
+    },
+    "continuous_current_source": {
+      "value": "maker controller rating",
+      "source": "Hover current per motor at the end-of-flight voltage must stay within it. Higher current after a motor failure is allowed only because the drone lands promptly"
+    }
   },
   "motors": {
     "tmotor_a8x": {
@@ -53,7 +103,8 @@
       ],
       "confirmed": true,
       "source": "https://uav-en.tmotor.com/2024/a_series_0801/1218.html",
-      "notes": "Table copied from design/parts.json."
+      "notes": "Table copied from design/parts.json.",
+      "continuous_current_a": null
     },
     "tmotor_a8": {
       "name": "T-Motor A8 KV115, MF3119P 31 in",
@@ -91,7 +142,8 @@
       ],
       "confirmed": true,
       "source": "https://uav-en.tmotor.com/2024/a_series_0726/1215.html",
-      "notes": ""
+      "notes": "",
+      "continuous_current_a": null
     },
     "hobbywing_x8g2": {
       "name": "Hobbywing X8 G2, MFP 30x11S",
@@ -160,7 +212,8 @@
       ],
       "confirmed": true,
       "source": "https://www.hobbywing.com/en/uploads/file/20251224/68c708fedcd0296c950dbe53490d7afe.pdf",
-      "notes": "Continuous limit 20 A and 810 W output, rated only to 35-40 C ambient. Also fits 35 mm tube."
+      "notes": "Continuous limit 20 A and 810 W output, rated only to 35-40 C ambient. Also fits 35 mm tube.",
+      "continuous_current_a": 20.0
     },
     "hobbywing_x9": {
       "name": "Hobbywing X9, MFP 34x11",
@@ -205,7 +258,8 @@
       ],
       "confirmed": true,
       "source": "https://www.hobbywing.com/en/products/xrotor-x9109",
-      "notes": ""
+      "notes": "",
+      "continuous_current_a": 40.0
     },
     "tmotor_a10": {
       "name": "T-Motor A10 KV120, MF3424P 34 in",
@@ -243,7 +297,8 @@
       ],
       "confirmed": true,
       "source": "https://uav-en.tmotor.com/2024/a_series_0801/1219.html",
-      "notes": ""
+      "notes": "",
+      "continuous_current_a": null
     },
     "hobbywing_x9_g2l": {
       "name": "Hobbywing X9 G2L, MFP 36x11",
@@ -251,7 +306,7 @@
       "mass_tolerance_kg": null,
       "mass_includes": "motor, controller, wires and propeller",
       "rated_thrust_g": [7000, 12000],
-      "propeller_diameter_m": 0.914,
+      "propeller_diameter_m": 0.9271,
       "tube_mount_mm": 40.0,
       "ambient_c": [-20, 50],
       "water_rating": "IPX6",
@@ -315,7 +370,8 @@
       ],
       "confirmed": true,
       "source": "https://www.hobbywing.com/en/products/x9-g2l",
-      "notes": "Measured at both 48 V and 54 V. Rated output 1370 W."
+      "notes": "Measured at both 48 V and 54 V. Rated output 1370 W. Propeller measures 927.1 mm, not 36 in: https://www.hobbywing.com/en/uploads/file/20260104/0cf2d407187123c0fbc6e2dae8ebfc8e.pdf",
+      "continuous_current_a": 30.0
     },
     "hobbywing_x9_plus": {
       "name": "Hobbywing X9 Plus, MFP 36x19",
@@ -360,7 +416,8 @@
       ],
       "confirmed": true,
       "source": "https://www.hobbywing.com/en/products/xrotor-x9-plus112",
-      "notes": ""
+      "notes": "",
+      "continuous_current_a": 40.0
     }
   },
   "batteries": {
@@ -736,5 +793,94 @@
       "source": "https://www.dji.com/support/product/t20",
       "notes": "Drains the battery too fast to compare with ours."
     }
-  ]
+  ],
+  "load_assumptions": {
+    "_about": "Inputs to the load cases. status: sourced, derived, or needs a source.",
+    "gust_thrust_ratio": {
+      "value": 1.43,
+      "status": "needs a source",
+      "source": "Rev 4 gust table, which rests on assumed control torques"
+    },
+    "handling_lift_factor": {
+      "value": 1.5,
+      "status": "needs a source",
+      "source": "Jerk when lifted by two opposite arm tips"
+    },
+    "pitch_rate_rad_s": {
+      "value": 3.0,
+      "status": "needs a source",
+      "source": "About 170 degrees per second, for gyroscopic load"
+    },
+    "rotor_inertia_kg_m2": {
+      "value": 0.01175,
+      "status": "derived",
+      "source": "Two 82 g blades as a slender rod: 0.164 x 0.9271^2 / 12. Blade mass and size from https://www.hobbywing.com/en/uploads/file/20260104/0cf2d407187123c0fbc6e2dae8ebfc8e.pdf"
+    },
+    "landing_speed_m_s": {
+      "value": 2.55,
+      "status": "sourced",
+      "source": "Free fall from 330 mm (13 in), the limit drop height in 14 CFR 27.725 for small manned rotorcraft, https://www.law.cornell.edu/cfr/text/14/27.725. No drop height for multirotors was found; India's CSUAS lets the maker justify it"
+    },
+    "landing_stroke_m": {
+      "value": 0.1,
+      "status": "needs a source",
+      "source": "First guess for a hard landing; set by the landing gear design"
+    },
+    "absorber_efficiency": {
+      "value": 0.7,
+      "status": "needs a source",
+      "source": "Fraction of an ideal constant-force stroke"
+    },
+    "landing_side_load_fraction": {
+      "value": 0.25,
+      "status": "sourced",
+      "source": "Skid landing gear, 14 CFR 27.501, https://www.law.cornell.edu/cfr/text/14/27.501. Manned rotorcraft"
+    },
+    "parachute_rated_speed_m_s": {
+      "value": 4.6,
+      "status": "sourced",
+      "source": "Fruity Chutes IFC-192-S, 51.7 kg at 4.6 m/s, research/bucket_13_reliability_fmeca.json"
+    },
+    "parachute_rated_mass_kg": {
+      "value": 51.7,
+      "status": "sourced",
+      "source": "As above"
+    },
+    "parachute_diameter_m": {
+      "value": 4.88,
+      "status": "sourced",
+      "source": "As above"
+    },
+    "parachute_drag_coefficient": {
+      "value": 2.2,
+      "status": "sourced",
+      "source": "As above"
+    },
+    "parachute_opening_speed_m_s": {
+      "value": 20.0,
+      "status": "needs a source",
+      "source": "Speed when the canopy opens; depends on deployment delay"
+    },
+    "parachute_opening_factor": {
+      "value": 0.43,
+      "status": "needs a source",
+      "source": "Combined opening shock and mass-ratio factor from the review; needs maker or drop-test data"
+    },
+    "parachute_deceleration_limit_g": {
+      "value": 5.0,
+      "status": "needs a source",
+      "source": "Rev 2 to Rev 4 landing gear target"
+    },
+    "centre_inertia_kg_m2": {"value": 0.7, "status": "needs a source", "source": "Turning inertia of everything at the centre, about each axis. Low end of the 0.7 to 1.25 range estimated from Rev 4, which gives the higher arm loads; set by the CAD"},
+    "other_mass_centre_height_m": {
+      "value": 0.0,
+      "status": "needs a source",
+      "source": "Height of the centre of gravity above the arm plane; set by the CAD"
+    },
+    "damping_ratio": {
+      "value": 0.014,
+      "status": "sourced",
+      "source": "Lowest modes 1.2 to 1.6% on a bolted carbon hexacopter frame, Verbeke and Debruyne, ISMA 2016, https://past.isma-isaac.be/downloads/isma2016/papers/isma2016_0797.pdf. Smaller frame than ours"
+    }
+  }
 }

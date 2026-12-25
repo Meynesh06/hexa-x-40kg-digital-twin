@@ -16,7 +16,7 @@ Exit code: 0 all solved, 1 work remains, 2 a check or input file is broken,
 EVIDENCE: JSON written by Rev 5 scripts to outputs/rev5/<name>.json. NaN and infinity are rejected.
 Axes: x forward, y left, z up; one origin for every file. Every file has
   inputs: {repo path: SHA-256}   design/requirements.json, design/parts.json, the generating .py script,
-                                 and the files in brackets below. No Rev 4 files. search lists its own four.
+                                 and the files in brackets below. No Rev 4 files. search and loads list their own.
 
 propulsion  voltage_v, curve: [[thrust_g, current_a, rpm], ...]   the performance model run at bench conditions
 arm         arm_tube: {axial_modulus_mpa, outside_diameter_mm, inside_diameter_mm}   values used in the arm sizing
@@ -31,11 +31,15 @@ cad         [the CAD file]
 mass        [cad]  items: [{name, part, qty, unit_mass_kg, tolerance_kg, position_mm, cad_parts: [names]}]
               part: key in design/parts.json or null. Arm tubes also give length_m. position_mm: centre of all qty.
               One item is named "payload". Every CAD part belongs to exactly one item.
-flight      [propulsion, mass, cad]  hover_time_min, avionics_power_w, end_of_flight_voltage_v (pack, under load),
-            gust: {speed_m_s, thrust_ratio_min, thrust_ratio_max}   one rotor's thrust / its hover thrust
-arm_modes   [arm, mass, cad]  arm_tube (as above), free_length_mm,
-            modes: [{direction: vertical|lateral, payload: empty|full, frequency_hz}]
-stress      [cad]  arm_tube (as above), analyses: [{name, load_case, parts: [names], cad_sha256,
+flight      [propulsion, mass, cad]  hover_time_min, avionics_power_w, end_of_flight_voltage_v (pack, under load)
+arm_modes   [arm, mass, cad]  arm_tube (as above), free_length_mm, and the free-flying modes, not clamped ones:
+            states: {full: STATE, empty: STATE}   with and without the payload
+              STATE: {hub_mass_kg, hub_roll_inertia_kg_m2, hub_pitch_inertia_kg_m2, modes: [{name, frequency_hz}]}
+              hub: everything except the motor units and the 33/140 of the free tube that moves with them
+              name: heave, roll, pitch, arms (arms bending while the hub stays still). Others are allowed, not checked.
+            vibration: {unbalance_kg_m, damping_ratio, flight_controller_m_s2, payload_m_s2}   the assumptions, and
+              the worst level over both states and every approved rotor speed
+stress      [cad, loads]  arm_tube (as above), analyses: [{name, load_case, parts: [names], cad_sha256,
               mesh_volume_mm3: {part: volume}, loads: [LOAD], reactions: [LOAD],
               elements, elements_fine, peak_mpa, peak_fine_mpa, hand_calc: {what, by_hand, by_fea},
               strength: [{part, material, kind, stress_mpa}]}]
@@ -49,18 +53,29 @@ landing     [mass]  available_stroke_mm, deceleration_g, absorber_efficiency
 search      inputs: exactly design/options.json, design/requirements.json, model/rev5.py, model/search.py
             real_drone_test: [{name, published_min, predicted_min, use_in_test}]   every real drone in options.json
             runs: [{takeoff_mass_kg, designs: [{motor, motor_count, battery, pack_count, arm_tube, arm_radius_m,
-              hover_min, other_mass_budget_kg, failure_ratio, pack_current_a, arm_hz, rotor_hz: [low, high],
-              rejected: [reasons], needs_confirmation: [reasons]}]}]
+              hover_min, other_mass_budget_kg, failure_ratio, pack_current_a, hover_current_a, arm_hz,
+              rotor_hz: [low, high], rejected: [reasons], needs_confirmation: [reasons]}]}]
               Two runs: takeoff_mass_max_kg, then what_if_takeoff_mass_kg. Every combination once in each, in the
               order: not rejected, longest hover_min, then motor ... arm_tube alphabetically. The reasons are the
               strings in expected_designs. A value that cannot be calculated is null.
+loads       inputs: exactly design/options.json, design/requirements.json, design/parts.json, model/rev5.py, model/loads.py
+            takeoff_mass_kg, geometry: {arm_radius_m, clamp_end_radius_m, lever_m}
+            cases: [{name, load_case, formula, assumptions: [names in load_assumptions], applied: [LOAD], inertia: [LOAD],
+              arms: [{azimuth_deg, tip_force_n, tip_moment_nm, root_shear_n, root_moment_nm, root_torsion_nm}],
+              extra: {name: number}}]   the ten names in LOADS. Twist is about the arm axis pointing outwards.
+              parachute_landing extra: for each approved air, a name with "speed" (m/s) and one with "stroke" (_m or _mm)
 
 Read directly: design/options.json, sim/hexa_x_rev5/hexa_x_rev5.params and sim/hexa_x_rev5/model.sdf.
-Optional limit, treated as undecided until the owner adds it: arm_frequency_margin_pct.
-Still to be added to design/parts.json: battery_pack.continuous_current_a, a mass tolerance for arm_tube, and
-parachute: {mass_kg, descent_speed_m_s, at_mass_kg, at_density_kg_m3}, and
+Still to be added to design/parts.json:
+parachute: {mass_kg, mass_tolerance_kg, descent_speed_m_s, at_mass_kg, at_density_kg_m3}, and
 _materials: {name: {strengths_mpa: {kind: value}, confirmed, source}} for everything except the arm tubes.
 Keys starting with an underscore are not bought parts.
+
+CONSTANTS agreed in the search and load contracts only, not yet in a design file:
+REAL_DRONE_RATIO       0.80 to 1.05  predicted / published flight time of real drones
+REAL_DRONE_AVIONICS_W  50 W          avionics power of those drones
+SUN_HEATING_C          20 C          added to the air temperature for a tube in direct sun
+FEET_M                 0.16, 0.39, -0.505 m  landing feet at +/-x, +/-y and z, a guess from Rev 4
 """
 import ast
 import collections
@@ -85,20 +100,35 @@ PARAMS = "sim/hexa_x_rev5/hexa_x_rev5.params"
 SDF = "sim/hexa_x_rev5/model.sdf"
 OPTIONS = "design/options.json"
 UPSTREAM = {"propulsion": [], "arm": [], "cad": [], "mass": ["cad"], "flight": ["propulsion", "mass", "cad"],
-            "arm_modes": ["arm", "mass", "cad"], "stress": ["cad"], "landing": ["mass"], "search": []}
+            "arm_modes": ["arm", "mass", "cad"], "stress": ["cad", "loads"], "landing": ["mass"], "search": [], "loads": []}
 DESIGN_INPUTS = ["design/requirements.json", "design/parts.json"]  # for every file except these:
-OWN_INPUTS = {"search": [OPTIONS, "design/requirements.json", "model/rev5.py", "model/search.py"]}
+OWN_INPUTS = {"search": [OPTIONS, "design/requirements.json", "model/rev5.py", "model/search.py"],
+              "loads": [OPTIONS, *DESIGN_INPUTS, "model/rev5.py", "model/loads.py"]}
 LOAD_CASES = ("hover", "gust", "motor_failure", "hard_landing", "parachute_opening", "handling")
 TUBE_STRENGTHS = ("axial_tensile", "axial_compressive", "hoop_tensile", "hoop_compressive", "shear")
 ENERGY_USE = 0.8  # requirements.json states this only in the source text of hover_time_min
 G = 9.80665
-# Agreed for the design search, but not yet in requirements.json or options.json:
+# Agreed in the search contract, but not yet in requirements.json or options.json. Listed in the docstring:
 REAL_DRONE_RATIO = (0.80, 1.05)  # predicted / published flight time
 REAL_DRONE_AVIONICS_W = 50.0
 REAL_DRONES_MIN, REAL_AIRCRAFT_MIN = 6, 2
 SUN_HEATING_C = 20.0  # allowance for direct sun on a tube
 SEARCH_KEY = ("motor", "motor_count", "battery", "pack_count", "arm_tube")
-SEARCH_VALUES = ("arm_radius_m", "hover_min", "other_mass_budget_kg", "failure_ratio", "pack_current_a", "arm_hz", "rotor_hz")
+SEARCH_VALUES = ("arm_radius_m", "hover_min", "other_mass_budget_kg", "failure_ratio", "pack_current_a", "hover_current_a",
+                 "arm_hz", "rotor_hz")
+
+LANDING = ("landing_speed_m_s", "landing_stroke_m", "absorber_efficiency")
+LOADS = {  # name: (load_case, the load_assumptions its formula cannot do without)
+    "hover": ("hover", ()), "gust": ("gust", ("gust_thrust_ratio",)), "full_thrust": ("gust", ()),
+    "yaw_and_pitch": ("gust", ("gust_thrust_ratio", "pitch_rate_rad_s", "rotor_inertia_kg_m2", "centre_inertia_kg_m2")),
+    "motor_failure": ("motor_failure", ()), "hard_landing_level": ("hard_landing", LANDING),
+    "hard_landing_one_side": ("hard_landing", (*LANDING, "landing_side_load_fraction", "centre_inertia_kg_m2")),
+    "parachute_opening": ("parachute_opening", ("parachute_opening_factor", "parachute_opening_speed_m_s",
+                                                "parachute_drag_coefficient", "parachute_diameter_m")),
+    "parachute_landing": ("hard_landing", ("parachute_rated_speed_m_s", "parachute_rated_mass_kg",
+                                           "parachute_deceleration_limit_g", "absorber_efficiency")),
+    "handling_two_tips": ("handling", ("handling_lift_factor",))}
+FEET_M = (0.16, 0.39, -0.505)  # Rev 4 stance, a first guess stated only in the load contract: feet at +/-x, +/-y, z
 
 
 class Fault(Exception):
@@ -201,10 +231,15 @@ def rotor(motor, thrust_n, density):
 
 
 def max_thrust_n(motor, density, voltage):
-    """Full-throttle rpm taken as proportional to voltage. Slightly low, because a less loaded motor slows less.
-    ponytail: replace with a low-voltage test table once T-Motor supplies one."""
-    top = max(r["thrust_g"] for r in bench(motor)) * G / 1000
-    return top * density / bench_density(motor) * min(1, voltage / motor["bench_voltage_v"]) ** 2
+    """Power law through the two voltages tested. With one test, rpm is taken as proportional to voltage."""
+    tops = [(motor["bench_voltage_v"], max(r["thrust_g"] for r in bench(motor)))]
+    if motor.get("low_voltage_v"):
+        tops.append((motor["low_voltage_v"], motor["low_voltage_max_thrust_g"]))
+    return full_thrust_g(tops, voltage, 2) * G / 1000 * density / bench_density(motor)
+
+
+def cross(a, b):
+    return [a[k - 2] * b[k - 1] - a[k - 1] * b[k - 2] for k in range(3)]
 
 
 def det3(a, b, c):
@@ -242,23 +277,16 @@ def worst_mass(items):
     return sum(i["qty"] * (i["unit_mass_kg"] + i["tolerance_kg"]) for i in items)
 
 
-def lightest_empty_mass(items):
-    return sum(i["qty"] * (i["unit_mass_kg"] - i["tolerance_kg"]) for i in items if i["name"] != "payload")
-
-
 def centre_of_mass(items):
     total = sum(i["qty"] * i["unit_mass_kg"] for i in items)
     return [sum(i["qty"] * i["unit_mass_kg"] * i["position_mm"][k] for i in items) / total for k in range(3)]
 
 
-def supplier_mass_tolerance(p):
-    """parts.json gives tolerances only in text: '+/-2%' or 'Mass is +/-0.2 kg'. None if not stated."""
-    text = p.get("mass_includes", "") + " " + p.get("notes", "")
-    if m := re.search(r"Mass is \+/-([\d.]+) kg", text):
-        return float(m[1])
-    if m := re.search(r"\+/-([\d.]+)%", text):
-        return p["mass_kg"] * float(m[1]) / 100
-    return None
+def supplier_mass_tolerance(p, unit_kg):
+    """kg on one part of unit_kg, or None if parts.json gives no tolerance."""
+    if p.get("mass_tolerance_kg") is not None:
+        return p["mass_tolerance_kg"]
+    return None if p.get("mass_tolerance_fraction") is None else p["mass_tolerance_fraction"] * unit_kg
 
 
 def hover_table(motor, voltage):
@@ -278,12 +306,36 @@ def table_point(volts, rows, grams):
     return volts * amps * share ** 1.5, rpm * share ** 0.5
 
 
-def full_thrust_g(motor, voltage, exponent_if_one_table):
-    """Greatest bench thrust at a voltage. Two tables give the power law; never above a test when going past it."""
-    tops = sorted((t["voltage_v"], max(r[motor["table_columns"].index("thrust_g")] for r in t["rows"])) for t in motor["tables"])
-    (low_v, low_g), (high_v, high_g) = tops[0], tops[-1]
+def table_tops(motor):
+    """[(voltage, greatest thrust in g)] of the test tables of a motor in options.json."""
+    return [(t["voltage_v"], max(r[motor["table_columns"].index("thrust_g")] for r in t["rows"])) for t in motor["tables"]]
+
+
+def full_thrust_g(tops, voltage, exponent_if_one_table):
+    """Greatest bench thrust at a voltage. Two tests give the power law; never above a test when going past it."""
+    (low_v, low_g), (high_v, high_g) = min(tops), max(tops)
     exponent = math.log(high_g / low_g) / math.log(high_v / low_v) if high_v > low_v else exponent_if_one_table
     return min(low_g * (voltage / low_v) ** exponent, low_g if voltage < low_v else high_g)
+
+
+def tip_gap_radius(diameter_m, count, gap_fraction):
+    return diameter_m * (1 + gap_fraction) / (2 * math.sin(math.pi / count))
+
+
+def clamped_arm(tube, motor_kg, free_m):
+    """(Hz, kg moving at the tip) of an arm in a rigid clamp: the motor unit plus 33/140 of the free tube."""
+    inertia = math.pi / 64 * (tube["outside_diameter_mm"] ** 4 - tube["inside_diameter_mm"] ** 4) * 1e-12
+    tip_kg = motor_kg + 33 / 140 * tube["mass_kg_per_m"] * free_m
+    return math.sqrt(3 * tube["axial_modulus_mpa"] * 1e6 * inertia / free_m ** 3 / tip_kg) / (2 * math.pi), tip_kg
+
+
+def free_modes(clamped_hz, tip_kg, hub_kg, roll_inertia, pitch_inertia, motors_m):
+    """Vertical modes in free flight, {name: Hz}: a rigid hub that can heave, roll and pitch, with equal masses on
+    equal springs. Eliminating the tips gives frequency^2 = clamped^2 x (1 + tip mass x sum(lever^2) / hub inertia).
+    ponytail: motors must be symmetric about the centre and the hub rigid; otherwise solve the full matrix."""
+    spread = {"arms": 0, "heave": len(motors_m) / hub_kg, "roll": sum(y * y for _, y in motors_m) / roll_inertia,
+              "pitch": sum(x * x for x, _ in motors_m) / pitch_inertia}
+    return {name: clamped_hz * math.sqrt(1 + tip_kg * s) for name, s in spread.items()}
 
 
 def induced_power_w(thrust_n, density, diameter_m):
@@ -332,10 +384,10 @@ def expected_designs(options, req, mass_kg):
                  "spin": 1 if k % 2 else -1} for k in range(n)]
         balance[n] = min((best_balanced_thrusts(ring, [0, 0], k, 1.0, may_yaw) for k in range(n)), key=sum)
     for (mk, m), n in itertools.product(options["motors"].items(), a["motor_counts"]):
-        radius = m["propeller_diameter_m"] * (1 + a["tip_gap_min_fraction_of_diameter"]) / (2 * math.sin(math.pi / n))
+        radius = tip_gap_radius(m["propeller_diameter_m"], n, a["tip_gap_min_fraction_of_diameter"])
         balanced = balance[n]
         bench_rho, each_g = bench_density(m), mass_kg * 1000 / n
-        full_g = full_thrust_g(m, end_v, a["thrust_voltage_exponent_if_one_table"])
+        full_g = full_thrust_g(table_tops(m), end_v, a["thrust_voltage_exponent_if_one_table"])
         failure = sum(balanced) * full_g * rho_top / bench_rho / (mass_kg * 1000)
         flight = {}
         for volts in {b["nominal_voltage_v"] for b in options["batteries"].values()}:
@@ -362,9 +414,7 @@ def expected_designs(options, req, mass_kg):
             budget = mass_kg - payload_kg - n * worst(m, "motor", m["mass_kg"], m["mass_tolerance_kg"]) \
                 - packs * worst(b, "battery", b["mass_kg"], b["mass_tolerance_kg"]) \
                 - n * worst(t, "arm_tube", tube_kg, t.get("mass_tolerance_kg"))
-            inertia = math.pi / 64 * (t["outside_diameter_mm"] ** 4 - t["inside_diameter_mm"] ** 4) * 1e-12
-            arm_hz = math.sqrt(3 * t["axial_modulus_mpa"] * 1e6 * inertia / free ** 3
-                               / (m["mass_kg"] + 33 / 140 * t["mass_kg_per_m"] * free)) / (2 * math.pi)
+            hover_a, motor_a = most_hover_w and (most_hover_w - fixed_w) / n / end_v, m["continuous_current_a"]
             claim, rating = b["continuous_current_highest_claim_a"], b["continuous_current_a"]
             rejected = {
                 "tube does not fit motor clamp": t["outside_diameter_mm"] != m["tube_mount_mm"],
@@ -374,14 +424,89 @@ def expected_designs(options, req, mass_kg):
                 "battery current": amps is not None and amps > claim,
                 "motor failure": failure < req("motor_failure_lift_ratio_min") or most_failed_w is None,
                 "hover time": minutes is not None and minutes < req("hover_time_min"),
-                "arm vibration": hz is not None and any(k * hz[0] <= arm_hz <= k * hz[1] for k in (1, 2)),
+                "motor current": None not in (hover_a, motor_a) and hover_a > motor_a,
                 "no mass left": budget < a["other_mass_min_kg"]}
-            confirm = {"battery current rating": amps is not None and amps <= claim and (rating is None or amps > rating),
+            confirm = {"motor current rating": motor_a is None, "battery current rating": amps is not None and amps <= claim and (rating is None or amps > rating),
                        "battery data": b["confirmed"] is not True, "tube data": t["confirmed"] is not True}
             out[mk, n, bk, packs, tk] = {
                 "arm_radius_m": radius, "hover_min": minutes, "other_mass_budget_kg": budget, "failure_ratio": failure,
-                "pack_current_a": amps, "arm_hz": arm_hz, "rotor_hz": hz,
+                "pack_current_a": amps, "hover_current_a": hover_a, "arm_hz": clamped_arm(t, m["mass_kg"], free)[0], "rotor_hz": hz,
                 "rejected": [k for k, bad in rejected.items() if bad], "needs_confirmation": [k for k, bad in confirm.items() if bad]}
+    return out
+
+
+def torque_and_speed(motor, thrust_n, density):
+    """Propeller torque (Nm) and speed (rad/s). Below the table, torque follows thrust and speed its square root."""
+    ratio, rows = density / bench_density(motor), bench(motor)
+    grams = thrust_n / G * 1000 / ratio
+    share, grams = min(1, grams / rows[0]["thrust_g"]), max(grams, rows[0]["thrust_g"])
+    torque, rpm = (interpolate(grams, [(r["thrust_g"], r[k]) for r in rows]) for k in ("torque_nm", "rpm"))
+    return torque * share * ratio, rpm * share ** 0.5 * math.pi / 30
+
+
+def arm_tips(count, radius_m):
+    return [(radius_m * math.cos(math.pi * (2 * k + 1) / count), radius_m * math.sin(math.pi * (2 * k + 1) / count), 0) for k in range(count)]
+
+
+def expected_loads(mass_kg, motor, radius_m, req, use):
+    """{case: [every allowed set of outside loads]}, a load being (force N, moment Nm, position m). The sets differ only in
+    which motor fails, which tips are held, or which way the drone turns. use(name) gives a load assumption."""
+    weight, n, none, middle = mass_kg * G, motor["count"], (0, 0, 0), [(0, 0, 0)]
+    tips, half, stance_x, (_, foot_y, foot_z) = arm_tips(n, radius_m), n // 2, (-FEET_M[0], FEET_M[0]), FEET_M
+
+    def up(forces, places=tips, moments=itertools.repeat(none)):
+        return [((0, 0, f), m, at) for f, m, at in zip(forces, moments, places)]
+
+    gust, handling, net = use("gust_thrust_ratio"), use("handling_lift_factor"), use("parachute_deceleration_limit_g")
+    full = max_thrust_n(motor, air_density(0, req("temperature_min_c")), motor["bench_voltage_v"])
+    landing = weight * (1 + use("landing_speed_m_s") ** 2 / (2 * use("landing_stroke_m") * use("absorber_efficiency") * G))
+    canopy = math.pi / 4 * use("parachute_diameter_m") ** 2 * use("parachute_drag_coefficient")
+    opening = use("parachute_opening_factor") * 0.5 * air_density(0, 15) * use("parachute_opening_speed_m_s") ** 2 * canopy
+    side = landing * use("landing_side_load_fraction")
+
+    def turning(spin, pitch):  # every other rotor speeds up; torque and gyroscopic moment follow each rotor's spin
+        shares, spins = [gust, 2 - gust] * half, [spin, -spin] * half
+        worst = [[max(v) for v in zip(*(torque_and_speed(motor, s * weight / n, rho) for rho in approved_densities(req)))] for s in shares]
+        gyro = pitch * use("rotor_inertia_kg_m2") * use("pitch_rate_rad_s")
+        return up([s * weight / n for s in shares], moments=[(way * gyro * speed, 0, way * q) for way, (q, speed) in zip(spins, worst)])
+
+    return {
+        "hover": [up([weight / n] * n)], "gust": [up([gust * weight / n] * n)], "full_thrust": [up([full] * n)],
+        "yaw_and_pitch": [turning(*way) for way in itertools.product((1, -1), repeat=2)],
+        "motor_failure": [up([0 if k % half == p else weight / (n - 2) for k in range(n)]) for p in range(half)],
+        "hard_landing_level": [up([landing], middle)],
+        "hard_landing_one_side": [[((0, way * side / 2, landing / 2), none, (x, way * foot_y, foot_z)) for x in stance_x] for way in (1, -1)],
+        "parachute_opening": [up([opening], middle)], "parachute_landing": [up([(net + 1) * weight], middle)],
+        "handling_two_tips": [up([handling * weight / 2 if k % half == p else 0 for k in range(n)]) for p in range(half)]}
+
+
+def tip_loads(loads, mass_kg, motor_kg, tube_kg, root_m, radius_m, count, centre_inertia, height_m):
+    """[(force, moment)] at each arm tip, with the motor unit's weight and inertia, for a free rigid drone.
+    ponytail: products of inertia are zero for a symmetric ring, and spin-up from rest is slow enough to ignore w x Iw."""
+    tips = arm_tips(count, radius_m)
+    # Two points at +/- half length / sqrt(3) from its middle turn exactly like a uniform tube.
+    offset = (radius_m - root_m) / 2 / math.sqrt(3)
+    points = [(motor_kg, t) for t in tips]
+    points += [(tube_kg / 2, [v / radius_m * ((radius_m + root_m) / 2 + way * offset) for v in t]) for t in tips for way in (1, -1)]
+    points.append((mass_kg - sum(kg for kg, _ in points), (0, 0, height_m)))
+    cg = [0, 0, points[-1][0] * height_m / mass_kg]
+
+    def lever(at):
+        return [v - c for v, c in zip(at, cg)]
+
+    inertia = [centre_inertia + sum(kg * (norm(lever(at)) ** 2 - lever(at)[k] ** 2) for kg, at in points) for k in range(3)]
+    rise = [sum(f[k] for f, _, _ in loads) / mass_kg for k in range(3)]
+    turn = [sum(cross(lever(at), f)[k] + m[k] for f, m, at in loads) / inertia[k] for k in range(3)]
+    return [([sum(f[k] for f, _, at in loads if at == t) - motor_kg * (rise[k] + cross(turn, lever(t))[k]) for k in range(3)],
+             [sum(m[k] for _, m, at in loads if at == t) for k in range(3)]) for t in tips]
+
+
+def parachute_descent(mass_kg, densities, use):
+    """[(density, descent speed m/s, landing stroke m)]"""
+    out = []
+    for rho in densities:
+        speed = use("parachute_rated_speed_m_s") * math.sqrt(mass_kg / use("parachute_rated_mass_kg") * air_density(0, 15) / rho)
+        out.append((rho, speed, speed ** 2 / (2 * use("parachute_deceleration_limit_g") * G * use("absorber_efficiency"))))
     return out
 
 
@@ -391,8 +516,9 @@ def norm(v):
 
 # --- Rules: plain values in, list of faults out. Empty list means pass. ---
 
-def off(name, got, want, tolerance):
-    if abs(got - want) <= tolerance * abs(want) * (1 + 1e-9):
+def off(name, got, want, tolerance, floor=0.0):
+    """floor: the smallest difference that counts, for values that may be zero."""
+    if abs(got - want) <= max(tolerance * abs(want), floor) * (1 + 1e-9):
         return []
     return [f"{name} {got:g}, should be {want:g} within {tolerance:.0%}"]
 
@@ -480,7 +606,7 @@ def mass_item_faults(items, bought, payload_kg, cad_parts):
         faults += off(f"{key} mass kg", i["unit_mass_kg"], real, 0.001)
         if i["qty"] != p.get("count", 1):
             faults.append(f"{key} quantity {i['qty']}, should be {p.get('count', 1)}")
-        tolerance = supplier_mass_tolerance(p)
+        tolerance = supplier_mass_tolerance(p, real)
         if tolerance is None:
             faults.append(f"parts.json gives no mass tolerance for {key}")
         elif i["tolerance_kg"] < tolerance - 1e-9:
@@ -507,21 +633,81 @@ def motor_rating_faults(mass_kg, count, rated_g):
             for f in at_most("hover thrust per motor", mass_kg / count, top, "kg")]
 
 
-def frequency_faults(modes, slow_rpm, fast_rpm, margin, stiffest_hz):
-    """No arm mode may lie in the once-per-turn or twice-per-turn range. The edges count as inside.
-    stiffest_hz: the arm clamped rigidly with only the motor on its end. A real arm cannot be higher."""
-    seen = {(m["direction"], m["payload"]) for m in modes}
-    faults = [f"no {d} mode with {p} payload"
-              for d in ("vertical", "lateral") for p in ("empty", "full") if (d, p) not in seen]
-    for m in modes:
-        f, label = m["frequency_hz"], f"{m['direction']} mode, {m['payload']} payload, {m['frequency_hz']:.1f} Hz"
-        if f <= 0 or f > stiffest_hz * 1.05:
-            faults.append(f"{label} is not possible; a rigidly clamped arm gives {stiffest_hz:.1f} Hz")
-        for blade in (1, 2):
-            low, high = blade * slow_rpm / 60 * (1 - margin), blade * fast_rpm / 60 * (1 + margin)
-            if low <= f <= high:
-                faults.append(f"{label} is inside the {blade}P range {low:.1f} to {high:.1f} Hz")
+def choice_faults(part, option):
+    """Every number the maker states in options.json must be the same in parts.json. Text may differ."""
+    return [f"{k} is {part.get(k)}, options.json gives {v}" for k, v in option.items()
+            if v is not None and not isinstance(v, str) and k not in ("tables", "table_columns") and part.get(k) != v]
+
+
+def test_table_faults(motor, option):
+    """The motor tests in parts.json must be the ones in options.json."""
+    rows = {t["voltage_v"]: t["rows"] for t in option["tables"]}
+    faults = []
+    if (motor["bench_table"]["columns"], motor["bench_table"]["rows"]) != (option["table_columns"], rows.get(motor["bench_voltage_v"])):
+        faults.append(f"bench_table is not the {motor['bench_voltage_v']:g} V table in options.json")
+    if motor.get("low_voltage_v") and (motor["low_voltage_v"], motor.get("low_voltage_max_thrust_g")) not in table_tops(option):
+        faults.append("low_voltage_max_thrust_g is not the greatest thrust of that table in options.json")
     return faults
+
+
+def accepted_faults(designs, key):
+    found = [x for x in designs if tuple(x[k] for k in SEARCH_KEY) == key]
+    if len(found) != 1:
+        return [f"{key} is in the first search run {len(found)} times, should be 1"]
+    return [f"{key} is rejected by the search: {', '.join(found[0]['rejected'])}"] if found[0]["rejected"] else []
+
+
+def mode_faults(modes, mine):
+    """mine: {name: recalculated Hz}. Every mode with that name must agree within 10%."""
+    faults = [f"no {name} mode" for name in mine if name not in {m["name"] for m in modes}]
+    return faults + [f for m in modes if m["name"] in mine for f in off(f"{m['name']} mode Hz", m["frequency_hz"], mine[m["name"]], 0.10)]
+
+
+def level_faults(name, level, limit):
+    return at_most(f"{name} vibration", level, limit, "m/s2") if level > 0 else [f"{name} vibration must be above zero"]
+
+
+def arm_root_loads(arm, lever_m):
+    """(shear, bending moment, twist) at the clamp end from the load at the tip. Twist is about the outward arm axis."""
+    azimuth = math.radians(arm["azimuth_deg"])
+    along, force = (math.cos(azimuth), math.sin(azimuth), 0), arm["tip_force_n"]
+    pull = sum(a * f for a, f in zip(along, force))
+    moment = [m + lever_m * c for m, c in zip(arm["tip_moment_nm"], cross(along, force))]
+    twist = sum(a * m for a, m in zip(along, moment))
+    return norm([f - pull * a for f, a in zip(force, along)]), norm([m - twist * a for m, a in zip(moment, along)]), twist
+
+
+def arm_load_faults(arms, count, lever_m):
+    want = [360 / count * (k + 0.5) for k in range(count)]
+    if sorted(round(a["azimuth_deg"], 6) for a in arms) != want:
+        return [f"arms must be at {', '.join(f'{w:g}' for w in want)} degrees, once each"]
+    return [f for a in arms for name, mine in zip(("root_shear_n", "root_moment_nm", "root_torsion_nm"), arm_root_loads(a, lever_m))
+            for f in off(f"arm at {a['azimuth_deg']:g} degrees: {name}", a[name], mine, 0.01, 0.01)]
+
+
+def tip_faults(arms, wants):
+    """wants: [(force, moment)] recalculated for the arms in order of azimuth."""
+    faults = []
+    for a, want in zip(sorted(arms, key=lambda a: a["azimuth_deg"]), wants):
+        for name, w in zip(("tip_force_n", "tip_moment_nm"), want):
+            if norm([x - y for x, y in zip(a[name], w)]) > max(0.01 * norm(w), 0.01) * (1 + 1e-9):
+                got, should = (", ".join(f"{v:.2f}" for v in vector) for vector in (a[name], w))
+                faults.append(f"arm at {a['azimuth_deg']:g} degrees: {name} is [{got}], should be [{should}]")
+    return faults
+
+
+def lift_faults(loads, want_n):
+    """Only the outside forces of these cases point up, so their sum is the load factor times the weight."""
+    return off("sum of upward forces N", sum(max(0, f["force_n"][2]) for f in loads), want_n, 0.01)
+
+
+def descent_faults(extra, airs):
+    """airs: [(density, speed m/s, stroke m)]. The names in extra are free, so match by value."""
+    speeds = [v for k, v in extra.items() if "speed" in k]
+    strokes = [v / 1000 if k.endswith("_mm") else v for k, v in extra.items() if "stroke" in k]
+    return [f"extra has no {name} of {want:.4g} at {density:.3f} kg/m3" for density, *wants in airs
+            for name, want, given in zip(("descent speed (m/s)", "landing stroke (m)"), wants, (speeds, strokes))
+            if not any(abs(v - want) <= 0.01 * want * (1 + 1e-9) for v in given)]
 
 
 def landing_stroke_mm(chute, mass_kg, density, deceleration_g, efficiency):
@@ -592,8 +778,7 @@ def equilibrium_faults(loads, reactions):
 
     def total(group):
         force = [sum(f["force_n"][k] for f in group) for k in range(3)]
-        moment = [sum(arm(f)[k - 2] * f["force_n"][k - 1] - arm(f)[k - 1] * f["force_n"][k - 2] + f["moment_nm"][k]
-                      for f in group) for k in range(3)]
+        moment = [sum(cross(arm(f), f["force_n"])[k] + f["moment_nm"][k] for f in group) for k in range(3)]
         return force, moment
 
     gross_force = sum(norm(f["force_n"]) for f in loads)
@@ -710,7 +895,7 @@ def real_drone_faults(reported, drones, minutes):
 
 
 REASON_VALUES = {"battery current": "pack_current_a", "battery current rating": "pack_current_a", "motor failure": "failure_ratio",
-                 "hover time": "hover_min", "arm vibration": "arm_hz", "no mass left": "other_mass_budget_kg"}
+                 "hover time": "hover_min", "motor current": "hover_current_a", "no mass left": "other_mass_budget_kg"}
 
 
 def differs(got, want):
@@ -750,7 +935,7 @@ def search_faults(designs, want):
     return faults + ([f"{len(wrong)} designs are out of order (ties go alphabetically), first {wrong[0]}"] if wrong else [])
 
 
-# --- Checks: read the real design files, then apply rules. d has req, part, material, part_names, ev and text. ---
+# --- Checks: read the real design files, then apply rules. d has req, part, material, part_names, ev, text and unsure. ---
 
 def motor_choice(d):
     m = d.part("motor")
@@ -784,10 +969,9 @@ def arm_stiffness(d):
 
 def battery_size(d):
     cad, b = d.ev("cad"), d.part("battery_pack")
-    tolerance = re.search(r"size \+/-([\d.]+) mm", b["notes"])
-    if not tolerance:
+    if b.get("size_tolerance_mm") is None:
         return ["parts.json gives no size tolerance for battery_pack"]
-    return battery_size_faults(cad["battery_packs"], cad["battery_bay"], b["size_mm"], float(tolerance[1]), b["count"])
+    return battery_size_faults(cad["battery_packs"], cad["battery_bay"], b["size_mm"], b["size_tolerance_mm"], b["count"])
 
 
 def battery_capacity(d):
@@ -838,44 +1022,74 @@ def motor_failure(d):
     return faults
 
 
-def battery_current(d):
-    flight, m, b, volts, motors, cg, weight_n = flight_state(d)
-    rating = b.get("continuous_current_a")
-    if not rating:
-        return ["parts.json gives no continuous_current_a for battery_pack"]
-    faults, may_yaw = [], d.req("motor_failure_may_yaw", False)
+def thrust_cases(d):
+    """([(name, air density, thrust of each motor)], faults) for hover and each motor failed, in all approved air."""
+    _, m, _, volts, motors, cg, weight_n = flight_state(d)
+    cases, faults, may_yaw = [], [], d.req("motor_failure_may_yaw", False)
     for density in approved_densities(d.req):
-        cases = {"hover": [weight_n / len(motors)] * len(motors)}
+        cases.append(("hover", density, [weight_n / len(motors)] * len(motors)))
         for n in range(len(motors)):
             best = best_balanced_thrusts(motors, cg, n, max_thrust_n(m, density, volts), may_yaw)
             if sum(best) < weight_n:
                 faults.append(f"motor {n} failed: cannot hold the weight at {density:.3f} kg/m3")
-            else:
-                cases[f"motor {n} failed"] = [t * weight_n / sum(best) for t in best]  # scaling keeps the balance
-        for name, thrusts in cases.items():
-            watts = sum(rotor(m, t, density)[0] for t in thrusts) * (1 + d.req("hover_loss_allowance_pct") / 100)
-            watts += d.req("payload_power_in_hover_time_w") + flight["avionics_power_w"]
-            faults += at_most(f"{name} at {density:.3f} kg/m3: pack current", watts / volts / b["count"], rating, "A")
+            else:  # scaling keeps the balance
+                cases.append((f"motor {n} failed", density, [t * weight_n / sum(best) for t in best]))
+    return cases, faults
+
+
+def battery_current(d):
+    flight, m, b, volts, *_ = flight_state(d)
+    rating = b.get("continuous_current_a")
+    if not rating:
+        return ["parts.json gives no continuous_current_a for battery_pack"]
+    cases, faults = thrust_cases(d)
+    for name, density, thrusts in cases:
+        watts = sum(rotor(m, t, density)[0] for t in thrusts) * (1 + d.req("hover_loss_allowance_pct") / 100)
+        watts += d.req("payload_power_in_hover_time_w") + flight["avionics_power_w"]
+        faults += at_most(f"{name} at {density:.3f} kg/m3: pack current", watts / volts / b["count"], rating, "A")
     return faults
 
 
-def arm_frequency(d):
-    if d.req("arm_frequency_outside_rotor_range") is not True:
-        return ["arm_frequency_outside_rotor_range is not required, so this problem needs a new rule"]
-    data, items, cad, gust = d.ev("arm_modes"), d.ev("mass")["items"], d.ev("cad"), d.ev("flight")["gust"]
-    m, tube, length = d.part("motor"), d.part("arm_tube"), data["free_length_mm"] / 1000
-    faults = arm_tube_faults(data["arm_tube"], tube) + at_least("gust speed", gust["speed_m_s"], d.req("gust_m_s"), "m/s")
-    if not 0 < gust["thrust_ratio_min"] < 1 < gust["thrust_ratio_max"]:
-        faults.append("gust thrust must go both below and above hover thrust")
-    if not cad["motors"] or not 0 < length < min(norm(x["position_mm"][:2]) for x in cad["motors"]) / 1000:
-        return faults + ["arm free length must be above zero and less than the motor's distance from the centre"]
-    inertia = math.pi / 64 * (tube["outside_diameter_mm"] ** 4 - tube["inside_diameter_mm"] ** 4) * 1e-12
-    stiffness = 3 * tube["axial_modulus_mpa"] * 1e6 * inertia / length ** 3
-    stiffest = math.sqrt(stiffness / (m["mass_kg"] + 33 / 140 * tube["mass_kg_per_m"] * length)) / (2 * math.pi)
-    rpm = [rotor(m, mass * G / m["count"] * ratio, density)[1] for density in approved_densities(d.req)
-           for mass, ratio in ((lightest_empty_mass(items), gust["thrust_ratio_min"]), (worst_mass(items), gust["thrust_ratio_max"]))]
-    margin = d.req("arm_frequency_margin_pct", 0) / 100
-    return faults + frequency_faults(data["modes"], min(rpm), max(rpm), margin, stiffest)
+def motor_current(d):
+    """ponytail: in hover every motor carries an equal share; an off-centre centre of gravity loads some motors more."""
+    _, m, _, volts, *_ = flight_state(d)
+    steady, peak = m.get("continuous_current_a"), m.get("peak_current_3s_a")
+    if not steady or not peak:
+        return ["parts.json gives no continuous_current_a or peak_current_3s_a for motor"]
+    after_failure = peak if d.req("motor_failure_action") == "land_promptly" else min(steady, peak)
+    cases, faults = thrust_cases(d)
+    for name, density, thrusts in cases:
+        amps = rotor(m, max(thrusts), density)[0] * (1 + d.req("hover_loss_allowance_pct") / 100) / volts
+        faults += at_most(f"{name} at {density:.3f} kg/m3: motor current", amps, steady if name == "hover" else after_failure, "A")
+    return faults
+
+
+def vibration(d):
+    """The levels are the design's own figures. Unbalance pushes sideways, so the vertical modes recalculated here cannot
+    give them; that takes the lateral modes, the real mounts and a measured unbalance."""
+    if d.req("vibration_limited_by_level") is not True:
+        return ["vibration_limited_by_level is not required, so this problem needs a new rule"]
+    limits = {k: d.req(f"vibration_max_{k}", math.inf) for k in ("flight_controller_m_s2", "payload_m_s2")}
+    if open_ := [k for k, v in limits.items() if v == math.inf]:
+        return [f"limit vibration_max_{k} is not decided" for k in open_]
+    data, items, cad, m, tube = d.ev("arm_modes"), d.ev("mass")["items"], d.ev("cad"), d.part("motor"), d.part("arm_tube")
+    faults, free_m, level = arm_tube_faults(data["arm_tube"], tube), data["free_length_mm"] / 1000, data["vibration"]
+    motors = [[x / 1000 for x in p["position_mm"][:2]] for p in cad["motors"]]
+    if len(motors) != m["count"] or not 0 < free_m < min(map(norm, motors)):
+        return faults + [f"needs {m['count']} motors, and a free arm length above zero and less than the motor's distance from the centre"]
+    clamped_hz, tip_kg = clamped_arm(tube, m["mass_kg"], free_m)
+    for state in ("full", "empty"):
+        s = data["states"].get(state)
+        if not s or min(s["hub_mass_kg"], s["hub_roll_inertia_kg_m2"], s["hub_pitch_inertia_kg_m2"]) <= 0:
+            faults.append(f"{state}: no hub mass and inertia above zero")
+            continue
+        hub_kg = sum(i["qty"] * i["unit_mass_kg"] for i in items if state == "full" or i["name"] != "payload") - len(motors) * tip_kg
+        mine = free_modes(clamped_hz, tip_kg, hub_kg, s["hub_roll_inertia_kg_m2"], s["hub_pitch_inertia_kg_m2"], motors)
+        faults += [f"{state}: {f}" for f in off("hub mass kg", s["hub_mass_kg"], hub_kg, 0.10) + mode_faults(s["modes"], mine)]
+    if level["unbalance_kg_m"] <= 0 or not 0 < level["damping_ratio"] < 1:
+        faults.append("propeller unbalance must be above zero, and damping between 0 and 1")
+    d.unsure("vibration levels (reported by the design, not recalculated)")
+    return faults + [f for k, limit in limits.items() for f in level_faults(k.removesuffix("_m_s2").replace("_", " "), level[k], limit)]
 
 
 def parachute_landing(d):
@@ -948,10 +1162,73 @@ def design_search(d):
             for f in search_faults(r["designs"], expected_designs(options, d.req, mass))]
 
 
+def chosen_design(d):
+    options, faults, names, counts = design_options(d), [], {}, {}
+    fractions = options["assumptions"]["unknown_mass_tolerance_fraction"]["value"]
+    for key, group, kind in (("motor", "motors", "motor"), ("battery_pack", "batteries", "battery"), ("arm_tube", "arm_tubes", "arm_tube")):
+        p = d.part(key)
+        names[key], counts[key], option = p.get("option"), p.get("count"), options[group].get(p.get("option"))
+        if option is None:
+            faults.append(f"{key} option {p.get('option')} is not in options.json")
+            continue
+        faults += [f"{key} {f}" for f in choice_faults(p, option) + (test_table_faults(p, option) if key == "motor" else [])]
+        unit_kg = option.get("mass_kg", 1.0)  # a tube has no unit mass, so compare its fraction
+        if option.get("mass_tolerance_kg") is None and (supplier_mass_tolerance(p, unit_kg) or 0) < fractions[kind] * unit_kg - 1e-9:
+            faults.append(f"{key} mass tolerance is missing or below the {fractions[kind]:.0%} assumed in options.json")
+    if counts["motor"] != counts["arm_tube"]:
+        faults.append(f"{counts['motor']} motors on {counts['arm_tube']} arm tubes")
+    run = d.ev("search")["runs"][0]
+    if run["takeoff_mass_kg"] != d.req("takeoff_mass_max_kg"):
+        faults.append(f"first search run is at {run['takeoff_mass_kg']} kg, the limit is {d.req('takeoff_mass_max_kg')} kg")
+    return faults + accepted_faults(run["designs"], (names["motor"], counts["motor"], names["battery_pack"], counts["battery_pack"], names["arm_tube"]))
+
+
+def load_balance(d):
+    data, options, m, tube = d.ev("loads"), design_options(d), d.part("motor"), d.part("arm_tube")
+    a, given = {k: v["value"] for k, v in options["assumptions"].items()}, options["load_assumptions"]
+
+    def use(name):
+        if given.get(name, {}).get("status") not in ("sourced", "derived"):
+            d.unsure(f"{name} (needs a source)")
+        return given.get(name, {}).get("value")
+
+    mass_kg, count, clamp_m = d.req("takeoff_mass_max_kg"), m["count"], a["arm_clamp_end_radius_m"]
+    radius_m = tip_gap_radius(m["propeller_diameter_m"], count, a["tip_gap_min_fraction_of_diameter"])
+    faults = off("takeoff_mass_kg", data["takeoff_mass_kg"], mass_kg, 0)
+    for name, mine in (("arm_radius_m", radius_m), ("clamp_end_radius_m", clamp_m), ("lever_m", radius_m - clamp_m)):
+        faults += off(name, data["geometry"][name], mine, 0.01)
+
+    listed = [c["name"] for c in data["cases"]]
+    faults += [f"case {n} is listed {listed.count(n)} times, should be 1" for n in LOADS if listed.count(n) != 1]
+    faults += [f"no case for {c}" for c in LOAD_CASES if c not in {x["load_case"] for x in data["cases"]}]
+    want, root_m = expected_loads(mass_kg, m, radius_m, d.req, use), a["arm_root_radius_m"]
+    body = (mass_kg, m["mass_kg"], tube["mass_kg_per_m"] * (radius_m - root_m), root_m, radius_m, count,
+            use("centre_inertia_kg_m2"), use("other_mass_centre_height_m"))
+    d.unsure("landing foot positions (needs a source)")
+    for c in data["cases"]:
+        name, found, every = c["name"], [], c["applied"] + c["inertia"]
+        for x in c["assumptions"]:
+            use(x)
+        if name in LOADS:
+            found += [f"load_case is {c['load_case']}, should be {LOADS[name][0]}"] if c["load_case"] != LOADS[name][0] else []
+            found += [f"does not list assumption {x}" for x in LOADS[name][1] if x not in c["assumptions"]]
+        # Weight may be listed on either side, so the other side may be empty.
+        found += equilibrium_faults(c["applied"], c["inertia"] or [{"force_n": [0] * 3, "moment_nm": [0] * 3, "at_mm": [0] * 3}])
+        found += arm_load_faults(c["arms"], count, radius_m - clamp_m)
+        if name in want:
+            found += min((tip_faults(c["arms"], tip_loads(loads, *body)) for loads in want[name]), key=len)
+        if name in want and "centre_inertia_kg_m2" not in LOADS[name][1]:  # turning inertia also points up on some arms
+            found += lift_faults(every, sum(f[2] for f, _, _ in want[name][0]))
+        if name == "parachute_landing":
+            found += descent_faults(c["extra"], parachute_descent(mass_kg, approved_densities(d.req), use))
+        faults += [f"{name}: {f}" for f in found]
+    return faults
+
+
 CHECKS = {f.__name__: f for f in (
-    motor_choice, motor_data, motor_rating, motor_failure, battery_size, battery_capacity, battery_current, weight, hover_time,
-    arm_stiffness, arm_frequency, parachute_landing, load_path, stress_geometry, equilibrium, mesh_quality, strength,
-    load_cases, gazebo_motors, real_drones, design_search)}
+    motor_choice, motor_data, motor_rating, motor_current, motor_failure, battery_size, battery_capacity, battery_current, weight,
+    hover_time, arm_stiffness, vibration, parachute_landing, load_path, stress_geometry, equilibrium, mesh_quality, strength,
+    load_cases, load_balance, gazebo_motors, real_drones, design_search, chosen_design)}
 
 
 # --- Runner ---
@@ -989,7 +1266,8 @@ def run_check(check, requirements, parts, ev=evidence, text=read_text):
 
     names = [k for k in parts if not k.startswith("_")]
     try:
-        faults = check(SimpleNamespace(req=req, part=part, material=material, part_names=names, ev=get, text=text))
+        faults = check(SimpleNamespace(req=req, part=part, material=material, part_names=names, ev=get, text=text,
+                                       unsure=unconfirmed.add))
     except Fault as e:
         faults = [str(e)]
     return input_problems + faults, unconfirmed
@@ -1059,11 +1337,11 @@ def sample_search(rows, requirements):
     def req(key, default=None):
         return requirements.get(key, {"value": default})["value"]
 
-    motor = {"mass_kg": 1.2, "mass_tolerance_kg": 0.02, "rated_thrust_g": [5000, 7500], "propeller_diameter_m": 0.8, "tube_mount_mm": 40.0,
+    motor = {"mass_kg": 1.0, "mass_tolerance_kg": 0.02, "continuous_current_a": 30.0, "confirmed": True, "rated_thrust_g": [5000, 7500], "propeller_diameter_m": 0.8, "tube_mount_mm": 40.0,
              "ambient_c": [-20, 50], "bench_temperature_c": 25.0, "table_columns": ["thrust_g", "current_a", "torque_nm", "rpm"],
-             "tables": [{"voltage_v": 54.0, "rows": rows}]}
+             "tables": [{"voltage_v": 54.0, "rows": copy.deepcopy(rows)}]}
     low = {"voltage_v": 46.0, "rows": [[r[0] * 0.8, r[1] * 0.8, r[2] * 0.8, r[3] * 0.9] for r in rows]}
-    battery = {"capacity_ah": 36.0, "nominal_voltage_v": 52.0, "mass_kg": 5.0, "mass_tolerance_kg": 0.2, "continuous_current_a": 36,
+    battery = {"capacity_ah": 36.0, "nominal_voltage_v": 52.0, "mass_kg": 5.0, "mass_tolerance_kg": 0.2, "continuous_current_a": 60.0, "size_mm": [200, 150, 90],
                "continuous_current_highest_claim_a": 108, "confirmed": False}
     tube = {"outside_diameter_mm": 40.0, "inside_diameter_mm": 37.0, "mass_kg_per_m": 0.3, "axial_modulus_mpa": 100000.0,
             "temperature_max_c": 135.0, "confirmed": True}
@@ -1071,12 +1349,18 @@ def sample_search(rows, requirements):
     options = {
         "assumptions": {k: {"value": v} for k, v in {
             "avionics_power_w": 50.0, "usable_energy_fraction": 0.8, "tip_gap_min_fraction_of_diameter": 0.1, "arm_root_radius_m": 0.16,
-            "arm_clamp_end_radius_m": 0.27, "end_of_flight_voltage_v": 47.0, "thrust_voltage_exponent_if_one_table": 2.0,
-            "gust_thrust_ratio": [0.6, 1.4], "unknown_mass_tolerance_fraction": {"motor": 0.02, "battery": 0.04, "arm_tube": 0.05},
+            "arm_clamp_end_radius_m": 0.27, "end_of_flight_voltage_v": 49.0, "thrust_voltage_exponent_if_one_table": 2.0,
+            "gust_thrust_ratio": [0.6, 1.4], "unknown_mass_tolerance_fraction": {"motor": 0.02, "battery": 0.04, "arm_tube": 0.04},
             "motor_counts": [6, 8], "pack_counts": [3], "what_if_takeoff_mass_kg": 46.0, "other_mass_min_kg": 0.0}.items()},
-        "motors": {"one": motor, "two": {**motor, "mass_tolerance_kg": None, "tables": [low, *motor["tables"]]}},
+        "motors": {"one": motor, "two": {**motor, "mass_tolerance_kg": None, "continuous_current_a": None, "tables": [low, *motor["tables"]]}},
         "batteries": {"big": battery, "small": {**battery, "capacity_ah": 30.0, "mass_tolerance_kg": None, "continuous_current_a": None}},
         "arm_tubes": {"fits": tube, "wide": {**tube, "outside_diameter_mm": 50.0, "temperature_max_c": None}},
+        "load_assumptions": {k: {"value": v, "status": "sourced"} for k, v in {
+            "gust_thrust_ratio": 1.4, "handling_lift_factor": 1.5, "pitch_rate_rad_s": 3.0, "rotor_inertia_kg_m2": 0.01,
+            "centre_inertia_kg_m2": 0.7, "other_mass_centre_height_m": 0.1, "landing_speed_m_s": 2.0, "landing_stroke_m": 0.1,
+            "absorber_efficiency": 0.8, "landing_side_load_fraction": 0.5, "parachute_rated_speed_m_s": 4.0, "parachute_rated_mass_kg": 44.0,
+            "parachute_diameter_m": 5.0, "parachute_drag_coefficient": 2.0, "parachute_opening_speed_m_s": 20.0,
+            "parachute_opening_factor": 0.4, "parachute_deceleration_limit_g": 5.0}.items()},
         "real_drones": [{**drone, "name": f"{a}, {kg} kg", "flown_mass_kg": kg, "use_in_test": kg < 30} for a, kg in
                         (("Ant", 20.0), ("Ant", 22.0), ("Ant", 24.0), ("Bee", 21.0), ("Bee", 23.0), ("Bee", 25.0), ("Bee", 35.0))]}
     minutes = real_drone_minutes(options, 1.1)
@@ -1097,6 +1381,33 @@ def sample_search(rows, requirements):
         for x in options["real_drones"]]}
 
 
+def sample_loads(options, parts, requirements):
+    """Correct arm loads, with one force and moment at the centre closing the balance of each case."""
+    def use(name):
+        return options["load_assumptions"][name]["value"]
+
+    def req(key):
+        return requirements[key]["value"]
+
+    def load_at(force, moment, at_m):
+        return {"what": "text", "force_n": list(force), "moment_nm": list(moment), "at_mm": [1000 * v for v in at_m]}
+
+    motor, mass, lever, cases = parts["motor"], 44.0, 0.88 - 0.27, []
+    for name, sets in expected_loads(mass, motor, 0.88, req, use).items():
+        tips = tip_loads(sets[0], mass, motor["mass_kg"], 0.3 * (0.88 - 0.16), 0.16, 0.88, 6, 0.7, 0.1)
+        arms = [{"azimuth_deg": 60.0 * k + 30, "tip_force_n": f, "tip_moment_nm": m} for k, (f, m) in enumerate(tips)]
+        for a in arms:
+            a.update(zip(("root_shear_n", "root_moment_nm", "root_torsion_nm"), arm_root_loads(a, lever)))
+        moments = [[x + y for x, y in zip(cross(at, f), m)] for f, m, at in sets[0]]
+        rest = [[-sum(v) for v in zip(*group)] for group in ([f for f, _, _ in sets[0]], moments)]
+        cases.append({"name": name, "load_case": LOADS[name][0], "formula": "text", "assumptions": list(LOADS[name][1]), "arms": arms,
+                      "applied": [load_at(*x) for x in sets[0]], "inertia": [load_at(*rest, (0, 0, 0))], "extra": {}})
+    airs = parachute_descent(mass, approved_densities(req), use)
+    next(c for c in cases if c["name"] == "parachute_landing")["extra"] = {
+        k: v for n, (_, speed, stroke) in enumerate(airs) for k, v in ((f"speed_{n}_m_s", speed), (f"stroke_{n}_mm", 1000 * stroke))}
+    return {"takeoff_mass_kg": mass, "geometry": {"arm_radius_m": 0.88, "clamp_end_radius_m": 0.27, "lever_m": lever}, "cases": cases}
+
+
 @functools.cache
 def fixed_sample():
     """A small made-up design that passes every check. Numbers are for testing only, not for the real drone."""
@@ -1108,22 +1419,26 @@ def fixed_sample():
         "temperature_max_c": 45.0, "temperature_min_c": 0.0, "altitude_max_m": 2000.0,
         "temperature_at_altitude_max_c": 30.0, "hover_time_condition": "Delhi_216m_45C",
         "payload_power_in_hover_time_w": 100.0, "hover_loss_allowance_pct": 10.0, "hover_time_battery_state": "new", "motor_failure_lift_ratio_min": 1.1,
-        "arm_frequency_outside_rotor_range": True, "arm_frequency_margin_pct": 5.0,
+        "vibration_limited_by_level": True, "vibration_max_flight_controller_m_s2": 30.0, "vibration_max_payload_m_s2": 10.0,
+        "motor_failure_action": "land_promptly",
         "hover_within_motor_rated_thrust": True, "stress_within_allowable": True, "strength_safety_factor": 1.5}.items()}
     rows = [[2000, 3.0, 0.8, 1400], [6000, 12.0, 2.2, 2400], [8000, 18.0, 2.9, 2800], [12000, 34.0, 4.3, 3400],
             [16000, 53.0, 5.6, 3900], [20000, 76.0, 7.0, 4400]]
     parts = {
         "_about": "text", "_materials": {"alloy": {"strengths_mpa": {"yield": 450.0}, "confirmed": True}},
-        "motor": {"count": 6, "bench_voltage_v": 54.0, "bench_temperature_c": 25.0, "mass_kg": 1.0, "mass_includes": "+/-2%",
+        "motor": {"count": 6, "bench_voltage_v": 54.0, "bench_temperature_c": 25.0, "mass_kg": 1.0, "mass_tolerance_kg": 0.02, "option": "one",
                   "bench_table": {"columns": ["thrust_g", "current_a", "torque_nm", "rpm"], "rows": rows},
-                  "propeller_diameter_m": 0.8, "rated_thrust_g": [5000, 7500], "confirmed": True},
+                  "propeller_diameter_m": 0.8, "rated_thrust_g": [5000, 7500], "tube_mount_mm": 40.0, "ambient_c": [-20, 50],
+                  "continuous_current_a": 30.0, "peak_current_3s_a": 60.0, "confirmed": True},
         "battery_pack": {"count": 3, "capacity_ah": 36.0, "nominal_voltage_v": 52.0, "mass_kg": 5.0, "size_mm": [200, 150, 90],
-                         "notes": "Mass is +/-0.2 kg, size +/-5 mm.", "continuous_current_a": 60.0, "confirmed": True},
+                         "mass_tolerance_kg": 0.2, "size_tolerance_mm": 5.0, "continuous_current_a": 60.0,
+                         "continuous_current_highest_claim_a": 108, "option": "big", "confirmed": False},
         "arm_tube": {"count": 6, "outside_diameter_mm": 40.0, "inside_diameter_mm": 37.0, "mass_kg_per_m": 0.3,
                      "axial_tensile_strength_mpa": 750.0, "axial_compressive_strength_mpa": 900.0, "hoop_tensile_strength_mpa": 300.0,
                      "hoop_compressive_strength_mpa": 450.0, "shear_strength_mpa": 60.0,
-                     "axial_modulus_mpa": 100000.0, "notes": "Mass is +/-0.01 kg", "confirmed": True},
-        "parachute": {"mass_kg": 2.0, "notes": "Mass is +/-0.1 kg", "descent_speed_m_s": 4.0, "at_mass_kg": 44.0,
+                     "axial_modulus_mpa": 100000.0, "mass_tolerance_fraction": 0.04, "temperature_max_c": 135.0,
+                     "option": "fits", "confirmed": True},
+        "parachute": {"mass_kg": 2.0, "mass_tolerance_kg": 0.1, "descent_speed_m_s": 4.0, "at_mass_kg": 44.0,
                       "at_density_kg_m3": 1.225, "confirmed": True}}
     tube = {k: parts["arm_tube"][k] for k in ("axial_modulus_mpa", "outside_diameter_mm", "inside_diameter_mm")}
 
@@ -1162,18 +1477,22 @@ def fixed_sample():
                       "<motorConstant>9e-4</motorConstant><momentConstant>0.04</momentConstant>"
                       "<maxRotVelocity>440</maxRotVelocity></plugin>" for n in range(6))
     options, search = sample_search(rows, requirements)
+    (clamped_hz, tip_kg), states = clamped_arm(parts["arm_tube"], 1.0, 0.7), {}
+    for state, total in (("full", 41.26), ("empty", 31.26)):
+        hub = {"hub_mass_kg": total - 6 * tip_kg, "hub_roll_inertia_kg_m2": 0.7, "hub_pitch_inertia_kg_m2": 0.9}
+        modes = free_modes(clamped_hz, tip_kg, *hub.values(), [[x / 1000 for x in m["position_mm"][:2]] for m in cad["motors"]])
+        states[state] = {**hub, "modes": [{"name": k, "frequency_hz": v} for k, v in modes.items()]}
     return {
         "req": requirements, "parts": parts, "options": options,
         "ev": {"propulsion": {"voltage_v": 54.0, "curve": [[r[0], r[1], r[3]] for r in rows]}, "arm": {"arm_tube": dict(tube)},
                "cad": cad, "mass": {"items": items},
-               "flight": {"hover_time_min": 46.0, "avionics_power_w": 50.0, "end_of_flight_voltage_v": 49.0,
-                          "gust": {"speed_m_s": 15.0, "thrust_ratio_min": 0.8, "thrust_ratio_max": 1.3}},
+               "flight": {"hover_time_min": 46.0, "avionics_power_w": 50.0, "end_of_flight_voltage_v": 49.0},
                "arm_modes": {"arm_tube": dict(tube), "free_length_mm": 700.0,
-                             "modes": [{"direction": a, "payload": b, "frequency_hz": 22.0}
-                                       for a in ("vertical", "lateral") for b in ("empty", "full")]},
+                             "states": states, "vibration": {"unbalance_kg_m": 1e-4, "damping_ratio": 0.02,
+                                                             "flight_controller_m_s2": 30.0, "payload_m_s2": 10.0}},
                "stress": {"arm_tube": dict(tube), "analyses": analyses},
                "landing": {"available_stroke_mm": 260.0, "deceleration_g": 5.0, "absorber_efficiency": 0.9},
-               "search": search},
+               "search": search, "loads": sample_loads(options, parts, requirements)},
         "files": {PARAMS: "BAT1_CAPACITY 108000.0\n", SDF: f"<sdf>{plugins}</sdf>"}}
 
 
@@ -1209,7 +1528,19 @@ def model_table(name):
 
 
 CAD, MASS, FLIGHT, STRESS = ("ev", "cad"), ("ev", "mass", "items"), ("ev", "flight"), ("ev", "stress", "analyses")
+LOAD, MODES = ("ev", "loads", "cases"), ("ev", "arm_modes", "states", "full")
 DRONES, FIRST = ("ev", "search", "real_drone_test"), ("ev", "search", "runs", 0, "designs")
+
+def heavier(arms, factor):
+    """Scale every load on the arms, so only the comparison with the recalculated loads can notice."""
+    return [{**a, **{k: [v * factor for v in a[k]] for k in ("tip_force_n", "tip_moment_nm")},
+             **{k: a[k] * factor for k in ("root_shear_n", "root_moment_nm", "root_torsion_nm")}} for a in arms]
+
+
+def moved(arms, order):
+    """The same arm loads at other arms."""
+    return [{**a, "azimuth_deg": arms[k]["azimuth_deg"]} for a, k in zip(arms, order)]
+
 
 # (check, what to change, new value, words expected in the faults; None means it must still pass)
 CASES = [
@@ -1242,7 +1573,7 @@ CASES = [
     ("battery_size", (*CAD, "battery_packs", 0, "center_mm", 1), -94.9, "overlap at maximum"),
     ("battery_size", (*CAD, "battery_bay", "max_mm", 0), 102.5, None),
     ("battery_size", (*CAD, "battery_bay", "max_mm", 0), 102.4, "does not fit"),
-    ("battery_size", ("parts", "battery_pack", "notes"), "", "no size tolerance"),
+    ("battery_size", ("parts", "battery_pack", "size_tolerance_mm"), GONE, "no size tolerance"),
     ("battery_capacity", ("files", PARAMS), "BAT1_CAPACITY 33000.0", "should be 108000"),  # Rev 4
     ("battery_capacity", ("files", PARAMS), "# BAT1_CAPACITY 108000", "not set"),
     ("weight", ("req", "takeoff_mass_max_kg", "value"), 42.64, None),
@@ -1257,7 +1588,11 @@ CASES = [
     ("weight", (*MASS, 5, "unit_mass_kg"), -1.0, "above zero"),
     ("weight", (*MASS, 5, "cad_parts"), ["hub", "payload_mount"], "landing_gear is in 0 mass items"),
     ("weight", (*MASS, 5, "part"), "gimbal", "not in parts.json"),
-    ("weight", ("parts", "arm_tube", "notes"), "", "no mass tolerance for arm_tube"),
+    ("weight", ("parts", "arm_tube", "mass_tolerance_fraction"), GONE, "no mass tolerance for arm_tube"),
+    ("weight", ("parts", "arm_tube", "mass_tolerance_fraction"), 0.01 / 0.21, None),
+    ("weight", ("parts", "arm_tube", "mass_tolerance_fraction"), 0.048, "arm_tube tolerance 0.01 kg, supplier states"),
+    ("weight", ("parts", "motor", "mass_tolerance_kg"), GONE, "no mass tolerance for motor"),
+    ("weight", ("parts", "battery_pack", "mass_tolerance_kg"), None, "no mass tolerance for battery_pack"),
     ("hover_time", ("req", "hover_time_min", "value"), 46.0, None),
     ("hover_time", ("req", "hover_time_min", "value"), 46.1, "hover time 46.00"),
     ("hover_time", (*FLIGHT, "hover_time_min"), 50.0, "against recalculated"),  # right only without the loss allowance
@@ -1282,15 +1617,38 @@ CASES = [
     ("battery_current", ("parts", "battery_pack", "continuous_current_a"), 54.2, None),
     ("battery_current", ("parts", "battery_pack", "continuous_current_a"), 54.0, "failed at"),  # 49.3 A without the allowance
     ("battery_current", (*FLIGHT, "end_of_flight_voltage_v"), 35.0, "cannot hold the weight"),
-    ("arm_frequency", ("ev", "arm_modes", "modes"), [], "no vertical mode with empty"),
-    ("arm_frequency", ("ev", "arm_modes", "modes", 0, "frequency_hz"), 53.1, "inside the 1P range"),  # Rev 4 arm
-    ("arm_frequency", ("ev", "arm_modes", "modes", 3), GONE, "no lateral mode with full"),
-    ("arm_frequency", ("ev", "arm_modes", "free_length_mm"), 900.0, "free length"),
-    ("arm_frequency", ("ev", "arm_modes", "modes", 0, "frequency_hz"), 28.5, "not possible"),
-    ("arm_frequency", ("ev", "arm_modes", "arm_tube", "axial_modulus_mpa"), 135000.0, "axial_modulus"),
-    ("arm_frequency", (*FLIGHT, "gust", "speed_m_s"), 10.0, "gust speed"),
-    ("arm_frequency", (*FLIGHT, "gust", "thrust_ratio_max"), 1.0, "both below and above"),
-    ("arm_frequency", (*FLIGHT, "gust", "thrust_ratio_min"), 0.3, "inside the 1P range"),
+    ("motor_failure", ("parts", "motor"), lambda m: {**m, "low_voltage_v": 48.0, "low_voltage_max_thrust_g": 10000}, "motor 0 failed"),
+    ("motor_current", ("parts", "motor", "continuous_current_a"), GONE, "no continuous_current_a"),
+    ("motor_current", ("parts", "motor", "peak_current_3s_a"), None, "peak_current_3s_a for motor"),
+    ("motor_current", ("parts", "motor", "continuous_current_a"), 21.37, None),
+    ("motor_current", ("parts", "motor", "continuous_current_a"), 21.36, "hover at 0.914 kg/m3: motor current"),
+    ("motor_current", ("parts", "motor", "peak_current_3s_a"), 39.87, None),
+    ("motor_current", ("parts", "motor", "peak_current_3s_a"), 39.86, "failed at 0.914 kg/m3: motor current"),
+    ("motor_current", ("req", "motor_failure_action", "value"), "continue", "limit 30 A"),  # only landing promptly allows more
+    ("motor_current", ("req", "motor_failure_action"), GONE, "not decided"),
+    ("motor_current", (*FLIGHT, "end_of_flight_voltage_v"), 35.0, "cannot hold the weight"),
+    ("vibration", ("req", "vibration_max_payload_m_s2", "value"), None, "limit vibration_max_payload_m_s2 is not decided"),  # today
+    ("vibration", ("req", "vibration_max_flight_controller_m_s2"), GONE, "limit vibration_max_flight_controller_m_s2 is not decided"),
+    ("vibration", ("req", "vibration_limited_by_level", "value"), False, "needs a new rule"),
+    ("vibration", ("req", "vibration_max_payload_m_s2", "value"), 9.99, "payload vibration 10.00 m/s2, limit 9.99"),
+    ("vibration", ("ev", "arm_modes", "vibration", "flight_controller_m_s2"), 30.1, "flight controller vibration"),
+    ("vibration", ("ev", "arm_modes", "vibration", "payload_m_s2"), 0, "must be above zero"),
+    ("vibration", ("ev", "arm_modes", "vibration", "unbalance_kg_m"), 0, "unbalance must be above zero"),
+    ("vibration", ("ev", "arm_modes", "vibration", "damping_ratio"), 1.0, "damping between 0 and 1"),
+    ("vibration", ("ev", "arm_modes", "vibration"), GONE, "KeyError"),
+    ("vibration", (*MODES, "modes", 1, "frequency_hz"), lambda v: v * 1.099, None),
+    ("vibration", (*MODES, "modes", 1, "frequency_hz"), lambda v: v * 1.101, "full: heave mode Hz"),
+    ("vibration", (*MODES, "modes", 2, "frequency_hz"), lambda v: v / 2, "full: roll mode Hz"),
+    ("vibration", (*MODES, "modes"), lambda x: [{**m, "frequency_hz": x[0]["frequency_hz"]} for m in x], "full: pitch mode Hz"),  # Rev 4
+    ("vibration", (*MODES, "modes", 3), GONE, "full: no pitch mode"),
+    ("vibration", (*MODES, "modes"), lambda x: [*x, {"name": "lateral", "frequency_hz": 40.0}], None),
+    ("vibration", (*MODES, "hub_mass_kg"), 44.0, "full: hub mass kg"),
+    ("vibration", (*MODES, "hub_roll_inertia_kg_m2"), 1.4, "full: roll mode Hz"),
+    ("vibration", (*MODES, "hub_pitch_inertia_kg_m2"), 0, "full: no hub mass and inertia"),
+    ("vibration", ("ev", "arm_modes", "states", "empty"), GONE, "empty: no hub mass and inertia"),
+    ("vibration", ("ev", "arm_modes", "free_length_mm"), 900.0, "free arm length"),
+    ("vibration", (*CAD, "motors"), [], "needs 6 motors"),
+    ("vibration", ("ev", "arm_modes", "arm_tube", "axial_modulus_mpa"), 135000.0, "axial_modulus"),  # Rev 4
     ("parachute_landing", ("ev", "landing", "available_stroke_mm"), 200.0, "landing stroke at 0.914"),  # Rev 4
     ("parachute_landing", ("ev", "landing", "absorber_efficiency"), 1.0, "between 0 and 1"),  # Rev 4
     ("parachute_landing", ("parts", "parachute"), GONE, "no parachute"),  # today
@@ -1361,6 +1719,61 @@ CASES = [
     ("load_cases", (*STRESS, 5), GONE, "no analysis for handling"),
     ("load_cases", STRESS, lambda all_: [{**a, "parts": ["hub"]} for a in all_], "arm_tube0 is in no analysis"),
     ("load_cases", (*CAD, "parts"), [], "no structural parts"),
+    # cases follow the order of LOADS: 0 hover, 3 yaw and pitch, 4 motor failure, 5 level and 6 one-sided landing, 8 parachute landing
+    ("load_balance", LOAD, [], "case hover is listed 0 times"),
+    ("load_balance", (*LOAD, 9), GONE, "no case for handling"),  # Rev 4 had no handling case
+    ("load_balance", (*LOAD, 9, "load_case"), "hover", "should be handling"),
+    ("load_balance", LOAD, lambda x: [*x, x[0]], "case hover is listed 2 times"),
+    ("load_balance", ("ev", "loads", "takeoff_mass_kg"), 43.713, "takeoff_mass_kg"),  # Rev 4 mass
+    ("load_balance", ("ev", "loads", "geometry", "arm_radius_m"), 0.88 * 1.009, None),
+    ("load_balance", ("ev", "loads", "geometry", "arm_radius_m"), 0.88 * 1.011, "arm_radius_m"),
+    ("load_balance", ("ev", "loads", "geometry", "lever_m"), 0.88, "lever_m"),
+    ("load_balance", ("ev", "loads", "geometry", "clamp_end_radius_m"), 0.16, "clamp_end_radius_m"),
+    ("load_balance", (*LOAD, 0, "applied"), [], "hover: loads or reactions are empty"),
+    ("load_balance", (*LOAD, 0), lambda c: {**c, "applied": c["applied"] + c["inertia"], "inertia": []}, None),
+    ("load_balance", (*LOAD, 3, "inertia"), [], "yaw_and_pitch: force out of balance"),
+    ("load_balance", (*LOAD, 3, "inertia", 0, "moment_nm"), [0, 0, 0], "yaw_and_pitch: moment out of balance"),
+    ("load_balance", (*LOAD, 7, "inertia", 0, "at_mm"), [50, 0, 0], "parachute_opening: moment out of balance"),
+    ("load_balance", (*LOAD, 7, "inertia", 0, "force_n", 2), lambda v: v * 1.009, None),
+    ("load_balance", (*LOAD, 7, "inertia", 0, "force_n", 2), lambda v: v * 1.011, "parachute_opening: force out of balance"),
+    ("load_balance", (*LOAD, 0, "arms", 5), GONE, "arms must be at 30, 90"),
+    ("load_balance", (*LOAD, 0, "arms", 5, "azimuth_deg"), 300.0, "arms must be at 30, 90"),
+    ("load_balance", (*LOAD, 0, "arms", 0, "root_moment_nm"), lambda v: v * 1.009, None),
+    ("load_balance", (*LOAD, 0, "arms", 0, "root_moment_nm"), lambda v: v * 1.011, "arm at 30 degrees: root_moment_nm"),
+    ("load_balance", (*LOAD, 0, "arms", 0, "root_shear_n"), lambda v: v * 1.011, "root_shear_n"),
+    ("load_balance", (*LOAD, 0, "arms", 0, "tip_moment_nm"), [1, 0, 0], "root_torsion_nm 0, should be 0.866"),
+    ("load_balance", (*LOAD, 0, "arms"), lambda x: heavier(x, 1.009), None),
+    ("load_balance", (*LOAD, 0, "arms"), lambda x: heavier(x, 1.011), "hover: arm at 30 degrees: tip_force_n"),
+    ("load_balance", (*LOAD, 4, "arms"), lambda x: moved(x, (1, 0, 2, 3, 4, 5)), "motor_failure: arm at"),  # failed motors not opposite
+    ("load_balance", (*LOAD, 4, "arms"), lambda x: moved(x, (1, 2, 3, 4, 5, 0)), None),  # another motor fails
+    ("load_balance", (*LOAD, 3, "arms"), lambda x: [{**a, "tip_moment_nm": [0, 0, 0]} for a in x], "tip_moment_nm is [0.00"),
+    ("load_balance", (*LOAD, 3, "arms"), lambda x: heavier(x, 1.011), "yaw_and_pitch: arm at 30 degrees: tip_force_n"),
+    ("load_balance", (*LOAD, 6, "arms"), lambda x: heavier(x, 1.011), "hard_landing_one_side: arm at 30 degrees: tip_force_n"),
+    ("load_balance", ("options", "load_assumptions", "centre_inertia_kg_m2", "value"), 1.25, "hard_landing_one_side: arm at"),
+    ("load_balance", (*LOAD, 5, "arms"), lambda x: heavier(x, 0.5), "hard_landing_level: arm at 30 degrees: tip_force_n"),
+    ("load_balance", (*LOAD, 5), lambda c: {**c, **{k: [{**f, "force_n": [v / 2 for v in f["force_n"]]} for f in c[k]] for k in ("applied", "inertia")}},
+     "hard_landing_level: sum of upward forces"),  # balances, but with half the load
+    ("load_balance", (*LOAD, 8, "extra", "stroke_3_mm"), lambda v: v * 1.009, None),
+    ("load_balance", (*LOAD, 8, "extra", "stroke_3_mm"), lambda v: v * 1.011, "landing stroke (m) of"),  # Rev 4 ignored thin air
+    ("load_balance", (*LOAD, 8, "extra", "speed_3_m_s"), GONE, "descent speed (m/s) of"),
+    ("load_balance", (*LOAD, 8, "extra"), {}, "at 1.292 kg/m3"),
+    ("load_balance", (*LOAD, 1, "assumptions"), [], "gust: does not list assumption gust_thrust_ratio"),
+    ("load_balance", ("options", "load_assumptions", "landing_speed_m_s", "value"), 3.0, "hard_landing_level: arm at 30 degrees: tip_force_n"),
+    ("load_balance", ("options", "load_assumptions", "landing_speed_m_s"), GONE, "TypeError"),
+    ("chosen_design", ("parts", "motor", "option"), GONE, "motor option None is not in options.json"),
+    ("chosen_design", ("parts", "battery_pack", "option"), "small", "capacity_ah is 36.0, options.json gives 30.0"),
+    ("chosen_design", ("parts", "arm_tube", "axial_modulus_mpa"), 135000.0, "axial_modulus_mpa is 135000.0"),  # Rev 4
+    ("chosen_design", ("parts", "motor", "ambient_c"), GONE, "ambient_c is None"),
+    ("chosen_design", ("parts", "battery_pack", "confirmed"), True, "confirmed is True"),
+    ("chosen_design", ("parts", "motor", "bench_table", "rows", 0, 1), 2.9, "not the 54 V table"),
+    ("chosen_design", ("parts", "motor"), lambda m: {**m, "low_voltage_v": 48.0, "low_voltage_max_thrust_g": 16000}, "low_voltage_max_thrust_g is not"),
+    ("chosen_design", ("options", "motors", "one", "mass_tolerance_kg"), None, None),  # 2% assumed, 2% in parts.json
+    ("chosen_design", ("parts", "arm_tube", "mass_tolerance_fraction"), 0.039, "below the 4% assumed"),
+    ("chosen_design", ("parts", "arm_tube", "mass_tolerance_fraction"), GONE, "arm_tube mass tolerance is missing"),
+    ("chosen_design", ("parts", "arm_tube", "count"), 8, "6 motors on 8 arm tubes"),
+    ("chosen_design", ("parts", "battery_pack", "count"), 4, "in the first search run 0 times"),
+    ("chosen_design", FIRST, lambda x: [{**d, "rejected": ["hover time"]} for d in x], "rejected by the search: hover time"),
+    ("chosen_design", ("ev", "search", "runs"), lambda x: x[::-1], "first search run is at 46.0 kg"),
     ("gazebo_motors", ("files", SDF), "<sdf/>", "0 motor plugins"),  # Rev 4
     ("gazebo_motors", ("files", SDF), lambda t: t.replace('joint name="r3"', 'joint name="q"'), "not in the model"),
     ("gazebo_motors", ("files", SDF), lambda t: t.replace(">ccw<", ">cw<"), "half the motors"),
@@ -1393,6 +1806,8 @@ CASES = [
     ("design_search", (*FIRST, 0, "arm_radius_m"), lambda v: v + 0.01, "arm_radius_m is"),
     ("design_search", (*FIRST, 0, "failure_ratio"), None, "failure_ratio is null, recalculated"),
     ("design_search", (*FIRST, 0, "pack_current_a"), GONE, "pack_current_a is null"),
+    ("design_search", (*FIRST, 0, "hover_current_a"), lambda v: v * 0.99, "hover_current_a is"),
+    ("design_search", (*FIRST, 0, "rejected"), ["arm vibration"], "must not have 'arm vibration'"),  # judged a clamped arm
     ("design_search", (*FIRST, 0, "arm_hz"), lambda v: v * 1.17, "arm_hz is"),  # Rev 4 arm stiffness
     ("design_search", (*FIRST, 0, "other_mass_budget_kg"), lambda v: v + 0.5, "other_mass_budget_kg is"),
     ("design_search", (*FIRST, 0, "rotor_hz", 1), 1.0, "rotor_hz is ["),
@@ -1452,9 +1867,61 @@ def self_test():
     assert abs(sum(t * m["spin"] for t, m in zip(lopsided, motors))) < 1e-9
     rev4_chute = {"descent_speed_m_s": 4.12, "at_mass_kg": 43.71, "at_density_kg_m3": 1.225}
     assert math.isclose(landing_stroke_mm(rev4_chute, 43.71, 1.0814, 5, 1), 196.5, abs_tol=1)
-    same = [{"direction": a, "payload": b, "frequency_hz": 25.0} for a in ("vertical", "lateral") for b in ("empty", "full")]
-    assert frequency_faults(same, 1500, 3000, 0, 30) and not frequency_faults(same, 1501, 3000, 0, 30)
-    assert frequency_faults(same, 1501, 3000, 0.05, 30)
+    # Vibration, 44 kg on six X9 G2L units: known clamped, heave, roll and pitch frequencies.
+    tube = {"axial_modulus_mpa": 97560.0, "outside_diameter_mm": 40.0, "inside_diameter_mm": 37.0, "mass_kg_per_m": 0.277}
+    radius = tip_gap_radius(0.914, 6, 0.1)
+    clamped_hz, tip_kg = clamped_arm(tube, 1.532, radius - 0.275)
+    known = free_modes(clamped_hz, tip_kg, 44 - 6 * tip_kg, 0.7, 1.25, [t[:2] for t in arm_tips(6, radius)])
+    for name, hz, tolerance in (("arms", 20.1, 0.05), ("heave", 22.7, 0.05), ("roll", 56, 0.5), ("pitch", 44, 0.5)):
+        assert abs(known[name] - hz) < tolerance, known
+
+    # Maximum thrust through both measured voltages; one test falls back to rpm proportional to voltage.
+    two_tests = {**parts["motor"], "count": 6, "bench_voltage_v": 54.0, "low_voltage_v": 48.0, "low_voltage_max_thrust_g": 20000}
+    top, still = max(r["thrust_g"] for r in rows), bench_density(two_tests)
+    assert math.isclose(max_thrust_n(two_tests, still, 48.0), 20 * G) and math.isclose(max_thrust_n(two_tests, still, 60.0), top / 1000 * G)
+    assert math.isclose(max_thrust_n(two_tests, still, math.sqrt(48 * 54)), math.sqrt(20000 * top) / 1000 * G)
+    assert math.isclose(max_thrust_n({**two_tests, "low_voltage_v": None}, still, 27.0), top / 4000 * G)
+
+    # Load cases, by hand. The second arm has 100 N pulling along it, which bends nothing.
+    hover_arm = {"azimuth_deg": 30, "tip_force_n": [0, 0, 60.474], "tip_moment_nm": [0, 0, 0]}
+    side_arm = {"azimuth_deg": 90, "tip_force_n": [3, 100, 4], "tip_moment_nm": [0, 2, 0]}
+    for arm, by_hand in ((hover_arm, (60.474, 42.332, 0)), (side_arm, (5, 3.5, 2))):
+        assert all(math.isclose(got, w, abs_tol=0.001) for got, w in zip(arm_root_loads(arm, 0.7), by_hand)), arm
+    given = {**{k: 1.0 for _, names in LOADS.values() for k in names}, "gust_thrust_ratio": 1.43, "landing_speed_m_s": 2.5, "landing_stroke_m": 0.1,
+             "absorber_efficiency": 0.7, "parachute_rated_speed_m_s": 4.6, "parachute_rated_mass_kg": 51.7, "parachute_deceleration_limit_g": 5.0}
+    want = expected_loads(46.0, two_tests, 1.0, {
+        "temperature_min_c": 0.0, "temperature_max_c": 45.0, "altitude_max_m": 2000.0, "temperature_at_altitude_max_c": 30.0,
+        "hover_time_condition": "Delhi_216m_45C"}.__getitem__, given.__getitem__)
+    lift = {name: sum(f[2] for f, _, _ in sets[0]) / 46 / G for name, sets in want.items()}
+    for name, factor in (("hover", 1), ("gust", 1.43), ("yaw_and_pitch", 1), ("motor_failure", 1), ("hard_landing_level", 5.552),
+                         ("hard_landing_one_side", 5.552), ("parachute_landing", 6), ("handling_two_tips", 1)):
+        assert math.isclose(lift[name], factor, abs_tol=0.001), (name, lift[name])
+    assert math.isclose(want["motor_failure"][0][1][0][2], 112.776, abs_tol=0.001)
+    assert all(f[1] * at[1] > 0 > at[2] for loads in want["hard_landing_one_side"] for f, _, at in loads)  # outwards, adding to the roll
+    (_, speed, stroke), = parachute_descent(46.0, [1.0814], given.__getitem__)
+    assert math.isclose(speed, 4.618, abs_tol=0.002) and math.isclose(stroke, 0.3107, abs_tol=0.0003)
+    assert all(map(math.isclose, torque_and_speed(two_tests, rows[0]["thrust_g"] / 4000 * G, still),
+                   (rows[0]["torque_nm"] / 4, rows[0]["rpm"] / 2 * math.pi / 30)))
+    # 10 kg with 1 kg on each of six 1 m arms, no tubes: tilt inertia is 1 + 3 = 4 and yaw inertia 1 + 6 = 7 kg m2.
+    turned = tip_loads([((0, 0, 100), (4, 0, 7), (0, 0, 0))], 10, 1, 0, 0.1, 1.0, 6, 1, 0)
+    for (x, y, _), (force, moment) in zip(arm_tips(6, 1.0), turned):
+        assert all(math.isclose(got, w, abs_tol=1e-9) for got, w in zip(force, (y, -x, -10 - y))) and moment == [0, 0, 0]
+    # Six 1 kg tubes from the centre to 1 m have tilt inertia 6 x (1/3) / 2 = 1, so 2 Nm on 1 + 1 gives 1 rad/s2.
+    (_, _, z), _ = tip_loads([((0, 0, 0), (2, 0, 0), (0, 0, 0))], 10, 1e-9, 1, 0, 1.0, 6, 1, 0)[1]
+    assert math.isclose(z, -1e-9, rel_tol=1e-6)
+    # 4 kg at 0.5 m height lifts the centre of gravity to 0.2 m; tilt inertia is 1 + 3 + 6 x 0.04 + 4 x 0.09 = 4.6.
+    (_, y, z), _ = tip_loads([((0, 0, 0), (4.6, 0, 0), (0, 0, 0))], 10, 1, 0, 0.1, 1.0, 6, 1, 0.5)[1]
+    assert math.isclose(z, -1) and math.isclose(y, -0.2)
+
+    # Unsourced assumptions must be named, so the result stays PROVISIONAL.
+    s = sample_design()
+    s["options"]["load_assumptions"]["gust_thrust_ratio"]["status"] = "needs a source"
+    s["ev"]["loads"]["cases"][0]["assumptions"] = ["something else"]
+    files = {**s["files"], OPTIONS: json.dumps(s["options"])}
+    assert run_check(load_balance, s["req"], s["parts"], lambda n: (s["ev"][n], []), files.__getitem__) == (
+        [], {"gust_thrust_ratio (needs a source)", "something else (needs a source)", "landing foot positions (needs a source)"})
+    assert run_check(vibration, s["req"], s["parts"], lambda n: (s["ev"][n], []))[1] == {
+        "vibration levels (reported by the design, not recalculated)"}
 
     # Design search, against hand calculations.
     s = sample_design()
@@ -1464,10 +1931,9 @@ def self_test():
     assert all(map(math.isclose, table_point(volts, table, 7000), (54 * 15, 2600)))
     assert all(map(math.isclose, table_point(volts, table, 500), (54 * 3 / 8, 700)))  # a quarter of the first row
     assert table_point(volts, table, 20001) is None
-    assert math.isclose(full_thrust_g(motor, 27.0, 2.0), 5000) and full_thrust_g(motor, 60.0, 2.0) == 20000
-    assert math.isclose(full_thrust_g(two, 54.0, 2.0), 20000) and math.isclose(full_thrust_g(two, 46.0, 2.0), 16000)
-    rising = {**two, "tables": [{"voltage_v": 46.0, "rows": [[100] * 4]}, {"voltage_v": 54.0, "rows": [[90] * 4]}]}
-    assert full_thrust_g(rising, 40.0, 2.0) == 100  # never above the lowest-voltage test
+    assert math.isclose(full_thrust_g(table_tops(motor), 27.0, 2.0), 5000) and full_thrust_g(table_tops(motor), 60.0, 2.0) == 20000
+    assert math.isclose(full_thrust_g(table_tops(two), 54.0, 2.0), 20000) and math.isclose(full_thrust_g(table_tops(two), 46.0, 2.0), 16000)
+    assert full_thrust_g([(46.0, 100), (54.0, 90)], 40.0, 2.0) == 100  # never above the lowest-voltage test
     assert differs(1.0, None) and differs(None, 1.0) and differs(1.0, [1.0, 2.0]) and not differs(None, None)
     assert not differs(0.012, 0.01) and differs(0.0121, 0.01) and not differs(100.5, 100.0) and differs(100.51, 100.0)
 
@@ -1484,8 +1950,9 @@ def self_test():
     base = reasons()[key]
     assert math.isclose(base["arm_radius_m"], 0.88 / (2 * math.sin(math.pi / 8)))
     # Eight motors with one stopped: the opposite one stops too and six carry the drone.
-    assert math.isclose(base["failure_ratio"], 6 * 20 * (47 / 54) ** 2 * air_density(2000, 30) / air_density(0, 25) / 44)
-    assert reasons()["one", 6, "big", 3, "fits"]["rejected"] != base["rejected"]
+    assert math.isclose(base["failure_ratio"], 6 * 20 * (49 / 54) ** 2 * air_density(2000, 30) / air_density(0, 25) / 44)
+    low = reasons(assumptions__end_of_flight_voltage_v__value=47.0)  # six motors have less in hand than eight
+    assert "motor failure" in low["one", 6, "big", 3, "fits"]["rejected"] and "motor failure" not in low[key]["rejected"]
     for change, value, group, reason in (
             ("motors__one__tube_mount_mm", 30.0, "rejected", "tube does not fit motor clamp"),
             ("motors__one__ambient_c", [-20, 44], "rejected", "motor too hot"),
@@ -1495,15 +1962,20 @@ def self_test():
             ("batteries__big__continuous_current_highest_claim_a", 30, "rejected", "battery current"),
             ("assumptions__end_of_flight_voltage_v__value", 35.0, "rejected", "motor failure"),
             ("batteries__big__capacity_ah", 20.0, "rejected", "hover time"),
-            ("arm_tubes__fits__axial_modulus_mpa", 300000.0, "rejected", "arm vibration"),
+            ("motors__one__continuous_current_a", 10.0, "rejected", "motor current"),
+            ("motors__one__continuous_current_a", None, "needs_confirmation", "motor current rating"),
             ("batteries__big__mass_kg", 9.0, "rejected", "no mass left"),
             ("assumptions__other_mass_min_kg__value", 99.0, "rejected", "no mass left"),
             ("batteries__big__continuous_current_a", None, "needs_confirmation", "battery current rating"),
             ("arm_tubes__fits__confirmed", False, "needs_confirmation", "tube data")):
         good = {"batteries__big__continuous_current_a": 108}
         assert reason not in reasons(**good)[key][group] and reason in reasons(**{**good, change: value})[key][group], reason
+    amps, thin = base["hover_current_a"], air_density(2000, 30) / air_density(0, 25)  # with losses, no avionics or payload
+    assert math.isclose(amps, table_point(54.0, table, 5500 / thin)[0] * thin * 1.1 / 49)
+    assert "motor current" not in reasons(motors__one__continuous_current_a=amps)[key]["rejected"]
+    assert "motor current" in reasons(motors__one__continuous_current_a=amps - 0.001)[key]["rejected"]
     short = reasons(motors__one__tables=[{"voltage_v": 54.0, "rows": motor["tables"][0]["rows"][:2]}])[key]
-    assert short["pack_current_a"] is short["rotor_hz"] is None and {"motor failure", "motor above rating"} <= set(short["rejected"])
+    assert short["pack_current_a"] is short["hover_current_a"] is short["rotor_hz"] is None and {"motor failure", "motor above rating"} <= set(short["rejected"])
 
     # Tampered evidence files.
     good = {"design/parts.json": "a", "cad/rev5/x.py": "b"}
@@ -1516,7 +1988,8 @@ def self_test():
     assert len(input_faults({}, ["design/parts.json"], {})) == 2
     assert OWN_INPUTS["search"] == [OPTIONS, "design/requirements.json", "model/rev5.py", "model/search.py"]
     assert len(input_faults({"model/rev5.py": "a"}, OWN_INPUTS["search"], {"model/rev5.py": "a"})) == 3
-    assert set(OWN_INPUTS) == {"search"}  # every other file must still list design/parts.json
+    assert OWN_INPUTS["loads"] == [OPTIONS, *DESIGN_INPUTS, "model/rev5.py", "model/loads.py"]
+    assert set(OWN_INPUTS) == {"search", "loads"}  # every other file must still list design/parts.json
     for bad in ("NaN", "Infinity", "1e999"):
         try:
             json.loads(bad, parse_float=finite, parse_constant=finite)

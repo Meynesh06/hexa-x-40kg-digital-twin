@@ -63,6 +63,7 @@ def chart(o, r, run, path):
     passing = [d for d in run["designs"] if not d["rejected"]]
     target_min = r["hover_time_min"]["value"]
     rev4_kg = rev5.assumption(o, "rev4_other_mass_kg")
+    needed_kg = rev5.assumption(o, "other_mass_min_kg")
     motors = list(o["motors"])
     batteries = list(o["batteries"])
     colours = dict(zip(motors, plt.get_cmap("tab10").colors))
@@ -77,12 +78,16 @@ def chart(o, r, run, path):
                 color=colours[d["motor"]], markersize=7, alpha=0.85, markeredgewidth=0)
     ax.axhline(target_min, color="black", linestyle="--", linewidth=1)
     ax.axvline(rev4_kg, color="dimgray", linestyle="--", linewidth=1)
-    ax.set_xlim(left=-0.2, right=max([rev4_kg] + [d["other_mass_budget_kg"] for d in passing]) * 1.08)
-    ax.set_ylim(bottom=target_min - 3)
+    ax.axvline(needed_kg, color="black", linestyle="--", linewidth=1)
+    ax.set_xlim(left=min(needed_kg, rev4_kg) - 0.8,
+                right=max([rev4_kg] + [d["other_mass_budget_kg"] for d in passing]) * 1.08)
+    ax.set_ylim(bottom=target_min - 3, top=max([target_min] + [d["hover_min"] for d in passing]) + 0.6)
     ax.text(0.01, target_min - 0.4, f"Hover time target {target_min:g} min", ha="left", va="top",
             transform=ax.get_yaxis_transform())
     ax.text(rev4_kg - 0.1, 0.98, f"Rev 4 needed {rev4_kg:g} kg", rotation=90, ha="right", va="top",
             transform=ax.get_xaxis_transform())
+    ax.text(needed_kg - 0.05, 0.98, f"Other parts need {needed_kg:g} kg (estimate)", rotation=90,
+            ha="right", va="top", transform=ax.get_xaxis_transform())
     ax.set_xlabel("Mass left for the rest of the aircraft (kg): frame, electronics, parachute and so on")
     ax.set_ylabel("Hover time (minutes)")
     ax.set_title(f"Designs that pass every check at {takeoff_kg:g} kg takeoff mass "

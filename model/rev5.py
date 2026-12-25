@@ -80,6 +80,12 @@ def motors_power_w(table, ratio, thrusts_g, loss_pct):
     return table["voltage_v"] * sum(currents) * ratio * (1.0 + loss_pct / 100.0)
 
 
+def hover_current_a(table, ratios, thrust_g, loss_pct, voltage_v):
+    """Largest current of one motor at the given thrust over the air density ratios. None if off the table."""
+    powers = [motors_power_w(table, ratio, [thrust_g], loss_pct) for ratio in ratios]
+    return None if None in powers else max(powers) / voltage_v
+
+
 def max_thrust_bench_g(o, motor, voltage_v):
     tables = sorted(motor["tables"], key=lambda t: t["voltage_v"])
     low, high = tables[0], tables[-1]
@@ -166,14 +172,18 @@ def evaluate(o, r, takeoff_kg, keys):
               for air in approved_air(r) for thrusts in ([share_g] * n, failed_g)]
     pack_a = None if None in powers else (max(powers) + extra_w) / end_v / packs
 
-    # Arm vibration
+    # Hover current per motor, the motor's own share only
+    ratios = [density_ratio(motor, air) for air in approved_air(r)]
+    motor_a = hover_current_a(table, ratios, share_g, loss_pct, end_v)
+    motor_rating_a = motor["continuous_current_a"]
+
+    # Arm frequency, for information only (vibration is limited by level, not by frequency)
     free_m = radius_m - assumption(o, "arm_clamp_end_radius_m")
     outer_m, inner_m = tube["outside_diameter_mm"] / 1000.0, tube["inside_diameter_mm"] / 1000.0
     ei_nm2 = tube["axial_modulus_mpa"] * 1e6 * math.pi * (outer_m ** 4 - inner_m ** 4) / 64.0
     arm_hz = cantilever_hz(ei_nm2, free_m, motor["mass_kg"], tube["mass_kg_per_m"] * free_m)
     gust_low, gust_high = assumption(o, "gust_thrust_ratio")
     light_g = share_g * gust_low * (takeoff_kg - r["payload_mass_max_kg"]["value"]) / takeoff_kg
-    ratios = [density_ratio(motor, air) for air in approved_air(r)]
     low_rpm = [rpm(table, light_g / d) for d in ratios]
     high_rpm = [rpm(table, share_g * gust_high / d) for d in ratios]
     rotor_hz = None
@@ -190,15 +200,15 @@ def evaluate(o, r, takeoff_kg, keys):
         ("tube too hot", tube_limit is None or tube_limit < r["temperature_max_c"]["value"] + 20),
         ("motor above rating", above_rating),
         ("battery current", pack_a is not None and pack_a > battery["continuous_current_highest_claim_a"]),
+        ("motor current", motor_a is not None and motor_rating_a is not None and motor_a > motor_rating_a),
         ("motor failure", fails_motor),
         ("hover time", hover_min is not None and hover_min < r["hover_time_min"]["value"]),
-        ("arm vibration", rotor_hz is not None
-         and any(k * rotor_hz[0] <= arm_hz <= k * rotor_hz[1] for k in (1, 2))),
         ("no mass left", other_kg < assumption(o, "other_mass_min_kg")),
     ] if hit]
 
     rating_a = battery["continuous_current_a"]
     needs = [what for what, hit in [
+        ("motor current rating", motor_rating_a is None),
         ("battery current rating", pack_a is not None
          and pack_a <= battery["continuous_current_highest_claim_a"]
          and (rating_a is None or pack_a > rating_a)),
@@ -209,6 +219,7 @@ def evaluate(o, r, takeoff_kg, keys):
     return {"motor": motor_key, "motor_count": n, "battery": battery_key, "pack_count": packs,
             "arm_tube": tube_key, "arm_radius_m": radius_m, "hover_min": hover_min,
             "other_mass_budget_kg": other_kg, "failure_ratio": failure_ratio, "pack_current_a": pack_a,
+            "hover_current_a": motor_a,
             "arm_hz": arm_hz, "rotor_hz": rotor_hz, "rejected": rejected, "needs_confirmation": needs}
 
 
@@ -270,6 +281,13 @@ def self_test():
     assert round(cantilever_hz(1000.0, 1.0, 3.0, 0.0), 4) == 5.0329
     # A 140/33 kg beam adds 1 kg: sqrt(750) / 2 pi = 4.3586 Hz.
     assert round(cantilever_hz(1000.0, 1.0, 3.0, 140.0 / 33.0), 4) == 4.3586
+
+    # 2 A at 54 V with 10% loss drawn at 49.5 V: 54 * 2 * 1.1 / 49.5 = 2.4 A.
+    # Below the first row: at 500 g the thinner of two airs governs (0.707 A against 0.5 A at double density).
+    flat = {"voltage_v": 54.0, "rows": [[50, 2.0, 1000, 1.0, 1000]]}
+    assert math.isclose(hover_current_a(flat, [1.0], 1000, 10.0, 49.5), 2.4)
+    assert math.isclose(hover_current_a(flat, [1.0, 2.0], 500, 0.0, 54.0), 2.0 * 0.5 ** 1.5)
+    assert hover_current_a(flat, [1.0], 1001, 10.0, 49.5) is None
 
     # Mass budget on round made-up numbers. Hexagon radius = D * 1.1 = 1.1 m, tube 1.0 m per arm.
     # 40 - 10 - 6*(1.0+0.02) - 2*(5.0+0.2) - 6*(0.3*1.0*1.05) = 30 - 6.12 - 10.4 - 1.89 = 11.59 kg
