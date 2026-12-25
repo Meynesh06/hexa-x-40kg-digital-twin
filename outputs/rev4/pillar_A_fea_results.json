@@ -1,0 +1,39 @@
+{
+  "motor_pod": {
+    "elements_c3d8i": 2880,
+    "nodes": 3840,
+    "peak_vm_mpa": 4.36,
+    "max_disp_mm": 0.0036,
+    "static_sf_al7075": 115.29,
+    "fatigue_1e7_goodman_sf": 153.76,
+    "sigma_alt_lc4_mpa": 0.69,
+    "ccx_exit": 0
+  },
+  "coupled_boom": {
+    "elements_clamp_c3d8i": 2376,
+    "elements_sleeve_c3d8i": 2700,
+    "elements_boom_c3d8i": 2952,
+    "total_elements": 8028,
+    "nodes": 9828,
+    "tip_disp_mm": 2.042,
+    "cantilever_ideal_mm": 1.598,
+    "k_rot_knm_rad": 1204.7,
+    "modal_freqs_hz": [
+      53.12,
+      53.51,
+      164.54,
+      166.14,
+      219.01,
+      322.84
+    ],
+    "f1_hz": 53.12,
+    "peak_vm_clamp_mpa": 15.84,
+    "peak_vm_sleeve_mpa": 12.36,
+    "peak_vm_boom_mpa": 43.22,
+    "static_sf_clamp": 31.75,
+    "static_sf_sleeve": 22.33,
+    "static_sf_boom": 27.76,
+    "fatigue_1e7_clamp_sf": 42.34,
+    "ccx_exit": 0
+  }
+}

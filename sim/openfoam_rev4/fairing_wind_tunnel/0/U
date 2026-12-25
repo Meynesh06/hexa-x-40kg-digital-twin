@@ -1,0 +1,8 @@
+FoamFile { version 2.0; format ascii; class volVectorField; object U; }
+dimensions [0 1 -1 0 0 0 0];
+internalField uniform (35.0 0 0); // 35 m/s design gust (q_max = 750.3 Pa MSL)
+boundaryField {
+    inlet  { type fixedValue; value uniform (35.0 0 0); }
+    outlet { type zeroGradient; }
+    fairing_outer { type noSlip; }
+}

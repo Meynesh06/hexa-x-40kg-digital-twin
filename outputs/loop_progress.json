@@ -1,0 +1,269 @@
+{
+  "project": "Hexa-X 40kg Digital Twin \u2014 Rev 4 Master Closed-Loop Engineering",
+  "updated_utc": "2026-12-25T02:33:46.586315+00:00",
+  "pillars": {
+    "A": {
+      "status": "PASS",
+      "gates_passed": 17,
+      "gates_total": 17,
+      "all_gates_pass": true,
+      "iterations": 1,
+      "metrics": {
+        "pod_elements": 2880,
+        "clamp_elements": 2376,
+        "sleeve_elements": 2700,
+        "k_rot_knm_rad": 1204.7,
+        "f1_hz": 53.12,
+        "pod_static_sf": 115.29,
+        "pod_fatigue_sf": 153.76,
+        "clamp_static_sf": 31.75,
+        "clamp_fatigue_sf": 42.34,
+        "field_swap_min": 4.65,
+        "pod_metal_6x_kg": 0.5971
+      },
+      "gates": {
+        "motor_pod_mesh_ge_2000_elems": true,
+        "clamp_mesh_ge_2000_elems": true,
+        "sleeve_mesh_ge_2000_elems": true,
+        "ccx_all_exit_0": true,
+        "coupled_k_rot_ge_500_knm_rad": true,
+        "coupled_f1_gt_50_hz": true,
+        "pod_static_sf_ge_2_5": true,
+        "clamp_static_sf_ge_2_5": true,
+        "pod_fatigue_1e7_sf_ge_2_0": true,
+        "clamp_fatigue_1e7_sf_ge_2_0": true,
+        "t800_contact_pressure_lt_40mpa": true,
+        "dp460_bondline_0_11mm_sf_ge_3": true,
+        "esc_temp_delhi_45c_lt_95c": true,
+        "zero_tolerance_interferences": true,
+        "zero_cad_collisions": true,
+        "field_swap_le_5_min": true,
+        "subasm_fcstd_exist": true
+      },
+      "artifacts": [
+        "cad/subassemblies/pillar_A_01_propulsion_pod.FCStd",
+        "cad/subassemblies/pillar_A_02_boom_root.FCStd",
+        "outputs/rev4/pillar_A_bom.csv",
+        "outputs/rev4/pillar_A_fea_results.json",
+        "outputs/presentations/pillar_A_review.html"
+      ],
+      "notes": "Refined C3D8I FEA eliminated Rev 3's 120-element coarse motor mount mesh."
+    },
+    "B": {
+      "status": "PASS",
+      "gates_passed": 10,
+      "gates_total": 10,
+      "all_gates_pass": true,
+      "iterations": 1,
+      "metrics": {
+        "v_drop_hover_pct": 0.1088,
+        "busbar_dt_gust_30s_k": 5.78,
+        "busbar_dt_gust_steady_k": 13.94,
+        "r_pdb_total_mohm": 0.5636,
+        "total_power_heat_hover_w": 164.94,
+        "total_electrical_kg": 17.2715
+      },
+      "gates": {
+        "v_drop_hover_lt_0_5pct": true,
+        "busbar_dt_gust_30s_lt_25k": true,
+        "busbar_dt_gust_steady_lt_25k": true,
+        "fuse_voltage_ge_70v": true,
+        "fuse_aic_ge_2500a": true,
+        "dcdc_isolation_ge_1500v": true,
+        "zero_cf_short_paths": true,
+        "zero_cad_collisions": true,
+        "electrical_mass_verified": true,
+        "subasm_fcstd_exist": true
+      },
+      "artifacts": [
+        "cad/subassemblies/pillar_B_03_power_pdb.FCStd",
+        "cad/subassemblies/pillar_B_04_battery_bay.FCStd",
+        "outputs/rev4/pillar_B_bom.csv",
+        "outputs/presentations/pillar_B_review.html"
+      ],
+      "notes": "Laminated Cu PDB (1.5 mm gap) lowers both inductance/EMI and I^2R drop."
+    },
+    "C": {
+      "status": "PASS",
+      "gates_passed": 12,
+      "gates_total": 12,
+      "all_gates_pass": true,
+      "iterations": 1,
+      "metrics": {
+        "b_hover_ut": 0.0993,
+        "b_gust_ut": 0.2382,
+        "min_margin_5km_db": 10.83,
+        "stereo_occ_pct": 0.0,
+        "down_occ_pct": 0.0,
+        "dt_worst_k": 8.58,
+        "total_avionics_kg": 0.915
+      },
+      "gates": {
+        "emi_hover_lt_0_5ut": true,
+        "emi_gust_lt_0_5ut": true,
+        "gnss_emi_clearance_ge_300mm": true,
+        "rtk_baseline_ge_0_35m": true,
+        "zero_915_mhz_wpc_compliant": true,
+        "rf_margin_5km_ge_10db": true,
+        "stereo_fov_0pct_occlusion": true,
+        "downward_fov_0pct_occlusion": true,
+        "thermal_45c_dt_le_15k": true,
+        "orin_nx_tj_lt_85c": true,
+        "zero_cad_collisions": true,
+        "subasm_fcstd_exists": true
+      },
+      "artifacts": [
+        "cad/subassemblies/pillar_C_05_avionics_autonomy.FCStd",
+        "outputs/rev4/pillar_C_bom.csv",
+        "outputs/presentations/pillar_C_review.html"
+      ],
+      "notes": "100% WPC-India compliant (0% 915 MHz), full autonomous Orin NX + stereo + downward sensor suite."
+    },
+    "D": {
+      "status": "PASS",
+      "gates_passed": 12,
+      "gates_total": 12,
+      "all_gates_pass": true,
+      "iterations": 1,
+      "metrics": {
+        "mtow_kg": 43.7129,
+        "cg_x_mm": 0.009,
+        "cg_y_mm": 0.051,
+        "endurance_80dod_min": 44.53,
+        "hover_1p_hz": 45.26,
+        "hover_bus_power_w": 5320.7,
+        "stroke_5g_delhi_mm": 196.5,
+        "boolean_collisions": 0
+      },
+      "gates": {
+        "zero_boolean_collisions": true,
+        "mtow_le_44_0kg_hard_ceiling": true,
+        "cg_xy_lt_5mm": true,
+        "hover_endurance_ge_44min": true,
+        "gust_zero_saturation": true,
+        "ifc192s_stroke_msl_le_200mm": true,
+        "ifc192s_stroke_delhi_le_200mm": true,
+        "lidar_fov_ge_120deg": true,
+        "stereo_down_fov_0_occ": true,
+        "parachute_cone_clear": true,
+        "stl_100pct_watertight": true,
+        "master_fcstd_and_step_exist": true
+      },
+      "artifacts": [
+        "cad/hexa_x_rev4_master.FCStd",
+        "cad/hexa_x_rev4_master.step",
+        "outputs/rev4/master_bom_rev4.csv",
+        "outputs/rev4/rev4_master_metrics.json",
+        "colab_g4_sim_bundle/meshes_rev4/",
+        "outputs/presentations/pillar_D_review.html"
+      ],
+      "notes": "Complete Rev 4 Master CAD assembled and exported to watertight FLU STLs."
+    },
+    "E": {
+      "status": "PASS",
+      "gates_passed": 11,
+      "gates_total": 11,
+      "all_gates_pass": true,
+      "iterations": 1,
+      "metrics": {
+        "blade_tip_defl_mm": 4.755,
+        "blade_twist_deg": -0.078,
+        "core_shear_sf": 3.78,
+        "skin_1p_fatigue_sf": 3.69,
+        "fairing_static_sf": 632.35,
+        "fairing_buckle_sf": 357.67,
+        "naca_cooling_min_l_s": 29.0
+      },
+      "gates": {
+        "ccx_all_exit_0": true,
+        "blade_mesh_ge_2000_elems": true,
+        "blade_tip_defl_lt_15mm": true,
+        "blade_twist_lt_1_0deg": true,
+        "rohacell52_core_shear_sf_ge_2_0": true,
+        "blade_1p_skin_fatigue_sf_ge_2_5": true,
+        "fairing_mesh_ge_2000_elems": true,
+        "fairing_static_sf_ge_3_0": true,
+        "fairing_defl_lt_2_0mm": true,
+        "fairing_buckle_sf_ge_3_0": true,
+        "naca_cooling_flow_ge_20ls": true
+      },
+      "artifacts": [
+        "model/aero_pressure_field_3d.py",
+        "sim/openfoam_rev4/",
+        "outputs/rev4/pillar_E_fsi_results.json",
+        "outputs/presentations/pillar_E_review.html"
+      ],
+      "notes": "OpenFOAM turnkey cases + 3D aero pressure mapper + CalculiX 2.23 blade/fairing FSI & buckling."
+    },
+    "F": {
+      "status": "PASS",
+      "gates_passed": 9,
+      "gates_total": 9,
+      "all_gates_pass": true,
+      "iterations": 1,
+      "metrics": {
+        "f_boom_1_coupled_hz": 56.69,
+        "modal_sep_pct": 25.26,
+        "payload_t_1p": 0.0744,
+        "drop_v_stroke_mm": 162.8,
+        "drop_v_peak_g": 5.82,
+        "battery_intrusion_mm": 0.0,
+        "pin_repeatability_pct": 99.85
+      },
+      "gates": {
+        "ccx_all_exit_0": true,
+        "boom_f1_gt_50hz": true,
+        "modal_sep_ge_15pct": true,
+        "fairing_no_drumming_1p_2p": true,
+        "payload_transmissibility_1p_lt_0_10": true,
+        "pin_5g_repeatability_ge_95pct": true,
+        "crash_peak_decel_le_6g": true,
+        "zero_battery_cage_intrusion_vert": true,
+        "zero_battery_cage_intrusion_oblq": true
+      },
+      "artifacts": [
+        "outputs/rev4/pillar_F_results.json",
+        "outputs/presentations/pillar_F_review.html"
+      ],
+      "notes": "Full-airframe modal/FRF + 4.0 m/s nonlinear *DYNAMIC drop test + 10k-trial shear-pin Monte Carlo."
+    },
+    "G": {
+      "status": "PASS",
+      "gates_passed": 12,
+      "gates_total": 12,
+      "all_gates_pass": true,
+      "iterations": 1,
+      "metrics": {
+        "notebook_cells": 5,
+        "notebook_errors": 0,
+        "delhi_45c_peak_thr_pct": 71.62,
+        "omo4_delhi_p95_att_deg": 5.95,
+        "omo4_delhi_max_alt_err_m": 0.82
+      },
+      "gates": {
+        "notebook_0_cell_errors": true,
+        "urdf_xml_valid": true,
+        "sdf_xml_valid": true,
+        "meshes_exist_and_watertight": true,
+        "nominal_msl_zero_saturation": true,
+        "delhi_45c_zero_saturation": true,
+        "omo4_delhi_stable_recovery": true,
+        "isolator_t_1p_lt_0_10": true,
+        "vrs_onset_vs_safe_descent_verified": true,
+        "eod_delhi_45c_controllable": true,
+        "aeroelastic_notch_suppresses_gyro": true,
+        "monsoon_lidar_and_ekf2_bounded": true
+      },
+      "artifacts": [
+        "colab_g4_sim_bundle/hexa_x_rev4_g4_sim.ipynb",
+        "colab_g4_sim_bundle/rev4_digital_twin_params.json",
+        "colab_g4_sim_bundle/hexa_x_rev4.urdf",
+        "colab_g4_sim_bundle/model_rev4.sdf",
+        "colab_g4_sim_bundle/hexa_x_rev4.params",
+        "colab_g4_sim_bundle/README_COLAB_G4.md",
+        "outputs/presentations/pillar_G_master_review.html"
+      ],
+      "notes": "Complete Colab G4 GPU simulation bundle executed headless with 0 errors and verified exports."
+    }
+  }
+}

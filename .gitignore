@@ -29,3 +29,7 @@ cad/fem_rev3/*.cvg
 cad/fem_rev3/*.sta
 cad/fem_rev3/*.frd
 cad/fem_rev3/coupled_arm_clamp_static.dat
+cad/fem_rev4/*.12d
+cad/fem_rev4/*.cvg
+cad/fem_rev4/*.sta
+cad/fem_rev4/*.frd

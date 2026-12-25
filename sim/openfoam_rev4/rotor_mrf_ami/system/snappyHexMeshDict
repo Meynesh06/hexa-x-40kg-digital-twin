@@ -1,0 +1,9 @@
+FoamFile { version 2.0; format ascii; class dictionary; object snappyHexMeshDict; }
+// Domain: 10D = 7.62 m span (5D upstream/radial, 10D downstream), k-omega SST, y+ <= 1.0, 18 prism layers
+castellatedMesh true; snap true; addLayers true;
+addLayersControls {
+    relativeSizes false;
+    firstLayerThickness 6.0e-6; // Target y+ ~ 1.0 at 4,182 RPM tip (166.9 m/s)
+    expansionRatio 1.18;
+    layers { rotor_blades { nSurfaceLayers 18; } }
+}

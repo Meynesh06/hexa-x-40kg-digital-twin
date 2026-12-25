@@ -1,0 +1,121 @@
+{
+  "math": {
+    "motor_spec": {
+      "model": "MAD 8318 IPE KV100",
+      "od_mm": 91.5,
+      "height_mm": 41.0,
+      "mass_g": 661.0,
+      "shaft_d_mm": 15.0,
+      "bearings": "2x 6802ZZ (15x24x5 mm)",
+      "base_mount": "\u00d840 mm 4xM4",
+      "prop_mount": "\u00d823 mm 4xM4"
+    },
+    "loads": {
+      "mtow_design_kg": 43.5,
+      "t_hover_motor_n": 71.1,
+      "f_gust_2_5g_n": 254.25,
+      "t_arm_gust_nm": 10.2,
+      "m_root_gust_nm": 156.82
+    },
+    "fasteners_and_joints": {
+      "m4_base_shear_sf": 50.41,
+      "m4_base_tens_sf": 94.73,
+      "m4_prop_shear_sf": 28.98,
+      "prop_clamp_slip_sf": 3.97,
+      "m6_clamp_preload_n": 11666.7,
+      "m6_clamp_torque_nm": 14.0,
+      "t800_contact_pressure_avg_mpa": 4.24,
+      "t800_contact_pressure_peak_mpa": 16.97,
+      "dp460_bondline_mm": 0.11,
+      "dp460_bond_sf": 31.87,
+      "antirot_pin_tau_mpa": 16.23,
+      "antirot_pin_sf": 27.72
+    },
+    "esc_thermal_45c": {
+      "pad_thickness_mm": 1.5,
+      "pad_k_w_mk": 6.0,
+      "r_pad_kw": 0.0789,
+      "r_conv_hover_kw": 0.684,
+      "t_case_hover_delhi_c": 67.3,
+      "t_case_gust_delhi_c": 71.4,
+      "limit_case_c": 95.0
+    },
+    "tolerance_stack": [
+      {
+        "interface": "Boom OD (50.00\u00b10.08) to Clamp Bore (50.20+0.05/-0.02)",
+        "min_clr_mm": 0.1,
+        "max_clr_mm": 0.33,
+        "interference": false
+      },
+      {
+        "interface": "Boom ID (46.00\u00b10.08) to Crush Sleeve OD (45.78\u00b10.03)",
+        "min_clr_mm": 0.055,
+        "max_clr_mm": 0.165,
+        "interference": false
+      },
+      {
+        "interface": "Motor Base Pilot (\u00d820.00-0.02) to Pod Bore (\u00d820.08+0.04)",
+        "min_clr_mm": 0.08,
+        "max_clr_mm": 0.14,
+        "interference": false
+      },
+      {
+        "interface": "Prop Hub Boss (\u00d815.00+0.02) to Motor Shaft (\u00d815.00-0.02)",
+        "min_clr_mm": 0.0,
+        "max_clr_mm": 0.04,
+        "interference": false
+      },
+      {
+        "interface": "ESC Body (86.1x54.1\u00b10.3) to Pocket (87.5x55.5\u00b10.1)",
+        "min_clr_mm": 0.5,
+        "max_clr_mm": 0.9,
+        "interference": false
+      },
+      {
+        "interface": "Prop Blade Root Bottom (151.4) to Motor Bell Top (147.8)",
+        "min_clr_mm": 3.4,
+        "max_clr_mm": 3.8,
+        "interference": false
+      }
+    ],
+    "tolerance_interferences": 0,
+    "field_swap_steps": [
+      {
+        "step": "Power down & unplug AS150U",
+        "min": 0.25
+      },
+      {
+        "step": "Remove 4x M4 prop bolts (quick hex driver)",
+        "min": 0.75
+      },
+      {
+        "step": "Disconnect 3x 5.5 mm bullet leads via pod slot",
+        "min": 0.5
+      },
+      {
+        "step": "Unbolt 4x M4 motor pod base screws (Helicoils)",
+        "min": 1.0
+      },
+      {
+        "step": "Install spare pod/motor & torque 4x M4",
+        "min": 1.25
+      },
+      {
+        "step": "Reconnect bullets & install prop w/ M4 check",
+        "min": 0.9
+      }
+    ],
+    "field_swap_total_min": 4.65
+  },
+  "pod_cad": {
+    "pod_collisions": [],
+    "pod_upper_mass_g": 56.7,
+    "pod_lower_mass_g": 42.8,
+    "pod_metal_total_6x_kg": 0.5971
+  },
+  "boom_root_cad": {
+    "root_collisions": [],
+    "clamp_mass_g": 134.4,
+    "sleeve_mass_g": 141.5
+  }
+}

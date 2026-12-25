@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sdf version="1.9">
+  <model name="hexa_x_rev4">
+    <pose>0 0 0.5050 0 0 0</pose>
+    <self_collide>false</self_collide>
+    <static>false</static>
+    <enable_wind>true</enable_wind>
+    <link name="base_link">
+      <enable_wind>true</enable_wind>
+      <inertial>
+        <pose>0.00001 0.00005 -0.01571 0 0 0</pose>
+        <mass>42.42890</mass>
+        <inertia>
+          <ixx>3.60350</ixx>
+          <ixy>-0.00005</ixy>
+          <ixz>0.01588</ixz>
+          <iyy>3.46998</iyy>
+          <iyz>-0.00026</iyz>
+          <izz>5.49103</izz>
+        </inertia>
+      </inertial>
+      <visual name="base_frame_visual">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>meshes_rev4/base_frame_rev4.stl</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="fairing_visual">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>meshes_rev4/fairing_rev4.stl</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="wide_skids_visual">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>meshes_rev4/wide_skids_rev4.stl</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="payload_visual">
+        <pose>0 0 -0.19808 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>meshes_rev4/payload_10kg_rev4.stl</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+      </visual>
+      <collision name="hub_col">
+        <pose>0 0 -0.04 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.52 0.52 0.44</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="skid_right_col">
+        <pose>0 -0.3900 -0.4880 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.640 0.034 0.034</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="skid_left_col">
+        <pose>0 0.3900 -0.4880 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.640 0.034 0.034</size>
+          </box>
+        </geometry>
+      </collision>
+      <sensor name="imu_sensor" type="imu">
+        <always_on>1</always_on>
+        <update_rate>250</update_rate>
+        <pose>0.0000 0.0000 0.0880 0 0.00000 0</pose>
+      </sensor>
+      <sensor name="air_pressure_sensor" type="air_pressure">
+        <always_on>1</always_on>
+        <update_rate>50</update_rate>
+        <pose>0.0000 0.0000 0.0900 0 0.00000 0</pose>
+      </sensor>
+      <sensor name="navsat_rtk_left" type="navsat">
+        <always_on>1</always_on>
+        <update_rate>10</update_rate>
+        <pose>0.1200 0.1800 0.3720 0 0.00000 0</pose>
+      </sensor>
+      <sensor name="navsat_rtk_right" type="navsat">
+        <always_on>1</always_on>
+        <update_rate>10</update_rate>
+        <pose>0.1200 -0.1800 0.3720 0 0.00000 0</pose>
+      </sensor>
+      <sensor name="stereo_left_cam" type="camera">
+        <always_on>1</always_on>
+        <update_rate>30</update_rate>
+        <pose>0.2225 0.0450 -0.0180 0 -0.22689 0</pose>
+      </sensor>
+      <sensor name="stereo_right_cam" type="camera">
+        <always_on>1</always_on>
+        <update_rate>30</update_rate>
+        <pose>0.2225 -0.0450 -0.0180 0 -0.22689 0</pose>
+      </sensor>
+      <sensor name="downward_alt_lidar" type="gpu_lidar">
+        <always_on>1</always_on>
+        <update_rate>50</update_rate>
+        <pose>0.2180 0.0000 -0.0565 0 1.57080 0</pose>
+      </sensor>
+      <sensor name="payload_lidar_120" type="gpu_lidar">
+        <always_on>1</always_on>
+        <update_rate>20</update_rate>
+        <pose>0.0000 0.0000 -0.2820 0 1.57080 0</pose>
+      </sensor>
+    </link>
+    <link name="rotor_0">
+      <pose>0.7621 0.4400 0.1660 0 0 0</pose>
+      <inertial>
+        <mass>0.2140</mass>
+        <inertia>
+          <ixx>0.00040</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.00677</iyy>
+          <iyz>0</iyz>
+          <izz>0.00677</izz>
+        </inertia>
+      </inertial>
+      <visual name="rotor_0_blade">
+        <geometry>
+          <mesh>
+            <uri>meshes_rev4/prop_30in_cw_rev4.stl</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="rotor_0_joint" type="revolute">
+      <child>rotor_0</child>
+      <parent>base_link</parent>
+      <axis>
+        <xyz>0 0 1</xyz>
+      </axis>
+    </joint>
+    <link name="rotor_1">
+      <pose>-0.7621 -0.4400 0.1660 0 0 0</pose>
+      <inertial>
+        <mass>0.2140</mass>
+        <inertia>
+          <ixx>0.00040</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.00677</iyy>
+          <iyz>0</iyz>
+          <izz>0.00677</izz>
+        </inertia>
+      </inertial>
+      <visual name="rotor_1_blade">
+        <geometry>
+          <mesh>
+            <uri>meshes_rev4/prop_30in_ccw_rev4.stl</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="rotor_1_joint" type="revolute">
+      <child>rotor_1</child>
+      <parent>base_link</parent>
+      <axis>
+        <xyz>0 0 1</xyz>
+      </axis>
+    </joint>
+    <link name="rotor_2">
+      <pose>0.0000 0.8800 0.1660 0 0 0</pose>
+      <inertial>
+        <mass>0.2140</mass>
+        <inertia>
+          <ixx>0.00040</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.00677</iyy>
+          <iyz>0</iyz>
+          <izz>0.00677</izz>
+        </inertia>
+      </inertial>
+      <visual name="rotor_2_blade">
+        <geometry>
+          <mesh>
+            <uri>meshes_rev4/prop_30in_ccw_rev4.stl</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="rotor_2_joint" type="revolute">
+      <child>rotor_2</child>
+      <parent>base_link</parent>
+      <axis>
+        <xyz>0 0 1</xyz>
+      </axis>
+    </joint>
+    <link name="rotor_3">
+      <pose>0.0000 -0.8800 0.1660 0 0 0</pose>
+      <inertial>
+        <mass>0.2140</mass>
+        <inertia>
+          <ixx>0.00040</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.00677</iyy>
+          <iyz>0</iyz>
+          <izz>0.00677</izz>
+        </inertia>
+      </inertial>
+      <visual name="rotor_3_blade">
+        <geometry>
+          <mesh>
+            <uri>meshes_rev4/prop_30in_cw_rev4.stl</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="rotor_3_joint" type="revolute">
+      <child>rotor_3</child>
+      <parent>base_link</parent>
+      <axis>
+        <xyz>0 0 1</xyz>
+      </axis>
+    </joint>
+    <link name="rotor_4">
+      <pose>-0.7621 0.4400 0.1660 0 0 0</pose>
+      <inertial>
+        <mass>0.2140</mass>
+        <inertia>
+          <ixx>0.00040</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.00677</iyy>
+          <iyz>0</iyz>
+          <izz>0.00677</izz>
+        </inertia>
+      </inertial>
+      <visual name="rotor_4_blade">
+        <geometry>
+          <mesh>
+            <uri>meshes_rev4/prop_30in_cw_rev4.stl</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="rotor_4_joint" type="revolute">
+      <child>rotor_4</child>
+      <parent>base_link</parent>
+      <axis>
+        <xyz>0 0 1</xyz>
+      </axis>
+    </joint>
+    <link name="rotor_5">
+      <pose>0.7621 -0.4400 0.1660 0 0 0</pose>
+      <inertial>
+        <mass>0.2140</mass>
+        <inertia>
+          <ixx>0.00040</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.00677</iyy>
+          <iyz>0</iyz>
+          <izz>0.00677</izz>
+        </inertia>
+      </inertial>
+      <visual name="rotor_5_blade">
+        <geometry>
+          <mesh>
+            <uri>meshes_rev4/prop_30in_ccw_rev4.stl</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="rotor_5_joint" type="revolute">
+      <child>rotor_5</child>
+      <parent>base_link</parent>
+      <axis>
+        <xyz>0 0 1</xyz>
+      </axis>
+    </joint>
+  </model>
+</sdf>

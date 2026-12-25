@@ -1,0 +1,14 @@
+part_number,name,subsystem,qty,material,unit_mass_g,total_mass_g,fastener_spec,torque_nm,loctite_adhesive,notes
+A-001,MAD 8318 IPE KV100 Motor (Ø91.5x41 mm),Propulsion,6,Al7075/Cu/NdFeB,661.0,3966.0,4x M4x12 Class 12.9,3.2,Loctite 243,"Ø15 shaft, 2x 6802ZZ, Ø40 base"
+A-002,2-Pc CNC Motor Pod Upper Plate/Collar,Propulsion,6,Al 7075-T6,56.7,340.1,Helicoil M4 STI,3.2,Loctite 243,"≥3 mm fillets, 5.5 mm bullet slots"
+A-003,2-Pc CNC Lower Saddle w/ Finned ESC Pocket,Propulsion,6,Al 7075-T6,42.8,257.0,2x M4 Clamp Bolt,3.5,Loctite 243,"9 fins in downwash, 1.5 mm pad"
+A-004,"Silicone Thermal Pad (6 W/m·K, 1.5 mm)",Propulsion,6,Silicone Elastomer,9.5,57.0,Compressed,-,None,72x44 mm contact
+A-005,100A 14S ESC (Flame class),Propulsion,6,PCB/MOSFET/Al,139.0,834.0,4x M3 nylon/SS,0.8,Loctite 222,Downwash cooled
+A-006,Prop Clamp Boss + Upper Al Pressure Plate,Propulsion,6,Al 7075-T6,20.0,120.0,4x M4x16 Class 12.9,3.2,Loctite 243,Ø23 mm BCD
+A-007,30x10.5 in Lofted CW/CCW Propeller,Propulsion,6,CF/Rohacell-52,194.0,1164.0,Clamp,3.2,-,3 CW + 3 CCW
+A-008,Boom-Exit Silicone Wire Grommet,Propulsion,6,Silicone 60A,3.0,18.0,Snap-in,-,None,Chafe & IP55 protection
+A-101,SIMP Dual-Plate Split-Saddle Clamp,Boom Root,6,Al 7075-T6,134.4,806.4,4x M6x25 Class 12.9,14.0,Loctite 243,"110 mm grip, Nord-Lock"
+A-102,Internal Crush Sleeve (45.78x3.0x130),Boom Root,6,Al 6061-T6,141.5,849.1,Bonded,-,3M DP460 (0.11 mm),Prevents T800 crushing
+A-103,Anti-Rotation Dowel Pin (Ø4x12 mm),Boom Root,6,SS 304 Hard,1.2,7.2,Press/Slip,-,Loctite 638,Zero torsional slip
+A-104,Hardened Spread Washer + Nord-Lock NL6,Boom Root,24,Steel HRC45,5.5,132.0,M6,14.0,Loctite 243,Protects CF laminate
+A-105,T800 UD Carbon Boom (50x2.0x715 mm),Boom Root,6,T800 UD CF,334.2,2005.4,Clamped,-,DP460 root,"E1=135 GPa, G12=5 GPa"

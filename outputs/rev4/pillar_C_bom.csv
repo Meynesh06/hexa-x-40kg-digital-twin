@@ -1,0 +1,13 @@
+part_number,name,subsystem,qty,material,unit_mass_g,total_mass_g,fastener_spec,torque_nm,loctite_adhesive,notes
+C-001,Cube Orange+ / Pixhawk 6X Flight Controller,FC,1,CNC Al / PCB,73.0,73.0,Gel foam tray,-,3M VHB,3x redundant IMU
+C-002,NVIDIA Jetson Orin NX + CNC Finned Heatsink,Mission Comp,1,Al 6061 / PCB,185.0,185.0,4x M3,0.8,Loctite 222,"40 W TDP, NACA cooled"
+C-003,Dual ZED-F9P RTK GNSS + 2x RM3100 Mag,Navigation,2,Radome / PCB,45.0,90.0,4x M2.5,0.5,Loctite 222,0.36 m baseline
+C-004,Foldable T800 Carbon RTK Mast,Navigation,1,T800 UD CF,38.0,38.0,M4 hinge pin,2.2,Loctite 243,>308 mm EMI gap
+C-005,RFD868ux-IND (865–868 MHz) + 2x SMA,WPC Comms,1,Al / PCB,65.0,65.0,4x M2.5,0.4,Loctite 222,0% 915 MHz
+C-006,SIYI HM30 (5.825–5.875 GHz) + 2x SMA,WPC Comms,1,Al / PCB,82.0,82.0,4x M2.5,0.4,Loctite 222,Digital video/data
+C-007,2.4 GHz RC Backup + 4G/5G LTE Modem,WPC Comms,1,PCB / Al,68.0,68.0,VHB + M2,-,-,SIM accessible
+C-008,Forward Stereo Obstacle Cameras (90 mm),Perception,2,Al / Glass,42.0,84.0,4x M2.5,0.5,Loctite 222,Flush fairing windows
+C-009,Downward Optical Flow + Landing LiDAR Pod,Perception,1,Al / Glass,55.0,55.0,4x M2.5,0.5,Loctite 222,0% skid/payload occ.
+C-010,Heated Pitot/Airspeed Tube + Sensor,Flight Sensors,1,Al / Brass,32.0,32.0,2x M3,0.8,Loctite 243,Undisturbed nose flow
+C-011,DGCA Nav LEDs (R/G/W) + 2x Baffled Strobes,Lighting,1,Al / PC Lens,68.0,68.0,M3 / clip,0.6,Loctite 222,3 SM visibility
+C-012,Gel-Isolated Avionics Tray + Dampers,Mounting,1,T800 CF / Gel,75.0,75.0,4x M3,0.8,Loctite 243,~22 Hz isolation

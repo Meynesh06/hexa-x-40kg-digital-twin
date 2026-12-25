@@ -1,0 +1,209 @@
+{
+  "blade_advancing": {
+    "case": "advancing",
+    "elements_c3d8i": 2160,
+    "tip_defl_mm": 4.755,
+    "aeroelastic_twist_deg": -0.078,
+    "max_skin_vm_mpa": 138.95,
+    "max_core_shear_mpa": 0.238,
+    "core_shear_sf": 3.78,
+    "span_profile": [
+      {
+        "r_mm": 50.0,
+        "uz_mm": 0.0,
+        "skin_vm_mpa": 138.95,
+        "core_tau_mpa": 0.0
+      },
+      {
+        "r_mm": 77.6,
+        "uz_mm": 0.122,
+        "skin_vm_mpa": 78.16,
+        "core_tau_mpa": 0.0
+      },
+      {
+        "r_mm": 105.2,
+        "uz_mm": 0.376,
+        "skin_vm_mpa": 48.57,
+        "core_tau_mpa": 0.0658
+      },
+      {
+        "r_mm": 132.8,
+        "uz_mm": 0.689,
+        "skin_vm_mpa": 34.81,
+        "core_tau_mpa": 0.0489
+      },
+      {
+        "r_mm": 160.3,
+        "uz_mm": 1.029,
+        "skin_vm_mpa": 28.31,
+        "core_tau_mpa": 0.0485
+      },
+      {
+        "r_mm": 187.9,
+        "uz_mm": 1.393,
+        "skin_vm_mpa": 24.82,
+        "core_tau_mpa": 0.0616
+      },
+      {
+        "r_mm": 215.5,
+        "uz_mm": 1.779,
+        "skin_vm_mpa": 22.61,
+        "core_tau_mpa": 0.082
+      },
+      {
+        "r_mm": 243.1,
+        "uz_mm": 2.19,
+        "skin_vm_mpa": 20.86,
+        "core_tau_mpa": 0.1095
+      },
+      {
+        "r_mm": 270.7,
+        "uz_mm": 2.628,
+        "skin_vm_mpa": 19.61,
+        "core_tau_mpa": 0.1433
+      },
+      {
+        "r_mm": 298.2,
+        "uz_mm": 3.105,
+        "skin_vm_mpa": 22.56,
+        "core_tau_mpa": 0.1843
+      },
+      {
+        "r_mm": 325.8,
+        "uz_mm": 3.645,
+        "skin_vm_mpa": 14.29,
+        "core_tau_mpa": 0.238
+      },
+      {
+        "r_mm": 353.4,
+        "uz_mm": 4.205,
+        "skin_vm_mpa": 8.06,
+        "core_tau_mpa": 0.1526
+      },
+      {
+        "r_mm": 381.0,
+        "uz_mm": 4.736,
+        "skin_vm_mpa": 1.36,
+        "core_tau_mpa": 0.051
+      }
+    ],
+    "ccx_exit": 0
+  },
+  "blade_retreating": {
+    "case": "retreating",
+    "elements_c3d8i": 2160,
+    "tip_defl_mm": 2.954,
+    "aeroelastic_twist_deg": -0.186,
+    "max_skin_vm_mpa": 91.84,
+    "max_core_shear_mpa": 0.1867,
+    "core_shear_sf": 4.82,
+    "span_profile": [
+      {
+        "r_mm": 50.0,
+        "uz_mm": 0.0,
+        "skin_vm_mpa": 91.84,
+        "core_tau_mpa": 0.0
+      },
+      {
+        "r_mm": 77.6,
+        "uz_mm": 0.066,
+        "skin_vm_mpa": 51.17,
+        "core_tau_mpa": 0.0
+      },
+      {
+        "r_mm": 105.2,
+        "uz_mm": 0.203,
+        "skin_vm_mpa": 35.03,
+        "core_tau_mpa": 0.0339
+      },
+      {
+        "r_mm": 132.8,
+        "uz_mm": 0.377,
+        "skin_vm_mpa": 26.25,
+        "core_tau_mpa": 0.0248
+      },
+      {
+        "r_mm": 160.3,
+        "uz_mm": 0.569,
+        "skin_vm_mpa": 22.32,
+        "core_tau_mpa": 0.0208
+      },
+      {
+        "r_mm": 187.9,
+        "uz_mm": 0.78,
+        "skin_vm_mpa": 20.11,
+        "core_tau_mpa": 0.0293
+      },
+      {
+        "r_mm": 215.5,
+        "uz_mm": 1.008,
+        "skin_vm_mpa": 18.82,
+        "core_tau_mpa": 0.0462
+      },
+      {
+        "r_mm": 243.1,
+        "uz_mm": 1.256,
+        "skin_vm_mpa": 17.75,
+        "core_tau_mpa": 0.0686
+      },
+      {
+        "r_mm": 270.7,
+        "uz_mm": 1.528,
+        "skin_vm_mpa": 16.84,
+        "core_tau_mpa": 0.097
+      },
+      {
+        "r_mm": 298.2,
+        "uz_mm": 1.831,
+        "skin_vm_mpa": 20.02,
+        "core_tau_mpa": 0.1331
+      },
+      {
+        "r_mm": 325.8,
+        "uz_mm": 2.187,
+        "skin_vm_mpa": 12.64,
+        "core_tau_mpa": 0.1839
+      },
+      {
+        "r_mm": 353.4,
+        "uz_mm": 2.56,
+        "skin_vm_mpa": 7.23,
+        "core_tau_mpa": 0.1251
+      },
+      {
+        "r_mm": 381.0,
+        "uz_mm": 2.909,
+        "skin_vm_mpa": 1.23,
+        "core_tau_mpa": 0.0423
+      }
+    ],
+    "ccx_exit": 0
+  },
+  "blade_1p_fatigue": {
+    "sigma_amp_mpa": 23.55,
+    "sigma_mean_mpa": 115.39,
+    "skin_1p_fatigue_sf": 3.69
+  },
+  "fairing": {
+    "elements_c3d8i": 2304,
+    "max_defl_mm": 0.0018,
+    "peak_vm_mpa": 0.41,
+    "static_sf_eglass": 632.35,
+    "buckle_eigenvalues": [
+      357.67,
+      489.38,
+      511.05,
+      731.92
+    ],
+    "buckle_sf_first_pos": 357.67,
+    "ccx_exit": 0
+  },
+  "naca_cooling_45c": {
+    "naca_area_m2": 0.00405,
+    "q_ram_8ms_l_s": 29.0,
+    "q_ram_12ms_l_s": 43.5,
+    "q_hover_blower_l_s": 35.0,
+    "q_design_min_l_s": 29.0,
+    "dt_delhi_45c_k": 8.58
+  }
+}

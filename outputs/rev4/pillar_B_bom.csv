@@ -1,0 +1,9 @@
+part_number,name,subsystem,qty,material,unit_mass_g,total_mass_g,fastener_spec,torque_nm,loctite_adhesive,notes
+B-001,14S1P 11 Ah Semi-Solid Battery Pack,Battery Bay,3,Li-ion Semi-Solid,5486.5,16459.5,Dual latch + strap,-,-,"5,128.2 Wh total"
+B-002,DO-311A Nomex/Mica Tray & 2x Dividers,Battery Bay,1,Nomex 410 / Mica / CF,145.0,145.0,4x M4 captive,1.8,Loctite 243,Thermal runaway barrier
+B-003,"Dual Latches, Straps, Silicone Pads & NTCs",Battery Bay,1,Al7075/Kevlar/Silicone,115.0,115.0,12x M3,0.9,Loctite 243,Quick-swap < 60 s
+B-004,300A Laminated Cu PDB + Shroud + Standoffs,Power PDB,1,C110 Cu / Kapton / FR4,310.0,310.0,4x M4 PEEK,1.5,Loctite 222,1.5 mm low-EMI spacing
+B-005,Littelfuse MIDI/MEGA 70V 125A (2500A AIC),Protection,3,Cu/PA66 UL94-V0,21.7,65.0,M5 bolt-down,4.5,Nord-Lock,1 fuse per 14S1P string
+B-006,AS150U Anti-Spark Connector Pairs,Protection,3,PA66 / Au-Cu,16.0,48.0,Panel mount,-,-,Pre-charge resistor
+B-007,Isolated 14S→24V/200W DC-DC + EMI Choke,Payload Power,1,Al/Ferrite/PCB,85.0,85.0,4x M3,0.9,Loctite 243,"1,500 V DC isolation"
+B-008,Dual Redundant 5V/12V Avionics BECs,Avionics Power,2,Al/PCB,22.0,44.0,4x M2.5,0.5,Loctite 222,OR-ing diode redundant

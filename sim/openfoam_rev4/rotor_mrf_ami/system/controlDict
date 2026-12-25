@@ -1,0 +1,12 @@
+FoamFile { version 2.0; format ascii; class dictionary; object controlDict; }
+application     simpleFoam; // Switch to pimpleFoam for Stage-2 cyclicAMI (1.5 deg/step)
+startFrom       startTime;
+startTime       0;
+stopAt          endTime;
+endTime         1500;
+deltaT          1;
+writeControl    timeStep;
+writeInterval   250;
+functions {
+    forces { type forces; libs ("libforces.so"); patches (rotor_blades); rho rhoInf; rhoInf 1.0814; CofR (0 0 0); }
+}

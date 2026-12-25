@@ -1,0 +1,337 @@
+{
+  "rev": "Rev4_HexaX_Master",
+  "loaded": {
+    "mass_kg": 43.7129,
+    "cg_m": [
+      9e-06,
+      5.1e-05,
+      -0.010423
+    ],
+    "inertia_about_cg_kgm2": {
+      "ixx": 4.1614,
+      "iyy": 4.0271,
+      "izz": 6.5252,
+      "ixy": -0.00071,
+      "ixz": 0.01588,
+      "iyz": -0.00024
+    }
+  },
+  "empty": {
+    "mass_kg": 33.7129,
+    "cg_m": [
+      1.2e-05,
+      6.6e-05,
+      0.045238
+    ],
+    "inertia_about_cg_kgm2": {
+      "ixx": 3.61465,
+      "iyy": 3.45743,
+      "izz": 6.39812,
+      "ixy": -0.00071,
+      "ixz": 0.01591,
+      "iyz": -0.00012
+    }
+  },
+  "survey_no_parachute": {
+    "mass_kg": 41.5629,
+    "cg_m": [
+      0.002079,
+      5.4e-05,
+      -0.023635
+    ],
+    "inertia_about_cg_kgm2": {
+      "ixx": 4.00589,
+      "iyy": 3.86797,
+      "izz": 6.51537,
+      "ixy": -0.00071,
+      "ixz": -0.00722,
+      "iyz": -0.00027
+    }
+  },
+  "base_link_gazebo": {
+    "mass_kg": 42.4289,
+    "cg_m": [
+      9e-06,
+      5.3e-05,
+      -0.015711
+    ],
+    "inertia_about_cg_kgm2": {
+      "ixx": 3.6035,
+      "iyy": 3.46998,
+      "izz": 5.49103,
+      "ixy": -5e-05,
+      "ixz": 0.01588,
+      "iyz": -0.00026
+    }
+  },
+  "batt_x_shift_mm": 2.6,
+  "category_mass_kg": {
+    "avionics": 0.734,
+    "avionics_tray": 0.075,
+    "battery": 16.4595,
+    "battery_cage": 0.145,
+    "boom": 2.0054,
+    "center_plate": 0.9067,
+    "clamp": 0.7946,
+    "crush_sleeve": 0.8491,
+    "electrical_safety": 0.242,
+    "esc": 0.834,
+    "fairing": 0.806,
+    "gnss_mast": 0.038,
+    "hardware_wiring": 0.145,
+    "landing_skid": 0.631,
+    "lighting": 0.068,
+    "motor": 3.966,
+    "motor_pod": 0.597,
+    "parachute": 2.15,
+    "payload": 10.0,
+    "payload_mount": 0.345,
+    "pdb": 0.31,
+    "propeller": 1.284,
+    "shear_pin": 0.022,
+    "skid_clevis": 0.148,
+    "standoff": 0.1006,
+    "thermal_pad": 0.057
+  },
+  "boolean_collisions": [],
+  "clearances_fov": {
+    "skid_stance_mm": 780.0,
+    "skid_splay_deg": 26.89,
+    "lidar_true_tangent_deg": 120.42,
+    "lidar_occ_mm3": 0.0,
+    "stereo_occ_mm3": 0.0,
+    "downward_occ_mm3": 0.0,
+    "parachute_cone_occ_mm3": 0.0,
+    "blade_tip_gap_mm": 118.0,
+    "gnss_to_pdb_clear_mm": 308.55
+  },
+  "flight": {
+    "hover_rpm": 2715.5,
+    "hover_1p_hz": 45.26,
+    "hover_2p_hz": 90.52,
+    "hover_bus_power_w": 5320.7,
+    "hover_bus_current_a": 102.7,
+    "hover_throttle_pct": 64.93,
+    "endurance_80dod_min": 44.53,
+    "gust_15ms_matrix": [
+      {
+        "config": "Rev4_MAD8318_14S3P",
+        "case": "ISA_MSL_15C",
+        "payload_kg": 10.0,
+        "mtow_kg": 43.71,
+        "density_kg_m3": 1.225,
+        "gust_m_s": 15.0,
+        "drag_total_n": 37.7,
+        "tilt_deg": 5.0,
+        "t_peak_motor_n": 102.1,
+        "t_max_eod_motor_n": 138.7,
+        "upwind_throttle_pct": 73.6,
+        "motor_saturated": false,
+        "esc_peak_i_a": 42.2,
+        "esc_limit_ok": true,
+        "bus_peak_i_a": 137.9,
+        "v_cell_load_eod": 3.383,
+        "pass_3_30v": true,
+        "pass_3_50v": false,
+        "twr_eod": 1.941,
+        "omo4_twr_eod": 1.294
+      },
+      {
+        "config": "Rev4_MAD8318_14S3P",
+        "case": "Delhi_216m_45C",
+        "payload_kg": 10.0,
+        "mtow_kg": 43.71,
+        "density_kg_m3": 1.0814,
+        "gust_m_s": 15.0,
+        "drag_total_n": 34.1,
+        "tilt_deg": 4.5,
+        "t_peak_motor_n": 102.1,
+        "t_max_eod_motor_n": 123.8,
+        "upwind_throttle_pct": 82.5,
+        "motor_saturated": false,
+        "esc_peak_i_a": 42.2,
+        "esc_limit_ok": true,
+        "bus_peak_i_a": 146.8,
+        "v_cell_load_eod": 3.369,
+        "pass_3_30v": true,
+        "pass_3_50v": false,
+        "twr_eod": 1.733,
+        "omo4_twr_eod": 1.155
+      },
+      {
+        "config": "Rev4_MAD8318_14S3P",
+        "case": "Bengaluru_920m_34C",
+        "payload_kg": 10.0,
+        "mtow_kg": 43.71,
+        "density_kg_m3": 1.0293,
+        "gust_m_s": 15.0,
+        "drag_total_n": 32.8,
+        "tilt_deg": 4.4,
+        "t_peak_motor_n": 102.0,
+        "t_max_eod_motor_n": 118.3,
+        "upwind_throttle_pct": 86.3,
+        "motor_saturated": false,
+        "esc_peak_i_a": 42.2,
+        "esc_limit_ok": true,
+        "bus_peak_i_a": 150.5,
+        "v_cell_load_eod": 3.364,
+        "pass_3_30v": true,
+        "pass_3_50v": false,
+        "twr_eod": 1.656,
+        "omo4_twr_eod": 1.104
+      },
+      {
+        "config": "Rev4_MAD8318_14S3P",
+        "case": "HighAlt_2000m_17C",
+        "payload_kg": 10.0,
+        "mtow_kg": 43.71,
+        "density_kg_m3": 0.9545,
+        "gust_m_s": 15.0,
+        "drag_total_n": 31.0,
+        "tilt_deg": 4.1,
+        "t_peak_motor_n": 102.0,
+        "t_max_eod_motor_n": 110.4,
+        "upwind_throttle_pct": 92.4,
+        "motor_saturated": false,
+        "esc_peak_i_a": 42.1,
+        "esc_limit_ok": true,
+        "bus_peak_i_a": 156.4,
+        "v_cell_load_eod": 3.354,
+        "pass_3_30v": true,
+        "pass_3_50v": false,
+        "twr_eod": 1.545,
+        "omo4_twr_eod": 1.03
+      }
+    ],
+    "gust_saturated_count": 0,
+    "coupled_f1_hz": 53.12,
+    "f1_margin_above_1p_pct": 17.37,
+    "parachute_ifc192s": {
+      "vt_msl_m_s": 4.12,
+      "vt_delhi_m_s": 4.39,
+      "stroke_5g_msl_mm": 173.4,
+      "stroke_5g_delhi_mm": 196.5
+    }
+  },
+  "stl_exports_m_flu": {
+    "fairing_rev4.stl": {
+      "file": "colab_g4_sim_bundle/meshes_rev4/fairing_rev4.stl",
+      "facets": 3228,
+      "open_edges": 0,
+      "non_manifold_edges": 0,
+      "is_solid": true,
+      "bbox_min_m": [
+        -0.233,
+        -0.232,
+        -0.0435
+      ],
+      "bbox_max_m": [
+        0.2501,
+        0.232,
+        0.161
+      ]
+    },
+    "wide_skids_rev4.stl": {
+      "file": "colab_g4_sim_bundle/meshes_rev4/wide_skids_rev4.stl",
+      "facets": 4256,
+      "open_edges": 0,
+      "non_manifold_edges": 0,
+      "is_solid": true,
+      "bbox_min_m": [
+        -0.32,
+        -0.407,
+        -0.505
+      ],
+      "bbox_max_m": [
+        0.32,
+        0.407,
+        -0.0491
+      ]
+    },
+    "center_hub_rev4.stl": {
+      "file": "colab_g4_sim_bundle/meshes_rev4/center_hub_rev4.stl",
+      "facets": 26312,
+      "open_edges": 0,
+      "non_manifold_edges": 0,
+      "is_solid": true,
+      "bbox_min_m": [
+        -0.2572,
+        -0.275,
+        -0.0475
+      ],
+      "bbox_max_m": [
+        0.2572,
+        0.275,
+        0.102
+      ]
+    },
+    "prop_30in_cw_rev4.stl": {
+      "file": "colab_g4_sim_bundle/meshes_rev4/prop_30in_cw_rev4.stl",
+      "facets": 7248,
+      "open_edges": 0,
+      "non_manifold_edges": 0,
+      "is_solid": true,
+      "bbox_min_m": [
+        -0.3809,
+        -0.0528,
+        -0.0146
+      ],
+      "bbox_max_m": [
+        0.3809,
+        0.0528,
+        0.0075
+      ]
+    },
+    "prop_30in_ccw_rev4.stl": {
+      "file": "colab_g4_sim_bundle/meshes_rev4/prop_30in_ccw_rev4.stl",
+      "facets": 7258,
+      "open_edges": 0,
+      "non_manifold_edges": 0,
+      "is_solid": true,
+      "bbox_min_m": [
+        -0.3809,
+        -0.0528,
+        -0.0146
+      ],
+      "bbox_max_m": [
+        0.3809,
+        0.0528,
+        0.0075
+      ]
+    },
+    "base_frame_rev4.stl": {
+      "file": "colab_g4_sim_bundle/meshes_rev4/base_frame_rev4.stl",
+      "facets": 48058,
+      "open_edges": 0,
+      "non_manifold_edges": 0,
+      "is_solid": true,
+      "bbox_min_m": [
+        -0.808,
+        -0.938,
+        -0.505
+      ],
+      "bbox_max_m": [
+        0.808,
+        0.938,
+        0.384
+      ]
+    },
+    "payload_10kg_rev4.stl": {
+      "file": "colab_g4_sim_bundle/meshes_rev4/payload_10kg_rev4.stl",
+      "facets": 12,
+      "open_edges": 0,
+      "non_manifold_edges": 0,
+      "is_solid": true,
+      "bbox_min_m": [
+        -0.15,
+        -0.125,
+        -0.1069
+      ],
+      "bbox_max_m": [
+        0.15,
+        0.125,
+        0.1069
+      ]
+    }
+  }
+}

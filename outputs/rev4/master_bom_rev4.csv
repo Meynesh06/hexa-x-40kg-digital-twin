@@ -1,0 +1,40 @@
+part_number,name,subsystem,qty,material,unit_mass_g,total_mass_g,fastener_spec,torque_nm,loctite_adhesive,notes
+A-001,MAD 8318 IPE KV100 Motor (Ø91.5x41 mm),Propulsion,6,Al7075/Cu/NdFeB,661.0,3966.0,4x M4x12 Class 12.9,3.2,Loctite 243,"Ø15 shaft, 2x 6802ZZ, Ø40 base"
+A-002,2-Pc CNC Motor Pod Upper Plate/Collar,Propulsion,6,Al 7075-T6,56.7,340.1,Helicoil M4 STI,3.2,Loctite 243,"≥3 mm fillets, 5.5 mm bullet slots"
+A-003,2-Pc CNC Lower Saddle w/ Finned ESC Pocket,Propulsion,6,Al 7075-T6,42.8,257.0,2x M4 Clamp Bolt,3.5,Loctite 243,"9 fins in downwash, 1.5 mm pad"
+A-004,"Silicone Thermal Pad (6 W/m·K, 1.5 mm)",Propulsion,6,Silicone Elastomer,9.5,57.0,Compressed,-,None,72x44 mm contact
+A-005,100A 14S ESC (Flame class),Propulsion,6,PCB/MOSFET/Al,139.0,834.0,4x M3 nylon/SS,0.8,Loctite 222,Downwash cooled
+A-006,Prop Clamp Boss + Upper Al Pressure Plate,Propulsion,6,Al 7075-T6,20.0,120.0,4x M4x16 Class 12.9,3.2,Loctite 243,Ø23 mm BCD
+A-007,30x10.5 in Lofted CW/CCW Propeller,Propulsion,6,CF/Rohacell-52,194.0,1164.0,Clamp,3.2,-,3 CW + 3 CCW
+A-008,Boom-Exit Silicone Wire Grommet,Propulsion,6,Silicone 60A,3.0,18.0,Snap-in,-,None,Chafe & IP55 protection
+A-101,SIMP Dual-Plate Split-Saddle Clamp,Boom Root,6,Al 7075-T6,134.4,806.4,4x M6x25 Class 12.9,14.0,Loctite 243,"110 mm grip, Nord-Lock"
+A-102,Internal Crush Sleeve (45.78x3.0x130),Boom Root,6,Al 6061-T6,141.5,849.1,Bonded,-,3M DP460 (0.11 mm),Prevents T800 crushing
+A-103,Anti-Rotation Dowel Pin (Ø4x12 mm),Boom Root,6,SS 304 Hard,1.2,7.2,Press/Slip,-,Loctite 638,Zero torsional slip
+A-104,Hardened Spread Washer + Nord-Lock NL6,Boom Root,24,Steel HRC45,5.5,132.0,M6,14.0,Loctite 243,Protects CF laminate
+A-105,T800 UD Carbon Boom (50x2.0x715 mm),Boom Root,6,T800 UD CF,334.2,2005.4,Clamped,-,DP460 root,"E1=135 GPa, G12=5 GPa"
+B-001,14S1P 11 Ah Semi-Solid Battery Pack,Battery Bay,3,Li-ion Semi-Solid,5486.5,16459.5,Dual latch + strap,-,-,"5,128.2 Wh total"
+B-002,DO-311A Nomex/Mica Tray & 2x Dividers,Battery Bay,1,Nomex 410 / Mica / CF,145.0,145.0,4x M4 captive,1.8,Loctite 243,Thermal runaway barrier
+B-003,"Dual Latches, Straps, Silicone Pads & NTCs",Battery Bay,1,Al7075/Kevlar/Silicone,115.0,115.0,12x M3,0.9,Loctite 243,Quick-swap < 60 s
+B-004,300A Laminated Cu PDB + Shroud + Standoffs,Power PDB,1,C110 Cu / Kapton / FR4,310.0,310.0,4x M4 PEEK,1.5,Loctite 222,1.5 mm low-EMI spacing
+B-005,Littelfuse MIDI/MEGA 70V 125A (2500A AIC),Protection,3,Cu/PA66 UL94-V0,21.7,65.0,M5 bolt-down,4.5,Nord-Lock,1 fuse per 14S1P string
+B-006,AS150U Anti-Spark Connector Pairs,Protection,3,PA66 / Au-Cu,16.0,48.0,Panel mount,-,-,Pre-charge resistor
+B-007,Isolated 14S→24V/200W DC-DC + EMI Choke,Payload Power,1,Al/Ferrite/PCB,85.0,85.0,4x M3,0.9,Loctite 243,"1,500 V DC isolation"
+B-008,Dual Redundant 5V/12V Avionics BECs,Avionics Power,2,Al/PCB,22.0,44.0,4x M2.5,0.5,Loctite 222,OR-ing diode redundant
+C-001,Cube Orange+ / Pixhawk 6X Flight Controller,FC,1,CNC Al / PCB,73.0,73.0,Gel foam tray,-,3M VHB,3x redundant IMU
+C-002,NVIDIA Jetson Orin NX + CNC Finned Heatsink,Mission Comp,1,Al 6061 / PCB,185.0,185.0,4x M3,0.8,Loctite 222,"40 W TDP, NACA cooled"
+C-003,Dual ZED-F9P RTK GNSS + 2x RM3100 Mag,Navigation,2,Radome / PCB,45.0,90.0,4x M2.5,0.5,Loctite 222,0.36 m baseline
+C-004,Foldable T800 Carbon RTK Mast,Navigation,1,T800 UD CF,38.0,38.0,M4 hinge pin,2.2,Loctite 243,>308 mm EMI gap
+C-005,RFD868ux-IND (865–868 MHz) + 2x SMA,WPC Comms,1,Al / PCB,65.0,65.0,4x M2.5,0.4,Loctite 222,0% 915 MHz
+C-006,SIYI HM30 (5.825–5.875 GHz) + 2x SMA,WPC Comms,1,Al / PCB,82.0,82.0,4x M2.5,0.4,Loctite 222,Digital video/data
+C-007,2.4 GHz RC Backup + 4G/5G LTE Modem,WPC Comms,1,PCB / Al,68.0,68.0,VHB + M2,-,-,SIM accessible
+C-008,Forward Stereo Obstacle Cameras (90 mm),Perception,2,Al / Glass,42.0,84.0,4x M2.5,0.5,Loctite 222,Flush fairing windows
+C-009,Downward Optical Flow + Landing LiDAR Pod,Perception,1,Al / Glass,55.0,55.0,4x M2.5,0.5,Loctite 222,0% skid/payload occ.
+C-010,Heated Pitot/Airspeed Tube + Sensor,Flight Sensors,1,Al / Brass,32.0,32.0,2x M3,0.8,Loctite 243,Undisturbed nose flow
+C-011,DGCA Nav LEDs (R/G/W) + 2x Baffled Strobes,Lighting,1,Al / PC Lens,68.0,68.0,M3 / clip,0.6,Loctite 222,3 SM visibility
+C-012,Gel-Isolated Avionics Tray + Dampers,Mounting,1,T800 CF / Gel,75.0,75.0,4x M3,0.8,Loctite 243,~22 Hz isolation
+D-001,Center Plates Upper + Lower (460 mm Oct),Hub,2,T700/T800 CF,453.4,906.7,12x M6 Standoff,10.0,Loctite 243,SIMP CNC pockets
+D-002,Ring-Stiffened Fairing + Quartz + EPDM + Optical Win,Fairing,1,E-glass/Quartz/T800,806.0,806.0,8x Dzus 1/4-turn,-,EPDM gasket,ePTFE NACA intakes
+D-003,780 mm Wide Fixed Skids + Clevises + 5g Shear Pins,Landing Gear,1,T800/Al7075/Bronze,801.0,801.0,8x M6 + 4x 5g pin,12.0,Circlips + tether,120.4° true tangent
+D-004,Payload QR Dovetail + 4x Enidine 9Hz Isolators,Payload Bay,1,Al7075/SS316,345.0,345.0,8x M5,6.0,Loctite 243,T(1P) < 0.10
+D-005,Remote Sensing Payload (Allocated Envelope),Payload,1,Assy,10000.0,10000.0,Dovetail QR,-,Safety pin,200 mm ground clr
+D-006,IFC-192-S Ballistic Parachute + Kevlar Bridle,Recovery,1,CF/Nylon/CO2/Kevlar,2150.0,2150.0,4x M5 ring,6.0,Loctite 243,"4.88 m canopy, Cd=2.2"

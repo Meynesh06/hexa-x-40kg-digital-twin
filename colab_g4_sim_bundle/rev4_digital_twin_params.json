@@ -1,0 +1,305 @@
+{
+  "schema_version": "rev4_digital_twin_v1",
+  "vehicle": "hexa_x_rev4_master",
+  "sys_autostart": 6001,
+  "gravity_m_s2": 9.80665,
+  "mass_properties": {
+    "mtow_loaded_kg": 43.7129,
+    "empty_with_chute_kg": 33.7129,
+    "survey_no_chute_kg": 41.5629,
+    "base_link_gazebo_kg": 42.4289,
+    "cg_loaded_flu_m": [
+      9e-06,
+      5.1e-05,
+      -0.010423
+    ],
+    "inertia_loaded_kgm2": {
+      "ixx": 4.1614,
+      "iyy": 4.0271,
+      "izz": 6.5252,
+      "ixy": -0.00071,
+      "ixz": 0.01588,
+      "iyz": -0.00024
+    },
+    "base_link_cg_flu_m": [
+      9e-06,
+      5.3e-05,
+      -0.015711
+    ],
+    "base_link_inertia_kgm2": {
+      "ixx": 3.6035,
+      "iyy": 3.46998,
+      "izz": 5.49103,
+      "ixy": -5e-05,
+      "ixz": 0.01588,
+      "iyz": -0.00026
+    }
+  },
+  "geometry": {
+    "wheelbase_m": 1.76,
+    "arm_radius_m": 0.88,
+    "prop_diameter_m": 0.762,
+    "skid_stance_m": 0.78,
+    "ground_clearance_z_m": 0.505,
+    "payload_ground_clearance_m": 0.2
+  },
+  "propulsion": {
+    "motor": "MAD 8318 IPE KV100",
+    "propeller": "G30x10.5 CF/Rohacell-52",
+    "rm_ohm": 0.036,
+    "kv_rpm_v": 100.0,
+    "kt_nm_a": 0.09549,
+    "k_f_n_s2": 0.000883363,
+    "k_q_nm_s2": 3.212e-05,
+    "moment_constant_m": 0.036362,
+    "j_rotor_kgm2": 0.00677,
+    "omega_hover_rad_s": 284.366,
+    "omega_max_rad_s": 437.938,
+    "rpm_hover": 2715.5,
+    "rpm_max": 4182.0,
+    "tau_up_s": 0.0476,
+    "tau_down_s": 0.1154,
+    "rotors": [
+      {
+        "idx": 0,
+        "cad_name": "M3_FrontLeft",
+        "az_deg_flu": 30.0,
+        "spin": "CW",
+        "dir_sign": -1,
+        "pos_flu_m": [
+          0.7621,
+          0.44,
+          0.166
+        ],
+        "pos_frd_m": [
+          0.7621,
+          -0.44,
+          -0.166
+        ]
+      },
+      {
+        "idx": 1,
+        "cad_name": "M4_BackRight",
+        "az_deg_flu": 210.0,
+        "spin": "CCW",
+        "dir_sign": 1,
+        "pos_flu_m": [
+          -0.7621,
+          -0.44,
+          0.166
+        ],
+        "pos_frd_m": [
+          -0.7621,
+          0.44,
+          -0.166
+        ]
+      },
+      {
+        "idx": 2,
+        "cad_name": "M2_Left",
+        "az_deg_flu": 90.0,
+        "spin": "CCW",
+        "dir_sign": 1,
+        "pos_flu_m": [
+          0.0,
+          0.88,
+          0.166
+        ],
+        "pos_frd_m": [
+          0.0,
+          -0.88,
+          -0.166
+        ]
+      },
+      {
+        "idx": 3,
+        "cad_name": "M1_Right",
+        "az_deg_flu": 270.0,
+        "spin": "CW",
+        "dir_sign": -1,
+        "pos_flu_m": [
+          0.0,
+          -0.88,
+          0.166
+        ],
+        "pos_frd_m": [
+          0.0,
+          0.88,
+          -0.166
+        ]
+      },
+      {
+        "idx": 4,
+        "cad_name": "M6_BackLeft",
+        "az_deg_flu": 150.0,
+        "spin": "CW",
+        "dir_sign": -1,
+        "pos_flu_m": [
+          -0.7621,
+          0.44,
+          0.166
+        ],
+        "pos_frd_m": [
+          -0.7621,
+          -0.44,
+          -0.166
+        ]
+      },
+      {
+        "idx": 5,
+        "cad_name": "M5_FrontRight",
+        "az_deg_flu": 330.0,
+        "spin": "CCW",
+        "dir_sign": 1,
+        "pos_flu_m": [
+          0.7621,
+          -0.44,
+          0.166
+        ],
+        "pos_frd_m": [
+          0.7621,
+          0.44,
+          -0.166
+        ]
+      }
+    ]
+  },
+  "aerodynamics": {
+    "cda_fwd_m2": 0.14,
+    "cda_side_m2": 0.24,
+    "cda_vert_m2": 0.65,
+    "rotor_h_coeff": 0.15,
+    "hover_bus_power_w": 5320.7,
+    "endurance_80dod_min": 44.53
+  },
+  "battery": {
+    "config": "14S3P Semi-Solid Li-ion",
+    "energy_wh": 5128.2,
+    "capacity_ah": 33.0,
+    "v_nom_v": 51.8,
+    "v_max_v": 58.8,
+    "v_empty_v": 49.0,
+    "r_bank_ohm": 0.014,
+    "r_pdb_mohm": 0.5636,
+    "fuse_rating": "3x Littelfuse MIDI/MEGA 70V 125A (2500A AIC)"
+  },
+  "atmospheres": [
+    {
+      "name": "ISA_MSL_15C",
+      "rho_kg_m3": 1.225,
+      "temp_c": 15.0,
+      "alt_m": 0.0
+    },
+    {
+      "name": "Delhi_216m_45C",
+      "rho_kg_m3": 1.0814,
+      "temp_c": 45.0,
+      "alt_m": 216.0
+    },
+    {
+      "name": "Bengaluru_920m_34C",
+      "rho_kg_m3": 1.0293,
+      "temp_c": 34.0,
+      "alt_m": 920.0
+    },
+    {
+      "name": "HighAlt_2000m_17C",
+      "rho_kg_m3": 0.9545,
+      "temp_c": 17.0,
+      "alt_m": 2000.0
+    }
+  ],
+  "structural_vibration": {
+    "coupled_k_rot_knm_rad": 1204.7,
+    "coupled_boom_f1_hz": 56.69,
+    "hover_1p_hz": 45.26,
+    "hover_2p_hz": 90.52,
+    "payload_isolator_fn_hz": 9.0,
+    "payload_isolator_zeta": 0.15,
+    "payload_t_at_1p": 0.0744,
+    "fairing_buckle_sf": 357.67,
+    "blade_core_shear_sf": 3.78,
+    "crash_4ms_stroke_mm": 162.8
+  },
+  "sensors_extrinsics_flu_m": {
+    "fc_imu": {
+      "pos_m": [
+        0.0,
+        0.0,
+        0.088
+      ],
+      "rate_hz": 250
+    },
+    "rtk_gnss_left": {
+      "pos_m": [
+        0.12,
+        0.18,
+        0.372
+      ],
+      "rate_hz": 10
+    },
+    "rtk_gnss_right": {
+      "pos_m": [
+        0.12,
+        -0.18,
+        0.372
+      ],
+      "rate_hz": 10
+    },
+    "stereo_cam_left": {
+      "pos_m": [
+        0.2225,
+        0.045,
+        -0.018
+      ],
+      "pitch_deg": -13.0,
+      "fov_h_deg": 64.0,
+      "fov_v_deg": 46.0
+    },
+    "stereo_cam_right": {
+      "pos_m": [
+        0.2225,
+        -0.045,
+        -0.018
+      ],
+      "pitch_deg": -13.0,
+      "fov_h_deg": 64.0,
+      "fov_v_deg": 46.0
+    },
+    "downward_flow_lidar": {
+      "pos_m": [
+        0.218,
+        0.0,
+        -0.0565
+      ],
+      "fov_deg": 28.0,
+      "rate_hz": 50
+    },
+    "pitot_airspeed": {
+      "pos_m": [
+        0.325,
+        0.0,
+        0.124
+      ],
+      "rate_hz": 50
+    },
+    "payload_lidar_120": {
+      "pos_m": [
+        0.0,
+        0.0,
+        -0.282
+      ],
+      "swath_deg": 120.0,
+      "rate_hz": 20
+    }
+  },
+  "wpc_india_comms": {
+    "bands_mhz": [
+      "865-868",
+      "2400-2483.5",
+      "5825-5875"
+    ],
+    "uses_915_mhz": false,
+    "min_5km_margin_db": 10.83
+  }
+}

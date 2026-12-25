@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot name="hexa_x_rev4">
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0.00001 0.00005 -0.01571" rpy="0 0 0" />
+      <mass value="42.42890" />
+      <inertia ixx="3.60350" ixy="-0.00005" ixz="0.01588" iyy="3.46998" iyz="-0.00026" izz="5.49103" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="meshes_rev4/base_frame_rev4.stl" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="0.68 0.80 0.65" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="payload_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="10.0" />
+      <inertia ixx="0.090" ixy="0" ixz="0" iyy="0.113" iyz="0" izz="0.127" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="meshes_rev4/payload_10kg_rev4.stl" scale="1 1 1" />
+      </geometry>
+    </visual>
+  </link>
+  <joint name="payload_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="payload_link" />
+    <origin xyz="0 0 -0.19808" rpy="0 0 0" />
+  </joint>
+  <link name="rotor_0">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.2140" />
+      <inertia ixx="0.0004" ixy="0" ixz="0" iyy="0.00677" iyz="0" izz="0.00677" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="meshes_rev4/prop_30in_cw_rev4.stl" scale="1 1 1" />
+      </geometry>
+    </visual>
+  </link>
+  <joint name="rotor_0_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="rotor_0" />
+    <origin xyz="0.7621 0.4400 0.1660" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+  </joint>
+  <link name="rotor_1">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.2140" />
+      <inertia ixx="0.0004" ixy="0" ixz="0" iyy="0.00677" iyz="0" izz="0.00677" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="meshes_rev4/prop_30in_ccw_rev4.stl" scale="1 1 1" />
+      </geometry>
+    </visual>
+  </link>
+  <joint name="rotor_1_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="rotor_1" />
+    <origin xyz="-0.7621 -0.4400 0.1660" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+  </joint>
+  <link name="rotor_2">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.2140" />
+      <inertia ixx="0.0004" ixy="0" ixz="0" iyy="0.00677" iyz="0" izz="0.00677" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="meshes_rev4/prop_30in_ccw_rev4.stl" scale="1 1 1" />
+      </geometry>
+    </visual>
+  </link>
+  <joint name="rotor_2_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="rotor_2" />
+    <origin xyz="0.0000 0.8800 0.1660" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+  </joint>
+  <link name="rotor_3">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.2140" />
+      <inertia ixx="0.0004" ixy="0" ixz="0" iyy="0.00677" iyz="0" izz="0.00677" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="meshes_rev4/prop_30in_cw_rev4.stl" scale="1 1 1" />
+      </geometry>
+    </visual>
+  </link>
+  <joint name="rotor_3_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="rotor_3" />
+    <origin xyz="0.0000 -0.8800 0.1660" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+  </joint>
+  <link name="rotor_4">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.2140" />
+      <inertia ixx="0.0004" ixy="0" ixz="0" iyy="0.00677" iyz="0" izz="0.00677" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="meshes_rev4/prop_30in_cw_rev4.stl" scale="1 1 1" />
+      </geometry>
+    </visual>
+  </link>
+  <joint name="rotor_4_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="rotor_4" />
+    <origin xyz="-0.7621 0.4400 0.1660" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+  </joint>
+  <link name="rotor_5">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.2140" />
+      <inertia ixx="0.0004" ixy="0" ixz="0" iyy="0.00677" iyz="0" izz="0.00677" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="meshes_rev4/prop_30in_ccw_rev4.stl" scale="1 1 1" />
+      </geometry>
+    </visual>
+  </link>
+  <joint name="rotor_5_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="rotor_5" />
+    <origin xyz="0.7621 -0.4400 0.1660" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+  </joint>
+  <link name="fc_imu_link" />
+  <joint name="fc_imu_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="fc_imu_link" />
+    <origin xyz="0.0000 0.0000 0.0880" rpy="0 0.00000 0" />
+  </joint>
+  <link name="rtk_gnss_left_link" />
+  <joint name="rtk_gnss_left_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="rtk_gnss_left_link" />
+    <origin xyz="0.1200 0.1800 0.3720" rpy="0 0.00000 0" />
+  </joint>
+  <link name="rtk_gnss_right_link" />
+  <joint name="rtk_gnss_right_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="rtk_gnss_right_link" />
+    <origin xyz="0.1200 -0.1800 0.3720" rpy="0 0.00000 0" />
+  </joint>
+  <link name="stereo_cam_left_link" />
+  <joint name="stereo_cam_left_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="stereo_cam_left_link" />
+    <origin xyz="0.2225 0.0450 -0.0180" rpy="0 -0.22689 0" />
+  </joint>
+  <link name="stereo_cam_right_link" />
+  <joint name="stereo_cam_right_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="stereo_cam_right_link" />
+    <origin xyz="0.2225 -0.0450 -0.0180" rpy="0 -0.22689 0" />
+  </joint>
+  <link name="downward_flow_lidar_link" />
+  <joint name="downward_flow_lidar_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="downward_flow_lidar_link" />
+    <origin xyz="0.2180 0.0000 -0.0565" rpy="0 0.00000 0" />
+  </joint>
+  <link name="pitot_airspeed_link" />
+  <joint name="pitot_airspeed_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="pitot_airspeed_link" />
+    <origin xyz="0.3250 0.0000 0.1240" rpy="0 0.00000 0" />
+  </joint>
+  <link name="payload_lidar_120_link" />
+  <joint name="payload_lidar_120_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="payload_lidar_120_link" />
+    <origin xyz="0.0000 0.0000 -0.2820" rpy="0 0.00000 0" />
+  </joint>
+</robot>

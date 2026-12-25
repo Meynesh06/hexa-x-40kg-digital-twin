@@ -1,0 +1,91 @@
+{
+  "math": {
+    "battery_bank": {
+      "config": "14S3P Semi-Solid Li-ion (3x 14S1P 11 Ah slide-in)",
+      "energy_wh": 5128.2,
+      "v_nom_v": 51.8,
+      "v_max_v": 58.8,
+      "v_eod_v": 49.0,
+      "r_bank_ohm": 0.014,
+      "pack_mass_each_kg": 5.4865,
+      "total_cells_mass_kg": 16.4595
+    },
+    "pdb_electrical": {
+      "r_bus_roundtrip_mohm": 0.0586,
+      "r_fuse_eq_mohm": 0.1833,
+      "r_as150_eq_mohm": 0.1167,
+      "r_pdb_total_mohm": 0.5636,
+      "v_drop_hover_v": 0.0564,
+      "v_drop_hover_pct": 0.1088,
+      "v_drop_gust_v": 0.1353,
+      "v_drop_gust_pct": 0.2611,
+      "p_loss_hover_w": 5.64,
+      "p_loss_gust_w": 32.46,
+      "busbar_dt_hover_k": 2.42,
+      "busbar_dt_gust_30s_k": 5.78,
+      "busbar_dt_gust_steady_k": 13.94,
+      "busbar_temp_gust_30s_c": 50.8
+    },
+    "protection": {
+      "fuse_model": "Littelfuse MIDI/MEGA 70V (125 A/string)",
+      "fuse_voltage_rating_v": 70.0,
+      "fuse_aic_a": 2500.0,
+      "fuse_count": 3,
+      "anti_spark_connector": "3x AS150U (150 A cont, pre-charge resistor)",
+      "dcdc_isolation_v": 1500.0,
+      "dcdc_output": "24.0 V / 200 W (8.33 A) + EMI ferrite choke",
+      "bec_redundancy": "Dual redundant 5V/12V isolated BECs"
+    },
+    "thermal_45c_budget_w": {
+      "pdb_hover_w": 5.64,
+      "dcdc_24v_200w_loss_w": 15.05,
+      "dual_bec_loss_w": 4.25,
+      "battery_3p_ir_hover_w": 140.0,
+      "total_power_heat_hover_w": 164.94
+    },
+    "clearance_checks": [
+      {
+        "path": "Cu (+) to Cu (-) laminated plane (Kapton HN + FR4)",
+        "gap_mm": 1.5,
+        "req_mm": 0.6,
+        "insulation": "0.125 mm Kapton + 1.0 mm FR4 (>15 kV)",
+        "short_risk": false
+      },
+      {
+        "path": "PDB Cu bottom to CF Upper Plate (z=47.5)",
+        "gap_mm": 2.6,
+        "req_mm": 1.5,
+        "insulation": "FR4/PEEK insulated standoffs",
+        "short_risk": false
+      },
+      {
+        "path": "MIDI 70V Fuse Tabs to CF Upper Plate",
+        "gap_mm": 3.2,
+        "req_mm": 1.5,
+        "insulation": "PA66 UL94-V0 molded holder",
+        "short_risk": false
+      },
+      {
+        "path": "Battery Pack sides to T800 Frame / Plates",
+        "gap_mm": 4.0,
+        "req_mm": 1.5,
+        "insulation": "Nomex 410 + Mica DO-311A liner",
+        "short_risk": false
+      },
+      {
+        "path": "AS150U Plug Housing to CF Gussets",
+        "gap_mm": 6.5,
+        "req_mm": 1.5,
+        "insulation": "Nylon PA66 shrouded",
+        "short_risk": false
+      }
+    ],
+    "short_paths": 0
+  },
+  "pdb_cad": {
+    "pdb_collisions": []
+  },
+  "battery_cad": {
+    "battery_collisions": []
+  }
+}
