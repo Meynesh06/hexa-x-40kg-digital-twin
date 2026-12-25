@@ -37,15 +37,22 @@ arm_modes   [arm, mass, cad]  arm_tube (as above), free_length_mm,
             modes: [{direction: vertical|lateral, payload: empty|full, frequency_hz}]
 stress      [cad]  arm_tube (as above), analyses: [{name, load_case, parts: [names], cad_sha256,
               mesh_volume_mm3: {part: volume}, loads: [LOAD], reactions: [LOAD],
-              elements, elements_fine, peak_mpa, peak_fine_mpa, hand_calc: {what, by_hand, by_fea}}]
+              elements, elements_fine, peak_mpa, peak_fine_mpa, hand_calc: {what, by_hand, by_fea},
+              strength: [{part, material, kind, stress_mpa}]}]
               LOAD: {force_n: [x,y,z], moment_nm: [x,y,z], at_mm: [x,y,z]}
               load_case: hover, gust, motor_failure, hard_landing, parachute_opening, handling
+              strength: the highest stress of each kind in each part, as a size without a sign. kind: yield,
+                axial_tensile, axial_compressive, hoop_tensile, hoop_compressive, shear, bearing, bond_shear,
+                bolt_tensile. Every structural part needs every kind that parts.json gives for its material. Arm tubes
+                use material "arm_tube" and need all five kinds in TUBE_STRENGTHS. Never put strengths here.
 landing     [mass]  available_stroke_mm, deceleration_g, absorber_efficiency
 
 Read directly: sim/hexa_x_rev5/hexa_x_rev5.params and sim/hexa_x_rev5/model.sdf.
-Optional limits, treated as undecided until the owner adds them: arm_frequency_margin_pct, motor_failure_may_yaw.
+Optional limit, treated as undecided until the owner adds it: arm_frequency_margin_pct.
 Still to be added to design/parts.json: battery_pack.continuous_current_a, a mass tolerance for arm_tube, and
-parachute: {mass_kg, descent_speed_m_s, at_mass_kg, at_density_kg_m3}.
+parachute: {mass_kg, descent_speed_m_s, at_mass_kg, at_density_kg_m3}, and
+_materials: {name: {strengths_mpa: {kind: value}, confirmed, source}} for everything except the arm tubes.
+Keys starting with an underscore are not bought parts.
 """
 import ast
 import copy
@@ -68,6 +75,7 @@ SDF = "sim/hexa_x_rev5/model.sdf"
 UPSTREAM = {"propulsion": [], "arm": [], "cad": [], "mass": ["cad"], "flight": ["propulsion", "mass", "cad"],
             "arm_modes": ["arm", "mass", "cad"], "stress": ["cad"], "landing": ["mass"]}
 LOAD_CASES = ("hover", "gust", "motor_failure", "hard_landing", "parachute_opening", "handling")
+TUBE_STRENGTHS = ("axial_tensile", "axial_compressive", "hoop_tensile", "hoop_compressive", "shear")
 ENERGY_USE = 0.8  # requirements.json states this only in the source text of hover_time_min
 G = 9.80665
 
@@ -345,6 +353,15 @@ def at_least(name, value, limit, unit):
     return [] if value >= limit - 1e-9 else [f"{name} {value:.2f} {unit}, needs {limit:g} {unit}".replace(" ,", ",").strip()]
 
 
+def motor_rating_faults(mass_kg, count, rated_g):
+    """rated_g: the maker's recommended [low, high] thrust per motor."""
+    if len(rated_g or []) != 2 or min(rated_g) <= 0:
+        return ["parts.json gives no rated_thrust_g range for motor"]
+    top = max(rated_g) / 1000
+    return [f"{f} (the rating allows at most {top * count:g} kg takeoff mass)"
+            for f in at_most("hover thrust per motor", mass_kg / count, top, "kg")]
+
+
 def frequency_faults(modes, slow_rpm, fast_rpm, margin, stiffest_hz):
     """No arm mode may lie in the once-per-turn or twice-per-turn range. The edges count as inside.
     stiffest_hz: the arm clamped rigidly with only the motor on its end. A real arm cannot be higher."""
@@ -457,6 +474,42 @@ def mesh_faults(a):
         off(f"{hand['what']} against hand calculation", hand["by_fea"], hand["by_hand"], 0.10)
 
 
+def strength_faults(analyses, cad_parts, strengths, factor):
+    """strengths: {material: {kind: MPa}}, from parts.json. The arm tube counts as a material."""
+    if not analyses:
+        return ["no analyses"]
+    if factor < 1:
+        return [f"strength_safety_factor {factor:g} is below 1"]
+    parts, faults, materials = {p["name"]: p for p in cad_parts}, [], {}
+    for a in analyses:
+        kinds = {n: set() for n in a["parts"]}
+        for s in a.get("strength", []):
+            n, material, kind, stress = s["part"], s["material"], s["kind"], s["stress_mpa"]
+            label = f"{a['name']}: {n} {kind}"
+            if n not in kinds or n not in parts:
+                faults.append(f"{label}: part is not in both this analysis and the CAD")
+                continue
+            kinds[n].add(kind)
+            if materials.setdefault(n, material) != material:
+                faults.append(f"{label}: material is {material}, elsewhere {materials[n]}")
+            limit = strengths.get(material, {}).get(kind)
+            if (parts[n]["role"] == "arm_tube") != (material == "arm_tube"):
+                faults.append(f"{label}: arm tubes, and only arm tubes, use material arm_tube")
+            elif not limit or limit <= 0:
+                faults.append(f"{label}: parts.json gives no {kind} strength for {material}")
+            elif stress <= 0:
+                faults.append(f"{label}: stress must be above zero")
+            else:
+                faults += at_most(f"{label}: stress x {factor:g}", stress * factor, limit, "MPa")
+        for n in kinds:
+            if n in parts and parts[n]["role"] == "arm_tube":
+                faults += [f"{a['name']}: {n} has no {k} stress" for k in TUBE_STRENGTHS if k not in kinds[n]]
+            elif n in parts and parts[n]["structural"]:
+                needed = sorted(strengths.get(materials.get(n), {})) or [""]
+                faults += [f"{a['name']}: {n} has no {k} stress".replace("  ", " ") for k in needed if k not in kinds[n]]
+    return faults
+
+
 def load_case_faults(analyses, structural):
     if not structural:
         return ["no structural parts"]
@@ -486,7 +539,7 @@ def gazebo_faults(sdf_text, count):
     return faults
 
 
-# --- Checks: read the real design files, then apply rules. d has req, part, part_names, ev and text. ---
+# --- Checks: read the real design files, then apply rules. d has req, part, material, part_names, ev and text. ---
 
 def motor_choice(d):
     m = d.part("motor")
@@ -504,6 +557,14 @@ def motor_data(d):
     m, used = d.part("motor"), d.ev("propulsion")
     return voltage_faults(used["voltage_v"], d.part("battery_pack")["nominal_voltage_v"]) + \
         off("model voltage", used["voltage_v"], m["bench_voltage_v"], 0.01) + curve_faults(used["curve"], bench(m))
+
+
+def motor_rating(d):
+    """ponytail: every motor carries an equal share; an off-centre centre of gravity loads some motors more."""
+    if d.req("hover_within_motor_rated_thrust") is not True:
+        return ["hover_within_motor_rated_thrust is not required, so this problem needs a new rule"]
+    m = d.part("motor")
+    return motor_rating_faults(worst_mass(d.ev("mass")["items"]), m["count"], m.get("rated_thrust_g"))
 
 
 def arm_stiffness(d):
@@ -554,8 +615,8 @@ def flight_state(d):
 
 
 def motor_failure(d):
-    """With yaw held, alternating spins balance only if the centre of gravity is exactly central. Whether
-    the drone may yaw after a failure is the owner's decision; until then yaw must be held."""
+    """With yaw held, alternating spins balance only if the centre of gravity is exactly central. The
+    owner decides in motor_failure_may_yaw whether the drone may yaw; without that limit, yaw must be held."""
     _, m, _, volts, motors, cg, weight_n = flight_state(d)
     limit = max_thrust_n(m, air_density(d.req("altitude_max_m"), d.req("temperature_at_altitude_max_c")), volts)
     may_yaw, faults = d.req("motor_failure_may_yaw", False), []
@@ -640,6 +701,15 @@ def mesh_quality(d):
     return each_analysis(d, mesh_faults)
 
 
+def strength(d):
+    if d.req("stress_within_allowable") is not True:
+        return ["stress_within_allowable is not required, so this problem needs a new rule"]
+    analyses, tube = d.ev("stress")["analyses"], d.part("arm_tube")
+    strengths = {s["material"]: d.material(s["material"]) for a in analyses for s in a.get("strength", [])}
+    strengths["arm_tube"] = {k: tube.get(f"{k}_strength_mpa") for k in TUBE_STRENGTHS}
+    return strength_faults(analyses, d.ev("cad")["parts"], strengths, d.req("strength_safety_factor"))
+
+
 def load_cases(d):
     return load_case_faults(d.ev("stress")["analyses"], [p["name"] for p in d.ev("cad")["parts"] if p["structural"]])
 
@@ -649,9 +719,9 @@ def gazebo_motors(d):
 
 
 CHECKS = {f.__name__: f for f in (
-    motor_choice, motor_data, motor_failure, battery_size, battery_capacity, battery_current, weight, hover_time,
-    arm_stiffness, arm_frequency, parachute_landing, load_path, stress_geometry, equilibrium, mesh_quality, load_cases,
-    gazebo_motors)}
+    motor_choice, motor_data, motor_rating, motor_failure, battery_size, battery_capacity, battery_current, weight, hover_time,
+    arm_stiffness, arm_frequency, parachute_landing, load_path, stress_geometry, equilibrium, mesh_quality, strength,
+    load_cases, gazebo_motors)}
 
 
 # --- Runner ---
@@ -676,6 +746,12 @@ def run_check(check, requirements, parts, ev=evidence, text=read_text):
             unconfirmed.add(key)
         return parts.get(key, {})
 
+    def material(name):
+        entry = parts.get("_materials", {}).get(name, {})
+        if name != "arm_tube" and entry.get("confirmed") is not True:
+            unconfirmed.add(f"material {name}")
+        return entry.get("strengths_mpa", {})
+
     def get(name):
         data, faults = ev(name)
         input_problems.extend(f for f in faults if f not in input_problems)
@@ -683,7 +759,7 @@ def run_check(check, requirements, parts, ev=evidence, text=read_text):
 
     names = [k for k in parts if not k.startswith("_")]
     try:
-        faults = check(SimpleNamespace(req=req, part=part, part_names=names, ev=get, text=text))
+        faults = check(SimpleNamespace(req=req, part=part, material=material, part_names=names, ev=get, text=text))
     except Fault as e:
         faults = [str(e)]
     return input_problems + faults, unconfirmed
@@ -758,17 +834,20 @@ def sample_design():
         "temperature_max_c": 45.0, "temperature_min_c": 0.0, "altitude_max_m": 2000.0,
         "temperature_at_altitude_max_c": 30.0, "hover_time_condition": "Delhi_216m_45C",
         "payload_power_in_hover_time_w": 100.0, "hover_time_battery_state": "new", "motor_failure_lift_ratio_min": 1.1,
-        "arm_frequency_outside_rotor_range": True, "arm_frequency_margin_pct": 5.0}.items()}
+        "arm_frequency_outside_rotor_range": True, "arm_frequency_margin_pct": 5.0,
+        "hover_within_motor_rated_thrust": True, "stress_within_allowable": True, "strength_safety_factor": 1.5}.items()}
     rows = [[2000, 3.0, 0.8, 1400], [6000, 12.0, 2.2, 2400], [8000, 18.0, 2.9, 2800], [12000, 34.0, 4.3, 3400],
             [16000, 53.0, 5.6, 3900], [20000, 76.0, 7.0, 4400]]
     parts = {
-        "_about": "text",
+        "_about": "text", "_materials": {"alloy": {"strengths_mpa": {"yield": 450.0}, "confirmed": True}},
         "motor": {"count": 6, "bench_voltage_v": 54.0, "bench_temperature_c": 25.0, "mass_kg": 1.0, "mass_includes": "+/-2%",
                   "bench_table": {"columns": ["thrust_g", "current_a", "torque_nm", "rpm"], "rows": rows},
-                  "propeller_diameter_m": 0.8, "confirmed": True},
+                  "propeller_diameter_m": 0.8, "rated_thrust_g": [5000, 7500], "confirmed": True},
         "battery_pack": {"count": 3, "capacity_ah": 36.0, "nominal_voltage_v": 52.0, "mass_kg": 5.0, "size_mm": [200, 150, 90],
                          "notes": "Mass is +/-0.2 kg, size +/-5 mm.", "continuous_current_a": 60.0, "confirmed": True},
         "arm_tube": {"count": 6, "outside_diameter_mm": 40.0, "inside_diameter_mm": 37.0, "mass_kg_per_m": 0.3,
+                     "axial_tensile_strength_mpa": 750.0, "axial_compressive_strength_mpa": 900.0, "hoop_tensile_strength_mpa": 300.0,
+                     "hoop_compressive_strength_mpa": 450.0, "shear_strength_mpa": 60.0,
                      "axial_modulus_mpa": 100000.0, "notes": "Mass is +/-0.01 kg", "confirmed": True},
         "parachute": {"mass_kg": 2.0, "notes": "Mass is +/-0.1 kg", "descent_speed_m_s": 4.0, "at_mass_kg": 44.0,
                       "at_density_kg_m3": 1.225, "confirmed": True}}
@@ -797,7 +876,9 @@ def sample_design():
 
     def load_at(force, moment, x):
         return {"force_n": [0, 0, force], "moment_nm": [0, moment, 0], "at_mm": [x, 0, 0]}
-    analyses = [{"name": c, "load_case": c, "parts": [n for n, r in names if r in solid], "cad_sha256": "abc",
+    stresses = [{"part": n, "material": "alloy", "kind": "yield", "stress_mpa": 100.0} for n, r in names if r in solid and r != "arm_tube"]
+    stresses += [{"part": n, "material": "arm_tube", "kind": k, "stress_mpa": 20.0} for n, r in names if r == "arm_tube" for k in TUBE_STRENGTHS]
+    analyses = [{"name": c, "strength": copy.deepcopy(stresses), "load_case": c, "parts": [n for n, r in names if r in solid], "cad_sha256": "abc",
                  "mesh_volume_mm3": {n: 1000.0 for n, r in names if r in solid},
                  "loads": [load_at(100.0, 0, 700)], "reactions": [load_at(-100.0, 70.0, 0)],
                  "elements": 1000, "elements_fine": 4000, "peak_mpa": 98.0, "peak_fine_mpa": 100.0,
@@ -861,6 +942,14 @@ CASES = [
     ("motor_data", ("ev", "propulsion", "curve", 2, 1), 18.0 * 1.02, None),
     ("motor_data", ("ev", "propulsion", "curve", 2, 1), 18.0 * 1.021, "current_a at 8000 g"),
     ("motor_data", ("ev", "propulsion", "curve", 2, 2), 2800 * 0.979, "rpm at 8000 g"),
+    ("motor_rating", (*MASS, 5, "unit_mass_kg"), 9.36, None),
+    ("motor_rating", (*MASS, 5, "unit_mass_kg"), 9.37, "hover thrust per motor"),
+    ("motor_rating", ("parts", "motor", "rated_thrust_g"), [5000, 7000], "at most 42 kg takeoff mass"),
+    ("motor_rating", ("parts", "motor", "rated_thrust_g"), GONE, "no rated_thrust_g"),
+    ("motor_rating", ("parts", "motor", "rated_thrust_g"), [7500], "no rated_thrust_g"),
+    ("motor_rating", ("req", "hover_within_motor_rated_thrust", "value"), False, "needs a new rule"),
+    ("motor_rating", ("req", "hover_within_motor_rated_thrust"), GONE, "not decided"),
+    ("motor_rating", MASS, [], "empty"),
     ("arm_stiffness", ("ev", "arm", "arm_tube", "axial_modulus_mpa"), 101000.0, None),
     ("arm_stiffness", ("ev", "arm", "arm_tube", "axial_modulus_mpa"), 135000.0, "axial_modulus"),  # Rev 4
     ("arm_stiffness", ("ev", "arm", "arm_tube", "axial_modulus_mpa"), 98900.0, "axial_modulus"),
@@ -956,6 +1045,31 @@ CASES = [
     ("mesh_quality", (*STRESS, 0, "hand_calc", "by_fea"), 66.0, None),
     ("mesh_quality", (*STRESS, 0, "hand_calc", "by_fea"), 66.1, "hand calculation"),
     ("mesh_quality", (*STRESS, 0, "hand_calc", "what"), "", "missing"),
+    # strength entries 0-2 are the hub, payload mount and landing gear; 3-7 are arm_tube0
+    ("strength", STRESS, [], "no analyses"),
+    ("strength", (*STRESS, 0, "strength"), GONE, "hover: hub has no stress"),
+    ("strength", (*STRESS, 0, "strength", 0), GONE, "hover: hub has no stress"),
+    ("strength", (*STRESS, 0, "strength", 0, "stress_mpa"), 300.0, None),
+    ("strength", (*STRESS, 0, "strength", 0, "stress_mpa"), 300.1, "hub yield: stress x 1.5 450.15 MPa, limit 450"),
+    ("strength", (*STRESS, 5, "strength", 7, "stress_mpa"), 40.0, None),
+    ("strength", (*STRESS, 5, "strength", 7, "stress_mpa"), 40.1, "arm_tube0 shear: stress x 1.5"),
+    ("strength", (*STRESS, 0, "strength", 0, "stress_mpa"), 0, "above zero"),
+    ("strength", (*STRESS, 0, "strength", 0, "stress_mpa"), -100.0, "above zero"),
+    ("strength", (*STRESS, 0, "strength", 7), GONE, "arm_tube0 has no shear stress"),  # Rev 4 checked one arm stress
+    ("strength", (*STRESS, 0, "strength", 3, "kind"), "allowable", "no allowable strength for arm_tube"),  # Rev 4: 600 MPa
+    ("strength", (*STRESS, 0, "strength", 3, "material"), "alloy", "only arm tubes"),
+    ("strength", (*STRESS, 0, "strength", 0, "material"), "arm_tube", "only arm tubes"),
+    ("strength", (*STRESS, 0, "strength", 0, "material"), "steel", "elsewhere steel"),
+    ("strength", (*STRESS, 0, "strength", 0, "kind"), "bearing", "no bearing strength for alloy"),
+    ("strength", (*STRESS, 0, "strength", 0, "part"), "ghost", "not in both"),
+    ("strength", ("parts", "_materials"), GONE, "no yield strength for alloy"),  # today
+    ("strength", ("parts", "_materials", "alloy", "strengths_mpa"), {"yield": 450.0, "bearing": 600.0}, "hub has no bearing stress"),
+    ("strength", ("parts", "arm_tube", "shear_strength_mpa"), GONE, "no shear strength for arm_tube"),
+    ("strength", ("req", "strength_safety_factor", "value"), 3.0, None),
+    ("strength", ("req", "strength_safety_factor", "value"), 3.01, "shear: stress x 3.01"),
+    ("strength", ("req", "strength_safety_factor", "value"), 0.9, "below 1"),
+    ("strength", ("req", "strength_safety_factor"), GONE, "not decided"),
+    ("strength", ("req", "stress_within_allowable", "value"), False, "needs a new rule"),
     ("load_cases", STRESS, [], "no analysis for hover"),
     ("load_cases", (*STRESS, 5), GONE, "no analysis for handling"),
     ("load_cases", STRESS, lambda all_: [{**a, "parts": ["hub"]} for a in all_], "arm_tube0 is in no analysis"),
@@ -989,6 +1103,16 @@ def self_test():
     rows = bench(parts["motor"])
     assert curve_faults(rev4_curve, rows) and voltage_faults(47.5, parts["battery_pack"]["nominal_voltage_v"])
     assert not curve_faults([[r["thrust_g"], r["current_a"], r["rpm"]] for r in rows], rows)
+
+    # Motor rating: 44 kg on six motors is 7.33 kg each, and 42 kg is exactly 7 kg each.
+    assert "7.33 kg, limit 7 kg (the rating allows at most 42 kg" in motor_rating_faults(44.0, 6, [5000, 7000])[0]
+    assert not motor_rating_faults(42.0, 6, [5000, 7000]) and motor_rating_faults(42.01, 6, [5000, 7000])
+
+    # Unconfirmed strengths or a proposed safety factor must be named, so the result stays PROVISIONAL.
+    s = sample_design()
+    s["parts"]["_materials"]["alloy"]["confirmed"] = False
+    s["req"]["strength_safety_factor"]["status"] = "proposed"
+    assert run_check(strength, s["req"], s["parts"], lambda n: (s["ev"][n], [])) == ([], {"material alloy", "strength_safety_factor"})
 
     # Physics against known answers.
     assert math.isclose(air_density(0, 25), 1.184, abs_tol=0.001) and math.isclose(air_density(216, 45), 1.0814, abs_tol=0.001)

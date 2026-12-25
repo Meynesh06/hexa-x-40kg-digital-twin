@@ -25,5 +25,9 @@
   "temperature_at_altitude_max_c": {"value": 30.0, "status": "decided", "source": "Owner approved 2026-12-25"},
   "hover_time_battery_state": {"value": "new", "status": "decided", "source": "Owner approved 2026-12-25"},
   "motor_failure_lift_ratio_min": {"value": 1.1, "status": "decided", "source": "Owner approved 2026-12-25"},
-  "arm_frequency_outside_rotor_range": {"value": true, "status": "decided", "source": "Owner approved 2026-12-25"}
+  "arm_frequency_outside_rotor_range": {"value": true, "status": "decided", "source": "Owner approved 2026-12-25"},
+  "motor_failure_may_yaw": {"value": true, "status": "decided", "source": "Owner approved 2026-12-25"},
+  "hover_within_motor_rated_thrust": {"value": true, "status": "decided", "source": "Owner approved 2026-12-25"},
+  "stress_within_allowable": {"value": true, "status": "decided", "source": "Owner approved 2026-12-25"},
+  "strength_safety_factor": {"value": 1.5, "status": "proposed", "source": "Proposed by Claude from ASTM F3298-18 (superseded edition, small fixed-wing). Confirm against the current standard and CSUAS"}
 }

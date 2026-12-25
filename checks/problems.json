@@ -64,5 +64,7 @@
 {"id": 63, "area": "Structure", "title": "Stress models are not shown to use the CAD shapes", "needs": [62], "check": "stress_geometry"},
 {"id": 64, "area": "Structure", "title": "Applied loads and support reactions are not shown to balance", "needs": [63], "check": "equilibrium"},
 {"id": 65, "area": "Structure", "title": "Stress results are not shown to be mesh-independent or to match hand calculations", "needs": [63], "check": "mesh_quality"},
-{"id": 66, "area": "Power", "title": "Battery current is not shown to stay within a confirmed rating", "needs": [12, 21, 22], "check": "battery_current"}
+{"id": 66, "area": "Power", "title": "Battery current is not shown to stay within a confirmed rating", "needs": [12, 21, 22], "check": "battery_current"},
+{"id": 67, "area": "Propulsion", "title": "Hover thrust is not shown to stay within the motor's rating at worst-case weight", "needs": [14, 22], "check": "motor_rating"},
+{"id": 68, "area": "Structure", "title": "Stresses are not shown to stay within material strength with the safety factor", "needs": [62, 63, 64, 65], "check": "strength"}
 ]
