@@ -29,7 +29,7 @@ Shear is the force across the arm; moment is bending about both axes combined; t
 | hard_landing_level | 86.2 | 86.2 | 64.2 | 0.0 | 38.1 | 57.2 | 769 |
 | hard_landing_one_side | 448.3 | 447.7 | 333.5 | 0.0 | 198.1 | 297.2 | 769 |
 | parachute_opening | 144.4 | 144.4 | 107.5 | 0.0 | 63.9 | 95.8 | 769 |
-| parachute_landing | 90.1 | 90.1 | 67.1 | 0.0 | 39.9 | 59.8 | 769 |
+| parachute_landing | 135.2 | 135.2 | 100.7 | 0.0 | 59.8 | 89.7 | 769 |
 | handling_two_tips | 315.8 | 315.8 | 235.2 | 0.0 | 139.7 | 209.6 | 769 |
 
 ## Cases
@@ -106,9 +106,9 @@ The parachute line pulls up at the centre; all mass resists. The whole 4.3 kN pa
 
 Touchdown under the parachute on four feet. n is the net upward deceleration, so the feet also carry the weight. Any lift still in the parachute is ignored, which is cautious. Speed and stroke depend on the air (table below).
 
-- F = (n + 1) M g = 6 x 451.1 = 2707 N, 677 N per foot
-- Tip = (n + 1) m g = 6 x 1.532 x 9.807 = 90.1 N down
-- Result, arm 30: tip force 90.1 N, shear 90.1 N, moment 67.1 Nm, twist 0.0 Nm.
+- F = (n + 1) M g = 9 x 451.1 = 4060 N, 1015 N per foot
+- Tip = (n + 1) m g = 9 x 1.532 x 9.807 = 135.2 N down
+- Result, arm 30: tip force 135.2 N, shear 135.2 N, moment 100.7 Nm, twist 0.0 Nm.
 
 ### 10. handling_two_tips
 
@@ -120,15 +120,15 @@ Lifted by hand at the two side arm tips (90 and 270), with a jerk.
 
 ## Parachute landing stroke needed
 
-v = 4.6 x sqrt(46 / 51.7 x 1.225 / rho) m/s; stroke = v^2 / (2 x 5 x g x 0.7). The hard-landing cases assume a stroke of 0.1 m. Drift speed from wind is not included.
+v = 4.6 x sqrt(46 / 51.7 x 1.225 / rho) m/s; stroke = v^2 / (2 x 8 x g x 0.7). The hard-landing cases assume a stroke of 0.1 m. Drift speed from wind is not included.
 
 | Altitude m | Temperature C | Air density kg/m3 | Sink speed m/s | Stroke needed m |
 |---|---|---|---|---|
-| 0 | 0 | 1.292 | 4.22 | 0.260 |
-| 0 | 45 | 1.109 | 4.56 | 0.303 |
-| 2000 | 0 | 1.014 | 4.77 | 0.331 |
-| 2000 | 30 | 0.914 | 5.02 | 0.368 |
-| 216 | 45 | 1.081 | 4.62 | 0.311 |
+| 0 | 0 | 1.292 | 4.22 | 0.162 |
+| 0 | 45 | 1.109 | 4.56 | 0.189 |
+| 2000 | 0 | 1.014 | 4.77 | 0.207 |
+| 2000 | 30 | 0.914 | 5.02 | 0.230 |
+| 216 | 45 | 1.081 | 4.62 | 0.194 |
 
 ## Assumptions that still need a source
 
@@ -142,7 +142,7 @@ v = 4.6 x sqrt(46 / 51.7 x 1.225 / rho) m/s; stroke = v^2 / (2 x 5 x g x 0.7). T
 | absorber_efficiency | 0.7 | 6, 7, 9 | Fraction of an ideal constant-force stroke |
 | parachute_opening_speed_m_s | 20.0 | 8 | Speed when the canopy opens; depends on deployment delay |
 | parachute_opening_factor | 0.43 | 8 | Combined opening shock and mass-ratio factor from the review; needs maker or drop-test data |
-| parachute_deceleration_limit_g | 5.0 | 9 | Rev 2 to Rev 4 landing gear target |
+| parachute_deceleration_limit_g | 8.0 | 9 | Owner approved 2026-12-26 for an emergency parachute landing. The landing gear is replaced afterwards; payload mount and battery restraint must hold 8 g |
 | centre_inertia_kg_m2 | 0.7 | 4, 7 | Turning inertia of everything at the centre, about each axis. Low end of the 0.7 to 1.25 range estimated from Rev 4, which gives the higher arm loads; set by the CAD |
 | other_mass_centre_height_m | 0.0 | all | Height of the centre of gravity above the arm plane; set by the CAD |
 | landing_one_side_share | 1.0 |  | Share of the landing force on one side's feet. 1.0 is the cautious case |

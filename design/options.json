@@ -876,9 +876,9 @@
       "range": [0.3, 1.0]
     },
     "parachute_deceleration_limit_g": {
-      "value": 5.0,
-      "status": "needs a source",
-      "source": "Rev 2 to Rev 4 landing gear target",
+      "value": 8.0,
+      "status": "decided",
+      "source": "Owner approved 2026-12-26 for an emergency parachute landing. The landing gear is replaced afterwards; payload mount and battery restraint must hold 8 g",
       "range": [3.0, 8.0]
     },
     "centre_inertia_kg_m2": {
