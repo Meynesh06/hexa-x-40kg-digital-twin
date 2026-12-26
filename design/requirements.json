@@ -33,5 +33,16 @@
   "vibration_limited_by_level": {"value": true, "status": "decided", "source": "Owner approved 2026-12-25. Replaces keeping arm frequencies out of the rotor range, which no free-flying design can meet"},
   "vibration_max_flight_controller_m_s2": {"value": null, "status": "undecided"},
   "vibration_max_payload_m_s2": {"value": null, "status": "undecided"},
-  "motor_failure_action": {"value": "land_promptly", "status": "decided", "source": "Owner approved 2026-12-25"}
+  "motor_failure_action": {"value": "land_promptly", "status": "decided", "source": "Owner approved 2026-12-25"},
+  "mission_first": {"value": "construction", "status": "decided", "source": "Owner approved 2026-12-26"},
+  "benchmark_payload_kg": {"value": 5.0, "status": "decided", "source": "Owner approved 2026-12-26. Twice the DJI Matrice 400"},
+  "benchmark_hover_min": {"value": 49.0, "status": "decided", "source": "Owner approved 2026-12-26. Twice an estimated 24.6 min for the Matrice 400 with 5 kg in Delhi at 45 C with 20% charge left, scaled from DJI's 53 min hover at 10.67 kg on 977 Wh"},
+  "battery_change_tools_max": {"value": 0, "status": "decided", "source": "Owner approved 2026-12-26"},
+  "battery_change_max_min": {"value": 2.0, "status": "decided", "source": "Owner approved 2026-12-26"},
+  "arm_change_hex_keys_max": {"value": 2, "status": "decided", "source": "Owner approved 2026-12-26"},
+  "arm_change_max_min": {"value": 10.0, "status": "decided", "source": "Owner approved 2026-12-26"},
+  "arm_change_without_cutting_glue": {"value": true, "status": "decided", "source": "Owner approved 2026-12-26"},
+  "electronics_covers_to_open_max": {"value": 1, "status": "decided", "source": "Owner approved 2026-12-26"},
+  "equipment_clearance_min_mm": {"value": 10.0, "status": "decided", "source": "Owner approved 2026-12-26"},
+  "propeller_clearance_min_mm": {"value": 50.0, "status": "decided", "source": "Owner approved 2026-12-26"}
 }
