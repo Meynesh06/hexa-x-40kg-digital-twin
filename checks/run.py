@@ -2,7 +2,8 @@
 """Decide which Rev 5 design problems are solved. Standard library only.
 
     python3 checks/run.py              run every check
-    python3 checks/run.py --self-test  prove the checks can both fail and pass
+    python3 checks/run.py --measure-cad   the same, and measure the CAD file itself with FreeCAD's python
+    python3 checks/run.py --self-test  prove the checks can both fail and pass; add --measure-cad to test the measuring too
 
 SOLVED       check passes on confirmed data, and everything it needs is solved
 PROVISIONAL  check passes, but on unconfirmed data or unsolved prerequisites
@@ -22,15 +23,26 @@ propulsion  voltage_v, curve: [[thrust_g, current_a, rpm], ...]   the performanc
 arm         arm_tube: {axial_modulus_mpa, outside_diameter_mm, inside_diameter_mm}   values used in the arm sizing
 cad         [the CAD file]
             cad_file: path, frame: name of the part everything is joined to
-            parts: [{name, role, structural: true|false, solids, volume_mm3}]
+            inputs also list design/airframe.json and outputs/rev5/structure.json; cad_sha256: hash of cad_file
+            parts: [{name, role, structural: true|false, solids, volume_mm3, centre_mm, box_mm: [[min], [max]],
+              material: key in parts.json _materials or null, bought: key in parts.json or null}]   exactly one of the two
               role: motor, battery_pack, arm_tube, payload_mount, landing_gear, parachute, or any other word
-            joints: [{a, b, type, fasteners, contact_area_mm2, gap_mm}]   type "bonded" may have 0 fasteners
+            joints: [{a, b, type, fasteners, bolt: "m3", grade: "12.9", contact_area_mm2, gap_mm}]
+              type "bonded" may have 0 fasteners. Each bolt needs a hole in both parts, or in one of them for type "clamped".
             overlaps: [{a, b, volume_mm3}], pairs_checked: number of part pairs tested for overlap (all of them)
             battery_packs: [{center_mm: [x,y,z], size_mm: [x,y,z]}], battery_bay: {min_mm, max_mm}
-            motors: [{position_mm: [x,y,z], spin: 1|-1}]
+            motors: [{position_mm: [x,y,z], spin: 1|-1}]   position_mm: middle of the propeller disc
+            clearances: [{a, b, gap_mm}]   equipment pairs, and a propeller disc (any name that is not a part) to its nearest part
+            service: {battery: {tools: [], covers_removed, path_clear, direction, straps, plugs, minutes}   all packs together
+              arm: {hex_keys_mm: [], screws, plugs, glue_cut, key_paths_clear, minutes}, electronics: {name: {covers_removed}}}
+              minutes: (screws x 2 x seconds_per_screw + (plugs + straps) x 2 x seconds_per_plug) / 60, seconds from design/airframe.json
+            lines: {parachute_line_gap_mm, canopy_path_gap_mm}, view: {half_angle_clear_deg}
 mass        [cad]  items: [{name, part, qty, unit_mass_kg, tolerance_kg, position_mm, cad_parts: [names]}]
               part: key in design/parts.json or null. Arm tubes also give length_m. position_mm: centre of all qty.
               One item is named "payload". Every CAD part belongs to exactly one item.
+              Also positions_mm: one per piece, own_inertia_kg_m2: [Ixx, Iyy, Izz] of one piece about its own centre,
+              and for made parts material, volume_mm3 (of one piece), density_kg_m3.
+            total_kg, worst_case_kg, centre_of_mass_mm, inertia_kg_m2: [Ixx, Iyy, Izz] about the centre of mass
 flight      [propulsion, mass, cad]  hover_time_min, avionics_power_w, end_of_flight_voltage_v (pack, under load)
 arm_modes   [arm, mass, cad]  arm_tube (as above), free_length_mm, and the free-flying modes, not clamped ones:
             states: {full: STATE, empty: STATE}   with and without the payload
@@ -44,7 +56,7 @@ stress      [cad, loads]  arm_tube (as above), analyses: [{name, load_case, part
               elements, elements_fine, peak_mpa, peak_fine_mpa, hand_calc: {what, by_hand, by_fea},
               strength: [{part, material, kind, stress_mpa}]}]
               LOAD: {force_n: [x,y,z], moment_nm: [x,y,z], at_mm: [x,y,z]}
-              load_case: hover, gust, motor_failure, hard_landing, parachute_opening, handling
+              load_case: name of a case in loads.json. loads must equal its applied loads; load_factor must be exactly 1
               strength: the highest stress of each kind in each part, as a size without a sign. kind: yield,
                 axial_tensile, axial_compressive, hoop_tensile, hoop_compressive, shear, bearing, bond_shear,
                 bolt_tensile. Every structural part needs every kind that parts.json gives for its material. Arm tubes
@@ -80,7 +92,9 @@ flight_sim  inputs: exactly design/options.json, design/requirements.json, desig
             replay: {scenario: {metric: [one value for each of the first replay_flights flights]}}
             proposed: {load assumption: {p50, p999, max, from: scenario}}   the names in PROPOSED; those in COVERED may be added
 
-Read directly: design/options.json, sim/hexa_x_rev5/hexa_x_rev5.params and sim/hexa_x_rev5/model.sdf.
+measured    not a file: made by --measure-cad from cad_file, so it cannot be stale. A normal run reports it as missing.
+
+Read directly: design/options.json, design/airframe.json (service_assumptions), sim/hexa_x_rev5/hexa_x_rev5.params and sim/hexa_x_rev5/model.sdf.
 Still to be added to design/parts.json:
 parachute: {mass_kg, mass_tolerance_kg, descent_speed_m_s, at_mass_kg, at_density_kg_m3}, and
 _materials: {name: {strengths_mpa: {kind: value}, confirmed, source}} for everything except the arm tubes.
@@ -90,6 +104,9 @@ CONSTANTS agreed in the search and load contracts only, not yet in a design file
 REAL_DRONE_RATIO       0.80 to 1.05  predicted / published flight time of real drones
 REAL_DRONE_AVIONICS_W  50 W          avionics power of those drones
 SUN_HEATING_C          20 C          added to the air temperature for a tube in direct sun
+MADE_TOLERANCE         3%            of the mass of a made part, an assumption
+JOINT_GAP_MM           0.1 mm        largest gap between joined faces
+DISC_DEPTH_MM          40 mm         depth of the space kept for a propeller
 """
 import ast
 import collections
@@ -102,10 +119,13 @@ import itertools
 import json
 import math
 import random
+import os
 import re
+import shutil
 import statistics
 import subprocess
 import sys
+import tempfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from types import SimpleNamespace
@@ -115,7 +135,9 @@ OUT = "outputs/rev5/"
 PARAMS = "sim/hexa_x_rev5/hexa_x_rev5.params"
 SDF = "sim/hexa_x_rev5/model.sdf"
 OPTIONS = "design/options.json"
-UPSTREAM = {"propulsion": [], "arm": [], "cad": [], "mass": ["cad"], "flight": ["propulsion", "mass", "cad"],
+AIRFRAME = "design/airframe.json"
+FREECAD = Path("/Applications/FreeCAD.app/Contents/Resources")
+UPSTREAM = {"propulsion": [], "arm": [], "cad": ["structure"], "mass": ["cad"], "flight": ["propulsion", "mass", "cad"],
             "arm_modes": ["arm", "mass", "cad"], "stress": ["cad", "loads"], "landing": ["mass"], "search": [], "loads": [],
             "structure": [], "flight_sim": []}
 DESIGN_INPUTS = ["design/requirements.json", "design/parts.json"]  # for every file except these:
@@ -123,12 +145,16 @@ OWN_INPUTS = {"search": [OPTIONS, "design/requirements.json", "model/rev5.py", "
               "loads": [OPTIONS, *DESIGN_INPUTS, "model/rev5.py", "model/loads.py"],
               "structure": [OPTIONS, *DESIGN_INPUTS, "model/rev5.py", "model/structure.py"],
               "flight_sim": [OPTIONS, *DESIGN_INPUTS, "model/rev5.py", "model/flight_sim.py"]}
+MADE_TOLERANCE, JOINT_GAP_MM, DISC_DEPTH_MM = 0.03, 0.1, 40.0  # agreed in the CAD contract only
+NEAR_MM = 30.0  # parts farther apart than this are not measured against each other
 LOAD_CASES = ("hover", "gust", "motor_failure", "hard_landing", "parachute_opening", "handling")
 TUBE_STRENGTHS = ("axial_tensile", "axial_compressive", "hoop_tensile", "hoop_compressive", "shear")
 ENERGY_USE = 0.8  # requirements.json states this only in the source text of hover_time_min
 G = 9.80665
 REPLAY_TOLERANCE = 2e-5  # parachute flights, simulator against this file; the simulator reads the peak at 1 ms steps
 STEP_TOLERANCE = 0.005  # the change that specification allows when the time step is halved
+ROLES = ("motor", "battery_pack", "arm_tube", "payload_mount", "landing_gear", "parachute")
+NOT_ELECTRONICS = ("motor", "battery_pack", "arm_tube", "parachute", "harness")
 SETTLED = ("sourced", "decided")  # any other status of a load input keeps results PROVISIONAL
 # Agreed in the search contract, but not yet in requirements.json or options.json. Listed in the docstring:
 REAL_DRONE_RATIO = (0.80, 1.05)  # predicted / published flight time
@@ -195,13 +221,19 @@ def input_faults(listed, needed, actual):
     return faults
 
 
-def evidence(name):
+def evidence(name, measure=False):
     """Return (data, faults about its inputs)."""
+    if name == "measured":
+        cad = load(f"{OUT}cad.json")
+        sha = hashlib.sha256((ROOT / cad["cad_file"]).read_bytes()).hexdigest()
+        if not measure:
+            raise NoEvidence(f"direct measurement of {cad['cad_file']} {sha[:12]}, run with --measure-cad")
+        return measure_cad(ROOT / cad["cad_file"], *disc_job(cad, load("design/parts.json")["motor"])), []
     data = load(f"{OUT}{name}.json")
     listed = data.get("inputs") or {}
     needed = OWN_INPUTS.get(name, DESIGN_INPUTS) + [f"{OUT}{n}.json" for n in UPSTREAM[name]]
     if name == "cad":
-        needed.append(data["cad_file"])
+        needed += [data["cad_file"], AIRFRAME]
     actual = {p: hashlib.sha256((ROOT / p).read_bytes()).hexdigest() if (ROOT / p).is_file() else None for p in listed}
     return data, [f"{name}.json {f}" for f in input_faults(listed, needed, actual)]
 
@@ -302,6 +334,49 @@ def worst_mass(items):
 def centre_of_mass(items):
     total = sum(i["qty"] * i["unit_mass_kg"] for i in items)
     return [sum(i["qty"] * i["unit_mass_kg"] * i["position_mm"][k] for i in items) / total for k in range(3)]
+
+
+def mass_properties(items):
+    """(total kg, centre of mass mm, [Ixx, Iyy, Izz] kg m2 about it) from every piece: own inertia plus mass x distance squared."""
+    pieces = [(i["unit_mass_kg"], at, i["own_inertia_kg_m2"]) for i in items for at in i["positions_mm"]]
+    total = sum(kg for kg, _, _ in pieces)
+    centre = [sum(kg * at[k] for kg, at, _ in pieces) / total for k in range(3)]
+    far = [(kg, [(a - c) / 1000 for a, c in zip(at, centre)], own) for kg, at, own in pieces]
+    return total, centre, [sum(own[k] + kg * (norm(v) ** 2 - v[k] ** 2) for kg, v, own in far) for k in range(3)]
+
+
+def material_densities(materials, options):
+    """{material: [kg/m3 given for it in parts.json or options.json]}"""
+    out = {k: [v["density_kg_m3"]] if "density_kg_m3" in v else [] for k, v in materials.items() if isinstance(v, dict)}
+    for p in options["structure_data"]["plates"].values():
+        out.setdefault(p["material"], []).extend(
+            [p["density_kg_m3"]] if "density_kg_m3" in p else [1000 * kg / t for kg, t in zip(p["mass_kg_m2"], p["thickness_mm"])])
+    for k, found in out.items():
+        if k.startswith("steel"):
+            found.append(options["structure_search"]["steel_density_kg_m3"])
+    return out
+
+
+def box_gap(a, b):
+    """The least distance two shapes can have, from their boxes [[min], [max]]."""
+    return norm([max(0.0, a[0][k] - b[1][k], b[0][k] - a[1][k]) for k in range(3)])
+
+
+def disc_gap(centre, radius, depth, box):
+    """The least distance from a level propeller disc to anything inside a box."""
+    flat = norm([max(0.0, box[0][k] - centre[k], centre[k] - box[1][k]) for k in (0, 1)])
+    return math.hypot(max(0.0, flat - radius), max(0.0, box[0][2] - centre[2] - depth / 2, centre[2] - depth / 2 - box[1][2]))
+
+
+def disc_job(cad, motor):
+    """(propeller discs, parts that belong to a motor) for measure_cad."""
+    return [{"centre_mm": m["position_mm"], "radius_mm": 500 * motor["propeller_diameter_m"], "depth_mm": DISC_DEPTH_MM} for m in cad["motors"]], \
+        [p["name"] for p in cad["parts"] if p["role"] == "motor"]
+
+
+def service_minutes(screws, plugs, straps, seconds):
+    """Everything is undone once and done up once. A strap is taken to need as long as a plug."""
+    return (screws * 2 * seconds["seconds_per_screw"] + (plugs + straps) * 2 * seconds["seconds_per_plug"]) / 60
 
 
 def supplier_mass_tolerance(p, unit_kg):
@@ -538,6 +613,165 @@ def parachute_descent(mass_kg, densities, use):
 
 def norm(v):
     return math.sqrt(sum(x * x for x in v))
+
+
+# --- Measuring the CAD file itself, in FreeCAD's python ---
+
+def measure(job):
+    """Runs inside FreeCAD's python. Measures the solids in a CAD file and nothing else: no names, labels or reports are trusted."""
+    import FreeCAD
+    import Part
+    doc, near, touch, pieces, parts = FreeCAD.openDocument(job["path"], True), job["near_mm"], job["touch_mm"], [], []
+
+    def box(s):
+        b = s.BoundBox
+        return [b.XMin, b.YMin, b.ZMin], [b.XMax, b.YMax, b.ZMax]
+
+    def far(a, b, reach):
+        return any(a[0][k] > b[1][k] + reach or b[0][k] > a[1][k] + reach for k in range(3))
+
+    def cylinder(face):
+        """(axis point, direction, radius, from, to along the axis, True for a hole)"""
+        s = face.Surface
+        c, d = s.Center, s.Axis
+        u0, u1, v0, v1 = face.ParameterRange
+        u, v = (u0 + u1) / 2, (v0 + v1) / 2
+        p = s.value(u, v) - c
+        ends = sorted((s.value(u, w) - c).dot(d) for w in (v0, v1))
+        return c, d, s.Radius, *ends, face.normalAt(u, v).dot(p - d * p.dot(d)) < 0
+
+    def coaxial(p, q):
+        across = q[0] - p[0]
+        return p[1].cross(q[1]).Length < 1e-3 and (across - p[1] * across.dot(p[1])).Length < 0.1
+
+    def sampled(fa, fb, n=48):
+        """Area of fa within reach of fb, for curved faces that do not share one surface."""
+        u0, u1, v0, v1 = fa.ParameterRange
+        hit = seen = 0
+        for i in range(n):
+            for j in range(n):
+                u, v = u0 + (u1 - u0) * (i + 0.5) / n, v0 + (v1 - v0) * (j + 0.5) / n
+                if fa.isPartOfDomain(u, v):
+                    seen += 1
+                    p = fa.valueAt(u, v)
+                    s, t = fb.Surface.parameter(p)
+                    hit += (fb.Surface.value(s, t) - p).Length <= touch + 1e-6 and any(fb.isPartOfDomain(s + turn, t) for turn in (0, 2 * math.pi, -2 * math.pi))
+        return fa.Area * hit / seen if seen else 0.0
+
+    def contact(a, b):
+        area = 0.0
+        for fa, ba in a["faces"]:
+            if far(ba, b["box"], touch):
+                continue
+            for fb, bb in b["faces"]:
+                kinds = fa.Surface.TypeId, fb.Surface.TypeId
+                if far(ba, bb, touch) or kinds[0] != kinds[1]:
+                    continue
+                if kinds[0] == "Part::GeomPlane":
+                    n = fa.normalAt(0, 0)
+                    shift = (fa.Surface.Position - fb.Surface.Position).dot(n)
+                    if n.dot(fb.normalAt(0, 0)) < -0.999999 and abs(shift) <= touch + 1e-6:
+                        area += fa.common(fb.translated(n * shift)).Area
+                elif kinds[0] == "Part::GeomCylinder":
+                    p, q = cylinder(fa), cylinder(fb)
+                    if p[5] != q[5] and coaxial(p, q) and abs(p[2] - q[2]) <= touch + 1e-6:
+                        area += sampled(fa, fb)
+        return area
+
+    def shared_holes(a, b):
+        """[radius in a, radius in b] for each pair of holes on one axis that meet at the joint. Two half cylinders count once."""
+        found = []
+        for p in a["holes"]:
+            for q in b["holes"]:
+                if coaxial(p, q):
+                    way, base = p[1].dot(q[1]), (q[0] - p[0]).dot(p[1])
+                    lo, hi = sorted((base + way * q[3], base + way * q[4]))
+                    if max(p[3] - hi, lo - p[4]) <= touch + 1e-6 and not any(coaxial(p, f) and abs(f[2] - p[2]) + abs(r - q[2]) < 1e-6 for f, r in found):
+                        found.append((p, q[2]))
+        return [[p[2], r] for p, r in found]
+
+    for o in doc.Objects:
+        s = getattr(o, "Shape", None)
+        if s is None or s.isNull() or not s.Solids or o.isDerivedFrom("App::GeoFeatureGroupExtension") or getattr(o, "Group", None) or o.TypeId == "App::Part":
+            continue
+        s = s.copy()
+        s.Placement = o.getGlobalPlacement()
+        solids = s.Solids
+        first = len(pieces)
+        for n, solid in enumerate(solids):
+            faces = [(f, box(f)) for f in solid.Faces]
+            holes = [h for f, _ in faces if f.Surface.TypeId == "Part::GeomCylinder" and (h := cylinder(f))[5]]
+            pieces.append({"part": len(parts), "solid": solid, "box": box(solid), "faces": faces, "holes": holes})
+        volume = sum(x.Volume for x in solids)
+        axes = []
+        for p in pieces[first:]:
+            for h in p["holes"]:
+                if not any(coaxial(h, k) and abs(h[2] - k[2]) < 1e-6 for k in axes):
+                    axes.append(h)
+        parts.append({"name": o.Name, "label": o.Label, "solids": len(solids), "valid": s.isValid(), "volume_mm3": volume, "area_mm2": sum(x.Area for x in solids),
+                      "centre_mm": [sum(x.Volume * x.CenterOfMass[k] for x in solids) / volume for k in range(3)], "box_mm": list(box(s)),
+                      "hole_radii_mm": [h[2] for h in axes]})
+    pairs = []
+    for i, a in enumerate(pieces):
+        for j in range(i + 1, len(pieces)):
+            b = pieces[j]
+            if far(a["box"], b["box"], near):
+                continue
+            gap = a["solid"].distToShape(b["solid"])[0]
+            if gap > near:
+                continue
+            close = gap <= touch + 1e-6
+            pairs.append({"a": i, "b": j, "gap_mm": gap, "overlap_mm3": a["solid"].common(b["solid"]).Volume if gap < 1e-6 else 0.0,
+                          "contact_mm2": contact(a, b) if close else 0.0, "holes": shared_holes(a, b) if close else []})
+    discs = []
+    for d in job["discs"]:
+        x, y, z = d["centre_mm"]
+        disc = Part.makeCylinder(d["radius_mm"], d["depth_mm"], FreeCAD.Vector(x, y, z - d["depth_mm"] / 2))
+        gaps = [(disc.distToShape(p["solid"])[0], parts[p["part"]]["label"]) for p in pieces if not {parts[p["part"]]["label"], parts[p["part"]]["name"]} & set(job["skip"])]
+        discs.append(min(gaps) if gaps else None)
+    return {"parts": parts, "pieces": [p["part"] for p in pieces], "pairs": pairs, "discs": discs}
+
+
+def sample_cad(job):
+    """Runs inside FreeCAD's python. A plate, a block on it with two bolt holes, a rod in a glued sleeve and a pack on the plate."""
+    import FreeCAD
+    import Part
+    doc, v = FreeCAD.newDocument("s"), FreeCAD.Vector
+
+    def hole(x):
+        return Part.makeCylinder(1.6, 200, v(x, 0, -100))
+    plate = Part.makeBox(100, 40, 3, v(-50, -20, 0)).cut(hole(-8)).cut(hole(8))
+    if job["cut_mm"]:
+        plate = plate.cut(Part.makeBox(job["cut_mm"], 40, 3, v(20, -20, 0)))
+    block = Part.makeBox(30, 20, 10, v(-15, -10, 3)).cut(hole(-8)).cut(hole(8))
+    rod = Part.makeCylinder(10, 50, v(-40, 0, -50))
+    sleeve = Part.makeCylinder(12, 20, v(-40, 0, -50)).cut(Part.makeCylinder(10.05, 20, v(-40, 0, -50)))
+    pack = Part.makeBox(10, 40, 20, v(35, -20, 3 + job["pack_up_mm"]))
+    for name, shape in (("plate", plate), ("block", block.translated(v(0, 0, job["block_up_mm"]))), ("rod", rod), ("sleeve", sleeve), ("pack", pack)):
+        doc.addObject("Part::Feature", name).Shape = shape
+    doc.saveAs(job["path"])
+    return {}
+
+
+def in_freecad(function, job):
+    """Run one of the two functions above in FreeCAD's python. Importing FreeCAD changes __main__, so this file is imported there."""
+    if not (FREECAD / "bin/python").is_file():
+        raise NoEvidence(f"FreeCAD ({FREECAD})")
+    with tempfile.TemporaryDirectory() as folder:
+        out = Path(folder) / "out.json"
+        code = (f"import sys; sys.path[:0] = {[str(FREECAD / 'lib'), str(Path(__file__).parent)]!r}\nimport FreeCAD, json, run\n"
+                f"data = run.{function}(json.loads({json.dumps(job)!r}))\nopen({str(out)!r}, 'w').write(json.dumps(data))")
+        done = subprocess.run([FREECAD / "bin/python", "-B", "-c", code], capture_output=True, text=True, cwd=folder)
+        if done.returncode or not out.is_file():
+            raise RuntimeError(f"FreeCAD failed: {done.stderr.strip()[-400:]}")
+        return json.loads(out.read_text(), parse_float=finite, parse_constant=finite)
+
+
+def measure_cad(path, discs=(), skip=(), near_mm=NEAR_MM):
+    """Measures a copy with a plain name, so neither the file nor its name can influence the result."""
+    with tempfile.TemporaryDirectory() as folder:
+        copied = shutil.copy(path, Path(folder) / f"model{Path(path).suffix}")
+        return in_freecad("measure", {"path": str(copied), "discs": list(discs), "skip": list(skip), "near_mm": near_mm, "touch_mm": JOINT_GAP_MM})
 
 
 # --- Flight simulation: the parts that plain Python can repeat ---
@@ -1130,7 +1364,7 @@ def off(name, got, want, tolerance, floor=0.0):
     """floor: the smallest difference that counts, for values that may be zero."""
     if abs(got - want) <= max(tolerance * abs(want), floor) * (1 + 1e-9):
         return []
-    return [f"{name} {got:g}, should be {want:g} within {tolerance:.0%}"]
+    return [f"{name} {got:g}, should be {want:g} within {f'{100 * tolerance:g}%' if tolerance else f'{floor:g}'}"]
 
 
 def voltage_faults(bench_v, battery_v):
@@ -1224,6 +1458,286 @@ def mass_item_faults(items, bought, payload_kg, cad_parts):
     listed = [n for i in items for n in i["cad_parts"]]
     faults += [f"CAD part {n} is in {listed.count(n)} mass items" for n in cad_parts if listed.count(n) != 1]
     return faults + [f"mass list names {n}, not in the CAD" for n in sorted(set(listed) - set(cad_parts))]
+
+
+def made_mass_faults(items, cad_parts, densities, tube_mm2):
+    """The mass of a made part is its CAD volume x a sourced density. densities: {material: [kg/m3]}."""
+    parts, faults = {p["name"]: p for p in cad_parts}, []
+    for i in items:
+        name, mine = i["name"], [parts[n] for n in i["cad_parts"] if n in parts]
+        if i["part"] is not None:
+            faults += [f"{name}: CAD part {p['name']} is {p['bought'] or p['material']}, not {i['part']}" for p in mine if p["bought"] != i["part"]]
+            if i["part"] == "arm_tube":
+                faults += off("arm_tube volume in the CAD mm3", sum(p["volume_mm3"] for p in mine), i["qty"] * i["length_m"] * 1000 * tube_mm2, 0.02)
+            continue
+        if name == "payload":
+            continue
+        material, volume, density = (i.get(k) for k in ("material", "volume_mm3", "density_kg_m3"))
+        if not material or not volume or not density:
+            faults.append(f"{name}: neither a bought part nor a material, volume and density, so its mass has no basis")
+            continue
+        known = densities.get(material, [])
+        if not any(abs(density / k - 1) <= 0.001 for k in known):
+            faults.append(f"{name}: density {density:g} kg/m3, sources for {material} give {', '.join(f'{k:g}' for k in known) or 'none'}")
+        faults += off(f"{name}: mass kg against volume x density", i["unit_mass_kg"], volume * density * 1e-9, 0.001)
+        faults += [f"{name}: CAD part {p['name']} is {p['material'] or p['bought']}, not {material}" for p in mine if p["material"] != material]
+        if mine:
+            faults += off(f"{name}: volume mm3 against the CAD", i["qty"] * volume, sum(p["volume_mm3"] for p in mine), 0.001)
+        if i["tolerance_kg"] < MADE_TOLERANCE * i["unit_mass_kg"] - 1e-9:
+            faults.append(f"{name}: tolerance {i['tolerance_kg']:g} kg is below {MADE_TOLERANCE:.0%} of its mass")
+    return faults
+
+
+def balance_faults(mass, cad_parts):
+    """Positions against the CAD, then totals, centre of mass and inertia recalculated from every piece."""
+    parts, faults = {p["name"]: p for p in cad_parts}, []
+    for i in mass["items"]:
+        name, at, own = i["name"], i["positions_mm"], i["own_inertia_kg_m2"]
+        mine = [parts[n] for n in i["cad_parts"] if n in parts]
+        if len(at) != i["qty"]:
+            faults.append(f"{name}: {len(at)} positions for {i['qty']} pieces")
+            continue
+        if norm([sum(p[k] for p in at) / len(at) - i["position_mm"][k] for k in range(3)]) > 0.1:
+            faults.append(f"{name}: position_mm is not the middle of positions_mm")
+        if mine:
+            volume = sum(p["volume_mm3"] for p in mine)
+            centre = [sum(p["volume_mm3"] * p["centre_mm"][k] for p in mine) / volume for k in range(3)]
+            if (away := norm([a - b for a, b in zip(centre, i["position_mm"])])) > 1:
+                faults.append(f"{name}: placed {away:.1f} mm from its CAD parts")
+        if len(mine) == len(at):
+            faults += [f"{name}: no piece at CAD part {p['name']}" for p in mine if min(norm([a - b for a, b in zip(p["centre_mm"], q)]) for q in at) > 1]
+            # No shape inside a box can have more inertia than the same mass in the corners of that box.
+            half = [max((p["box_mm"][1][k] - p["box_mm"][0][k]) / 2000 for p in mine) for k in range(3)]
+            most = [i["unit_mass_kg"] * (norm(half) ** 2 - h * h) for h in half]
+            faults += [f"{name}: own inertia {own[k]:.4g} kg m2 about {'xyz'[k]}, its box allows at most {most[k]:.4g}" for k in range(3) if own[k] > most[k] * 1.001]
+        if min(own) < 0 or 2 * max(own) > sum(own) * 1.001 or max(own) == 0:
+            faults.append(f"{name}: own inertia {own} is impossible for a real body")
+    if faults:
+        return faults
+    total, centre, inertia = mass_properties(mass["items"])
+    faults += off("total_kg", mass["total_kg"], total, 0.001) + off("worst_case_kg", mass["worst_case_kg"], worst_mass(mass["items"]), 0.001)
+    faults += [f for k in range(3) for f in off(f"centre_of_mass_mm {'xyz'[k]}", mass["centre_of_mass_mm"][k], centre[k], 0, 0.5)]
+    return faults + [f for k in range(3) for f in off(f"inertia_kg_m2 {'xyz'[k]}", mass["inertia_kg_m2"][k], inertia[k], 0.005)]
+
+
+def component_faults(cad, bought):
+    """Every bought part present, as often as parts.json says, at its largest size and with the right role."""
+    faults, parts = [], cad["parts"]
+    for p in parts:
+        if (p["material"] is None) == (p["bought"] is None) and p["role"] != "payload":
+            faults.append(f"{p['name']} needs either a material or a bought part")
+        if p["bought"] is not None and p["bought"] not in bought:
+            faults.append(f"{p['name']}: {p['bought']} is not in parts.json")
+        right = p["bought"] if p["bought"] in ROLES else None
+        if right and p["role"] != right or not right and p["role"] in ("motor", "battery_pack", "arm_tube", "parachute"):
+            faults.append(f"{p['name']} has role {p['role']} but is {p['bought'] or 'made'}")
+    for key, want in bought.items():
+        size = want.get("size_mm")
+        if size and not any(size):
+            continue  # wiring, drawn only once it is routed
+        mine = [p for p in parts if p["bought"] == key]
+        if len(mine) != want.get("count", 1):
+            faults.append(f"{len(mine)} {key} in the CAD, should be {want.get('count', 1)}")
+        for p in mine if size else ():
+            need = sorted(v + want.get("size_tolerance_mm", 0) for v in size)
+            drawn = sorted(b - a for a, b in zip(*p["box_mm"]))
+            small = any(d < n - 0.5 for d, n in zip(drawn, need))
+            # A tilted part has a larger box, so a large box is only wrong if the part itself is larger too.
+            if small or any(d > n + 0.5 for d, n in zip(drawn, need)) and p["volume_mm3"] > 1.01 * math.prod(need):
+                faults.append(f"{p['name']} is drawn {' x '.join(f'{d:g}' for d in drawn)} mm, {key} at its largest is {' x '.join(f'{n:g}' for n in need)} mm")
+    packs = [p["centre_mm"] for p in parts if p["role"] == "battery_pack"]
+    faults += [f"battery_packs entry {n} is not where a pack is drawn" for n, b in enumerate(cad["battery_packs"], 1)
+               if not any(norm([x - y for x, y in zip(b["center_mm"], c)]) <= 1 for c in packs)]
+    motors = [p["box_mm"] for p in parts if p["role"] == "motor"]
+    return faults + [f"motors entry {n} is not above a drawn motor" for n, m in enumerate(cad["motors"], 1)
+                     if not any(all(b[0][k] - 1 <= m["position_mm"][k] <= b[1][k] + 1 for k in (0, 1)) for b in motors)]
+
+
+def clearance_faults(cad, radius_mm, equipment_mm, propeller_mm):
+    """The boxes give the least possible gap. Where that is not enough, a measured gap must be reported."""
+    parts, faults = {p["name"]: p for p in cad["parts"]}, []
+    joined = {frozenset((j["a"], j["b"])) for j in cad["joints"]}
+    gaps, to_discs = {}, []
+    for c in cad["clearances"]:
+        known = [n for n in (c["a"], c["b"]) if n in parts]
+        if len(known) == 2:
+            gaps[frozenset(known)] = min(c["gap_mm"], gaps.get(frozenset(known), math.inf))
+        elif len(known) == 1:
+            to_discs.append((c["a"] if known[0] == c["b"] else c["b"], known[0], c["gap_mm"]))
+        else:
+            faults.append(f"clearance {c['a']} to {c['b']} names no part")
+    for a, b in itertools.combinations([p for p in cad["parts"] if p["bought"] not in (None, "arm_tube")], 2):
+        pair, least = frozenset((a["name"], b["name"])), box_gap(a["box_mm"], b["box_mm"])
+        got, label = gaps.get(pair), f"{a['name']} to {b['name']}"
+        if got is not None and got < least - 0.1:
+            faults.append(f"{label}: reported gap {got:g} mm, but their boxes are {least:.1f} mm apart")
+        if pair in joined:
+            continue
+        if got is None and least < equipment_mm - 1e-9:
+            faults.append(f"{label}: boxes are {least:.1f} mm apart and no measured gap is reported")
+        elif got is not None:
+            faults += at_least(f"{label}: gap", got, equipment_mm, "mm")
+    least = {n: min(((disc_gap(m["position_mm"], radius_mm, DISC_DEPTH_MM, p["box_mm"]), p["name"]) for p in cad["parts"] if p["role"] != "motor"),
+                    default=(0, "nothing")) for n, m in enumerate(cad["motors"], 1)}
+    close = [f"propeller {n}: the box of {name} is {gap:.1f} mm away" for n, (gap, name) in least.items() if gap < propeller_mm - 1e-9]
+    if close and len({d for d, _, _ in to_discs}) < len(cad["motors"]):
+        faults += [f"{c} and not every disc has a measured gap" for c in close]
+    if not least:
+        faults.append("no propeller discs")
+    if to_discs and least and (low := min(g for _, _, g in to_discs)) < (floor := min(g for g, _ in least.values())) - 0.1:
+        faults.append(f"propeller gap reported as {low:g} mm, but the boxes are {floor:.1f} mm away")
+    return faults + [f for d, n, g in to_discs for f in at_least(f"{d} to {n}: gap", g, propeller_mm, "mm")]
+
+
+def view_faults(lines, half_clear_deg, sensor, room_mm):
+    faults = [f"{k} is {lines.get(k)} mm, must be above zero" for k in ("parachute_line_gap_mm", "canopy_path_gap_mm") if not (lines.get(k) or 0) > 0]
+    faults += at_least("clear view to each side of straight down", half_clear_deg, sensor["field_of_view_deg"] / 2, "degrees")
+    if any(s > r for s, r in zip(sorted(sensor["size_mm"]), sorted(room_mm))):
+        faults.append(f"{sensor['name']} {sensor['size_mm']} mm does not fit the payload space {room_mm} mm")
+    return faults
+
+
+def battery_change_faults(s, seconds, tools_max, minutes_max):
+    faults = at_most("battery change tools", len(s["tools"]), tools_max, "")
+    faults += [] if s["path_clear"] is True else ["the way out for a battery is not clear"]
+    faults += [f"batteries come out {s['direction']}, must be upward or sideways"] if any(w in s["direction"].lower() for w in ("-z", "down", "bottom")) else []
+    if missing := [k for k in ("straps", "plugs", "minutes") if s.get(k) is None]:
+        return faults + [f"battery change gives no {', '.join(missing)}, so its time is not shown"]
+    mine = service_minutes(0, s["plugs"], s["straps"], seconds)
+    faults += ["a battery change needs at least one plug and one strap or latch"] if min(s["plugs"], s["straps"]) < 1 else []
+    return faults + off("battery change minutes", s["minutes"], mine, 0.01) + at_most("battery change", max(mine, s["minutes"]), minutes_max, "min")
+
+
+def arm_change_faults(s, cad, seconds, keys_max, minutes_max, no_cutting):
+    """Everything glued to an arm tube leaves with it. If that reaches the frame or another arm, glue must be cut."""
+    roles, bonded, glue, most = {p["name"]: p["role"] for p in cad["parts"]}, collections.defaultdict(set), [], 0
+    for j in cad["joints"]:
+        if j["type"] == "bonded":
+            bonded[j["a"]].add(j["b"])
+            bonded[j["b"]].add(j["a"])
+    for tube in [n for n, r in roles.items() if r == "arm_tube"]:
+        out, queue = {tube}, [tube]
+        while queue:
+            new = bonded[queue.pop()] - out
+            out |= new
+            queue += new
+        if cad["frame"] in out or sum(roles.get(n) == "arm_tube" for n in out) > 1:
+            glue.append(f"{tube} is glued to {cad['frame'] if cad['frame'] in out else 'another arm'}")
+        most = max([most, *(j["fasteners"] for j in cad["joints"] if (j["a"] in out) != (j["b"] in out) and "motor" not in (roles.get(j["a"]), roles.get(j["b"])))])
+    faults = glue + (["glue must be cut"] if s["glue_cut"] is not False else []) if no_cutting else []
+    faults += at_most("hex keys", len(set(s["hex_keys_mm"])), keys_max, "") + ([] if s["hex_keys_mm"] else ["no hex key listed"])
+    faults += [] if s["key_paths_clear"] is True else ["a hex key cannot reach every arm bolt"]
+    faults += [f"arm change counts {s['screws']} screws, one joint of an arm has {most}"] if s["screws"] < max(most, 1) else []
+    faults += ["arm change counts no plug for the motor"] if s["plugs"] < 1 else []
+    mine = service_minutes(s["screws"], s["plugs"], 0, seconds)
+    return faults + off("arm change minutes", s["minutes"], mine, 0.01) + at_most("arm change", max(mine, s["minutes"]), minutes_max, "min")
+
+
+def electronics_faults(listed, cad_parts, electronics, covers_max):
+    """Every electronics item in the CAD, by its own name or its parts.json key."""
+    faults = [] if any(p["bought"] in electronics for p in cad_parts) else ["no electronics in the CAD"]
+    for p in cad_parts:
+        if p["bought"] in electronics:
+            entry = listed.get(p["name"]) or listed.get(p["bought"])
+            faults += at_most(f"{p['name']}: covers to open", entry["covers_removed"], covers_max, "") if entry else [f"{p['name']} is not in the electronics list"]
+    return faults
+
+
+def measured_faults(m):
+    """Faults found in the solids alone, whatever the file is called or says: parts in pieces, overlaps, and parts that touch nothing.
+    Parts count as joined when faces meet within JOINT_GAP_MM; the largest group is taken as the frame."""
+    if not m["parts"]:
+        return ["the CAD file has no solids"]
+    owner, faults = m["pieces"], []
+    names = [m["parts"][p]["label"] for p in owner]
+    links, nearest, inside = collections.defaultdict(set), {}, {}
+    for p in m["pairs"]:
+        a, b, gap = p["a"], p["b"], p["gap_mm"]
+        for x, y in ((a, b), (b, a)):
+            near = inside if owner[a] == owner[b] else nearest
+            near[x] = min(near.get(x, (math.inf, "")), (gap, names[y]))
+        if p["overlap_mm3"] > 0.01:
+            faults.append(f"{names[a]} and {names[b]} overlap by {p['overlap_mm3']:.4g} mm3")
+        if p["contact_mm2"] > 0:
+            links[a].add(b)
+            links[b].add(a)
+    for n, part in enumerate(m["parts"]):
+        if part["valid"] is not True:
+            faults.append(f"{part['label']} is not a valid solid")
+        if part["solids"] != 1:
+            apart = [inside[k][0] for k, o in enumerate(owner) if o == n and k in inside]
+            faults.append(f"{part['label']} is {part['solids']} solids" + (f", up to {max(apart):.2f} mm apart" if apart else ""))
+    groups, left = [], set(range(len(owner)))
+    while left:
+        group = queue = {min(left)}
+        while queue:
+            queue = set().union(*(links[k] for k in queue)) - group
+            group = group | queue
+        groups.append(group)
+        left -= group
+    for group in sorted(groups, key=lambda g: (-len(g), min(g)))[1:]:
+        gap, other = min((nearest[k] for k in group if k in nearest and nearest[k][1] not in {names[g] for g in group}), default=(None, ""))
+        where = f"nearest is {other} at {gap:.2f} mm" if other else "nothing is near"
+        faults.append(f"{' + '.join(sorted({names[k] for k in group}))} touches no part of the frame, {where}")
+    return faults
+
+
+def report_faults(cad, m, equipment_mm, propeller_mm):
+    """What cad.json says against what was measured."""
+    named, faults = {}, []
+    for n, p in enumerate(m["parts"]):
+        for key in {p["name"], p["label"]}:
+            named.setdefault(key, set()).add(n)
+    index = {p["name"]: min(named[p["name"]]) for p in cad["parts"] if len(named.get(p["name"], ())) == 1}
+    faults += [f"{p['name']} is not one shape in the CAD file" for p in cad["parts"] if p["name"] not in index]
+    faults += [f"{p['label']} is in the CAD file but not in cad.json" for n, p in enumerate(m["parts"]) if n not in index.values()]
+    for p in cad["parts"]:
+        if p["name"] in index:
+            real = m["parts"][index[p["name"]]]
+            faults += [f"{p['name']}: reported {p['solids']} solids, measured {real['solids']}"] if p["solids"] != real["solids"] else []
+            faults += off(f"{p['name']}: reported volume mm3", p["volume_mm3"], real["volume_mm3"], 0.001)
+            for what, got, want in (("centre", p["centre_mm"], real["centre_mm"]), ("box", sum(p["box_mm"], []), sum(real["box_mm"], []))):
+                if (error := max(abs(x - y) for x, y in zip(got, want))) > 0.1:
+                    faults.append(f"{p['name']}: reported {what} is {error:.2f} mm off the measured one")
+    pairs = {}
+    for p in m["pairs"]:
+        a, b = sorted((m["pieces"][p["a"]], m["pieces"][p["b"]]))
+        if a != b:
+            t = pairs.setdefault((a, b), {"gap": math.inf, "area": 0.0, "holes": [], "overlap": 0.0})
+            t.update(gap=min(t["gap"], p["gap_mm"]), area=t["area"] + p["contact_mm2"], holes=t["holes"] + p["holes"], overlap=t["overlap"] + p["overlap_mm3"])
+
+    def measured(a, b):
+        return pairs.get(tuple(sorted((index[a], index[b]))))
+
+    joined = set()
+    for j in cad["joints"]:
+        if j["a"] not in index or j["b"] not in index:
+            continue
+        joined.add(frozenset((j["a"], j["b"])))
+        label, real = f"joint {j['a']} to {j['b']}", measured(j["a"], j["b"])
+        if not real:
+            faults.append(f"{label}: the parts are more than {NEAR_MM:g} mm apart")
+            continue
+        faults += at_most(f"{label}: measured gap", real["gap"], JOINT_GAP_MM, "mm") + off(f"{label}: reported gap mm", j["gap_mm"], real["gap"], 0, 0.02)
+        faults += off(f"{label}: reported contact mm2", j["contact_area_mm2"], real["area"], 0.05)
+        if j["fasteners"]:
+            size = float((j.get("bolt") or "m0")[1:])
+            low, high = 0.4 * size, 0.6 * size  # from a tapped hole to a wide clearance hole
+            if j["type"] == "clamped":
+                found = max(sum(low <= h <= high for h in m["parts"][index[n]]["hole_radii_mm"]) for n in (j["a"], j["b"]))
+            else:
+                found = sum(low <= h <= high and low <= k <= high for h, k in real["holes"])
+            faults += [f"{label}: {j['fasteners']} {j.get('bolt')} bolts reported, {found} matching holes measured"] if found < j["fasteners"] else []
+    said = {frozenset((c["a"], c["b"])): c["gap_mm"] for c in cad["clearances"]}
+    for a, b in itertools.combinations([p for p in cad["parts"] if p["name"] in index], 2):
+        pair, real, label = frozenset((a["name"], b["name"])), measured(a["name"], b["name"]), f"{a['name']} to {b['name']}"
+        if pair in said and (real or said[pair] <= NEAR_MM):
+            faults += off(f"{label}: reported gap mm", said[pair], real["gap"] if real else NEAR_MM, 0, 0.1)
+        if real and None not in (a["bought"], b["bought"]) and "arm_tube" not in (a["bought"], b["bought"]) and pair not in joined:
+            faults += at_least(f"{label}: measured gap", real["gap"], equipment_mm, "mm")
+    if len(m["discs"]) != len(cad["motors"]) or None in m["discs"]:
+        faults.append("propeller discs were not all measured")
+    return faults + [f for n, (gap, name) in enumerate(filter(None, m["discs"]), 1) for f in at_least(f"propeller {n} to {name}: measured gap", gap, propeller_mm, "mm")]
 
 
 def at_most(name, value, limit, unit):
@@ -1340,10 +1854,12 @@ def load_path_faults(cad, counts):
         a, b, label = j["a"], j["b"], f"joint {j['a']} to {j['b']}"
         if a not in parts or b not in parts or a == b:
             faults.append(f"{label} does not name two parts in the list")
-        elif not 0 <= j["gap_mm"] <= 0.1:
-            faults.append(f"{label} has a {j['gap_mm']:g} mm gap, limit 0.1 mm")
+        elif not 0 <= j["gap_mm"] <= JOINT_GAP_MM:
+            faults.append(f"{label} has a {j['gap_mm']:g} mm gap, limit {JOINT_GAP_MM:g} mm")
         elif not j["type"] or j["contact_area_mm2"] <= 0 or (j["fasteners"] < 1 and j["type"] != "bonded"):
             faults.append(f"{label} has no type, contact area or fasteners")
+        elif j["fasteners"] and not (re.fullmatch(r"m[\d.]+", j.get("bolt") or "") and j.get("grade")):
+            faults.append(f"{label} does not give its bolt size and grade")
         else:
             links[a].add(b)
             links[b].add(a)
@@ -1405,6 +1921,23 @@ def equilibrium_faults(loads, reactions):
     return faults
 
 
+def case_faults(a, cases):
+    """The loads of a stress analysis must be those of a case in loads.json, at full size and not gathered in the middle."""
+    case = cases.get(a["load_case"])
+    if case is None:
+        return [f"{a['load_case']} is not a case in loads.json"]
+    faults = [] if a.get("load_factor") == 1 else [f"load_factor is {a.get('load_factor')}, must be 1"]
+    turned = [{**f, "force_n": [-v for v in f["force_n"]], "moment_nm": [-v for v in f["moment_nm"]]} for f in a["loads"]]
+    faults += equilibrium_faults(case["applied"], turned)
+    middle = [statistics.fmean(f["at_mm"][k] for f in case["applied"]) for k in range(3)] if case["applied"] else [0, 0, 0]
+
+    def spread(loads):  # equal sums can still hide loads that cancel or that miss the arms
+        return [sum(norm(f["force_n"]) for f in loads), sum(norm(f["force_n"]) * math.dist(f["at_mm"], middle) / 1000 + norm(f["moment_nm"]) for f in loads)]
+    for name, got, want in zip(("sum of all force sizes N", "sum of force x distance Nm"), spread(a["loads"]), spread(case["applied"])):
+        faults += [f"{name} {got:.4g}, the case has {want:.4g}"] if got < 0.99 * want * (1 - 1e-9) else []
+    return [f"loads are not those of {a['load_case']}: {f}" for f in faults]
+
+
 def mesh_faults(a):
     hand = a["hand_calc"]
     if min(a["peak_mpa"], a["peak_fine_mpa"], a["elements"]) <= 0 or not hand["what"] or not hand["by_hand"]:
@@ -1450,12 +1983,12 @@ def strength_faults(analyses, cad_parts, strengths, factor):
     return faults
 
 
-def load_case_faults(analyses, structural):
-    if not structural:
-        return ["no structural parts"]
+def load_case_faults(analyses, structural, wanted):
+    if not structural or not wanted:
+        return ["no structural parts or no load cases"]
     cases = {a["load_case"] for a in analyses}
     covered = {n for a in analyses for n in a["parts"]}
-    return [f"no analysis for {c}" for c in LOAD_CASES if c not in cases] + \
+    return [f"no analysis for {c}" for c in wanted if c not in cases] + \
         [f"{n} is in no analysis" for n in structural if n not in covered]
 
 
@@ -1732,19 +2265,42 @@ def battery_capacity(d):
 
 
 def weight(d):
-    items, cad = d.ev("mass")["items"], d.ev("cad")
+    mass, cad, options, tube = d.ev("mass"), d.ev("cad"), design_options(d), d.part("arm_tube")
+    items, area = mass["items"], math.pi / 4 * (tube["outside_diameter_mm"] ** 2 - tube["inside_diameter_mm"] ** 2)
+    for i in items:
+        if i["part"] is None and i["name"] != "payload":
+            d.material(i.get("material"))
+            if not i["cad_parts"]:
+                d.unsure(f"{i['name']} (volume not in the CAD)")
+    d.unsure("own inertia of each part (only its upper bound is checked)")
+    parts = [p for p in cad["parts"] if p["role"] != "payload"]
     return at_most("worst-case takeoff mass", worst_mass(items), d.req("takeoff_mass_max_kg"), "kg") + \
+        made_mass_faults(items, parts, material_densities(d.materials, options), area) + balance_faults(mass, parts) + \
         mass_item_faults(items, {k: d.part(k) for k in d.part_names}, d.req("payload_mass_max_kg"),
                          [p["name"] for p in cad["parts"] if p["role"] != "payload"])
 
 
+def hover_minutes(d, mass_kg, avionics_w):
+    m, b = d.part("motor"), d.part("battery_pack")
+    power, _ = rotor(m, mass_kg * G / m["count"], hover_density(d.req))
+    watts = m["count"] * power * (1 + d.req("hover_loss_allowance_pct") / 100) + d.req("payload_power_in_hover_time_w") + avionics_w
+    return 60 * ENERGY_USE * b["capacity_ah"] * b["nominal_voltage_v"] * b["count"] / watts
+
+
+def benchmark(d):
+    """Needs only the mass list. Electronics power is the larger of the assumption and the sum of the typical powers in parts.json."""
+    items, payload = d.ev("mass")["items"], d.req("benchmark_payload_kg")
+    listed = sum(p["count"] * p["power_w"][0] for p in map(d.part, d.part_names) if "power_w" in p)
+    avionics = max(design_options(d)["assumptions"]["avionics_power_w"]["value"], listed)
+    mass_kg = worst_mass(items) - sum(i["qty"] * i["unit_mass_kg"] for i in items if i["name"] == "payload") + payload
+    return at_least(f"hover with {payload:g} kg payload at {mass_kg:.2f} kg", hover_minutes(d, mass_kg, avionics), d.req("benchmark_hover_min"), "min")
+
+
 def hover_time(d):
-    flight, m, b = d.ev("flight"), d.part("motor"), d.part("battery_pack")
+    flight = d.ev("flight")
     if d.req("hover_time_battery_state") != "new" or flight["avionics_power_w"] <= 0:
         return ["this check needs a new battery and an avionics power above zero"]
-    power, _ = rotor(m, worst_mass(d.ev("mass")["items"]) * G / m["count"], hover_density(d.req))
-    watts = m["count"] * power * (1 + d.req("hover_loss_allowance_pct") / 100) + d.req("payload_power_in_hover_time_w") + flight["avionics_power_w"]
-    estimate = 60 * ENERGY_USE * b["capacity_ah"] * b["nominal_voltage_v"] * b["count"] / watts
+    estimate = hover_minutes(d, worst_mass(d.ev("mass")["items"]), flight["avionics_power_w"])
     return at_least("hover time", min(flight["hover_time_min"], estimate), d.req("hover_time_min"), "min") + \
         off("reported hover time against recalculated", flight["hover_time_min"], estimate, 0.05)
 
@@ -1856,7 +2412,46 @@ def parachute_landing(d):
 
 
 def load_path(d):
-    return load_path_faults(d.ev("cad"), {k: d.part(k)["count"] for k in ("motor", "battery_pack", "arm_tube")})
+    cad, bought = d.ev("cad"), {k: d.part(k) for k in d.part_names}
+    for p in cad["parts"]:
+        if p["material"]:
+            d.material(p["material"])
+    d.unsure("motor shape (no size in parts.json)")
+    same = cad["cad_sha256"] == cad["inputs"].get(cad["cad_file"])
+    return ([] if same else ["cad_sha256 is not the hash of cad_file"]) + load_path_faults(cad, {k: bought[k]["count"] for k in ("motor", "battery_pack", "arm_tube")}) + component_faults(cad, bought)
+
+
+def clearances(d):
+    cad, sensor = d.ev("cad"), d.part("_reference_payload")
+    for k in d.part_names:
+        d.part(k)
+    d.unsure("parachute lines, canopy path and sensor view (reported by the design, not recalculated)")
+    return clearance_faults(cad, 500 * d.part("motor")["propeller_diameter_m"], d.req("equipment_clearance_min_mm"), d.req("propeller_clearance_min_mm")) + \
+        view_faults(cad["lines"], cad["view"]["half_angle_clear_deg"], sensor, [1000 * v for v in design_options(d)["structure_search"]["payload_box_m"]])
+
+
+def cad_measured(d):
+    """The only check of the CAD that does not trust cad.json."""
+    m, cad = d.ev("measured"), d.ev("cad")
+    return measured_faults(m) + report_faults(cad, m, d.req("equipment_clearance_min_mm"), d.req("propeller_clearance_min_mm"))
+
+
+def service_data(d, what):
+    d.unsure("service times (working guess, time them on a mock-up)")
+    d.unsure("reach, clear paths and counts for service (reported by the design)")
+    return d.ev("cad")["service"][what], json.loads(d.text(AIRFRAME), parse_float=finite, parse_constant=finite)["service_assumptions"]
+
+
+def arm_change(d):
+    s, seconds = service_data(d, "arm")
+    return arm_change_faults(s, d.ev("cad"), seconds, d.req("arm_change_hex_keys_max"), d.req("arm_change_max_min"), d.req("arm_change_without_cutting_glue"))
+
+
+def battery_and_electronics(d):
+    s, seconds = service_data(d, "battery")
+    electronics = {k for k in d.part_names if k not in NOT_ELECTRONICS}
+    return battery_change_faults(s, seconds, d.req("battery_change_tools_max"), d.req("battery_change_max_min")) + \
+        electronics_faults(d.ev("cad")["service"]["electronics"], d.ev("cad")["parts"], electronics, d.req("electronics_covers_to_open_max"))
 
 
 def stress_geometry(d):
@@ -1870,7 +2465,8 @@ def each_analysis(d, rule):
 
 
 def equilibrium(d):
-    return each_analysis(d, lambda a: equilibrium_faults(a["loads"], a["reactions"]))
+    cases = {c["name"]: c for c in d.ev("loads")["cases"]}
+    return each_analysis(d, lambda a: equilibrium_faults(a["loads"], a["reactions"]) + case_faults(a, cases))
 
 
 def mesh_quality(d):
@@ -1887,7 +2483,8 @@ def strength(d):
 
 
 def load_cases(d):
-    return load_case_faults(d.ev("stress")["analyses"], [p["name"] for p in d.ev("cad")["parts"] if p["structural"]])
+    return load_case_faults(d.ev("stress")["analyses"], [p["name"] for p in d.ev("cad")["parts"] if p["structural"]],
+                            [c["name"] for c in d.ev("loads")["cases"]])
 
 
 def gazebo_motors(d):
@@ -2089,10 +2686,23 @@ def flight_sim(d):
     return faults + nearly_faults("lift margin after a motor failure", after["lift_margin"], margins, 0.001)
 
 
+def line_error(d):
+    """How far the drone drifts while holding its place in wind."""
+    names, held = {"p99": "line_error_p99_max_m", "max": "line_error_max_m"}, ("hover_turbulence", "gust_from_mean", "gust_from_calm")
+    limits = {q: d.req(k, math.inf) for q, k in names.items()}
+    if open_ := [k for q, k in names.items() if limits[q] == math.inf]:
+        return [f"limit {k} is not decided" for k in open_]
+    d.unsure("drift in wind (reported by the simulator, not recalculated)")
+    found = {s["name"]: s["metrics"]["position_error_m"] for s in d.ev("flight_sim")["scenarios"] if s["name"] in held}
+    return [f"no drift for {n}" for n in held if n not in found] + \
+        [f for n, row in found.items() for q, limit in limits.items() for f in at_most(f"{n}: {q} drift", row[q], limit, "m")]
+
+
 CHECKS = {f.__name__: f for f in (
     motor_choice, motor_data, motor_rating, motor_current, motor_failure, battery_size, battery_capacity, battery_current, weight,
     hover_time, arm_stiffness, vibration, parachute_landing, load_path, stress_geometry, equilibrium, mesh_quality, strength,
-    load_cases, load_balance, structure_sizing, flight_sim, gazebo_motors, real_drones, design_search, chosen_design)}
+    load_cases, load_balance, structure_sizing, flight_sim, gazebo_motors, real_drones, design_search, chosen_design,
+    benchmark, clearances, cad_measured, arm_change, battery_and_electronics, line_error)}
 
 
 # --- Runner ---
@@ -2113,8 +2723,9 @@ def run_check(check, requirements, parts, ev=evidence, text=read_text):
         return entry["value"]
 
     def part(key):
-        if parts.get(key, {}).get("confirmed") is not True:
-            unconfirmed.add(key)
+        placeholder = "PLACEHOLDER" in parts.get(key, {}).get("notes", "")
+        if parts.get(key, {}).get("confirmed") is not True or placeholder:
+            unconfirmed.add(key + " (placeholder)" * placeholder)
         return parts.get(key, {})
 
     def material(name):
@@ -2374,6 +2985,16 @@ def sample_flight_sim(options, parts, requirements):
             "proposed": {k: {**{q: by_name[places[0]][metric][q] for q in ("p50", "p999", "max")}, "from": places[0]} for k, (metric, places) in PROPOSED.items()}}
 
 
+def sample_measurement(cad):
+    """What measure() would return for a CAD file that agrees with cad.json."""
+    names = [p["name"] for p in cad["parts"]]
+    parts = [{**{k: p[k] for k in ("name", "solids", "volume_mm3", "centre_mm", "box_mm")}, "label": p["name"], "valid": True, "hole_radii_mm": [1.6] * 4}
+             for p in cad["parts"]]
+    pairs = [{"a": names.index(j["a"]), "b": names.index(j["b"]), "gap_mm": 0.0, "overlap_mm3": 0.0, "contact_mm2": 500.0, "holes": [[1.6, 1.7]] * 4} for j in cad["joints"]]
+    pairs += [{"a": names.index(c["a"]), "b": names.index(c["b"]), "gap_mm": 10.0, "overlap_mm3": 0.0, "contact_mm2": 0.0, "holes": []} for c in cad["clearances"]]
+    return copy.deepcopy({"parts": parts, "pieces": list(range(len(names))), "pairs": pairs, "discs": [[60.0, f"arm_tube{n}"] for n in range(6)]})
+
+
 @functools.cache
 def fixed_sample():
     """A small made-up design that passes every check. Numbers are for testing only, not for the real drone."""
@@ -2387,12 +3008,15 @@ def fixed_sample():
         "payload_power_in_hover_time_w": 100.0, "hover_loss_allowance_pct": 10.0, "hover_time_battery_state": "new", "motor_failure_lift_ratio_min": 1.1,
         "vibration_limited_by_level": True, "vibration_max_flight_controller_m_s2": 30.0, "vibration_max_payload_m_s2": 10.0,
         "motor_failure_action": "land_promptly",
+        "benchmark_payload_kg": 5.0, "benchmark_hover_min": 54.0, "battery_change_tools_max": 0, "battery_change_max_min": 2.0, "arm_change_hex_keys_max": 2,
+        "arm_change_max_min": 10.0, "arm_change_without_cutting_glue": True, "electronics_covers_to_open_max": 1, "equipment_clearance_min_mm": 10.0,
+        "propeller_clearance_min_mm": 50.0, "line_error_p99_max_m": 2.0, "line_error_max_m": 5.0,
         "hover_within_motor_rated_thrust": True, "stress_within_allowable": True, "strength_safety_factor": 1.5}.items()}
     rows = [[2000, 3.0, 0.8, 1400], [6000, 12.0, 2.2, 2400], [8000, 18.0, 2.9, 2800], [12000, 34.0, 4.3, 3400],
             [16000, 53.0, 5.6, 3900], [20000, 76.0, 7.0, 4400]]
     parts = {
         "_about": "text", "_materials": {
-            "alloy": {"strengths_mpa": {"yield": 450.0}, "confirmed": True},
+            "alloy": {"strengths_mpa": {"yield": 450.0}, "density_kg_m3": 2700.0, "confirmed": True},
             "al6061_t651_plate": {"strengths_mpa": {"yield": 241.0, "shear": 186.0, "bearing": 345.0}, "modulus_mpa": 68900.0,
                                   "density_kg_m3": 2700.0, "confirmed": True},
             "steel_bolt_8_8": {"strengths_mpa": {"bolt_tensile": 800.0}, "confirmed": True},
@@ -2409,40 +3033,60 @@ def fixed_sample():
                      "hoop_compressive_strength_mpa": 450.0, "shear_strength_mpa": 60.0,
                      "axial_modulus_mpa": 100000.0, "hoop_modulus_mpa": 44000.0, "mass_tolerance_fraction": 0.04, "temperature_max_c": 135.0,
                      "option": "fits", "confirmed": True},
-        "parachute": {"mass_kg": 2.0, "mass_tolerance_kg": 0.1, "descent_speed_m_s": 4.0, "at_mass_kg": 44.0,
+        "radio": {"count": 1, "mass_kg": 0.05, "mass_tolerance_kg": 0.01, "size_mm": [58, 30, 13], "power_w": [40.0, 60.0], "confirmed": True},
+        "_reference_payload": {"name": "sensor", "size_mm": [247, 126, 156], "field_of_view_deg": 75, "confirmed": True},
+        "parachute": {"count": 1, "size_mm": [200, 200, 250], "mass_kg": 2.0, "mass_tolerance_kg": 0.1, "descent_speed_m_s": 4.0, "at_mass_kg": 44.0,
                       "at_density_kg_m3": 1.225, "confirmed": True}}
     tube = {k: parts["arm_tube"][k] for k in ("axial_modulus_mpa", "outside_diameter_mm", "inside_diameter_mm")}
 
     names = [("hub", "frame")] + [(f"{r}{n}", r) for r, c in (("arm_tube", 6), ("motor", 6), ("battery_pack", 3)) for n in range(c)]
-    names += [("payload_mount", "payload_mount"), ("landing_gear", "landing_gear"), ("parachute", "parachute")]
+    names += [("payload_mount", "payload_mount"), ("landing_gear", "landing_gear"), ("parachute", "parachute"), ("radio", "radio")]
     solid = ("frame", "arm_tube", "payload_mount", "landing_gear")
-    cad = {"inputs": {"cad/x.step": "abc"}, "cad_file": "cad/x.step", "frame": "hub",
-           "parts": [{"name": n, "role": r, "structural": r in solid, "solids": 1, "volume_mm3": 1000.0} for n, r in names],
-           "joints": [{"a": n, "b": n.replace("motor", "arm_tube") if r == "motor" else "hub", "type": "bolted",
-                       "fasteners": 4, "contact_area_mm2": 500.0, "gap_mm": 0.0} for n, r in names[1:]],
-           "overlaps": [], "pairs_checked": 171,
-           "battery_packs": [{"center_mm": [0, y, 0], "size_mm": [200, 90, 150]} for y in (-95, 0, 95)],
-           "battery_bay": {"min_mm": [-110, -150, -80], "max_mm": [110, 150, 80]},
-           "motors": [{"position_mm": [880 * math.cos(n * math.pi / 3), 880 * math.sin(n * math.pi / 3), 50],
-                       "spin": 1 if n % 2 else -1} for n in range(6)]}
+    ring = [(math.cos(n * math.pi / 3), math.sin(n * math.pi / 3)) for n in range(6)]
+    made_mm3, tube_mm3 = 6.95 / 3 / 2700e-9, math.pi / 4 * (40 ** 2 - 37 ** 2) * 700
+    shapes = {"hub": ([0, 0, 0], [500, 500, 40], made_mm3), "payload_mount": ([0, 0, -100], [300, 250, 20], made_mm3),
+              "landing_gear": ([0, 0, -300], [600, 700, 500], made_mm3), "parachute": ([0, 0, 250], [200, 200, 250], 1e7), "radio": ([0, 0, 95], [58, 30, 13], 22620.0)}
+    shapes |= {f"motor{n}": ([880 * x, 880 * y, 50], [90, 90, 110], 3e5) for n, (x, y) in enumerate(ring)}
+    shapes |= {f"arm_tube{n}": ([530 * x, 530 * y, 0], [700 * abs(x) + 40 * abs(y), 700 * abs(y) + 40 * abs(x), 40], tube_mm3) for n, (x, y) in enumerate(ring)}
+    shapes |= {f"battery_pack{n}": ([0, y, 0], [205, 95, 155], 3018625.0) for n, y in enumerate((-105, 0, 105))}
 
-    def item(name, part, qty, unit, tolerance, *roles, **extra):
-        return {"name": name, "part": part, "qty": qty, "unit_mass_kg": unit, "tolerance_kg": tolerance, "position_mm": [0, 0, 0],
-                "cad_parts": [n for n, r in names if r in roles], **extra}
+    def part(name, role):
+        centre, size, volume = shapes[name]
+        return {"name": name, "role": role, "structural": role in solid, "solids": 1, "volume_mm3": volume, "centre_mm": centre,
+                "box_mm": [[c - w / 2 for c, w in zip(centre, size)], [c + w / 2 for c, w in zip(centre, size)]],
+                "material": "alloy" if role in ("frame", "payload_mount", "landing_gear") else None,
+                "bought": None if role in ("frame", "payload_mount", "landing_gear") else role}
+    cad = {"inputs": {"cad/x.step": "abc"}, "cad_file": "cad/x.step", "cad_sha256": "abc", "frame": "hub", "parts": [part(*n) for n in names],
+           "joints": [{"a": n, "b": n.replace("motor", "arm_tube") if r == "motor" else "hub", "type": "clamped" if r == "arm_tube" else "bolted",
+                       "bolt": "m3", "grade": "12.9", "fasteners": 4, "contact_area_mm2": 500.0, "gap_mm": 0.0} for n, r in names[1:]],
+           "overlaps": [], "pairs_checked": 190,
+           "battery_packs": [{"center_mm": [0, y, 0], "size_mm": [200, 90, 150]} for y in (-105, 0, 105)],
+           "battery_bay": {"min_mm": [-110, -160, -80], "max_mm": [110, 160, 80]},
+           "motors": [{"position_mm": [880 * x, 880 * y, 100], "spin": 1 if n % 2 else -1} for n, (x, y) in enumerate(ring)],
+           "clearances": [{"a": f"battery_pack{n}", "b": f"battery_pack{n + 1}", "gap_mm": 10.0} for n in (0, 1)],
+           "service": {"battery": {"tools": [], "covers_removed": 0, "path_clear": True, "direction": "+z", "straps": 3, "plugs": 3, "minutes": 2.0},
+                       "arm": {"hex_keys_mm": [2.5, 4], "screws": 8, "plugs": 3, "glue_cut": False, "key_paths_clear": True, "minutes": 6 + 1 / 3},
+                       "electronics": {"radio": {"covers_removed": 1}}},
+           "lines": {"parachute_line_gap_mm": 5.0, "canopy_path_gap_mm": 5.0}, "view": {"half_angle_clear_deg": 40.0}}
+
+    def item(name, key, qty, unit, tolerance, *roles, **extra):
+        mine = [n for n, r in names if r in roles]
+        at = [shapes[n][0] for n in mine] if len(mine) == qty else [[0, 0, -200.0]]
+        half = shapes[mine[0]][1] if len(mine) == qty else [300, 250, 200]
+        own = [unit * (sum(h * h for h in half) - h2 * h2) / 12e6 for h2 in half]
+        return {"name": name, "part": key, "qty": qty, "unit_mass_kg": unit, "tolerance_kg": tolerance, "cad_parts": mine,
+                "position_mm": [round(statistics.fmean(p[k] for p in at), 9) + 0.0 for k in range(3)], "positions_mm": at, "own_inertia_kg_m2": own, **extra}
     items = [item("payload", None, 1, 10.0, 0), item("motors", "motor", 6, 1.0, 0.02, "motor"),
              item("batteries", "battery_pack", 3, 5.0, 0.2, "battery_pack"),
              item("arms", "arm_tube", 6, 0.21, 0.01, "arm_tube", length_m=0.7), item("chute", "parachute", 1, 2.0, 0.1, "parachute"),
-             item("frame and wiring", None, 1, 7.0, 0.5, "frame", "payload_mount", "landing_gear")]
+             item("frame", None, 1, 6.95, 0.49, "frame", "payload_mount", "landing_gear", material="alloy", volume_mm3=3 * made_mm3, density_kg_m3=2700.0,
+                  position_mm=[0, 0, -400 / 3], positions_mm=[[0, 0, -400 / 3]]),
+             item("radio", "radio", 1, 0.05, 0.01, "radio")]
+    total, centre, inertia = mass_properties(items)
+    mass = {"items": items, "total_kg": total, "worst_case_kg": worst_mass(items), "centre_of_mass_mm": centre, "inertia_kg_m2": inertia}
 
-    def load_at(force, moment, x):
-        return {"force_n": [0, 0, force], "moment_nm": [0, moment, 0], "at_mm": [x, 0, 0]}
     stresses = [{"part": n, "material": "alloy", "kind": "yield", "stress_mpa": 100.0} for n, r in names if r in solid and r != "arm_tube"]
     stresses += [{"part": n, "material": "arm_tube", "kind": k, "stress_mpa": 20.0} for n, r in names if r == "arm_tube" for k in TUBE_STRENGTHS]
-    analyses = [{"name": c, "strength": copy.deepcopy(stresses), "load_case": c, "parts": [n for n, r in names if r in solid], "cad_sha256": "abc",
-                 "mesh_volume_mm3": {n: 1000.0 for n, r in names if r in solid},
-                 "loads": [load_at(100.0, 0, 700)], "reactions": [load_at(-100.0, 70.0, 0)],
-                 "elements": 1000, "elements_fine": 4000, "peak_mpa": 98.0, "peak_fine_mpa": 100.0,
-                 "hand_calc": {"what": "root bending stress", "by_hand": 60.0, "by_fea": 62.0}} for c in LOAD_CASES]
     plugins = "".join(f'<joint name="r{n}"/><plugin name="x::MulticopterMotorModel"><jointName>r{n}</jointName>'
                       f"<motorNumber>{n}</motorNumber><turningDirection>{'cw' if n % 2 else 'ccw'}</turningDirection>"
                       "<motorConstant>9e-4</motorConstant><momentConstant>0.04</momentConstant>"
@@ -2452,6 +3096,11 @@ def fixed_sample():
     for k, limits in SAMPLE_RANGES.items():
         options["load_assumptions"][k]["range"] = limits
     loads = sample_loads(options, parts, requirements)
+    analyses = [{"name": c["name"], "strength": copy.deepcopy(stresses), "load_case": c["name"], "load_factor": 1, "parts": [n for n, r in names if r in solid], "cad_sha256": "abc",
+                 "mesh_volume_mm3": {n: shapes[n][2] for n, r in names if r in solid},
+                 "loads": copy.deepcopy(c["applied"]), "reactions": copy.deepcopy(c["inertia"]),
+                 "elements": 1000, "elements_fine": 4000, "peak_mpa": 98.0, "peak_fine_mpa": 100.0,
+                 "hand_calc": {"what": "root bending stress", "by_hand": 60.0, "by_fea": 62.0}} for c in loads["cases"]]
     (clamped_hz, tip_kg), states = clamped_arm(parts["arm_tube"], 1.0, 0.7), {}
     for state, total in (("full", 41.26), ("empty", 31.26)):
         hub = {"hub_mass_kg": total - 6 * tip_kg, "hub_roll_inertia_kg_m2": 0.7, "hub_pitch_inertia_kg_m2": 0.9}
@@ -2460,16 +3109,17 @@ def fixed_sample():
     return {
         "req": requirements, "parts": parts, "options": options,
         "ev": {"propulsion": {"voltage_v": 54.0, "curve": [[r[0], r[1], r[3]] for r in rows]}, "arm": {"arm_tube": dict(tube)},
-               "cad": cad, "mass": {"items": items},
+               "cad": cad, "mass": mass,
                "flight": {"hover_time_min": 46.0, "avionics_power_w": 50.0, "end_of_flight_voltage_v": 49.0},
                "arm_modes": {"arm_tube": dict(tube), "free_length_mm": 700.0,
                              "states": states, "vibration": {"unbalance_kg_m": 1e-4, "damping_ratio": 0.02,
                                                              "flight_controller_m_s2": 30.0, "payload_m_s2": 10.0}},
                "stress": {"arm_tube": dict(tube), "analyses": analyses},
                "landing": {"available_stroke_mm": 260.0, "deceleration_g": 5.0, "absorber_efficiency": 0.9},
-               "search": search, "loads": loads, "structure": sample_structure(options, parts, requirements, loads),
+               "search": search, "loads": loads, "measured": sample_measurement(cad), "structure": sample_structure(options, parts, requirements, loads),
                "flight_sim": sample_flight_sim(options, parts, requirements)},
-        "files": {PARAMS: "BAT1_CAPACITY 108000.0\n", SDF: f"<sdf>{plugins}</sdf>"}}
+        "files": {PARAMS: "BAT1_CAPACITY 108000.0\n", SDF: f"<sdf>{plugins}</sdf>",
+                  AIRFRAME: '{"service_assumptions": {"seconds_per_screw": 20, "seconds_per_plug": 10}}'}}
 
 
 def sample_design():
@@ -2515,6 +3165,15 @@ def heavier(arms, factor):
              **{k: a[k] * factor for k in ("root_shear_n", "root_moment_nm", "root_torsion_nm")}} for a in arms]
 
 
+def scaled(loads, factor):
+    return [{**f, **{k: [v * factor for v in f[k]] for k in ("force_n", "moment_nm")}} for f in loads]
+
+
+def resized(a, factor):
+    """A stress analysis with loads and matching reactions of another size."""
+    return {**a, "loads": scaled(a["loads"], factor), "reactions": scaled(a["reactions"], factor)}
+
+
 def moved(arms, order):
     """The same arm loads at other arms."""
     return [{**a, "azimuth_deg": arms[k]["azimuth_deg"]} for a, k in zip(arms, order)]
@@ -2533,8 +3192,8 @@ CASES = [
     ("motor_data", ("ev", "propulsion", "curve", 2, 1), 18.0 * 1.02, None),
     ("motor_data", ("ev", "propulsion", "curve", 2, 1), 18.0 * 1.021, "current_a at 8000 g"),
     ("motor_data", ("ev", "propulsion", "curve", 2, 2), 2800 * 0.979, "rpm at 8000 g"),
-    ("motor_rating", (*MASS, 5, "unit_mass_kg"), 9.36, None),
-    ("motor_rating", (*MASS, 5, "unit_mass_kg"), 9.37, "hover thrust per motor"),
+    ("motor_rating", (*MASS, 5, "unit_mass_kg"), 9.31, None),
+    ("motor_rating", (*MASS, 5, "unit_mass_kg"), 9.32, "hover thrust per motor"),
     ("motor_rating", ("parts", "motor", "rated_thrust_g"), [5000, 7000], "at most 42 kg takeoff mass"),
     ("motor_rating", ("parts", "motor", "rated_thrust_g"), GONE, "no rated_thrust_g"),
     ("motor_rating", ("parts", "motor", "rated_thrust_g"), [7500], "no rated_thrust_g"),
@@ -2549,6 +3208,7 @@ CASES = [
     ("battery_size", (*CAD, "battery_packs"), [], "0 packs"),
     ("battery_size", (*CAD, "battery_packs", 0, "size_mm"), [240, 110, 78], "is drawn"),  # Rev 4
     ("battery_size", (*CAD, "battery_packs", 0, "center_mm", 1), -94.9, "overlap at maximum"),
+    ("battery_size", (*CAD, "battery_packs", 0, "center_mm"), [10, -105, 0], "pack 1 at maximum size does not fit"),  # spoiled: 10 mm out of the bay
     ("battery_size", (*CAD, "battery_bay", "max_mm", 0), 102.5, None),
     ("battery_size", (*CAD, "battery_bay", "max_mm", 0), 102.4, "does not fit"),
     ("battery_size", ("parts", "battery_pack", "size_tolerance_mm"), GONE, "no size tolerance"),
@@ -2569,6 +3229,108 @@ CASES = [
     ("weight", ("parts", "arm_tube", "mass_tolerance_fraction"), GONE, "no mass tolerance for arm_tube"),
     ("weight", ("parts", "arm_tube", "mass_tolerance_fraction"), 0.01 / 0.21, None),
     ("weight", ("parts", "arm_tube", "mass_tolerance_fraction"), 0.048, "arm_tube tolerance 0.01 kg, supplier states"),
+    ("weight", (*MASS, 5, "unit_mass_kg"), 6.95 * 1.0009, None),
+    ("weight", (*MASS, 5, "unit_mass_kg"), 6.95 * 1.0011, "frame: mass kg against volume x density"),  # Rev 4 masses were typed in
+    ("weight", (*MASS, 5, "material"), None, "its mass has no basis"),
+    ("weight", (*MASS, 5, "volume_mm3"), GONE, "its mass has no basis"),
+    ("weight", (*MASS, 5), lambda i: {**i, "density_kg_m3": 1350.0, "unit_mass_kg": 3.475}, "density 1350 kg/m3, sources for alloy give 2700"),
+    ("weight", ("parts", "_materials", "alloy", "density_kg_m3"), GONE, "sources for alloy give none"),
+    ("weight", (*MASS, 5), lambda i: {**i, "volume_mm3": i["volume_mm3"] / 2, "unit_mass_kg": 3.475}, "frame: volume mm3 against the CAD"),
+    ("weight", (*CAD, "parts", 0, "material"), "laminate", "CAD part hub is laminate, not alloy"),
+    ("weight", (*CAD, "parts", 1, "bought"), "radio", "CAD part arm_tube0 is radio, not arm_tube"),
+    ("weight", MASS[:2], lambda m: {**m, "worst_case_kg": 42.3585, "items": [{**i, "tolerance_kg": 0.03 * 6.95} if i["name"] == "frame" else i for i in m["items"]]},
+     None),
+    ("weight", (*MASS, 5, "tolerance_kg"), 0.208, "below 3% of its mass"),
+    ("weight", (*CAD, "parts", 1, "volume_mm3"), lambda v: v * 0.85, "arm_tube volume in the CAD"),
+    ("weight", (*MASS, 2, "positions_mm"), lambda x: x[:2], "batteries: 2 positions for 3 pieces"),
+    ("weight", (*MASS, 2, "position_mm"), [10, 0, 0], "not the middle of positions_mm"),
+    ("weight", (*MASS, 4), lambda i: {**i, "position_mm": [0, 0, 252], "positions_mm": [[0, 0, 252]]}, "chute: placed 2.0 mm from its CAD parts"),
+    ("weight", (*MASS, 2, "positions_mm"), [[0, -100, 0], [0, 0, 0], [0, 100, 0]], "batteries: no piece at CAD part battery_pack0"),
+    ("weight", (*MASS, 1, "own_inertia_kg_m2", 0), 1.0, "motors: own inertia 1 kg m2 about x"),
+    ("weight", (*MASS, 0, "own_inertia_kg_m2"), [0.1, 0.1, 0.3], "payload: own inertia"),
+    ("weight", (*MASS, 0, "own_inertia_kg_m2"), [0, 0, 0], "impossible for a real body"),
+    ("weight", (*MASS[:2], "total_kg"), lambda v: v * 1.0011, "total_kg"),
+    ("weight", (*MASS[:2], "worst_case_kg"), lambda v: v * 0.99, "worst_case_kg"),
+    ("weight", (*MASS[:2], "centre_of_mass_mm", 2), lambda v: v + 0.49, None),
+    ("weight", (*MASS[:2], "centre_of_mass_mm", 2), lambda v: v + 0.51, "centre_of_mass_mm z"),
+    ("weight", (*MASS[:2], "inertia_kg_m2", 0), lambda v: v * 1.0049, None),
+    ("weight", (*MASS[:2], "inertia_kg_m2", 0), lambda v: v * 1.0051, "inertia_kg_m2 x"),
+    ("benchmark", ("req", "benchmark_hover_min", "value"), 54.9, None),
+    ("benchmark", ("req", "benchmark_hover_min", "value"), 55.0, "hover with 5 kg payload at 37.64 kg"),
+    ("benchmark", ("req", "benchmark_payload_kg", "value"), 10.0, "hover with 10 kg payload at 42.64 kg"),
+    ("benchmark", ("parts", "radio", "power_w"), [400.0, 400.0], "hover with 5 kg"),  # electronics drawing more than assumed
+    ("benchmark", ("parts", "radio", "power_w"), [50.0, 400.0], None),
+    ("benchmark", (*MASS, 5, "unit_mass_kg"), 9.0, "hover with 5 kg"),
+    ("benchmark", ("req", "benchmark_hover_min"), GONE, "not decided"),
+    ("benchmark", MASS, [], "empty"),
+    ("clearances", (*CAD, "clearances", 0, "gap_mm"), 9.8, "reported gap 9.8 mm, but their boxes are 10.0"),
+    ("clearances", ("req", "equipment_clearance_min_mm", "value"), 10.1, "gap 10.00 mm, needs 10.1 mm"),
+    ("clearances", (*CAD, "clearances"), [], None),  # boxes exactly 10 mm apart need no other proof
+    ("clearances", (*CAD, "parts", 13, "box_mm", 1, 1), -57.0, None),
+    ("clearances", (*CAD,), lambda c: {**c, "clearances": [], "parts": [{**p, "box_mm": [p["box_mm"][0], [102.5, -57.0, 77.5]]} if p["name"] == "battery_pack0" else p
+                                                                       for p in c["parts"]]}, "boxes are 9.5 mm apart and no measured gap"),
+    ("clearances", (*CAD, "joints"), lambda x: [*x, {**x[0], "a": "battery_pack0", "b": "battery_pack1"}], None),
+    ("clearances", (*CAD, "motors", 0, "position_mm", 2), 90.0, None),
+    ("clearances", (*CAD, "motors", 0, "position_mm", 2), 89.9, "propeller 1: the box of arm_tube0 is 49.9 mm away"),
+    ("clearances", (*CAD, "clearances"), lambda x: [*x, {"a": "disc0", "b": "arm_tube0", "gap_mm": 60.0}], None),
+    ("clearances", (*CAD, "clearances"), lambda x: [*x, {"a": "disc0", "b": "arm_tube0", "gap_mm": 49.0}], "disc0 to arm_tube0: gap 49.00 mm, needs 50"),
+    ("clearances", (*CAD, "clearances"), lambda x: [*x, {"a": "p", "b": "q", "gap_mm": 60.0}], "names no part"),
+    ("clearances", (*CAD, "motors"), [], "no propeller discs"),
+    ("clearances", (*CAD, "lines", "parachute_line_gap_mm"), 0, "parachute_line_gap_mm is 0 mm"),  # lines through the batteries
+    ("clearances", (*CAD, "lines", "canopy_path_gap_mm"), GONE, "canopy_path_gap_mm is None"),
+    ("clearances", (*CAD, "view", "half_angle_clear_deg"), 37.5, None),
+    ("clearances", (*CAD, "view", "half_angle_clear_deg"), 37.4, "clear view"),
+    ("clearances", ("parts", "_reference_payload", "size_mm"), [301, 126, 156], "does not fit the payload space"),
+    ("cad_measured", ("ev", "measured", "parts"), [], "no solids"),
+    ("cad_measured", ("ev", "measured", "pairs", 0), lambda p: {**p, "gap_mm": 0.5, "contact_mm2": 0.0}, "measured gap 0.50 mm, limit 0.1 mm"),  # spoiled: clamp moved
+    ("cad_measured", ("ev", "measured", "pairs", 0), lambda p: {**p, "gap_mm": 0.5, "contact_mm2": 0.0}, "arm_tube0 + motor0 touches no part of the frame"),
+    ("cad_measured", ("ev", "measured", "pairs", 0, "gap_mm"), 0.02, None),
+    ("cad_measured", ("ev", "measured", "pairs", 0, "gap_mm"), 0.021, "reported gap mm 0, should be 0.021"),
+    ("cad_measured", ("ev", "measured", "pairs", 0, "contact_mm2"), 520.0, None),
+    ("cad_measured", ("ev", "measured", "pairs", 0, "contact_mm2"), 250.0, "reported contact mm2 500, should be 250"),
+    ("cad_measured", ("ev", "measured", "pairs", 6, "holes"), [[1.6, 1.7]] * 3, "4 m3 bolts reported, 3 matching holes") ,
+    ("cad_measured", ("ev", "measured", "pairs", 6, "holes"), [[1.6, 2.5]] * 4, "0 matching holes"),
+    ("cad_measured", ("ev", "measured", "pairs", 0, "holes"), [], None),  # clamp bolts pass beside the tube
+    ("cad_measured", ("ev", "measured", "pairs", 0, "overlap_mm3"), 0.02, "arm_tube0 and hub overlap by 0.02 mm3"),
+    ("cad_measured", ("ev", "measured", "pairs"), lambda x: x[:12] + x[13:], "battery_pack0 touches no part of the frame, nearest is battery_pack1 at 10.00 mm"),  # Rev 4
+    ("cad_measured", ("ev", "measured", "pairs", 19, "gap_mm"), 9.95, "battery_pack0 to battery_pack1: measured gap 9.95 mm"),
+    ("cad_measured", ("ev", "measured", "parts", 0, "solids"), 2, "hub is 2 solids"),  # Rev 4 upper hub plate
+    ("cad_measured", ("ev", "measured", "parts", 0, "valid"), False, "hub is not a valid solid"),
+    ("cad_measured", ("ev", "measured", "parts", 0, "volume_mm3"), lambda v: v * 1.0009, None),
+    ("cad_measured", ("ev", "measured", "parts", 0, "volume_mm3"), lambda v: v * 1.0011, "hub: reported volume"),
+    ("cad_measured", ("ev", "measured", "parts", 0, "centre_mm", 0), 0.2, "hub: reported centre is 0.20 mm off"),
+    ("cad_measured", ("ev", "measured", "parts", 0, "box_mm", 0, 0), -251.0, "hub: reported box is 1.00 mm off"),
+    ("cad_measured", ("ev", "measured", "parts", 0), lambda p: {**p, "name": "x", "label": "x"}, "x is in the CAD file but not in cad.json"),
+    ("cad_measured", ("ev", "measured", "parts", 0), lambda p: {**p, "name": "x", "label": "x"}, "hub is not one shape in the CAD file"),
+    ("cad_measured", ("ev", "measured", "discs", 0), [49.0, "arm_tube0"], "propeller 1 to arm_tube0: measured gap 49.00 mm"),
+    ("cad_measured", ("ev", "measured", "discs"), [], "propeller discs were not all measured"),
+    ("arm_change", ("req", "arm_change_max_min", "value"), 6.33, "arm change 6.33 min"),
+    ("arm_change", ("req", "arm_change_hex_keys_max", "value"), 1, "hex keys 2.00"),
+    ("arm_change", (*CAD, "service", "arm", "hex_keys_mm"), [], "no hex key listed"),
+    ("arm_change", (*CAD, "service", "arm", "glue_cut"), True, "glue must be cut"),  # Rev 4 arms were glued into sleeves
+    ("arm_change", (*CAD, "joints", 0), lambda j: {**j, "type": "bonded", "fasteners": 0}, "arm_tube0 is glued to hub"),
+    ("arm_change", (*CAD, "joints", 6), lambda j: {**j, "type": "bonded", "fasteners": 0}, None),
+    ("arm_change", (*CAD, "service", "arm", "key_paths_clear"), False, "cannot reach every arm bolt"),
+    ("arm_change", (*CAD, "service", "arm"), lambda a: {**a, "screws": 3, "minutes": 3.0}, "counts 3 screws, one joint of an arm has 4"),
+    ("arm_change", (*CAD, "service", "arm"), lambda a: {**a, "plugs": 0, "minutes": 16 / 3}, "no plug for the motor"),
+    ("arm_change", (*CAD, "service", "arm", "minutes"), 5.0, "arm change minutes 5"),
+    ("arm_change", (*CAD, "service", "arm"), lambda a: {**a, "screws": 14, "minutes": 10 + 1 / 3}, "arm change 10.33 min"),
+    ("battery_and_electronics", (*CAD, "service", "battery", "tools"), ["hex key"], "battery change tools 1.00"),
+    ("battery_and_electronics", (*CAD, "service", "battery", "path_clear"), False, "way out for a battery"),
+    ("battery_and_electronics", (*CAD, "service", "battery", "direction"), "-z", "must be upward or sideways"),
+    ("battery_and_electronics", (*CAD, "service", "battery", "minutes"), GONE, "gives no minutes"),
+    ("battery_and_electronics", (*CAD, "service", "battery", "minutes"), 1.0, "battery change minutes 1"),
+    ("battery_and_electronics", (*CAD, "service", "battery"), lambda b: {**b, "plugs": 0, "minutes": 1.0}, "at least one plug"),
+    ("battery_and_electronics", (*CAD, "service", "battery"), lambda b: {**b, "straps": 4, "minutes": 7 / 3}, "battery change 2.33 min"),
+    ("battery_and_electronics", (*CAD, "service", "electronics", "radio", "covers_removed"), 2, "radio: covers to open 2.00"),
+    ("battery_and_electronics", (*CAD, "service", "electronics"), {}, "radio is not in the electronics list"),
+    ("battery_and_electronics", (*CAD, "parts", 19), GONE, "no electronics in the CAD"),
+    ("line_error", ("req", "line_error_max_m"), GONE, "limit line_error_max_m is not decided"),  # today
+    ("line_error", ("req", "line_error_p99_max_m", "value"), None, "limit line_error_p99_max_m is not decided"),
+    ("line_error", ("req", "line_error_p99_max_m", "value"), 1.1, None),
+    ("line_error", ("req", "line_error_p99_max_m", "value"), 1.09, "hover_turbulence: p99 drift 1.10 m"),
+    ("line_error", (*FLOWN, 1, "metrics", "position_error_m", "max"), 82.8, "gust_from_mean: max drift 82.80 m"),  # Rev 5 at 12 m/s
+    ("line_error", FLOWN, [], "no drift for hover_turbulence"),
     ("weight", ("parts", "motor", "mass_tolerance_kg"), GONE, "no mass tolerance for motor"),
     ("weight", ("parts", "battery_pack", "mass_tolerance_kg"), None, "no mass tolerance for battery_pack"),
     ("hover_time", ("req", "hover_time_min", "value"), 46.0, None),
@@ -2648,19 +3410,49 @@ CASES = [
     ("load_path", (*CAD, "parts", 1, "structural"), False, "motor0 is not joined"),
     ("load_path", (*CAD, "overlaps"), [{"a": "hub", "b": "arm_tube0", "volume_mm3": 3.0}], "overlap by 3"),
     ("load_path", (*CAD, "pairs_checked"), 0, "tested for overlap"),
+    ("load_path", (*CAD, "cad_sha256"), "old", "not the hash of cad_file"),
+    ("load_path", (*CAD, "joints", 0, "bolt"), None, "bolt size and grade"),
+    ("load_path", (*CAD, "joints", 0, "grade"), "", "bolt size and grade"),
+    ("load_path", (*CAD, "joints", 0), lambda j: {**j, "type": "bonded", "fasteners": 0, "bolt": None, "grade": None}, None),
+    ("load_path", (*CAD, "parts", 19), GONE, "0 radio in the CAD, should be 1"),
+    ("load_path", (*CAD, "parts", 19, "bought"), "ghost", "ghost is not in parts.json"),
+    ("load_path", (*CAD, "parts", 19, "bought"), None, "radio needs either a material or a bought part"),
+    ("load_path", (*CAD, "parts", 19, "material"), "alloy", "radio needs either"),
+    ("load_path", (*CAD, "parts", 19, "role"), "motor", "radio has role motor"),
+    ("load_path", (*CAD, "parts", 13, "role"), "box", "battery_pack0 has role box"),
+    ("load_path", (*CAD, "parts", 13, "box_mm", 1, 0), 102.1, None),  # 0.5 mm short of 205
+    ("load_path", (*CAD, "parts", 13, "box_mm", 1, 0), 101.9, "battery_pack0 is drawn"),
+    ("load_path", (*CAD, "parts", 13, "box_mm", 1, 0), 100.0, "battery_pack0 is drawn"),  # nominal size, without the tolerance
+    ("load_path", (*CAD, "parts", 13, "box_mm", 1, 0), 110.0, None),  # tilted: larger box, same volume
+    ("load_path", (*CAD, "parts", 13), lambda p: {**p, "box_mm": [p["box_mm"][0], [110.0, *p["box_mm"][1][1:]]], "volume_mm3": 3.2e6}, "battery_pack0 is drawn"),
+    ("load_path", (*CAD, "battery_packs", 0, "center_mm", 0), 1.1, "battery_packs entry 1 is not where"),
+    ("load_path", (*CAD, "battery_packs", 0, "center_mm", 0), 1.0, None),
+    ("load_path", (*CAD, "motors", 0, "position_mm", 0), 700.0, "motors entry 1 is not above"),
     ("stress_geometry", STRESS, [], "no analyses"),
     ("stress_geometry", (*STRESS, 0, "cad_sha256"), "old", "not run on the current CAD"),
-    ("stress_geometry", (*STRESS, 0, "mesh_volume_mm3", "hub"), 1020.0, None),
-    ("stress_geometry", (*STRESS, 0, "mesh_volume_mm3", "hub"), 1021.0, "mesh volume of hub"),
+    ("stress_geometry", (*STRESS, 0, "mesh_volume_mm3", "hub"), lambda v: v * 1.0199, None),
+    ("stress_geometry", (*STRESS, 0, "mesh_volume_mm3", "hub"), lambda v: v * 1.021, "mesh volume of hub"),
     ("stress_geometry", (*STRESS, 0, "mesh_volume_mm3", "hub"), GONE, "do not match"),
     ("stress_geometry", ("ev", "stress", "arm_tube", "axial_modulus_mpa"), 135000.0, "axial_modulus"),
     ("equilibrium", STRESS, [], "no analyses"),
     ("equilibrium", (*STRESS, 0, "loads"), [], "empty"),
     ("equilibrium", (*STRESS, 0, "reactions"), [], "empty"),
-    ("equilibrium", (*STRESS, 0, "reactions", 0, "force_n", 2), -101.1, "force out of balance"),
-    ("equilibrium", (*STRESS, 0, "reactions", 0, "moment_nm", 1), 70.3, None),
-    ("equilibrium", (*STRESS, 0, "reactions", 0, "moment_nm", 1), 0, "moment out of balance"),
-    ("equilibrium", (*STRESS, 0, "loads", 0, "force_n", 2), 0, "no load applied"),
+    ("equilibrium", (*STRESS, 0, "reactions", 0, "force_n", 2), lambda v: v * 1.011, "force out of balance"),
+    ("equilibrium", (*STRESS, 0, "reactions", 0, "force_n", 2), lambda v: v * 1.009, None),
+    ("equilibrium", (*STRESS, 6, "reactions", 0, "moment_nm"), [0, 0, 0], "moment out of balance"),
+    ("equilibrium", (*STRESS, 0, "loads"), lambda x: scaled(x, 0), "no load applied"),
+    ("equilibrium", (*STRESS, 5), lambda a: resized(a, 0.5), "hard_landing_level: loads are not those of hard_landing_level: force out of balance"),  # spoiled design
+    ("equilibrium", STRESS, lambda x: [resized(a, 0.5) for a in x], "motor_failure_peak: loads are not those of"),
+    ("equilibrium", (*STRESS, 5), lambda a: resized(a, 0.991), None),
+    ("equilibrium", (*STRESS, 5), lambda a: resized(a, 0.989), "loads are not those of"),
+    ("equilibrium", (*STRESS, 5), lambda a: {**resized(a, 0.5), "load_factor": 0.5}, "load_factor is 0.5, must be 1"),
+    ("equilibrium", (*STRESS, 5, "load_factor"), 1.001, "load_factor is 1.001"),
+    ("equilibrium", (*STRESS, 5, "load_factor"), GONE, "load_factor is None"),
+    ("equilibrium", (*STRESS, 5, "load_case"), "hard_landing", "hard_landing is not a case in loads.json"),  # a group, not a case
+    ("equilibrium", (*STRESS, 5, "load_case"), "hover", "loads are not those of hover"),
+    ("equilibrium", (*STRESS, 0, "loads"), lambda x: [{"force_n": [0, 0, sum(f["force_n"][2] for f in x)], "moment_nm": [0, 0, 0], "at_mm": [0, 0, 0]}],
+     "sum of force x distance"),  # the same total in the middle, which bends no arm
+    ("equilibrium", (*STRESS, 0, "loads"), lambda x: [y for f in x for y in scaled([f, f], 0.5)], None),  # spread over more nodes
     ("mesh_quality", STRESS, [], "no analyses"),
     ("mesh_quality", (*STRESS, 0, "peak_mpa"), 95.0, None),
     ("mesh_quality", (*STRESS, 0, "peak_mpa"), 94.9, "finer mesh"),
@@ -2694,7 +3486,9 @@ CASES = [
     ("strength", ("req", "strength_safety_factor"), GONE, "not decided"),
     ("strength", ("req", "stress_within_allowable", "value"), False, "needs a new rule"),
     ("load_cases", STRESS, [], "no analysis for hover"),
-    ("load_cases", (*STRESS, 5), GONE, "no analysis for handling"),
+    ("load_cases", (*STRESS, 9), GONE, "no analysis for handling_two_tips"),
+    ("load_cases", (*STRESS, 10), GONE, "no analysis for motor_failure_peak"),  # motor_failure alone used to be enough
+    ("load_cases", LOAD, [], "no load cases"),
     ("load_cases", STRESS, lambda all_: [{**a, "parts": ["hub"]} for a in all_], "arm_tube0 is in no analysis"),
     ("load_cases", (*CAD, "parts"), [], "no structural parts"),
     # cases follow the order of LOADS: 0 hover, 3 yaw and pitch, 4 motor failure, 5 level and 6 one-sided landing, 8 parachute landing, 10 motor failure peak
@@ -3169,6 +3963,39 @@ def self_test():
     assert [len(opening_force_faults(force, f)) for f in ([550.0, 5100.1], [549.9, 5100.0])] == [2, 1]
     assert [quantile(range(1, 1001), q) for q in (0.5, 0.99, 0.999, 1)] == [500, 990, 999, 1000]
 
+    # Mass properties by hand: 2 kg at x = +/-1 m and 4 kg at the centre, each piece with its own 0.1 kg m2 about every axis.
+    pieces = [{"unit_mass_kg": 2.0, "positions_mm": [[1000, 0, 0], [-1000, 0, 0]], "own_inertia_kg_m2": [0.1] * 3},
+              {"unit_mass_kg": 4.0, "positions_mm": [[0, 0, 0]], "own_inertia_kg_m2": [0.1] * 3}]
+    total, centre, inertia = mass_properties(pieces)
+    assert total == 8 and centre == [0, 0, 0] and all(map(math.isclose, inertia, (0.3, 4.3, 4.3)))
+    pieces[1]["positions_mm"] = [[0, 0, 800]]  # the centre rises to 400: 4 x 0.4^2 above it and 4 x 0.4^2 below
+    assert mass_properties(pieces)[1] == [0, 0, 400] and all(map(math.isclose, mass_properties(pieces)[2], (1.58, 5.58, 4.3)))
+    unit = [[0, 0, 0], [1, 1, 1]]
+    assert box_gap(unit, [[4, 5, 0], [6, 6, 1]]) == 5 and box_gap(unit, [[0.5, 0.5, 0.5], [2, 2, 2]]) == 0
+    assert disc_gap([0, 0, 10], 100, 4, [[-5, -5, 0], [5, 5, 3]]) == 5 and disc_gap([0, 0, 0], 100, 4, [[103, -1, 6], [110, 1, 9]]) == 5
+    assert service_minutes(8, 1, 1, {"seconds_per_screw": 20, "seconds_per_plug": 10}) == 6
+    assert material_densities({"_about": "text", "steel_bolt_8_8": {}, "laminate": {}}, sample_design()["options"]) == {
+        "steel_bolt_8_8": [7850.0], "laminate": [1500.0, 1500.0], "al6061_t651_plate": [2700.0]}
+    # Without --measure-cad the CAD is reported as not measured, with the hash of the file as it is now.
+    global ROOT
+    real_root = ROOT
+    with tempfile.TemporaryDirectory() as folder:
+        try:
+            ROOT = Path(folder)
+            (ROOT / OUT).mkdir(parents=True)
+            (ROOT / "x.step").write_text("solid")
+            (ROOT / OUT / "cad.json").write_text('{"cad_file": "x.step"}')
+            evidence("measured")
+        except NoEvidence as e:
+            told = str(e)
+        finally:
+            ROOT = real_root
+    assert told == f"direct measurement of x.step {hashlib.sha256(b'solid').hexdigest()[:12]}, run with --measure-cad", told
+    # Placeholders are named even if someone marks them confirmed.
+    s = sample_design()
+    s["parts"]["radio"]["notes"] = "PLACEHOLDER: size"
+    assert "radio (placeholder)" in run_check(load_path, s["req"], s["parts"], lambda n: (s["ev"][n], []))[1]
+
     # Tampered evidence files.
     good = {"design/parts.json": "a", "cad/rev5/x.py": "b"}
     assert not input_faults(good, ["design/parts.json"], good)
@@ -3233,6 +4060,40 @@ def self_test():
     print(f"self-test passed: {len(CHECKS)} checks, {len(CASES)} changed designs")
 
 
+def measuring_test():
+    """Needs FreeCAD. Shapes with known answers, spoiled ones, then a copy of the frozen Rev 4 CAD."""
+    def sample(**changed):
+        job = {"cut_mm": 0, "block_up_mm": 0, "pack_up_mm": 0, **changed}
+        with tempfile.TemporaryDirectory() as folder:
+            in_freecad("sample_cad", {**job, "path": f"{folder}/s.FCStd"})
+            return measure_cad(f"{folder}/s.FCStd", [{"centre_mm": [40, 0, 90], "radius_mm": 30, "depth_mm": 40}], ["plate"])
+
+    m = sample()
+    assert m == sample(), "two measurements differ"
+    names = [p["name"] for p in m["parts"]]
+    pair = {(names[p["a"]], names[p["b"]]): p for p in m["pairs"]}
+    holes = 2 * math.pi * 1.6 ** 2
+    by_name = dict(zip(names, m["parts"]))
+    assert math.isclose(by_name["plate"]["volume_mm3"], (4000 - holes) * 3, rel_tol=1e-6) and by_name["plate"]["solids"] == 1
+    joint = pair["plate", "block"]
+    assert joint["gap_mm"] < 1e-6 and math.isclose(joint["contact_mm2"], 600 - holes, rel_tol=1e-6) and joint["holes"] == [[1.6, 1.6]] * 2, joint
+    glued = pair["rod", "sleeve"]
+    assert math.isclose(glued["gap_mm"], 0.05, abs_tol=1e-6) and math.isclose(glued["contact_mm2"], 2 * math.pi * 10 * 20, rel_tol=0.03), glued
+    assert math.isclose(pair["block", "pack"]["gap_mm"], 20, abs_tol=1e-6) and math.isclose(m["discs"][0][0], 47, abs_tol=1e-6) and m["discs"][0][1] == "pack"
+    assert measured_faults(m) == [], measured_faults(m)
+    for changed, words in (({"block_up_mm": 0.5}, "block touches no part of the frame, nearest is plate at 0.50 mm"),
+                           ({"block_up_mm": -0.5}, "overlap by"), ({"pack_up_mm": 10}, "pack touches no part of the frame"),
+                           ({"cut_mm": 4}, "plate is 2 solids, up to 4.00 mm apart"), ({"block_up_mm": 0.1}, None), ({"block_up_mm": 0.11}, "block touches no")):
+        got = "; ".join(measured_faults(sample(**changed)))
+        assert (got == "") if words is None else (words in got), (changed, got)
+
+    rev4 = measured_faults(measure_cad(ROOT / "cad/hexa_x_rev4_master.FCStd", near_mm=4.0))
+    for words in ("CenterPlate_Upper_SIMP is 2 solids", *(f"BoomClamp_{n} is 3 solids, up to 2.60 mm apart" for n in range(6)),
+                  *(f"Battery_14S1P_11Ah_{n} touches no part of the frame" for n in range(3))):
+        assert any(words in f for f in rev4), (words, rev4)
+    print(f"CAD measuring test passed: Rev 4 has {len(rev4)} faults")
+
+
 # --- Main ---
 
 def git(*args):
@@ -3240,12 +4101,15 @@ def git(*args):
 
 
 def main():
-    if sys.argv[1:] == ["--self-test"]:
-        return self_test()
-    if sys.argv[1:]:
+    flags = set(sys.argv[1:])
+    if flags - {"--self-test", "--measure-cad"}:
         sys.exit(__doc__)
+    measure = "--measure-cad" in flags
+    if "--self-test" in flags:
+        self_test()
+        return measuring_test() if measure else print("CAD measuring not tested, add --measure-cad")
     problems = load("checks/problems.json")
-    results = evaluate(problems, load("design/requirements.json"), load("design/parts.json"))
+    results = evaluate(problems, load("design/requirements.json"), load("design/parts.json"), ev=functools.partial(evidence, measure=measure))
     titles = {p["id"]: p["title"] for p in problems}
     for state in ("ERROR", "FAILING", "PROVISIONAL", "READY", "BLOCKED", "SOLVED"):
         rows = sorted((i, d) for i, (s, d) in results.items() if s == state)

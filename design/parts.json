@@ -112,7 +112,8 @@
       "proof_stress_mpa": 580.0,
       "confirmed": true,
       "source": "https://cdn.standards.iteh.ai/samples/5292/76a517e749724f938a67424f2aa0dcdd/ISO-898-1-1988.pdf",
-      "notes": "ISO 898-1:1988, up to M16, superseded edition. Shear strength not found."
+      "notes": "ISO 898-1:1988, up to M16, superseded edition. Shear strength not found.",
+      "density_kg_m3": 7850.0
     },
     "steel_bolt_12_9": {
       "strengths_mpa": {
@@ -122,7 +123,8 @@
       "proof_stress_mpa": 970.0,
       "confirmed": true,
       "source": "https://cdn.standards.iteh.ai/samples/5292/76a517e749724f938a67424f2aa0dcdd/ISO-898-1-1988.pdf",
-      "notes": "As above"
+      "notes": "As above",
+      "density_kg_m3": 7850.0
     },
     "carbon_plate": {
       "strengths_mpa": {
@@ -132,7 +134,8 @@
       },
       "confirmed": false,
       "source": "https://www.rockwestcomposites.com/204-24.html",
-      "notes": "Rock West 204-24, calculated by the maker and not guaranteed; the page prints no units, psi assumed as on its other pages. Service limit 80 to 93 C. Bearing strength, stiffness and density still needed. Tested tensile strength of the Easy Composites plate is 558 to 644 MPa. Published bearing values for similar laminates range from 313 MPa at 80 C to about 1,370 MPa depending on bolt torque."
+      "notes": "Rock West 204-24, calculated by the maker and not guaranteed; the page prints no units, psi assumed as on its other pages. Service limit 80 to 93 C. Bearing strength, stiffness and density still needed. Tested tensile strength of the Easy Composites plate is 558 to 644 MPa. Published bearing values for similar laminates range from 313 MPa at 80 C to about 1,370 MPa depending on bolt torque.",
+      "density_kg_m3": 1520.0
     },
     "epoxy_dp460": {
       "strengths_mpa": {
@@ -150,7 +153,65 @@
       },
       "confirmed": false,
       "source": "https://www.toraycma.com/wp-content/uploads/2510-Prepreg-System.pdf",
-      "notes": "T700S plain weave. Open-hole tension at 22 C and open-hole compression at 82 C wet for a 25/50/25 layup; shear is a single-ply value at 82 C wet. Lot averages, not design allowables. Bearing not published."
+      "notes": "T700S plain weave. Open-hole tension at 22 C and open-hole compression at 82 C wet for a 25/50/25 layup; shear is a single-ply value at 82 C wet. Lot averages, not design allowables. Bearing not published.",
+      "density_kg_m3": 1502.0
+    },
+    "leg_tube_ec_woven": {
+      "strengths_mpa": {
+        "axial_tensile": 650.0
+      },
+      "density_kg_m3": 1521.6,
+      "confirmed": false,
+      "source": "https://media.easycomposites.eu/datasheets/EC-TDS-Carbon-Fibre-Woven-Finish-Tube.pdf Typical tube; compressive strength not stated",
+      "notes": "Density from the maker's mass per metre and size. Strengths are under leg_tubes in options.json; compressive strength not published."
+    },
+    "leg_guide_rockwest": {
+      "strengths_mpa": {
+        "axial_tensile": 769.0,
+        "axial_compressive": 965.0,
+        "hoop_tensile": 320.0,
+        "hoop_compressive": 467.0,
+        "shear": 66.0
+      },
+      "density_kg_m3": 1526.8,
+      "confirmed": false,
+      "source": "https://www.rockwestcomposites.com/46708.html",
+      "notes": "Same tube as the arms; strengths as arm_tube."
+    },
+    "hexcel_5052_1.0": {
+      "strengths_mpa": {},
+      "density_kg_m3": 16.0,
+      "confirmed": true,
+      "source": "p to 30% higher, lower when loaded at an angle. https://www.hexcel.com/wp-content/uploads/2026/01/HexWebHoneycombAttributesandProperties.pdf",
+      "crush_mpa": 0.17
+    },
+    "hexcel_5052_1.6": {
+      "strengths_mpa": {},
+      "density_kg_m3": 26.0,
+      "confirmed": true,
+      "source": "p to 30% higher, lower when loaded at an angle. https://www.hexcel.com/wp-content/uploads/2026/01/HexWebHoneycombAttributesandProperties.pdf",
+      "crush_mpa": 0.28
+    },
+    "hexcel_5052_2.3": {
+      "strengths_mpa": {},
+      "density_kg_m3": 37.0,
+      "confirmed": true,
+      "source": "p to 30% higher, lower when loaded at an angle. https://www.hexcel.com/wp-content/uploads/2026/01/HexWebHoneycombAttributesandProperties.pdf",
+      "crush_mpa": 0.52
+    },
+    "hexcel_5052_3.0": {
+      "strengths_mpa": {},
+      "density_kg_m3": 48.0,
+      "confirmed": true,
+      "source": "p to 30% higher, lower when loaded at an angle. https://www.hexcel.com/wp-content/uploads/2026/01/HexWebHoneycombAttributesandProperties.pdf",
+      "crush_mpa": 0.83
+    },
+    "hexcel_5052_4.5": {
+      "strengths_mpa": {},
+      "density_kg_m3": 72.0,
+      "confirmed": true,
+      "source": "p to 30% higher, lower when loaded at an angle. https://www.hexcel.com/wp-content/uploads/2026/01/HexWebHoneycombAttributesandProperties.pdf",
+      "crush_mpa": 1.79
     }
   },
   "flight_controller": {
