@@ -74,8 +74,11 @@
 {"id": 73, "area": "Structure", "title": "Load cases are not shown to balance", "needs": [2, 71], "check": "load_balance"},
 {"id": 74, "area": "Flight control", "title": "Loads in gusts, after a motor failure and under the parachute are not shown by a trusted flight simulation", "needs": [2, 71], "check": "flight_sim"},
 {"id": 75, "area": "Manufacturing", "title": "Batteries and electronics are not shown to be quick to reach and change", "needs": [62], "check": "battery_and_electronics"},
-{"id": 76, "area": "Power", "title": "Hover time is not shown to be twice the DJI Matrice 400's at twice its benchmark payload", "needs": [3, 12, 21, 22], "check": "benchmark"},
+{"id": 76, "area": "Power", "title": "Hover time with the 5 kg benchmark payload is not shown to meet its target", "needs": [3, 12, 21, 22], "check": "benchmark"},
 {"id": 77, "area": "Structure", "title": "Gaps to equipment, propellers and parachute lines, and the sensor's view, are not shown to be enough", "needs": [62], "check": "clearances"},
 {"id": 78, "area": "Trust", "title": "The CAD's report about itself is not confirmed by measuring the CAD file", "needs": [], "check": "cad_measured"},
-{"id": 79, "area": "Flight control", "title": "Drift from the survey line in wind has no limit, or is above it", "needs": [74], "check": "line_error"}
+{"id": 79, "area": "Flight control", "title": "Drift from the survey line in wind has no limit, or is above it", "needs": [74], "check": "line_error"},
+{"id": 80, "area": "Manufacturing", "title": "The drone is not shown to be ready to fly on 95% of planned days", "needs": [16, 51]},
+{"id": 81, "area": "Payloads", "title": "A payload is not shown to be changed in 5 minutes without tools", "needs": [7]},
+{"id": 82, "area": "Power", "title": "The drone is not shown to land safely after losing one battery", "needs": [21]}
 ]
