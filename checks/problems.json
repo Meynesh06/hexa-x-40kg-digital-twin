@@ -61,7 +61,7 @@
 {"id": 60, "area": "Safety", "title": "Radio approvals are not confirmed", "needs": [5]},
 {"id": 61, "area": "Power", "title": "Hot-weather flight time is not shown to meet the target", "needs": [3, 12, 20, 21, 22], "check": "hover_time"},
 {"id": 62, "area": "Structure", "title": "Not every part is shown to be joined to the frame", "needs": [17, 26, 78], "check": "load_path"},
-{"id": 63, "area": "Structure", "title": "Stress models are not shown to use the CAD shapes", "needs": [62, 73], "check": "stress_geometry"},
+{"id": 63, "area": "Structure", "title": "Stress models are not shown to use the CAD shapes", "needs": [22, 62, 73, 78], "check": "stress_geometry"},
 {"id": 64, "area": "Structure", "title": "Stress loads are not shown to be the calculated load cases, or to balance their reactions", "needs": [63, 73], "check": "equilibrium"},
 {"id": 65, "area": "Structure", "title": "Stress results are not shown to be mesh-independent or to match hand calculations", "needs": [63, 73], "check": "mesh_quality"},
 {"id": 66, "area": "Power", "title": "Battery current is not shown to stay within a confirmed rating", "needs": [12, 21, 22], "check": "battery_current"},

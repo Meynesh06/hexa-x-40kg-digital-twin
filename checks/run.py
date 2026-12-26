@@ -53,16 +53,36 @@ arm_modes   [arm, mass, cad]  arm_tube (as above), free_length_mm, and the free-
               name: heave, roll, pitch, arms (arms bending while the hub stays still). Others are allowed, not checked.
             vibration: {unbalance_kg_m, damping_ratio, flight_controller_m_s2, payload_m_s2}   the assumptions, and
               the worst level over both states and every approved rotor speed
-stress      [cad, loads]  arm_tube (as above), analyses: [{name, load_case, parts: [names], cad_sha256,
-              mesh_volume_mm3: {part: volume}, loads: [LOAD], reactions: [LOAD],
-              elements, elements_fine, peak_mpa, peak_fine_mpa, hand_calc: {what, by_hand, by_fea},
-              strength: [{part, material, kind, stress_mpa}]}]
+stress      [cad, loads]  Only judged against loads.json with basis "cad". arm_tube (as above),
+            thickness_mm: {part: mm}   every plate, and every part on which a bolt bears
+            left_out: [{part, why}]   only parts that touch a single other part and carry no outside load, such as the cover. Each is named as unconfirmed.
+            allowables_mpa: {material: {kind: MPa}}   optional. Any value that differs from the one worked out here is a fault
+            analyses: [{name, load_case, load_factor: 1, parts: [names], cad_sha256, elements, elements_fine,
+              mesh_volume_mm3: {part: volume}   shells: area x thickness, beams: section x length
+              loads: [LOAD]   outside loads only, equal to "applied" of the case.   inertia: [LOAD]   where the masses are
+              reactions: [LOAD]   the six restraints: near zero, see REACTION_SHARE
+              by_fea: {arm_root_moment_nm, arm_root_stress_mpa, clamp_couple_n, plate_chord_n: {arm tube: value},
+                brace_force_n: {brace: N} in every landing case, leg_bending_nm: {guide tube: {hub, foot}} in hard_landing_forward}
+                Sizes without a sign. Root: the outer clamp face, moment and stress of bending there (stress plus axial).
+                Couple: force on the inner clamp station. Chord: force in one hub plate between the stations.
+                Leg: moment about the y axis at the lower hub plate and at the foot.
+              strength: [{part, material, kind, stress_mpa, coarse_mpa, at_mm, peak_mpa, peak_at_mm, singular, state_mpa}]
+              bolts: [{bolt, tension_n, shear_n, bearing_n: {part: N}}]}]
               LOAD: {force_n: [x,y,z], moment_nm: [x,y,z], at_mm: [x,y,z]}
-              load_case: name of a case in loads.json. loads must equal its applied loads; load_factor must be exactly 1
-              strength: the highest stress of each kind in each part, as a size without a sign. kind: yield,
-                axial_tensile, axial_compressive, hoop_tensile, hoop_compressive, shear, bearing, bond_shear,
-                bolt_tensile. Every structural part needs every kind that parts.json gives for its material. Arm tubes
-                use material "arm_tube" and need all five kinds in TUBE_STRENGTHS. Never put strengths here.
+              strength: the highest stress of each kind in each part, as a size without a sign, from the finer mesh; coarse_mpa from the
+                other. material as in cad.json, "arm_tube" for arm tubes. Never put strengths here.
+                peak_mpa, peak_at_mm: the highest value anywhere in the part. If the stress is read elsewhere (at_mm), singular says
+                why, and the distance may be at most one thickness_mm of the part.
+                kinds. Metals: yield (von Mises). Carbon: axial_tensile, axial_compressive, shear, for tubes also hoop_tensile and
+                hoop_compressive (0 if beams cannot give them, then named as unconfirmed), and combined, the point with the highest
+                combined index. Carbon entries give state_mpa: [axial, hoop, shear] at at_mm, with signs. Plates: [x, y, shear] in the
+                laminate axes; axial kinds take the larger of x and y. combined needs only part, material, kind, state_mpa, at_mm.
+                Combined index: (axial/X)^2 + (hoop/Y)^2 + (shear/S)^2, X and Y for tension or compression by sign, at most 1 with
+                the safety factor on the stresses. Not Tsai-Wu: its cross term needs a biaxial test nobody published, and the leg
+                tube has no compressive, hoop or shear strength. The first and last then come from tube_strength_if_missing_mpa.
+                Materials without any strength in parts.json need one entry of any kind and are named as unconfirmed.
+              bolts: every bolt of cad.json that joins two structural parts. bolt: its index there. shear_n: highest shear in the shank.
+                bearing_n: sideways force of the bolt on each structural part it passes through.
 landing     [mass]  available_stroke_mm, deceleration_g, absorber_efficiency
 search      inputs: exactly design/options.json, design/requirements.json, model/rev5.py, model/search.py
             real_drone_test: [{name, published_min, predicted_min, use_in_test}]   every real drone in options.json
@@ -73,6 +93,10 @@ search      inputs: exactly design/options.json, design/requirements.json, model
               order: not rejected, longest hover_min, then motor ... arm_tube alphabetically. The reasons are the
               strings in expected_designs. A value that cannot be calculated is null.
 loads       inputs: exactly design/options.json, design/requirements.json, design/parts.json, model/rev5.py, model/loads.py
+            basis: "sizing" (or absent), or "cad". With "cad" the inputs also list cad.json, mass.json and structure.json, takeoff_mass_kg
+              is worst_case_kg, hard_landing_forward is added, "applied" holds outside loads only (weight goes in "inertia"), and tip_force_n and
+              tip_moment_nm are at the motor unit's mass point in the CAD, with its own turning inertia. root_ values are about the arm axis at
+              the clamp end, so they include the height of that point. The names are in CAD_LOADS.
             takeoff_mass_kg, geometry: {arm_radius_m, clamp_end_radius_m, lever_m}
             cases: [{name, load_case, formula, assumptions: [names in load_assumptions], applied: [LOAD], inertia: [LOAD],
               arms: [{azimuth_deg, tip_force_n, tip_moment_nm, root_shear_n, root_moment_nm, root_torsion_nm}],
@@ -109,6 +133,11 @@ SUN_HEATING_C          20 C          added to the air temperature for a tube in 
 MADE_TOLERANCE         3%            of the mass of a made part, an assumption
 JOINT_GAP_MM           0.1 mm        largest gap between joined faces
 DISC_DEPTH_MM          40 mm         depth of the space kept for a propeller
+FORWARD_DRAG           0.5           rearward drag / vertical load at each foot, 14 CFR 27.501
+REACTION_SHARE         1%            restraint reactions / sum of the sizes of all loads on the stress model
+HAND_EXACT, HAND       5%, 15%       stress model against hand calculation: for the arm moment, which statics alone decides, and for values
+                                     where the hand calculation assumes stiff clamps, plates or a pinned leg
+MESH_CHANGE            5%            coarse against finer mesh, for the most used stress and all above 30% of their allowable
 """
 import ast
 import collections
@@ -149,6 +178,7 @@ OWN_INPUTS = {"search": [OPTIONS, "design/requirements.json", "model/rev5.py", "
               "structure": [OPTIONS, *DESIGN_INPUTS, "model/rev5.py", "model/structure.py"],
               "flight_sim": [OPTIONS, *DESIGN_INPUTS, "model/rev5.py", "model/flight_sim.py"]}
 MADE_TOLERANCE, JOINT_GAP_MM, DISC_DEPTH_MM = 0.03, 0.1, 40.0  # agreed in the CAD contract only
+FORWARD_DRAG, REACTION_SHARE, HAND_EXACT, HAND, MESH_CHANGE = 0.5, 0.01, 0.05, 0.15, 0.05  # agreed in the stress contract only
 NEAR_MM = 30.0  # parts farther apart than this are not measured against each other
 LOAD_CASES = ("hover", "gust", "motor_failure", "hard_landing", "parachute_opening", "handling")
 TUBE_STRENGTHS = ("axial_tensile", "axial_compressive", "hoop_tensile", "hoop_compressive", "shear")
@@ -181,6 +211,12 @@ LOADS = {  # name: (load_case, the load_assumptions its formula cannot do withou
                                            "parachute_deceleration_limit_g", "absorber_efficiency")),
     "handling_two_tips": ("handling", ("handling_lift_factor",)),
     "motor_failure_peak": ("motor_failure", ("motor_failure_thrust_ratio",))}
+CAD_LOADS = {**LOADS, "yaw_and_pitch": ("gust", ("gust_thrust_ratio", "pitch_rate_rad_s", "rotor_inertia_kg_m2")),  # with basis "cad"
+             "hard_landing_level": ("hard_landing", ("crush_strength_factor",)),
+             "hard_landing_one_side": ("hard_landing", ("crush_strength_factor", "landing_side_load_fraction")),
+             "hard_landing_forward": ("hard_landing", ("crush_strength_factor",)),
+             "parachute_landing": ("hard_landing", ("crush_strength_factor",))}
+LANDINGS = ("hard_landing_level", "hard_landing_one_side", "hard_landing_forward", "parachute_landing")
 
 
 class Fault(Exception):
@@ -236,6 +272,8 @@ def evidence(name, measure=False):
     data = load(f"{OUT}{name}.json")
     listed = data.get("inputs") or {}
     needed = OWN_INPUTS.get(name, DESIGN_INPUTS) + [f"{OUT}{n}.json" for n in UPSTREAM[name]]
+    if name == "loads" and data.get("basis") == "cad":
+        needed += [f"{OUT}{n}.json" for n in ("cad", "mass", "structure")]
     if name == "cad":
         needed += [data["cad_file"], AIRFRAME]
     actual = {p: hashlib.sha256((ROOT / p).read_bytes()).hexdigest() if (ROOT / p).is_file() else None for p in listed}
@@ -604,6 +642,118 @@ def tip_loads(loads, mass_kg, motor_kg, tube_kg, root_m, radius_m, count, centre
     turn = [sum(cross(lever(at), f)[k] + m[k] for f, m, at in loads) / inertia[k] for k in range(3)]
     return [([sum(f[k] for f, _, at in loads if at == t) - motor_kg * (rise[k] + cross(turn, lever(t))[k]) for k in range(3)],
              [sum(m[k] for _, m, at in loads if at == t) for k in range(3)]) for t in tips]
+
+
+def dot(a, b):
+    return sum(x * y for x, y in zip(a, b))
+
+
+def cad_body(items):
+    """The drone as weighed in the CAD, every mass scaled to the worst-case total. Metres and kg."""
+    total, centre, inertia = mass_properties(items)
+    k, by_part = worst_mass(items) / total, {i["part"]: i for i in items if i["part"]}
+    motor, tube = by_part["motor"], by_part["arm_tube"]
+    return SimpleNamespace(kg=k * total, cg=[v / 1000 for v in centre], inertia=[k * v for v in inertia], motor_kg=k * motor["unit_mass_kg"], motor_own=[k * v for v in motor["own_inertia_kg_m2"]],
+                           motors=[[v / 1000 for v in at] for at in motor["positions_mm"]], tube_kg_per_m=k * tube["unit_mass_kg"] / tube["length_m"],
+                           tube_end=norm(tube["positions_mm"][0]) / 1000 + tube["length_m"] / 2)
+
+
+def arm_section(loads, body, azimuth_deg, radius, with_tube):
+    """(force, moment) that the part of an arm outside a radius puts on the part inside it, for a free rigid drone. Moments are about
+    the arm axis at that radius. with_tube: count the mass of the tube too; loads.json leaves it out, a stress model does not.
+    ponytail: products of inertia are ignored, as mass.json gives none."""
+    way = [math.cos(math.radians(azimuth_deg)), math.sin(math.radians(azimuth_deg)), 0]
+    rise = [sum(f[k] for f, _, _ in loads) / body.kg for k in range(3)]
+    levers = [[v - c for v, c in zip(at, body.cg)] for _, _, at in loads]
+    turn = [sum(cross(r, f)[k] + m[k] for r, (f, m, _) in zip(levers, loads)) / body.inertia[k] for k in range(3)]
+
+    def held_back(kg, at, own=(0, 0, 0)):
+        return [-kg * (a + b) for a, b in zip(rise, cross(turn, [v - c for v, c in zip(at, body.cg)]))], [-i * w for i, w in zip(own, turn)], at
+
+    out = [(f, m, at) for f, m, at in loads if dot(at, way) > radius and abs(at[1] * way[0] - at[0] * way[1]) < 0.05]
+    out.append(held_back(body.motor_kg, max(body.motors, key=lambda at: dot(at, way)), body.motor_own))
+    if with_tube:  # two points move exactly like a uniform rod
+        middle, offset = (body.tube_end + radius) / 2, (body.tube_end - radius) / 2 / math.sqrt(3)
+        out += [held_back(body.tube_kg_per_m * (body.tube_end - radius) / 2, [r * v for v in way]) for r in (middle - offset, middle + offset)]
+    moments = [[a + b for a, b in zip(cross([v - radius * w for v, w in zip(at, way)], f), m)] for f, m, at in out]
+    return [sum(f[k] for f, _, _ in out) for k in range(3)], [sum(m[k] for m in moments) for k in range(3)]
+
+
+def leg_statics(gear, options, tube_mm):
+    """A crushable leg: the least and largest axial force at which it crushes, the ends of its axis at the hub and foot (m), and its slope."""
+    q, strength = options["structure_search"], options["structure_data"]["crushable_absorbers"][gear["core_grade"]][0]
+    x, y, top = q["gear"]["leg_node_x_m"], q["gear"]["leg_node_y_m"], (tube_mm / 2 + q["clamp"]["crown_mm"]) / 1000
+    across, down = gear["foot_half_width_m"] - y, gear["height_m"] - top
+    length = math.hypot(across, down)
+    weak, strong = (strength * math.pi / 4 * gear["core_diameter_mm"] ** 2 * v for v in q["sampled"]["crush_strength_factor"]["range"])
+    return SimpleNamespace(weak_n=weak, limit_n=strong, node=(x, y, top), foot=(x, gear["foot_half_width_m"], -gear["height_m"]),
+                           cos=down / length, sin=across / length, room_m=gear["stroke_m"] * down / length)
+
+
+def line_loads(lugs, riser, force_n):
+    """The upward opening force shared by three straight lines that meet at the riser."""
+    ways = [[(r - v) / math.dist(riser, lug) for r, v in zip(riser, lug)] for lug in lugs]
+    a, b, c = ways
+    whole, up = det3(a, b, c), (0, 0, force_n)
+    pulls = det3(up, b, c) / whole, det3(a, up, c) / whole, det3(a, b, up) / whole
+    return [([pull * v for v in way], (0, 0, 0), tuple(lug)) for pull, way, lug in zip(pulls, ways, lugs)]
+
+
+def cad_loads(body, motor, radius_m, req, use, leg, lugs, riser):
+    """expected_loads for the drone as drawn: landing forces are what the legs pass while they crush."""
+    x, y, z = leg.foot
+    none, side = (0, 0, 0), use("landing_side_load_fraction")
+    feet, each = [(a * x, b * y, z) for a in (1, -1) for b in (1, -1)], leg.limit_n / leg.cos
+    tilted = leg.limit_n / (leg.cos - side * leg.sin)
+    level = [((0, 0, each), none, at) for at in feet]
+    return {**expected_loads(body.kg, motor, radius_m, req, use), "hard_landing_level": [level], "parachute_landing": [level],
+            "hard_landing_one_side": [[((0, way * side * tilted, tilted), none, at) for at in feet if at[1] * way > 0] for way in (1, -1)],
+            "hard_landing_forward": [[((-FORWARD_DRAG * each, 0, each), none, at) for at in feet]],
+            "parachute_opening": [line_loads(lugs, riser, use("parachute_opening_force_n"))]}
+
+
+def brace_range(leg, foot_n, pins, upper_z, lower_z):
+    """(least, most) force in a brace, all in the plane of the leg, m and N. Least: the leg is hinged at the lower hub plate. Most: it is one
+    beam over both plates and the brace, all rigid. The real plates and brace give a little, so the truth lies between."""
+    def on_leg(z):
+        return leg.node[1] + (leg.node[2] - z) * leg.sin / leg.cos, z
+    (ay, az), (by, bz), (fy, fz), ((py, pz), (qy, qz)) = on_leg(upper_z), on_leg(lower_z), leg.foot[1:], pins
+    turning = abs((fy - by) * foot_n[1] - (fz - bz) * foot_n[0])
+    distance = abs((qy - py) * (bz - pz) - (qz - pz) * (by - py)) / math.hypot(qy - py, qz - pz)
+    inner, over = math.hypot(ay - by, az - bz), (qy - by) * leg.sin - (qz - bz) * leg.cos  # along the leg, from the lower plate to the pin
+    past = math.hypot(fy - by, fz - bz) - over
+    least = turning / distance
+    return least, least * (1 + past / over * (1 + over / (2 * (inner + over)))) / (1 + past / over)
+
+
+def combined_index(state, limits, factor):
+    """(axial/X)^2 + (hoop/Y)^2 + (shear/S)^2 with the safety factor, and the strengths it lacks for a stress that is there."""
+    kinds = [f"{way}_{'tensile' if s >= 0 else 'compressive'}" for way, s in zip(("axial", "hoop"), state)] + ["shear"]
+    return sum((factor * s / limits[k]) ** 2 for k, s in zip(kinds, state) if limits.get(k)), \
+        [k for k, s in zip(kinds, state) if abs(s) > 1e-6 and not limits.get(k)]
+
+
+def allowables(name, parts, options):
+    """({kind: MPa}, [what is missing or assumed]) of a material, from the design files. Carbon has no yield."""
+    q, plates = options["structure_search"], [p for p in options["structure_data"]["plates"].values() if p["material"] == name]
+    if name == "arm_tube":
+        return {k: parts["arm_tube"].get(f"{k}_strength_mpa") for k in TUBE_STRENGTHS}, []
+    limits = dict(parts.get("_materials", {}).get(name, {}).get("strengths_mpa", {}))
+    if not limits:
+        return {}, [f"{name} (no strength data)"]
+    if "yield" in limits:
+        return {k: v * (q["aluminium_hot_factor"] if name.startswith("al") else 1) for k, v in limits.items()}, []
+    if plates:
+        for way in ("tensile", "compressive"):
+            limits[f"axial_{way}"] *= q["unnotched_open_hole_factor"][name]
+            limits[f"hoop_{way}"] = limits[f"axial_{way}"]  # the other direction in the plate, taken as equally strong
+        limits["bearing"] = q["carbon_bearing_mpa"]
+        return limits, [f"{name} bearing strength (assumed)", f"{name} strength across (taken as along)"] + \
+            [f"{name} modulus (assumed)"] * all(p.get("modulus_mpa") is None for p in plates)
+    spare = {"axial_tensile": "axial", "axial_compressive": "axial", "shear": "shear"}
+    gone = [k for k in TUBE_STRENGTHS if k not in limits]
+    limits.update({k: q["tube_strength_if_missing_mpa"][spare[k]] for k in gone if k in spare})
+    return limits, [f"{name} {k} strength ({'assumed' if k in spare else 'missing'})" for k in gone]
 
 
 def parachute_descent(mass_kg, densities, use):
@@ -1841,21 +1991,22 @@ def level_faults(name, level, limit):
     return at_most(f"{name} vibration", level, limit, "m/s2") if level > 0 else [f"{name} vibration must be above zero"]
 
 
-def arm_root_loads(arm, lever_m):
-    """(shear, bending moment, twist) at the clamp end from the load at the tip. Twist is about the outward arm axis."""
+def arm_root_loads(arm, lever_m, height_m=0.0):
+    """(shear, bending moment, twist) at the clamp end from the load at the tip. Twist is about the outward arm axis.
+    height_m: of the point where the tip load is given, above that axis."""
     azimuth = math.radians(arm["azimuth_deg"])
     along, force = (math.cos(azimuth), math.sin(azimuth), 0), arm["tip_force_n"]
     pull = sum(a * f for a, f in zip(along, force))
-    moment = [m + lever_m * c for m, c in zip(arm["tip_moment_nm"], cross(along, force))]
+    moment = [m + c for m, c in zip(arm["tip_moment_nm"], cross((lever_m * along[0], lever_m * along[1], height_m), force))]
     twist = sum(a * m for a, m in zip(along, moment))
     return norm([f - pull * a for f, a in zip(force, along)]), norm([m - twist * a for m, a in zip(moment, along)]), twist
 
 
-def arm_load_faults(arms, count, lever_m):
+def arm_load_faults(arms, count, lever_m, height_m=0.0):
     want = [360 / count * (k + 0.5) for k in range(count)]
     if sorted(round(a["azimuth_deg"], 6) for a in arms) != want:
         return [f"arms must be at {', '.join(f'{w:g}' for w in want)} degrees, once each"]
-    return [f for a in arms for name, mine in zip(("root_shear_n", "root_moment_nm", "root_torsion_nm"), arm_root_loads(a, lever_m))
+    return [f for a in arms for name, mine in zip(("root_shear_n", "root_moment_nm", "root_torsion_nm"), arm_root_loads(a, lever_m, height_m))
             for f in off(f"arm at {a['azimuth_deg']:g} degrees: {name}", a[name], mine, 0.01, 0.01)]
 
 
@@ -1867,6 +2018,56 @@ def tip_faults(arms, wants):
             if norm([x - y for x, y in zip(a[name], w)]) > max(0.01 * norm(w), 0.01) * (1 + 1e-9):
                 got, should = (", ".join(f"{v:.2f}" for v in vector) for vector in (a[name], w))
                 faults.append(f"arm at {a['azimuth_deg']:g} degrees: {name} is [{got}], should be [{should}]")
+    return faults
+
+
+def plain(loads):
+    """LOADs of an evidence file as (force N, moment Nm, position m)."""
+    return [(f["force_n"], f["moment_nm"], [v / 1000 for v in f["at_mm"]]) for f in loads]
+
+
+def scaled(loads, factor):
+    return [{**f, **{k: [v * factor for v in f[k]] for k in ("force_n", "moment_nm")}} for f in loads]
+
+
+def row(values):
+    return "[" + ", ".join(f"{v:.2f}" for v in values) + "]"
+
+
+def root_faults(arms, loads, body, clamp_m, lever_m, height_m):
+    """The tip loads of every arm, carried to the clamp, against the free body recalculated from the CAD."""
+    faults = []
+    for a in arms:
+        force, moment = arm_section(loads, body, a["azimuth_deg"], clamp_m, False)
+        way = math.cos(math.radians(a["azimuth_deg"])) * lever_m, math.sin(math.radians(a["azimuth_deg"])) * lever_m, height_m
+        got = [m + c for m, c in zip(a["tip_moment_nm"], cross(way, a["tip_force_n"]))]
+        faults += [f"arm at {a['azimuth_deg']:g} degrees: {name} is {row(g)}, should be {row(w)}" for name, g, w in
+                   (("tip_force_n", a["tip_force_n"], force), ("moment at the clamp", got, moment)) if math.dist(g, w) > max(0.01 * norm(w), 0.01) * (1 + 1e-9)]
+    return faults
+
+
+def applied_faults(applied, want):
+    """Every outside load at its place (seen from above), and the same moment in total. want: (force N, moment Nm, position m)."""
+    want, got = [w for w in want if any(w[0]) or any(w[1])], plain(applied)
+    sums, faults = [[0.0] * 3 for _ in want], []
+    for f, _, at in got:
+        near = min(range(len(want)), key=lambda k: math.dist(at[:2], want[k][2][:2]))
+        if math.dist(at[:2], want[near][2][:2]) > 0.005:
+            faults.append(f"outside load at {row(at)} m does not belong to this case")
+        sums[near] = [a + b for a, b in zip(sums[near], f)]
+    faults += [f"outside force at {row(at)} m is {row(s)} N, should be {row(f)}" for s, (f, _, at) in zip(sums, want)
+               if math.dist(s, f) > max(0.01 * norm(f), 0.01) * (1 + 1e-9)]
+    turn, right = ([sum(cross(at, f)[k] + m[k] for f, m, at in group) for k in range(3)] for group in (got, want))
+    gross = sum(norm(f) * norm(at) + norm(m) for f, m, at in want)
+    return faults + ([f"outside loads turn the drone by {row(turn)} Nm, should be {row(right)}"] if math.dist(turn, right) > 0.01 * gross * (1 + 1e-9) else [])
+
+
+def crush_faults(leg, masses, speeds, limit_g):
+    """The vertical stroke four legs need with the weakest core, and the net deceleration with the strongest. masses, speeds: {state: kg}, {state: m/s}"""
+    faults = []
+    for state, kg in masses.items():
+        faults += at_most(f"{state} ({kg:.1f} kg): stroke with the weakest core", 1000 * stop_distance(speeds[state], 4 * leg.weak_n / leg.cos / kg - G), 1000 * leg.room_m, "mm")
+        faults += at_most(f"{state} ({kg:.1f} kg): deceleration with the strongest core", 4 * leg.limit_n / leg.cos / kg / G - 1, limit_g, "g")
     return faults
 
 
@@ -1978,75 +2179,215 @@ def equilibrium_faults(loads, reactions):
     return faults
 
 
+def small_faults(name, loads, against, share, each=False):
+    """The sum of some loads, or each=True the sum of their sizes, must be small next to the sizes of other loads."""
+    if not loads or not against:
+        return [f"{name} are missing"]
+    middle = [statistics.fmean(f["at_mm"][k] for f in against) / 1000 for k in range(3)]
+
+    def turned(group):
+        return [(f, [a + b for a, b in zip(cross([v - c for v, c in zip(at, middle)], f), m)]) for f, m, at in plain(group)]
+    big, few, faults = turned(against), turned(loads), []
+    for k, what, unit in ((0, "force", "N"), (1, "moment", "Nm")):
+        whole = sum(norm(x[k]) for x in big)
+        left = sum(norm(x[k]) for x in few) if each else norm([sum(x[k][n] for x in few) for n in range(3)])
+        faults += [f"{name}: {what} {'reaches' if each else 'is off by'} {left:.3g} {unit}, limit {share:.0%} of {whole:.4g} {unit}"] if left > share * whole * (1 + 1e-9) else []
+    return faults
+
+
 def case_faults(a, cases):
     """The loads of a stress analysis must be those of a case in loads.json, at full size and not gathered in the middle."""
     case = cases.get(a["load_case"])
     if case is None:
         return [f"{a['load_case']} is not a case in loads.json"]
     faults = [] if a.get("load_factor") == 1 else [f"load_factor is {a.get('load_factor')}, must be 1"]
-    turned = [{**f, "force_n": [-v for v in f["force_n"]], "moment_nm": [-v for v in f["moment_nm"]]} for f in a["loads"]]
-    faults += equilibrium_faults(case["applied"], turned)
+    faults += equilibrium_faults(case["applied"], scaled(a["loads"], -1))
     middle = [statistics.fmean(f["at_mm"][k] for f in case["applied"]) for k in range(3)] if case["applied"] else [0, 0, 0]
 
     def spread(loads):  # equal sums can still hide loads that cancel or that miss the arms
         return [sum(norm(f["force_n"]) for f in loads), sum(norm(f["force_n"]) * math.dist(f["at_mm"], middle) / 1000 + norm(f["moment_nm"]) for f in loads)]
     for name, got, want in zip(("sum of all force sizes N", "sum of force x distance Nm"), spread(a["loads"]), spread(case["applied"])):
         faults += [f"{name} {got:.4g}, the case has {want:.4g}"] if got < 0.99 * want * (1 - 1e-9) else []
+    faults += small_faults("inertia loads", a["inertia"] and [*a["inertia"], *scaled(case["inertia"], -1)], case["inertia"], 0.01)
     return [f"loads are not those of {a['load_case']}: {f}" for f in faults]
 
 
-def mesh_faults(a):
-    hand = a["hand_calc"]
-    if min(a["peak_mpa"], a["peak_fine_mpa"], a["elements"]) <= 0 or not hand["what"] or not hand["by_hand"]:
-        return ["peak stress, element count or hand calculation is missing"]
+def near_zero_faults(a):
+    """Six restraints only stop rigid motion. If they carry load, the case did not balance."""
+    faults = [] if len(a["reactions"]) <= 6 else [f"{len(a['reactions'])} restraint reactions, at most 6"]
+    return faults + small_faults("restraint reactions", a["reactions"], a["loads"] + a["inertia"], REACTION_SHARE, each=True)
+
+
+def mesh_faults(a, limits, thickness, factor):
+    """limits: {part: {kind: MPa}}."""
+    if min(a["elements"], a["elements_fine"]) <= 0 or not a.get("strength"):
+        return ["element counts or stresses are missing"]
     faults = [] if a["elements_fine"] >= 2 * a["elements"] else ["finer mesh needs at least twice the elements"]
-    return faults + off("peak MPa against finer mesh", a["peak_mpa"], a["peak_fine_mpa"], 0.05) + \
-        off(f"{hand['what']} against hand calculation", hand["by_fea"], hand["by_hand"], 0.10)
+    entries = [s for s in a["strength"] if s["kind"] != "combined"]
+    uses = [factor * max(s["stress_mpa"], s["coarse_mpa"]) / (limits.get(s["part"], {}).get(s["kind"]) or math.inf) for s in entries]
+    for s, use in zip(entries, uses):
+        label = f"{s['part']} {s['kind']}"
+        if use > 0.3 or use == max(uses) > 0:
+            faults += off(f"{label} MPa on the coarse mesh against the finer", s["coarse_mpa"], s["stress_mpa"], MESH_CHANGE)
+        if s.get("peak_mpa") is None or len(s.get("peak_at_mm") or ()) != 3 or len(s.get("at_mm") or ()) != 3:
+            faults.append(f"{label}: does not say where its highest stress is")
+            continue
+        away, most = math.dist(s["at_mm"], s["peak_at_mm"]), thickness.get(s["part"])
+        if s["stress_mpa"] > s["peak_mpa"] * 1.001:
+            faults.append(f"{label}: stress {s['stress_mpa']:g} MPa is above its own highest value {s['peak_mpa']:g}")
+        if (away > 0.5 or s["stress_mpa"] < 0.999 * s["peak_mpa"]) and not s.get("singular"):
+            faults.append(f"{label}: read {away:.1f} mm from its peak of {s['peak_mpa']:g} MPa without saying so")
+        if away > 0.5 and (not most or away > most * (1 + 1e-6)):
+            faults.append(f"{label}: read {away:.1f} mm from its peak, at most one thickness ({most} mm) is allowed")
+    return faults
 
 
-def strength_faults(analyses, cad_parts, strengths, factor):
-    """strengths: {material: {kind: MPa}}, from parts.json. The arm tube counts as a material."""
+def hand_faults(by_fea, wants):
+    """wants: {quantity: {part: (least, most, tolerance)}}, worked out here. The tolerance is never taken from less than a third of the
+    largest value of that quantity in the case, so an unloaded arm needs no exact match."""
+    faults = []
+    for what, parts in wants.items():
+        floor = max(most for _, most, _ in parts.values()) / 3
+        for part, (least, most, tolerance) in parts.items():
+            got = by_fea.get(what, {}).get(part)
+            if got is None:
+                faults.append(f"by_fea gives no {what} for {part}")
+            elif not least - tolerance * max(least, floor) - 1e-9 <= got <= most + tolerance * max(most, floor) + 1e-9:
+                between = f"{most:.4g}" if least == most else f"{least:.4g} to {most:.4g}"
+                faults.append(f"{part}: {what} is {got:.4g} in the stress model, {between} by hand, {tolerance:.0%} allowed")
+    return faults
+
+
+def told_faults(a, floors):
+    """The reported stress of a tube cannot be below what its bending moment alone gives. floors: {part: MPa}."""
+    most = collections.defaultdict(float)
+    for s in a.get("strength", []):
+        if s["kind"] in ("axial_tensile", "axial_compressive"):
+            most[s["part"]] = max(most[s["part"]], s["stress_mpa"])
+    return [f"{n}: highest axial stress is {most[n]:.4g} MPa, its bending moment alone gives {v:.4g} MPa" for n, v in floors.items() if most[n] < (1 - HAND) * v * (1 - 1e-9)]
+
+
+def thickness_faults(thickness, known, cad_parts):
+    """known: {part: mm} from the design. No part is thicker than the smallest side of its box."""
+    faults = [f for n, mm in known.items() for f in (off(f"{n} thickness mm", thickness[n], mm, 0.01) if n in thickness else [f"no thickness for {n}"])]
+    least = {p["name"]: min(b - a for a, b in zip(*p["box_mm"])) for p in cad_parts}
+    return faults + [f"{n} is not in the CAD" if n not in least else f"{n} thickness {mm:g} mm does not fit its box" for n, mm in thickness.items()
+                     if not 0 < mm <= least.get(n, 0) + 0.5]
+
+
+def allowable_faults(said, limits):
+    """Strengths the stress report used, against the design files. limits: {material: {kind: MPa}}"""
+    return [f"{m} {k}: {v:g} MPa was used, the design files give {limits.get(m, {}).get(k) or 0:g}" for m, kinds in said.items() for k, v in kinds.items()
+            if abs(v - (limits.get(m, {}).get(k) or 0)) > 0.01 * abs(v)]
+
+
+def bolt_faults(a, bolts, thickness, limits, factor, data):
+    """Tension and shear together in every bolt between structural parts, and its pressure on each. bolts: from cad.json. limits: {part: {kind: MPa}}.
+    data: {index of the bolt: (diameter mm, stress area mm2, tensile strength MPa or None, shear / tensile strength)}."""
+    given, faults = {b["bolt"]: b for b in a.get("bolts", [])}, []
+    if len(given) != len(a.get("bolts", [])):
+        faults.append("a bolt is listed twice")
+    if gone := [n for n in data if n not in given]:
+        faults.append(f"no force for {len(gone)} of {len(data)} bolts, first {gone[0]} ({bolts[gone[0]]['size']} through {', '.join(bolts[gone[0]]['through'])})")
+    if not any(b["tension_n"] or b["shear_n"] for b in given.values()):
+        faults.append("the bolts carry nothing")
+    for n, (d, area, strong, ratio) in data.items():
+        if n not in given:
+            continue
+        b, label = given[n], f"bolt {n} ({bolts[n]['size']})"
+        if min(b["tension_n"], b["shear_n"], *b["bearing_n"].values()) < 0:
+            faults.append(f"{label}: forces must be sizes, without a sign")
+        if strong:
+            use = (factor * b["tension_n"] / area / strong) ** 2 + (factor * b["shear_n"] / area / strong / ratio) ** 2
+            faults += [f"{label}: tension {b['tension_n']:.0f} N with shear {b['shear_n']:.0f} N uses {use:.2f} of its strength"] if use > 1 + 1e-9 else []
+        for part in (t for t in bolts[n]["through"] if t in limits):
+            push = b["bearing_n"].get(part)
+            if push is None:
+                faults.append(f"{label}: no force on {part}")
+                continue
+            if push > 2 * b["shear_n"] * (1 + 1e-6) + 0.01:
+                faults.append(f"{label}: pushes {part} with {push:.0f} N but carries only {b['shear_n']:.0f} N in shear")
+            if push and part not in thickness:
+                faults.append(f"{label}: no thickness for {part}")
+            elif push and limits[part].get("bearing"):
+                faults += at_most(f"{label} on {part}: bearing stress x {factor:g}", factor * push / d / thickness[part], limits[part]["bearing"], "MPa")
+    return faults
+
+
+def strength_faults(analyses, materials, strengths, factor):
+    """materials: {structural part: material in the CAD}. strengths: {material: {kind: MPa}} from the design files; {} if none is known."""
     if not analyses:
         return ["no analyses"]
     if factor < 1:
         return [f"strength_safety_factor {factor:g} is below 1"]
-    parts, faults, materials = {p["name"]: p for p in cad_parts}, [], {}
+    faults = []
     for a in analyses:
-        kinds = {n: set() for n in a["parts"]}
+        listed = {n: {} for n in a["parts"]}
         for s in a.get("strength", []):
-            n, material, kind, stress = s["part"], s["material"], s["kind"], s["stress_mpa"]
-            label = f"{a['name']}: {n} {kind}"
-            if n not in kinds or n not in parts:
+            n, kind, label = s["part"], s["kind"], f"{a['name']}: {s['part']} {s['kind']}"
+            if n not in listed or n not in materials:
                 faults.append(f"{label}: part is not in both this analysis and the CAD")
                 continue
-            kinds[n].add(kind)
-            if materials.setdefault(n, material) != material:
-                faults.append(f"{label}: material is {material}, elsewhere {materials[n]}")
-            limit = strengths.get(material, {}).get(kind)
-            if (parts[n]["role"] == "arm_tube") != (material == "arm_tube"):
-                faults.append(f"{label}: arm tubes, and only arm tubes, use material arm_tube")
-            elif not limit or limit <= 0:
-                faults.append(f"{label}: parts.json gives no {kind} strength for {material}")
-            elif stress <= 0:
-                faults.append(f"{label}: stress must be above zero")
-            else:
-                faults += at_most(f"{label}: stress x {factor:g}", stress * factor, limit, "MPa")
-        for n in kinds:
-            if n in parts and parts[n]["role"] == "arm_tube":
-                faults += [f"{a['name']}: {n} has no {k} stress" for k in TUBE_STRENGTHS if k not in kinds[n]]
-            elif n in parts and parts[n]["structural"]:
-                needed = sorted(strengths.get(materials.get(n), {})) or [""]
-                faults += [f"{a['name']}: {n} has no {k} stress".replace("  ", " ") for k in needed if k not in kinds[n]]
+            faults += [f"{label}: is listed twice"] if kind in listed[n] else []
+            faults += [f"{label}: material is {s['material']}, in the CAD {materials[n]}"] if s["material"] != materials[n] else []
+            listed[n][kind] = s
+        for n, mine in listed.items():
+            if n not in materials:
+                continue
+            material, limits, label = materials[n], strengths.get(materials[n], {}), f"{a['name']}: {n}"
+            carbon, tube = bool(limits) and "yield" not in limits, "bearing" not in limits
+            needed = ([*TUBE_STRENGTHS[:2], "shear", "combined"] + [k for k in TUBE_STRENGTHS[2:4] if tube and (limits.get(k) or material == "arm_tube")]) if carbon \
+                else ["yield"] if limits else []
+            faults += [f"{label} has no {k} stress" for k in needed if k not in mine] + ([] if mine else [f"{label} has no stress"])
+            worst = {}
+            for kind, s in mine.items():
+                if carbon:
+                    state = s.get("state_mpa") or []
+                    if len(state) != 3:
+                        faults.append(f"{label} {kind}: no state_mpa, so its stresses cannot be combined")
+                        continue
+                    worst[kind], gone = combined_index(state, limits, factor)
+                    faults += [f"{label} {kind}: the design files give no {k} strength for {material}" for k in gone]
+                    if kind == "combined":
+                        continue
+                    way = {"axial": state[:1] if tube else state[:2], "hoop": state[1:2], "shear": state[2:]}.get(kind.split("_")[0], [])
+                    there = max([0.0, *(v if "tensile" in kind else -v if "compressive" in kind else abs(v) for v in way)])
+                    faults += off(f"{label} {kind}: MPa", s["stress_mpa"], there, 0.01, 0.01) and [f"{label} {kind}: {s['stress_mpa']:g} MPa, but its state_mpa gives {there:g}"]
+                stress = max(s["stress_mpa"], s["coarse_mpa"])
+                if limits and not limits.get(kind):
+                    faults.append(f"{label} {kind}: the design files give no such strength for {material}")
+                elif min(s["stress_mpa"], s["coarse_mpa"]) < 0 or stress == 0 and (not carbon or material == "arm_tube" and "hoop" not in kind):
+                    faults.append(f"{label} {kind}: stress must be above zero")
+                elif limits:
+                    faults += at_most(f"{label} {kind}: stress x {factor:g}", stress * factor, limits[kind], "MPa")
+            top = max(worst.values(), default=0)
+            faults += [f"{label} carries no stress"] if carbon and worst and top == 0 else []
+            if "combined" in worst and worst["combined"] < 0.99 * top:
+                faults.append(f"{label}: the combined point has index {worst['combined']:.3f}, another point has {top:.3f}")
+            faults += [f"{label}: combined index {top:.2f}, limit 1 (each stress alone may still pass)"] if top > 1 + 1e-9 else []
     return faults
 
 
-def load_case_faults(analyses, structural, wanted):
+def load_case_faults(analyses, cad, wanted, left_out, load_points=()):
+    """Every structural part in every case. Only a part that touches a single other part and has no outside load on it may be left out."""
+    structural = [p["name"] for p in cad["parts"] if p["structural"]]
     if not structural or not wanted:
         return ["no structural parts or no load cases"]
-    cases = {a["load_case"] for a in analyses}
-    covered = {n for a in analyses for n in a["parts"]}
-    return [f"no analysis for {c}" for c in wanted if c not in cases] + \
-        [f"{n} is in no analysis" for n in structural if n not in covered]
+    links = collections.defaultdict(set)
+    for j in cad["joints"] + cad.get("contacts_not_joints", []):
+        links[j["a"]].add(j["b"])
+        links[j["b"]].add(j["a"])
+    by_size = sorted((math.prod(b - a for a, b in zip(*p["box_mm"])), p["name"], p["box_mm"]) for p in cad["parts"])
+    loaded = {next((n for _, n, box in by_size if box_gap(box, [at, at]) == 0), None) for at in load_points}  # the smallest part around each load
+    faults = [f"{x['part']} is left out but carries an outside load" for x in left_out if x["part"] in loaded]
+    faults += [f"{x['part']} is left out but joins {len(links[x['part']])} parts" for x in left_out if len(links[x["part"]]) > 1]
+    faults += [f"{x['part']} is left out without a reason" for x in left_out if not x.get("why")]
+    seen, needed = [a["load_case"] for a in analyses], set(structural) - {x["part"] for x in left_out}
+    faults += [f"no analysis for {c}" if c not in seen else f"{seen.count(c)} analyses for {c}" for c in wanted if seen.count(c) != 1]
+    for a in analyses:
+        if gone := sorted(needed - set(a["parts"])):
+            faults.append(f"{a['name']}: {summary([f'{n} is not covered' for n in gone], 3)}")
+    return faults
 
 
 def gazebo_faults(sdf_text, count):
@@ -2180,16 +2521,15 @@ def lighter_faults(total_kg, lightest_kg, what):
     return [f"a lighter design holds: {lightest_kg:.3f} kg, not {total_kg:.3f} kg ({what})"] if total_kg > lightest_kg + 0.001 else []
 
 
-def crosscheck_faults(listed, cases):
-    """The structure's arm loads at the inputs of loads.json must equal the largest root moments in loads.json."""
+def crosscheck_faults(listed, tops):
+    """The structure's arm loads against the sizing loads recalculated here. tops: {case: [largest root moment for each way the case can go]}."""
     got, faults = {c["case"]: c for c in listed}, []
     for name, source in SIZING_CASES.items():
-        real = max((a["root_moment_nm"] for c in cases if c["name"] == source for a in c["arms"]), default=None)
-        if name not in got or real is None:
+        if name not in got:
             faults.append(f"crosscheck: no {name}")
             continue
         for key in ("root_moment_nm", "loads_json_nm"):
-            faults += off(f"crosscheck {name} {key}", got[name][key], real, 0.001)
+            faults += min((off(f"crosscheck {name} {key}", got[name][key], real, 0.001) for real in tops[source]), key=len)
     return faults
 
 
@@ -2457,15 +2797,33 @@ def vibration(d):
 
 
 def parachute_landing(d):
-    e, chute, mass = d.ev("landing"), d.part("parachute"), worst_mass(d.ev("mass")["items"])
+    """The drawn legs first, full and without payload, then the landing calculation if there is one."""
+    items, options, gear = d.ev("mass")["items"], design_options(d), d.ev("structure")["runs"][0]["gear"]
+
+    def use(name):
+        for why in unsettled(name, options["load_assumptions"][name]):
+            d.unsure(why)
+        return options["load_assumptions"][name]["value"]
+    d.unsure("crush_strength_factor (needs a source)")
+    mass, payload = worst_mass(items), sum(i["qty"] * i["unit_mass_kg"] for i in items if i["name"] == "payload")
+    masses = {"full": mass, "empty": sum(i["qty"] * i["unit_mass_kg"] for i in items) - payload}  # the heavier needs more stroke, the lighter stops harder
+    speeds = {k: max(use("landing_speed_m_s"), *(v for _, v, _ in parachute_descent(kg, approved_densities(d.req), use))) for k, kg in masses.items()}
+    faults = crush_faults(leg_statics(gear, options, d.part("arm_tube")["outside_diameter_mm"]), masses, speeds, use("parachute_deceleration_limit_g"))
+    try:
+        e = d.ev("landing")
+    except NoEvidence as gone:
+        if faults:
+            return faults + [f"no evidence yet: {gone}"]
+        raise
+    chute = d.part("parachute")
     if not chute:
-        return ["parts.json has no parachute"]
+        return faults + ["parts.json has no parachute"]
     if not 0 < e["absorber_efficiency"] < 1 or e["deceleration_g"] <= 0:
-        return ["absorber efficiency must be between 0 and 1, and deceleration above zero"]
-    return [f for density in approved_densities(d.req)
-            for f in at_most(f"landing stroke at {density:.3f} kg/m3",
-                             landing_stroke_mm(chute, mass, density, e["deceleration_g"], e["absorber_efficiency"]),
-                             e["available_stroke_mm"], "mm")]
+        return faults + ["absorber efficiency must be between 0 and 1, and deceleration above zero"]
+    return faults + [f for density in approved_densities(d.req)
+                     for f in at_most(f"landing stroke at {density:.3f} kg/m3",
+                                      landing_stroke_mm(chute, mass, density, e["deceleration_g"], e["absorber_efficiency"]),
+                                      e["available_stroke_mm"], "mm")]
 
 
 def load_path(d):
@@ -2513,37 +2871,125 @@ def battery_and_electronics(d):
         electronics_faults(d.ev("cad")["service"]["electronics"], d.ev("cad")["parts"], electronics, d.req("electronics_covers_to_open_max"))
 
 
+def stress_model(d):
+    """What the stress checks share. Loads from the sizing have other masses and landing forces than the CAD, so they cannot judge a stress."""
+    data, loads, cad, options = d.ev("stress"), d.ev("loads"), d.ev("cad"), design_options(d)
+    if loads.get("basis", "sizing") != "cad":
+        raise Fault(f"stress.json needs loads calculated from the CAD, loads.json has basis {loads.get('basis', 'sizing')}")
+    materials = {p["name"]: p["material"] or p["bought"] for p in cad["parts"] if p["structural"]}
+    parts = {"arm_tube": d.part("arm_tube"), "_materials": d.materials}
+    known, structure = {m: allowables(m, parts, options) for m in set(materials.values())}, d.ev("structure")["runs"][0]
+    if structure["root"]["kind"] != "two_station":
+        raise Fault(f"no hand calculation for a {structure['root']['kind']} arm clamp")
+    return SimpleNamespace(data=data, analyses=data["analyses"], cases={c["name"]: c for c in loads["cases"]}, cad=cad, options=options, materials=materials,
+                           strengths={m: k[0] for m, k in known.items()}, notes=[n for _, notes in known.values() for n in notes], root=structure["root"],
+                           gear=structure["gear"], limits={n: known[m][0] for n, m in materials.items()}, thickness=data["thickness_mm"], tube=parts["arm_tube"])
+
+
 def stress_geometry(d):
-    data = d.ev("stress")
-    return arm_tube_faults(data["arm_tube"], d.part("arm_tube")) + mesh_volume_faults(data["analyses"], d.ev("cad"))
+    s = stress_model(d)
+    hub = [n for n in s.materials if n.startswith("hub_plate")]
+    known = {**{n: s.root["plate_mm"] for n in hub}, **{n: s.root["web_mm"] for n in s.materials if "_web_" in n}}
+    return ([] if len(hub) == 2 else [f"{len(hub)} hub plates in the CAD, should be 2"]) + arm_tube_faults(s.data["arm_tube"], s.tube) + \
+        thickness_faults(s.thickness, known, s.cad["parts"]) + mesh_volume_faults(s.analyses, s.cad)
 
 
-def each_analysis(d, rule):
-    analyses = d.ev("stress")["analyses"]
+def each_analysis(analyses, rule):
     return [f"{a['name']}: {f}" for a in analyses for f in rule(a)] if analyses else ["no analyses"]
 
 
 def equilibrium(d):
-    cases = {c["name"]: c for c in d.ev("loads")["cases"]}
-    return each_analysis(d, lambda a: equilibrium_faults(a["loads"], a["reactions"]) + case_faults(a, cases))
+    s = stress_model(d)
+    return each_analysis(s.analyses, lambda a: equilibrium_faults(a["loads"] + a["inertia"], a["reactions"]) + near_zero_faults(a) + case_faults(a, s.cases))
+
+
+def hand_values(s, name, loads, body, leg):
+    """{quantity: {part: (least, most, tolerance)}} for one load case, by hand from its outside loads."""
+    root, wants, tube = s.root, collections.defaultdict(dict), s.tube
+    area, z, _, _ = tube_section(tube["outside_diameter_mm"], tube["inside_diameter_mm"])
+    outer, width, block = root["outer_radius_m"], root["station_width_mm"], tube["outside_diameter_mm"] + 2 * s.options["structure_search"]["clamp"]["crown_mm"]
+    pitch = 1000 * (outer - root["inner_radius_m"]) - width
+    for p in (p for p in s.cad["parts"] if p["role"] == "arm_tube"):
+        x, y = (v / math.hypot(*p["centre_mm"][:2]) for v in p["centre_mm"][:2])
+        azimuth = math.degrees(math.atan2(y, x))
+        (force, face), (_, clamp) = (arm_section(loads, body, azimuth, r, True) for r in (outer, outer - width / 2000))
+        bend, upright = math.hypot(face[0] * y - face[1] * x, face[2]), abs(clamp[0] * y - clamp[1] * x)
+        for what, value, tolerance in (("arm_root_moment_nm", bend, HAND_EXACT), ("arm_root_stress_mpa", 1000 * bend / z + abs(dot(force, (x, y, 0))) / area, HAND),
+                                       ("clamp_couple_n", 1000 * math.hypot(upright, clamp[2]) / pitch, HAND), ("plate_chord_n", 1000 * upright / (block + root["plate_mm"]), HAND)):
+            wants[what][p["name"]] = value, value, tolerance
+    if name not in LANDINGS:
+        return wants
+    by_name = {p["name"]: p for p in s.cad["parts"]}
+    low, *_, high = sorted(p["centre_mm"][2] / 1000 for n, p in by_name.items() if n.startswith("hub_plate"))
+    braces = [n for n in by_name if n.startswith("leg_") and n.endswith("_brace")]
+    if len(braces) != 4:
+        raise Fault(f"{len(braces)} leg braces in the CAD, should be 4")
+    for brace in braces:
+        guide, front, side = brace.removesuffix("brace") + "guide", *(1 if by_name[brace]["centre_mm"][k] > 0 else -1 for k in (0, 1))
+        foot = [sum(f[k] for f, _, at in loads if at[0] * front > 0 and at[1] * side > 0) for k in range(3)]
+        pins = [[h + v * b["grip_mm"] / 2 for h, v in zip(b["head_mm"], b["direction"])] for b in s.cad["bolts"] if any(t.startswith(brace + "_end") for t in b["through"])]
+        if len(pins) != 2 or guide not in by_name:
+            raise Fault(f"{brace} needs a pin at each end and a guide tube called {guide}")
+        pins = sorted(([side * at[1] / 1000, at[2] / 1000] for at in pins), key=lambda at: -at[1])
+        wants["brace_force_n"][brace] = *brace_range(leg, (side * foot[1], foot[2]), pins, high, low), HAND
+        if name == "hard_landing_forward":  # the runner ties two feet together, so hub and foot share the moment; only the sum follows from statics
+            whole = abs(foot[0]) * (low - leg.foot[2])
+            wants["leg_bending_nm at hub plus foot"][guide] = whole, whole, HAND
+    return wants
 
 
 def mesh_quality(d):
-    return each_analysis(d, mesh_faults)
+    s = stress_model(d)
+    body, leg = cad_body(d.ev("mass")["items"]), leg_statics(s.gear, s.options, s.tube["outside_diameter_mm"])
+    size = s.options["structure_data"]["leg_tubes"].get(s.gear["guide"]) or s.options["arm_tubes"][s.gear["guide"]]
+
+    def stress_of(moment_nm, t):
+        return 1000 * moment_nm / tube_section(t["outside_diameter_mm"], t["inside_diameter_mm"])[1]
+
+    def rule(a):
+        if a["load_case"] not in s.cases:
+            return [f"{a['load_case']} is not a case in loads.json"]
+        by_fea, wants = a.get("by_fea") or {}, hand_values(s, a["load_case"], plain(s.cases[a["load_case"]]["applied"]), body, leg)
+        bent = by_fea.get("leg_bending_nm", {})
+        floors = {**{n: stress_of(v, s.tube) for n, (v, _, _) in wants["arm_root_moment_nm"].items()}, **{n: stress_of(v["hub"], size) for n, v in bent.items()}}
+        return mesh_faults(a, s.limits, s.thickness, d.req("strength_safety_factor")) + \
+            hand_faults({**by_fea, "leg_bending_nm at hub plus foot": {n: v["hub"] + v["foot"] for n, v in bent.items()}}, wants) + told_faults(a, floors)
+    return each_analysis(s.analyses, rule)
 
 
 def strength(d):
     if d.req("stress_within_allowable") is not True:
         return ["stress_within_allowable is not required, so this problem needs a new rule"]
-    analyses, tube = d.ev("stress")["analyses"], d.part("arm_tube")
-    strengths = {s["material"]: d.material(s["material"]) for a in analyses for s in a.get("strength", [])}
-    strengths["arm_tube"] = {k: tube.get(f"{k}_strength_mpa") for k in TUBE_STRENGTHS}
-    return strength_faults(analyses, d.ev("cad")["parts"], strengths, d.req("strength_safety_factor"))
+    s, bolts, data, factor = stress_model(d), d.ev("cad").get("bolts", []), {}, d.req("strength_safety_factor")
+    for m in s.strengths:
+        if m in d.materials:
+            d.material(m)
+    for why in [*s.notes, "bolt preload, clamp slip and glued joints (not in the stress model)"]:
+        d.unsure(why)
+    for x in (x for a in s.analyses for x in a.get("strength", []) if x["kind"].startswith("hoop") and x["stress_mpa"] == 0):
+        d.unsure(f"hoop stress in {s.materials.get(x['part'])} (not given by the stress model)")
+    table = s.options["structure_data"]["bolts"]
+    for n, b in enumerate(bolts):
+        if sum(t in s.materials for t in b["through"]) > 1:
+            size, grade = b["size"].split()[0], b.get("grade")
+            strong = d.material(f"steel_bolt_{grade.replace('.', '_')}").get("bolt_tensile") if grade else None
+            if grade and not strong:
+                return [f"parts.json gives no bolt_tensile strength for grade {grade}"]
+            if not grade:
+                d.unsure(f"{b['size']} (no strength data)")
+            data[n] = float(size[1:]), table[size]["tensile_area_mm2"], strong, table["shear_to_tensile_ratio"][grade] if grade else None
+    if not data:
+        return ["cad.json lists no bolts between structural parts"]
+    return allowable_faults(s.data.get("allowables_mpa", {}), s.strengths) + strength_faults(s.analyses, s.materials, s.strengths, factor) + \
+        each_analysis(s.analyses, lambda a: bolt_faults(a, bolts, s.thickness, s.limits, factor, data))
 
 
 def load_cases(d):
-    return load_case_faults(d.ev("stress")["analyses"], [p["name"] for p in d.ev("cad")["parts"] if p["structural"]],
-                            [c["name"] for c in d.ev("loads")["cases"]])
+    s = stress_model(d)
+    for x in s.data.get("left_out", []):
+        d.unsure(f"{x['part']} (left out of the stress model)")
+    return load_case_faults(s.analyses, s.cad, [*CAD_LOADS, *(n for n in s.cases if n not in CAD_LOADS)], s.data.get("left_out", []),
+                            [f["at_mm"] for c in s.cases.values() for f in c["applied"]])
 
 
 def gazebo_motors(d):
@@ -2590,41 +3036,67 @@ def chosen_design(d):
     return faults + accepted_faults(run["designs"], (names["motor"], counts["motor"], names["battery_pack"], counts["battery_pack"], names["arm_tube"]))
 
 
+def sizing_body(d, options, use):
+    """What tip_loads needs to know about the drone before a CAD exists."""
+    a, m, tube = {k: v["value"] for k, v in options["assumptions"].items()}, d.part("motor"), d.part("arm_tube")
+    radius_m, root_m = tip_gap_radius(m["propeller_diameter_m"], m["count"], a["tip_gap_min_fraction_of_diameter"]), a["arm_root_radius_m"]
+    return d.req("takeoff_mass_max_kg"), m["mass_kg"], tube["mass_kg_per_m"] * (radius_m - root_m), root_m, radius_m, m["count"], \
+        use("centre_inertia_kg_m2"), use("other_mass_centre_height_m")
+
+
 def load_balance(d):
-    data, options, m, tube = d.ev("loads"), design_options(d), d.part("motor"), d.part("arm_tube")
-    a, given = {k: v["value"] for k, v in options["assumptions"].items()}, options["load_assumptions"]
+    data, options, m = d.ev("loads"), design_options(d), d.part("motor")
+    a, given = {k: v["value"] for k, v in options["assumptions"].items()}, {**options["structure_search"]["sampled"], **options["load_assumptions"]}
+    from_cad = {"sizing": False, "cad": True}.get(data.get("basis", "sizing"))
+    if from_cad is None:
+        return [f"basis is {data['basis']}, must be sizing or cad"]
+
+    def value(name):
+        return given.get(name, {}).get("value")
 
     def use(name):
         for why in unsettled(name, given.get(name, {})):
             d.unsure(why)
-        return given.get(name, {}).get("value")
+        return value(name)
 
-    mass_kg, count, clamp_m = d.req("takeoff_mass_max_kg"), m["count"], a["arm_clamp_end_radius_m"]
+    names, count, clamp_m = CAD_LOADS if from_cad else LOADS, m["count"], a["arm_clamp_end_radius_m"]
     radius_m = tip_gap_radius(m["propeller_diameter_m"], count, a["tip_gap_min_fraction_of_diameter"])
-    faults = off("takeoff_mass_kg", data["takeoff_mass_kg"], mass_kg, 0)
+    if from_cad:
+        frame = json.loads(d.text(AIRFRAME), parse_float=finite, parse_constant=finite)["values"]
+        d.unsure(f"forward landing drag of {FORWARD_DRAG:g} x the vertical load (from the contract, not in a design file)")
+        body, leg = cad_body(d.ev("mass")["items"]), leg_statics(d.ev("structure")["runs"][0]["gear"], options, d.part("arm_tube")["outside_diameter_mm"])
+        riser, spots = [v / 1000 for v in d.ev("cad")["lines"]["riser_mm"]], frame["lug_positions"]["value"]
+        pin_z = riser[2] - max(r for r, _ in spots) / 1000 * math.tan(math.radians(frame["parachute_line_angle"]["value"]))  # the longest line has this angle
+        lugs = [(r / 1000 * math.cos(math.radians(w)), r / 1000 * math.sin(math.radians(w)), pin_z) for r, w in spots]
+        lever = math.hypot(*body.motors[0][:2]) - clamp_m, body.motors[0][2]
+        mass_kg, want = body.kg, cad_loads(body, m, radius_m, d.req, value, leg, lugs, riser)
+    else:
+        body = sizing_body(d, options, use)
+        lever = radius_m - clamp_m, 0.0
+        mass_kg, want = body[0], expected_loads(body[0], m, radius_m, d.req, use)
+    faults = off("takeoff_mass_kg", data["takeoff_mass_kg"], mass_kg, 1e-6 if from_cad else 0)
     for name, mine in (("arm_radius_m", radius_m), ("clamp_end_radius_m", clamp_m), ("lever_m", radius_m - clamp_m)):
         faults += off(name, data["geometry"][name], mine, 0.01)
 
     listed = [c["name"] for c in data["cases"]]
-    faults += [f"case {n} is listed {listed.count(n)} times, should be 1" for n in LOADS if listed.count(n) != 1]
+    faults += [f"case {n} is listed {listed.count(n)} times, should be 1" for n in names if listed.count(n) != 1]
     faults += [f"no case for {c}" for c in LOAD_CASES if c not in {x["load_case"] for x in data["cases"]}]
-    want, root_m = expected_loads(mass_kg, m, radius_m, d.req, use), a["arm_root_radius_m"]
-    body = (mass_kg, m["mass_kg"], tube["mass_kg_per_m"] * (radius_m - root_m), root_m, radius_m, count,
-            use("centre_inertia_kg_m2"), use("other_mass_centre_height_m"))
     for c in data["cases"]:
         name, found, every = c["name"], [], c["applied"] + c["inertia"]
         for x in c["assumptions"]:
             use(x)
-        if name in LOADS:
-            found += [f"load_case is {c['load_case']}, should be {LOADS[name][0]}"] if c["load_case"] != LOADS[name][0] else []
-            found += [f"does not list assumption {x}" for x in LOADS[name][1] if x not in c["assumptions"]]
+        if name in names:
+            found += [f"load_case is {c['load_case']}, should be {names[name][0]}"] if c["load_case"] != names[name][0] else []
+            found += [f"does not list assumption {x}" for x in names[name][1] if x not in c["assumptions"]]
         # Weight may be listed on either side, so the other side may be empty.
         found += equilibrium_faults(c["applied"], c["inertia"] or [{"force_n": [0] * 3, "moment_nm": [0] * 3, "at_mm": [0] * 3}])
-        found += arm_load_faults(c["arms"], count, radius_m - clamp_m)
-        if name in want:
+        found += arm_load_faults(c["arms"], count, *lever)
+        if name in want and from_cad:
+            found += min((applied_faults(c["applied"], loads) + root_faults(c["arms"], loads, body, clamp_m, *lever) for loads in want[name]), key=len)
+        elif name in want:
             found += min((tip_faults(c["arms"], tip_loads(loads, *body)) for loads in want[name]), key=len)
-        if name in want and "centre_inertia_kg_m2" not in LOADS[name][1]:  # turning inertia also points up on some arms
-            found += lift_faults(every, sum(f[2] for f, _, _ in want[name][0]))
+            if "centre_inertia_kg_m2" not in LOADS[name][1]:  # turning inertia also points up on some arms
+                found += lift_faults(every, sum(f[2] for f, _, _ in want[name][0]))
         if name == "parachute_landing":
             found += descent_faults(c["extra"], parachute_descent(mass_kg, approved_densities(d.req), use))
         faults += [f"{name}: {f}" for f in found]
@@ -2701,8 +3173,14 @@ def structure_sizing(d):
         for n in names:
             if options["structure_data"][group].get(n, {}).get("confirmed") is not True:
                 d.unsure(n)
-    return faults + sample_faults(data["samples"], q["seed"], structure_samples(options)) + \
-        crosscheck_faults(data["crosscheck"], d.ev("loads")["cases"])
+
+    def value(name):
+        return given[name]["value"]
+    body = sizing_body(d, options, value)  # loads.json may hold the loads of the CAD, so the sizing loads are recalculated here
+    lever, tips = body[4] - options["assumptions"]["arm_clamp_end_radius_m"]["value"], arm_tips(m["count"], body[4])
+    tops = {name: [max(root_section(force, moment, (x / body[4], y / body[4]), lever)[0] for (force, moment), (x, y, _) in zip(tip_loads(loads, *body), tips))
+                   for loads in sets] for name, sets in expected_loads(body[0], m, body[4], d.req, value).items()}
+    return faults + sample_faults(data["samples"], q["seed"], structure_samples(options)) + crosscheck_faults(data["crosscheck"], tops)
 
 
 def flight_sim(d):
@@ -3144,8 +3622,6 @@ def fixed_sample():
     total, centre, inertia = mass_properties(items)
     mass = {"items": items, "total_kg": total, "worst_case_kg": worst_mass(items), "centre_of_mass_mm": centre, "inertia_kg_m2": inertia}
 
-    stresses = [{"part": n, "material": "alloy", "kind": "yield", "stress_mpa": 100.0} for n, r in names if r in solid and r != "arm_tube"]
-    stresses += [{"part": n, "material": "arm_tube", "kind": k, "stress_mpa": 20.0} for n, r in names if r == "arm_tube" for k in TUBE_STRENGTHS]
     plugins = "".join(f'<joint name="r{n}"/><plugin name="x::MulticopterMotorModel"><jointName>r{n}</jointName>'
                       f"<motorNumber>{n}</motorNumber><turningDirection>{'cw' if n % 2 else 'ccw'}</turningDirection>"
                       "<motorConstant>9e-4</motorConstant><momentConstant>0.04</momentConstant>"
@@ -3155,11 +3631,6 @@ def fixed_sample():
     for k, limits in SAMPLE_RANGES.items():
         options["load_assumptions"][k]["range"] = limits
     loads = sample_loads(options, parts, requirements)
-    analyses = [{"name": c["name"], "strength": copy.deepcopy(stresses), "load_case": c["name"], "load_factor": 1, "parts": [n for n, r in names if r in solid], "cad_sha256": "abc",
-                 "mesh_volume_mm3": {n: shapes[n][2] for n, r in names if r in solid},
-                 "loads": copy.deepcopy(c["applied"]), "reactions": copy.deepcopy(c["inertia"]),
-                 "elements": 1000, "elements_fine": 4000, "peak_mpa": 98.0, "peak_fine_mpa": 100.0,
-                 "hand_calc": {"what": "root bending stress", "by_hand": 60.0, "by_fea": 62.0}} for c in loads["cases"]]
     (clamped_hz, tip_kg), states = clamped_arm(parts["arm_tube"], 1.0, 0.7), {}
     for state, total in (("full", 41.26), ("empty", 31.26)):
         hub = {"hub_mass_kg": total - 6 * tip_kg, "hub_roll_inertia_kg_m2": 0.7, "hub_pitch_inertia_kg_m2": 0.9}
@@ -3173,7 +3644,6 @@ def fixed_sample():
                "arm_modes": {"arm_tube": dict(tube), "free_length_mm": 700.0,
                              "states": states, "vibration": {"unbalance_kg_m": 1e-4, "damping_ratio": 0.02,
                                                              "flight_controller_m_s2": 30.0, "payload_m_s2": 10.0}},
-               "stress": {"arm_tube": dict(tube), "analyses": analyses},
                "landing": {"available_stroke_mm": 260.0, "deceleration_g": 5.0, "absorber_efficiency": 0.9},
                "search": search, "loads": loads, "measured": sample_measurement(cad), "structure": sample_structure(options, parts, requirements, loads),
                "flight_sim": sample_flight_sim(options, parts, requirements)},
@@ -3185,12 +3655,103 @@ def sample_design():
     return copy.deepcopy(fixed_sample())
 
 
+@functools.cache
+def fixed_airframe():
+    """The same drone with a drawn airframe: loads from the CAD and a stress model of them. Made-up numbers."""
+    s = sample_design()
+    options, parts, req = s["options"], s["parts"], lambda k, default=None: s["req"][k]["value"]
+    options["load_assumptions"]["parachute_rated_speed_m_s"]["value"], options["load_assumptions"]["parachute_deceleration_limit_g"]["value"] = 3.0, 8.0
+    parts["_materials"].update({"woven": {"strengths_mpa": {"axial_tensile": 650.0}, "confirmed": True}, "sheet": {"confirmed": True}, "guide": {
+        "strengths_mpa": {k: parts["arm_tube"][f"{k}_strength_mpa"] for k in TUBE_STRENGTHS}, "confirmed": True}})
+    parts["_materials"]["laminate"]["strengths_mpa"]["shear"] = 75.0
+    alu, legs = "al6061_t651_plate", [(f"leg_{a}_{b}", x, y) for a, x in (("front", 1), ("rear", -1)) for b, y in (("left", 1), ("right", -1))]
+    made = [("hub_plate_lower", "hub_plate", "laminate", [0, 0, -26], [600, 600, 4]), ("hub_plate_upper", "hub_plate", "laminate", [0, 0, 26], [600, 600, 4]),
+            ("arm_30_web_right", "bracket", alu, [180, 80, 0], [135, 78, 48]), ("cover", "cover", "sheet", [0, 0, 130], [500, 500, 150])]
+    spots = [[math.cos(math.radians(60 * k + 30)), math.sin(math.radians(60 * k + 30))] for k in range(6)]
+    made += [(f"arm_{60 * k + 30}_tube", "arm_tube", None, [520 * x, 520 * y, 0], [720, 720, 40]) for k, (x, y) in enumerate(spots)]
+    bolts = [{"size": "m4", "grade": "8.8", "head_mm": [150 * x, 150 * y, -30], "direction": [0, 0, 1], "grip_mm": 60, "through": ["hub_plate_lower", "hub_plate_upper"]} for x, y in spots]
+    bolts.append({"size": "m4", "grade": "8.8", "head_mm": [180, 80, 12], "direction": [0, 0, 1], "grip_mm": 6, "through": ["arm_30_web_right", "hub_plate_upper"]})
+    joints = [("hub_plate_upper", "cover"), ("hub_plate_upper", "arm_30_web_right"), ("hub_plate_lower", "arm_30_web_right")]
+    joints += [(h, f"arm_{60 * k + 30}_tube") for k in range(6) for h in ("hub_plate_lower", "hub_plate_upper")]
+    for n, x, y in legs:
+        made += [(f"{n}_guide", "landing_gear", "guide", [180 * x, 240 * y, -100], [40, 160, 500]), (f"{n}_brace", "landing_gear", "woven", [180 * x, 135 * y, -170], [25, 240, 250]),
+                 (f"{n}_brace_end_upper", "landing_gear", alu, [180 * x, 20 * y, -50], [22, 38, 38]), (f"{n}_brace_end_lower", "landing_gear", alu, [180 * x, 250 * y, -290], [22, 38, 38])]
+        bolts += [{"size": "m5", "grade": "8.8", "head_mm": [180 * x - 6, across * y, z], "direction": [1, 0, 0], "grip_mm": 12, "through": [f"{n}_brace_end_{end}", to]}
+                  for end, across, z, to in (("upper", 13, -42, "hub_plate_lower"), ("lower", 257, -300, f"{n}_guide"))]
+        joints += [("hub_plate_lower", f"{n}_guide"), ("hub_plate_lower", f"{n}_brace_end_upper"), (f"{n}_brace_end_upper", f"{n}_brace"),
+                   (f"{n}_brace", f"{n}_brace_end_lower"), (f"{n}_brace_end_lower", f"{n}_guide")]
+    cad = {"inputs": {"x": "abc"}, "cad_file": "x", "lines": {"riser_mm": [0, 0, 700]}, "bolts": bolts, "joints": [{"a": a, "b": b} for a, b in joints],
+           "parts": [{"name": n, "role": role, "structural": True, "material": m, "bought": None if m else "arm_tube", "volume_mm3": 1000.0, "centre_mm": at,
+                      "box_mm": [[c - w / 2 for c, w in zip(at, size)], [c + w / 2 for c, w in zip(at, size)]]} for n, role, m, at, size in made]}
+
+    def item(name, key, kg, tolerance, positions, own, **extra):
+        return {"name": name, "part": key, "qty": len(positions), "unit_mass_kg": kg, "tolerance_kg": tolerance, "positions_mm": positions, "own_inertia_kg_m2": own, **extra}
+    items = [item("motors", "motor", 1.0, 0.02, [[880 * x, 880 * y, 40] for x, y in spots], [0.01, 0.01, 0.02]), item("payload", None, 10.0, 0, [[0, 0, -140]], [0.1] * 3),
+             item("arms", "arm_tube", 0.216, 0.01, [[520 * x, 520 * y, 0] for x, y in spots], [0.005, 0.005, 0.009], length_m=0.72),
+             item("rest", None, 26.0, 0.8, [[3, 1, 60]], [0.6, 0.6, 0.9])]
+    gear = {"core_grade": "hexcel_firm", "core_diameter_mm": 18, "foot_half_width_m": 0.36, "height_m": 0.6, "stroke_m": 0.25, "guide": "fits"}
+    root = {"kind": "two_station", "outer_radius_m": 0.27, "inner_radius_m": 0.12, "station_width_mm": 15, "plate_mm": 4.0, "web_mm": 1.0}
+
+    def value(name):
+        return options["load_assumptions"][name]["value"]
+
+    def load_at(force, moment, at_m):
+        return {"force_n": list(force), "moment_nm": list(moment), "at_mm": [1000 * v for v in at_m]}
+    body, leg, cases = cad_body(items), leg_statics(gear, options, 40.0), []
+    pin_z = 0.7 - 0.24 * math.tan(math.radians(70))
+    lugs = [(r * math.cos(math.radians(w)), r * math.sin(math.radians(w)), pin_z) for r, w in ((0.195, 52), (0.195, -52), (0.24, 180))]
+    for name, sets in cad_loads(body, parts["motor"], 0.88, req, value, leg, lugs, (0, 0, 0.7)).items():
+        arms, loads = [], sets[0]
+        for k, (x, y) in enumerate(spots):
+            force, moment = arm_section(loads, body, 60 * k + 30, 0.27, False)
+            arms.append({"azimuth_deg": 60 * k + 30, "tip_force_n": force, "tip_moment_nm": [m - c for m, c in zip(moment, cross((0.61 * x, 0.61 * y, 0.04), force))]})
+            arms[-1].update(zip(("root_shear_n", "root_moment_nm", "root_torsion_nm"), arm_root_loads(arms[-1], 0.61, 0.04)))
+        rest = [[-sum(v) for v in zip(*group)] for group in ([f for f, _, _ in loads], [[a + b for a, b in zip(cross(at, f), m)] for f, m, at in loads])]
+        cases.append({"name": name, "load_case": CAD_LOADS[name][0], "assumptions": list(CAD_LOADS[name][1]), "arms": arms, "extra": {},
+                      "applied": [load_at(*x) for x in loads if any(x[0])], "inertia": [load_at(*rest, (0, 0, 0))]})
+    airs = parachute_descent(body.kg, approved_densities(req), value)
+    next(c for c in cases if c["name"] == "parachute_landing")["extra"] = {k: v for n, (_, v1, v2) in enumerate(airs) for k, v in ((f"speed_{n}_m_s", v1), (f"stroke_{n}_m", v2))}
+
+    names = {p["name"]: p["material"] or p["bought"] for p in cad["parts"] if p["name"] != "cover"}
+    model = SimpleNamespace(root=root, options=options, cad=cad, tube=parts["arm_tube"])
+    analyses = []
+    for c in cases:
+        by_hand = hand_values(model, c["name"], plain(c["applied"]), body, leg)
+        by_fea = {what: {n: (low + high) / 2 for n, (low, high, _) in v.items()} for what, v in by_hand.items()}
+        by_fea["leg_bending_nm"] = {n: {"hub": 0.6 * v, "foot": 0.4 * v} for n, v in by_fea.pop("leg_bending_nm at hub plus foot", {}).items()}
+        told = []
+        for n, material in names.items():
+            axial = max(20.0, 1.05 * by_fea["arm_root_stress_mpa"].get(n, 0), by_fea["leg_bending_nm"].get(n, {"hub": 0})["hub"] * 0.65)
+            states = {"yield": None} if material == alu else {
+                "axial_tensile": [axial, 0, 2], "axial_compressive": [-axial, 0, 2], "shear": [0, 0, 10.0], "combined": [axial if material == "laminate" else -axial, 0, 10.0]}
+            if material in ("arm_tube", "guide"):
+                states |= {"hoop_tensile": [0, 5.0, 0], "hoop_compressive": [0, -5.0, 0]}
+            for kind, state in states.items():
+                told.append({"part": n, "material": material, "kind": kind, "at_mm": [0, 0, 0], "state_mpa": state})
+                if kind != "combined":
+                    mpa = max(map(abs, state), default=0) if state else 50.0
+                    told[-1].update(stress_mpa=mpa, coarse_mpa=0.98 * mpa, peak_mpa=mpa, peak_at_mm=[0, 0, 0])
+        analyses.append({"name": c["name"], "load_case": c["name"], "load_factor": 1, "parts": list(names), "cad_sha256": "abc", "elements": 1000, "elements_fine": 4000,
+                         "mesh_volume_mm3": dict.fromkeys(names, 1000.0), "loads": c["applied"], "inertia": c["inertia"], "reactions": [load_at([0] * 3, [0] * 3, [0] * 3)],
+                         "by_fea": by_fea, "strength": told, "bolts": [{"bolt": n, "tension_n": 500.0, "shear_n": 200.0, "bearing_n": dict.fromkeys(b["through"], 200.0)} for n, b in enumerate(bolts)]})
+    tube = {k: parts["arm_tube"][k] for k in ("axial_modulus_mpa", "outside_diameter_mm", "inside_diameter_mm")}
+    thickness = {**{n: 1.5 if m == "guide" else 6.0 if m == alu else 4.0 for n, m in names.items() if "tube" not in n and "_brace" != n[-6:]}, "arm_30_web_right": 1.0}
+    frame = {"values": {"lug_positions": {"value": [[195, 52], [195, -52], [240, 180]]}, "parachute_line_angle": {"value": 70}}}
+    return {**s, "files": {AIRFRAME: json.dumps(frame)}, "ev": {
+        "cad": cad, "mass": {"items": items}, "structure": {"runs": [{"gear": gear, "root": root}]}, "landing": s["ev"]["landing"],
+        "loads": {"basis": "cad", "takeoff_mass_kg": body.kg, "geometry": {"arm_radius_m": 0.88, "clamp_end_radius_m": 0.27, "lever_m": 0.61}, "cases": cases},
+        "stress": {"arm_tube": tube, "thickness_mm": thickness, "left_out": [{"part": "cover", "why": "carries only itself"}], "analyses": analyses}}}
+
+
+AIRFRAME_CHECKS = ("parachute_landing", "stress_geometry", "equilibrium", "mesh_quality", "strength", "load_cases")
+
+
 GONE = object()
 
 
-def faults_after(check, path=(), value=None):
-    """Change one value of the sample design, then run one check on it."""
-    s = sample_design()
+def faults_after(check, path=(), value=None, drawn=False):
+    """Change one value of the sample design, then run one check on it. drawn: on the one with an airframe and loads from its CAD."""
+    s = copy.deepcopy(fixed_airframe()) if drawn or check in AIRFRAME_CHECKS else sample_design()
     if path:
         *steps, last = path
         place = s
@@ -3222,10 +3783,6 @@ def heavier(arms, factor):
     """Scale every load on the arms, so only the comparison with the recalculated loads can notice."""
     return [{**a, **{k: [v * factor for v in a[k]] for k in ("tip_force_n", "tip_moment_nm")},
              **{k: a[k] * factor for k in ("root_shear_n", "root_moment_nm", "root_torsion_nm")}} for a in arms]
-
-
-def scaled(loads, factor):
-    return [{**f, **{k: [v * factor for v in f[k]] for k in ("force_n", "moment_nm")}} for f in loads]
 
 
 def resized(a, factor):
@@ -3465,9 +4022,6 @@ CASES = [
     ("vibration", ("ev", "arm_modes", "free_length_mm"), 900.0, "free arm length"),
     ("vibration", (*CAD, "motors"), [], "needs 6 motors"),
     ("vibration", ("ev", "arm_modes", "arm_tube", "axial_modulus_mpa"), 135000.0, "axial_modulus"),  # Rev 4
-    ("parachute_landing", ("ev", "landing", "available_stroke_mm"), 200.0, "landing stroke at 0.914"),  # Rev 4
-    ("parachute_landing", ("ev", "landing", "absorber_efficiency"), 1.0, "between 0 and 1"),  # Rev 4
-    ("parachute_landing", ("parts", "parachute"), GONE, "no parachute"),  # today
     ("load_path", (*CAD, "parts", 0, "solids"), 2, "hub is 2 solids"),  # Rev 4 upper hub plate
     ("load_path", (*CAD, "joints", 0, "gap_mm"), 2.6, "2.6 mm gap"),  # Rev 4 clamp bracket
     ("load_path", (*CAD, "joints", 0, "gap_mm"), 0.1, None),
@@ -3509,69 +4063,6 @@ CASES = [
     ("load_path", (*CAD, "battery_packs", 0, "center_mm", 0), 1.1, "battery_packs entry 1 is not where"),
     ("load_path", (*CAD, "battery_packs", 0, "center_mm", 0), 1.0, None),
     ("load_path", (*CAD, "motors", 0, "position_mm", 0), 700.0, "motors entry 1 is not above"),
-    ("stress_geometry", STRESS, [], "no analyses"),
-    ("stress_geometry", (*STRESS, 0, "cad_sha256"), "old", "not run on the current CAD"),
-    ("stress_geometry", (*STRESS, 0, "mesh_volume_mm3", "hub"), lambda v: v * 1.0199, None),
-    ("stress_geometry", (*STRESS, 0, "mesh_volume_mm3", "hub"), lambda v: v * 1.021, "mesh volume of hub"),
-    ("stress_geometry", (*STRESS, 0, "mesh_volume_mm3", "hub"), GONE, "do not match"),
-    ("stress_geometry", ("ev", "stress", "arm_tube", "axial_modulus_mpa"), 135000.0, "axial_modulus"),
-    ("equilibrium", STRESS, [], "no analyses"),
-    ("equilibrium", (*STRESS, 0, "loads"), [], "empty"),
-    ("equilibrium", (*STRESS, 0, "reactions"), [], "empty"),
-    ("equilibrium", (*STRESS, 0, "reactions", 0, "force_n", 2), lambda v: v * 1.011, "force out of balance"),
-    ("equilibrium", (*STRESS, 0, "reactions", 0, "force_n", 2), lambda v: v * 1.009, None),
-    ("equilibrium", (*STRESS, 6, "reactions", 0, "moment_nm"), [0, 0, 0], "moment out of balance"),
-    ("equilibrium", (*STRESS, 0, "loads"), lambda x: scaled(x, 0), "no load applied"),
-    ("equilibrium", (*STRESS, 5), lambda a: resized(a, 0.5), "hard_landing_level: loads are not those of hard_landing_level: force out of balance"),  # spoiled design
-    ("equilibrium", STRESS, lambda x: [resized(a, 0.5) for a in x], "motor_failure_peak: loads are not those of"),
-    ("equilibrium", (*STRESS, 5), lambda a: resized(a, 0.991), None),
-    ("equilibrium", (*STRESS, 5), lambda a: resized(a, 0.989), "loads are not those of"),
-    ("equilibrium", (*STRESS, 5), lambda a: {**resized(a, 0.5), "load_factor": 0.5}, "load_factor is 0.5, must be 1"),
-    ("equilibrium", (*STRESS, 5, "load_factor"), 1.001, "load_factor is 1.001"),
-    ("equilibrium", (*STRESS, 5, "load_factor"), GONE, "load_factor is None"),
-    ("equilibrium", (*STRESS, 5, "load_case"), "hard_landing", "hard_landing is not a case in loads.json"),  # a group, not a case
-    ("equilibrium", (*STRESS, 5, "load_case"), "hover", "loads are not those of hover"),
-    ("equilibrium", (*STRESS, 0, "loads"), lambda x: [{"force_n": [0, 0, sum(f["force_n"][2] for f in x)], "moment_nm": [0, 0, 0], "at_mm": [0, 0, 0]}],
-     "sum of force x distance"),  # the same total in the middle, which bends no arm
-    ("equilibrium", (*STRESS, 0, "loads"), lambda x: [y for f in x for y in scaled([f, f], 0.5)], None),  # spread over more nodes
-    ("mesh_quality", STRESS, [], "no analyses"),
-    ("mesh_quality", (*STRESS, 0, "peak_mpa"), 95.0, None),
-    ("mesh_quality", (*STRESS, 0, "peak_mpa"), 94.9, "finer mesh"),
-    ("mesh_quality", (*STRESS, 0, "elements_fine"), 1000, "twice the elements"),
-    ("mesh_quality", (*STRESS, 0, "hand_calc", "by_fea"), 66.0, None),
-    ("mesh_quality", (*STRESS, 0, "hand_calc", "by_fea"), 66.1, "hand calculation"),
-    ("mesh_quality", (*STRESS, 0, "hand_calc", "what"), "", "missing"),
-    # strength entries 0-2 are the hub, payload mount and landing gear; 3-7 are arm_tube0
-    ("strength", STRESS, [], "no analyses"),
-    ("strength", (*STRESS, 0, "strength"), GONE, "hover: hub has no stress"),
-    ("strength", (*STRESS, 0, "strength", 0), GONE, "hover: hub has no stress"),
-    ("strength", (*STRESS, 0, "strength", 0, "stress_mpa"), 300.0, None),
-    ("strength", (*STRESS, 0, "strength", 0, "stress_mpa"), 300.1, "hub yield: stress x 1.5 450.15 MPa, limit 450"),
-    ("strength", (*STRESS, 5, "strength", 7, "stress_mpa"), 40.0, None),
-    ("strength", (*STRESS, 5, "strength", 7, "stress_mpa"), 40.1, "arm_tube0 shear: stress x 1.5"),
-    ("strength", (*STRESS, 0, "strength", 0, "stress_mpa"), 0, "above zero"),
-    ("strength", (*STRESS, 0, "strength", 0, "stress_mpa"), -100.0, "above zero"),
-    ("strength", (*STRESS, 0, "strength", 7), GONE, "arm_tube0 has no shear stress"),  # Rev 4 checked one arm stress
-    ("strength", (*STRESS, 0, "strength", 3, "kind"), "allowable", "no allowable strength for arm_tube"),  # Rev 4: 600 MPa
-    ("strength", (*STRESS, 0, "strength", 3, "material"), "alloy", "only arm tubes"),
-    ("strength", (*STRESS, 0, "strength", 0, "material"), "arm_tube", "only arm tubes"),
-    ("strength", (*STRESS, 0, "strength", 0, "material"), "steel", "elsewhere steel"),
-    ("strength", (*STRESS, 0, "strength", 0, "kind"), "bearing", "no bearing strength for alloy"),
-    ("strength", (*STRESS, 0, "strength", 0, "part"), "ghost", "not in both"),
-    ("strength", ("parts", "_materials"), GONE, "no yield strength for alloy"),  # today
-    ("strength", ("parts", "_materials", "alloy", "strengths_mpa"), {"yield": 450.0, "bearing": 600.0}, "hub has no bearing stress"),
-    ("strength", ("parts", "arm_tube", "shear_strength_mpa"), GONE, "no shear strength for arm_tube"),
-    ("strength", ("req", "strength_safety_factor", "value"), 3.0, None),
-    ("strength", ("req", "strength_safety_factor", "value"), 3.01, "shear: stress x 3.01"),
-    ("strength", ("req", "strength_safety_factor", "value"), 0.9, "below 1"),
-    ("strength", ("req", "strength_safety_factor"), GONE, "not decided"),
-    ("strength", ("req", "stress_within_allowable", "value"), False, "needs a new rule"),
-    ("load_cases", STRESS, [], "no analysis for hover"),
-    ("load_cases", (*STRESS, 9), GONE, "no analysis for handling_two_tips"),
-    ("load_cases", (*STRESS, 10), GONE, "no analysis for motor_failure_peak"),  # motor_failure alone used to be enough
-    ("load_cases", LOAD, [], "no load cases"),
-    ("load_cases", STRESS, lambda all_: [{**a, "parts": ["hub"]} for a in all_], "arm_tube0 is in no analysis"),
-    ("load_cases", (*CAD, "parts"), [], "no structural parts"),
     # cases follow the order of LOADS: 0 hover, 3 yaw and pitch, 4 motor failure, 5 level and 6 one-sided landing, 8 parachute landing, 10 motor failure peak
     ("load_balance", LOAD, [], "case hover is listed 0 times"),
     ("load_balance", (*LOAD, 9), GONE, "no case for handling"),  # Rev 4 had no handling case
@@ -3769,20 +4260,207 @@ CASES = [
 ]
 
 
+def told(part, kind, /, **changes):
+    """Change one strength entry. GONE as the only change removes it."""
+    def change(entries):
+        hit = [e for e in entries if (e["part"], e["kind"]) == (part, kind)]
+        assert len(hit) == 1
+        return [e for e in entries if e is not hit[0]] if changes.get("gone") else [{**e, **changes} if e is hit[0] else e for e in entries]
+    return change
+
+
+def stressed(kind, mpa, state, part="hub_plate_lower"):
+    return told(part, kind, stress_mpa=mpa, coarse_mpa=mpa, peak_mpa=mpa, state_mpa=state)
+
+
+def without(part):
+    """The same analysis, silent about one part."""
+    return lambda all_: [{**a, "parts": [n for n in a["parts"] if n != part], "mesh_volume_mm3": {n: v for n, v in a["mesh_volume_mm3"].items() if n != part},
+                          "strength": [e for e in a["strength"] if e["part"] != part]} for a in all_]
+
+
+def near_peak(away_mm, why=None):
+    return told("hub_plate_lower", "axial_tensile", at_mm=[away_mm, 0, 0], peak_mpa=300.0, singular=why)
+
+
+HUB, ENTRY, BOLT = "hub_plate_lower", (*STRESS, 0, "strength"), (*STRESS, 0, "bolts", 0)
+SEARCHED, GIVEN = ("options", "structure_search"), ("options", "load_assumptions")
+# The same as CASES, on the sample with an airframe. Cases are in the order of CAD_LOADS: 5 level, 6 one side, 7 opening, 8 parachute landing, 11 forward.
+DRAWN = [
+    ("load_balance", ("ev", "loads", "basis"), "guess", "basis is guess"),
+    ("load_balance", ("ev", "loads", "takeoff_mass_kg"), 47.0, "takeoff_mass_kg 47, should be 44."),
+    ("load_balance", (*LOAD, 11), GONE, "case hard_landing_forward is listed 0 times"),
+    ("load_balance", (*LOAD, 11, "applied"), lambda x: [{**f, "force_n": [0, 0, f["force_n"][2]]} for f in x], "hard_landing_forward: force out of balance"),
+    ("load_balance", (*LOAD, 11), lambda c: {**c, **{k: scaled(c[k], 0.5) for k in ("applied", "inertia")}}, "hard_landing_forward: outside force at"),
+    ("load_balance", (*LOAD, 5), lambda c: {**c, **{k: scaled(c[k], 1.009) for k in ("applied", "inertia")}}, None),
+    ("load_balance", (*LOAD, 5), lambda c: {**c, **{k: scaled(c[k], 1.011) for k in ("applied", "inertia")}}, "hard_landing_level: outside force at"),
+    ("load_balance", (*LOAD, 5, "arms"), lambda x: heavier(x, 1.009), None),
+    ("load_balance", (*LOAD, 5, "arms"), lambda x: heavier(x, 1.011), "hard_landing_level: arm at 30 degrees: tip_force_n"),
+    ("load_balance", (*LOAD, 6, "arms"), lambda x: heavier(x, 0.5), "hard_landing_one_side: arm at 30 degrees: tip_force_n"),
+    ("load_balance", (*LOAD, 4, "arms"), lambda x: moved(x, (1, 0, 2, 3, 4, 5)), "motor_failure: arm at"),
+    ("load_balance", (*LOAD, 0, "arms", 0, "tip_moment_nm"), [1, 0, 0], "hover: arm at 30 degrees: moment at the clamp"),
+    ("load_balance", (*LOAD, 7, "applied", 0, "at_mm"), [0, 0, 41], "does not belong to this case"),
+    ("load_balance", (*LOAD, 5, "applied", 0, "at_mm", 0), 186.0, "does not belong to this case"),
+    ("load_balance", ("ev", "cad", "lines", "riser_mm"), [50, 0, 700], "parachute_opening: outside force at"),
+    ("load_balance", (*SEARCHED, "sampled", "crush_strength_factor", "range", 1), 1.0, "hard_landing_level: outside force at"),  # at nominal crush strength
+    ("load_balance", (*GIVEN, "landing_stroke_m", "value"), 0.05, None),  # a guess the drawn legs replace
+    ("load_balance", (*GIVEN, "landing_side_load_fraction", "value"), 0.25, "hard_landing_one_side: outside force at"),
+    ("load_balance", (*MASS, 3, "unit_mass_kg"), 28.0, "takeoff_mass_kg"),
+    ("load_balance", (*LOAD, 5, "assumptions"), [], "does not list assumption crush_strength_factor"),
+    ("parachute_landing", ("ev", "structure", "runs", 0, "gear", "stroke_m"), 0.23, None),
+    ("parachute_landing", ("ev", "structure", "runs", 0, "gear", "stroke_m"), 0.20, "full (44.3 kg): stroke with the weakest core"),
+    ("parachute_landing", ("ev", "structure", "runs", 0, "gear", "core_diameter_mm"), 21, "empty (33.3 kg): deceleration with the strongest core"),
+    ("parachute_landing", ("ev", "structure", "runs", 0, "gear", "core_diameter_mm"), 5, "stroke with the weakest core inf mm"),  # cannot hold the weight
+    ("parachute_landing", ("ev", "landing", "available_stroke_mm"), 200.0, "landing stroke at 0.914"),  # Rev 4
+    ("parachute_landing", ("ev", "landing", "absorber_efficiency"), 1.0, "between 0 and 1"),  # Rev 4
+    ("parachute_landing", ("parts", "parachute"), GONE, "no parachute"),
+    *((c, ("ev", "loads", "basis"), "sizing", "needs loads calculated from the CAD") for c in AIRFRAME_CHECKS[1:]),
+    *((c, ("ev", "loads", "basis"), GONE, "loads.json has basis sizing") for c in AIRFRAME_CHECKS[1:]),
+    ("stress_geometry", STRESS, [], "no analyses"),
+    ("stress_geometry", (*STRESS, 0, "cad_sha256"), "old", "not run on the current CAD"),
+    ("stress_geometry", (*STRESS, 0, "mesh_volume_mm3", HUB), 1019.9, None),
+    ("stress_geometry", (*STRESS, 0, "mesh_volume_mm3", HUB), 1021.0, "mesh volume of hub_plate_lower"),
+    ("stress_geometry", (*STRESS, 0, "mesh_volume_mm3", HUB), GONE, "do not match"),
+    ("stress_geometry", ("ev", "stress", "arm_tube", "axial_modulus_mpa"), 135000.0, "axial_modulus"),  # Rev 4
+    ("stress_geometry", ("ev", "stress", "thickness_mm", HUB), 6.0, "hub_plate_lower thickness mm 6, should be 4"),
+    ("stress_geometry", ("ev", "stress", "thickness_mm", HUB), GONE, "no thickness for hub_plate_lower"),
+    ("stress_geometry", ("ev", "stress", "thickness_mm", "leg_front_left_brace_end_lower"), 30.0, "does not fit its box"),
+    ("stress_geometry", ("ev", "structure", "runs", 0, "root", "kind"), "long", "no hand calculation for a long arm clamp"),
+    ("equilibrium", STRESS, [], "no analyses"),
+    ("equilibrium", (*STRESS, 0, "loads"), [], "empty"),
+    ("equilibrium", (*STRESS, 0, "reactions"), [], "empty"),
+    ("equilibrium", (*STRESS, 0, "inertia"), [], "inertia loads are missing"),
+    ("equilibrium", (*STRESS, 5), lambda a: {**a, **{k: scaled(a[k], 0.5) for k in ("loads", "inertia")}}, "loads are not those of hard_landing_level: force out of balance"),
+    ("equilibrium", STRESS, lambda x: [{**a, **{k: scaled(a[k], 0.5) for k in ("loads", "inertia")}} for a in x], "motor_failure_peak: loads are not those of"),
+    ("equilibrium", (*STRESS, 5), lambda a: {**a, **{k: scaled(a[k], 0.991) for k in ("loads", "inertia")}}, None),
+    ("equilibrium", (*STRESS, 5), lambda a: {**a, **{k: scaled(a[k], 0.989) for k in ("loads", "inertia")}}, "loads are not those of"),
+    ("equilibrium", (*STRESS, 5, "inertia"), lambda x: scaled(x, 0.5), "inertia loads: force is off by"),
+    ("equilibrium", (*STRESS, 5), lambda a: supported(a, 0.0099), None),
+    ("equilibrium", (*STRESS, 5), lambda a: supported(a, 0.0201), "restraint reactions: force reaches"),
+    ("equilibrium", (*STRESS, 5), lambda a: {**a, "inertia": scaled(a["inertia"], 1e-9), "reactions": a["inertia"]}, "restraint reactions: force reaches"),  # held at the supports
+    ("equilibrium", (*STRESS, 5, "reactions"), lambda x: x * 7, "7 restraint reactions, at most 6"),
+    ("equilibrium", (*STRESS, 5, "load_factor"), 1.001, "load_factor is 1.001"),
+    ("equilibrium", (*STRESS, 5, "load_factor"), GONE, "load_factor is None"),
+    ("equilibrium", (*STRESS, 5, "load_case"), "hard_landing", "hard_landing is not a case in loads.json"),
+    ("equilibrium", (*STRESS, 5, "load_case"), "hover", "loads are not those of hover"),
+    ("equilibrium", (*STRESS, 0, "loads"), lambda x: [{"force_n": [0, 0, sum(f["force_n"][2] for f in x)], "moment_nm": [0, 0, 0], "at_mm": [0, 0, 0]}],
+     "sum of force x distance"),  # the same total in the middle, which bends no arm
+    ("equilibrium", (*STRESS, 0, "loads"), lambda x: [y for f in x for y in scaled([f, f], 0.5)], None),
+    ("mesh_quality", STRESS, [], "no analyses"),
+    ("mesh_quality", (*STRESS, 0, "elements_fine"), 2000, None),
+    ("mesh_quality", (*STRESS, 0, "elements_fine"), 1999, "twice the elements"),
+    ("mesh_quality", (*STRESS, 0, "elements"), 0, "are missing"),
+    ("mesh_quality", ENTRY, told("arm_30_web_right", "yield", coarse_mpa=47.5), None),
+    ("mesh_quality", ENTRY, told("arm_30_web_right", "yield", coarse_mpa=47.4), "yield MPa on the coarse mesh against the finer"),
+    ("mesh_quality", ENTRY, told(HUB, "axial_tensile", coarse_mpa=10.0), None),  # little used
+    ("mesh_quality", ENTRY, told(HUB, "axial_tensile", peak_at_mm=None), "does not say where its highest stress is"),
+    ("mesh_quality", ENTRY, near_peak(20.0), "read 20.0 mm from its peak of 300 MPa without saying so"),  # five thicknesses away
+    ("mesh_quality", ENTRY, near_peak(20.0, "corner"), "at most one thickness (4.0 mm)"),
+    ("mesh_quality", ENTRY, near_peak(4.0, "corner"), None),
+    ("mesh_quality", ENTRY, near_peak(4.1, "corner"), "at most one thickness"),
+    ("mesh_quality", ENTRY, near_peak(4.0), "without saying so"),
+    ("mesh_quality", ENTRY, told(HUB, "axial_tensile", peak_mpa=19.0), "above its own highest value"),
+    ("mesh_quality", (*STRESS, 0, "by_fea", "arm_root_moment_nm", "arm_30_tube"), lambda v: v * 1.049, None),
+    ("mesh_quality", (*STRESS, 0, "by_fea", "arm_root_moment_nm", "arm_30_tube"), lambda v: v * 1.051, "arm_30_tube: arm_root_moment_nm is"),
+    ("mesh_quality", (*STRESS, 0, "by_fea", "arm_root_stress_mpa", "arm_30_tube"), lambda v: v * 0.851, None),
+    ("mesh_quality", (*STRESS, 0, "by_fea", "arm_root_stress_mpa", "arm_30_tube"), lambda v: v * 0.849, "arm_30_tube: arm_root_stress_mpa is"),
+    ("mesh_quality", (*STRESS, 0, "by_fea", "clamp_couple_n", "arm_90_tube"), lambda v: v * 0.5, "arm_90_tube: clamp_couple_n is"),
+    ("mesh_quality", (*STRESS, 0, "by_fea", "plate_chord_n", "arm_90_tube"), GONE, "by_fea gives no plate_chord_n for arm_90_tube"),
+    ("mesh_quality", (*STRESS, 6, "by_fea", "brace_force_n", "leg_front_left_brace"), lambda v: v * 0.5, "leg_front_left_brace: brace_force_n is"),
+    ("mesh_quality", (*STRESS, 5, "by_fea", "brace_force_n"), GONE, "by_fea gives no brace_force_n for leg_front_left_brace"),
+    ("mesh_quality", (*STRESS, 11, "by_fea", "leg_bending_nm", "leg_front_left_guide"), lambda v: {"hub": v["foot"], "foot": v["hub"]}, None),
+    ("mesh_quality", (*STRESS, 11, "by_fea", "leg_bending_nm", "leg_front_left_guide", "foot"), 0.0, "leg_front_left_guide: leg_bending_nm at hub plus foot is"),
+    ("mesh_quality", (*STRESS, 11, "by_fea", "leg_bending_nm"), GONE, "gives no leg_bending_nm at hub plus foot"),
+    ("mesh_quality", (*STRESS, 11, "strength"), lambda x: told("leg_front_left_guide", "axial_tensile", stress_mpa=1.0)(told("leg_front_left_guide", "axial_compressive", stress_mpa=1.0)(x)),
+     "leg_front_left_guide: highest axial stress is 1 MPa, its bending moment alone gives"),
+    ("mesh_quality", (*STRESS, 5, "strength"), lambda x: [{**e, "stress_mpa": 0.5 * e["stress_mpa"]} if e["part"] == "arm_30_tube" and e["kind"] != "combined" else e for e in x],
+     "arm_30_tube: highest axial stress is"),
+    ("mesh_quality", (*CAD, "bolts"), lambda x: x[:-1], "needs a pin at each end"),
+    ("strength", STRESS, [], "no analyses"),
+    ("strength", ENTRY, [], "hover: hub_plate_lower has no stress"),
+    ("strength", ENTRY, told("arm_30_web_right", "yield", stress_mpa=241 * 0.93 / 1.5), None),
+    ("strength", ENTRY, told("arm_30_web_right", "yield", stress_mpa=241 / 1.5), "arm_30_web_right yield: stress x 1.5 241.00 MPa, limit 224.13"),  # cold strength
+    ("strength", ENTRY, told("arm_30_web_right", "yield", coarse_mpa=200.0), "yield: stress x 1.5 300.00"),  # the worse mesh counts
+    ("strength", ENTRY, told("arm_30_web_right", "yield", stress_mpa=0, coarse_mpa=0), "above zero"),
+    ("strength", ENTRY, told("arm_30_web_right", "yield", stress_mpa=-100.0), "above zero"),
+    ("strength", ENTRY, told("arm_30_tube", "shear", gone=True), "arm_30_tube has no shear stress"),  # Rev 4 checked one arm stress
+    ("strength", ENTRY, told("arm_30_tube", "hoop_tensile", gone=True), "arm_30_tube has no hoop_tensile stress"),
+    ("strength", ENTRY, told("arm_30_tube", "shear", kind="allowable"), "no such strength for arm_tube"),  # Rev 4: 600 MPa
+    ("strength", ENTRY, told("arm_30_tube", "shear", material="laminate"), "material is laminate, in the CAD arm_tube"),
+    ("strength", ENTRY, told("arm_30_tube", "shear", part="ghost"), "not in both"),
+    ("strength", ENTRY, lambda x: [*x, x[0]], "is listed twice"),
+    ("strength", ENTRY, told(HUB, "combined", gone=True), "hub_plate_lower has no combined stress"),
+    ("strength", ENTRY, told(HUB, "axial_tensile", state_mpa=None), "no state_mpa"),
+    ("strength", ENTRY, told(HUB, "axial_tensile", state_mpa=[50.0, 0, 2]), "20 MPa, but its state_mpa gives 50"),
+    ("strength", ENTRY, told(HUB, "combined", state_mpa=[1.0, 0, 0]), "the combined point has index 0.000, another point has"),
+    # 0.6 x 430 / 1.5 = 172 MPa in tension and 75 / 1.5 = 50 MPa in shear: 80% of both at one point fails, though each alone passes.
+    ("strength", ENTRY, told(HUB, "combined", state_mpa=[0.8 * 172, 0, 0.59 * 50]), None),
+    ("strength", ENTRY, told(HUB, "combined", state_mpa=[0.8 * 172, 0, 0.61 * 50]), "hub_plate_lower: combined index 1.01, limit 1 (each stress alone may still pass)"),
+    ("strength", ENTRY, stressed("axial_tensile", 173.0, [0, 173.0, 0]), "hub_plate_lower axial_tensile: stress x 1.5 259.50 MPa, limit 258"),
+    ("strength", ENTRY, told("leg_front_left_brace", "combined", state_mpa=[-20.0, 0, 10]), None),
+    ("strength", ENTRY, told("leg_front_left_brace", "combined", state_mpa=[-20.0, 3.0, 10]), "the design files give no hoop_tensile strength for woven"),
+    ("strength", (*SEARCHED, "tube_strength_if_missing_mpa", "shear"), 14.0, "leg_front_left_brace shear: stress x 1.5 15.00 MPa, limit 14"),
+    ("strength", ("ev", "stress", "allowables_mpa"), {"laminate": {"bearing": 313.0, "axial_tensile": 258.0}, "arm_tube": {"shear": 60.0}}, None),
+    ("strength", ("ev", "stress", "allowables_mpa"), {"laminate": {"bearing": 1370.0}}, "laminate bearing: 1370 MPa was used, the design files give 313"),
+    ("strength", BOLT, lambda b: pushed(b, 313 * 16 / 1.5), None),
+    ("strength", BOLT, lambda b: pushed(b, 314 * 16 / 1.5), "bolt 0 (m4) on hub_plate_lower: bearing stress x 1.5 314.00 MPa, limit 313"),
+    ("strength", BOLT, lambda b: pushed(b, 1370 * 16 / 1.5), "bearing stress x 1.5 1370.00 MPa, limit 313"),
+    ("strength", (*BOLT, "tension_n"), 800 * 8.78 / 1.5, "uses 1.0"),  # full tension leaves nothing for shear
+    ("strength", BOLT, lambda b: {**b, "tension_n": 0.99 * 800 * 8.78 / 1.5}, None),
+    ("strength", (*BOLT, "shear_n"), 50.0, "pushes hub_plate_lower with 200 N but carries only 50 N"),
+    ("strength", (*BOLT, "bearing_n", HUB), GONE, "bolt 0 (m4): no force on hub_plate_lower"),
+    ("strength", (*BOLT, "tension_n"), -1.0, "without a sign"),
+    ("strength", BOLT, GONE, "no force for 1 of 15 bolts"),
+    ("strength", (*STRESS, 0, "bolts"), lambda x: [{**b, "tension_n": 0, "shear_n": 0, "bearing_n": dict.fromkeys(b["bearing_n"], 0)} for b in x], "the bolts carry nothing"),
+    ("strength", ("ev", "stress", "thickness_mm", "arm_30_web_right"), GONE, "no thickness for arm_30_web_right"),
+    ("strength", (*CAD, "bolts"), [], "no bolts between structural parts"),
+    ("strength", ("parts", "_materials", "steel_bolt_8_8"), GONE, "no bolt_tensile strength for grade 8.8"),
+    ("strength", ("parts", "arm_tube", "shear_strength_mpa"), GONE, "no such strength for arm_tube"),
+    ("strength", ("req", "strength_safety_factor", "value"), 0.9, "below 1"),
+    ("strength", ("req", "strength_safety_factor"), GONE, "not decided"),
+    ("strength", ("req", "stress_within_allowable", "value"), False, "needs a new rule"),
+    ("load_cases", STRESS, [], "no analysis for hover"),
+    ("load_cases", (*STRESS, 11), GONE, "no analysis for hard_landing_forward"),
+    ("load_cases", ("ev",), lambda e: {**e, "loads": {**e["loads"], "cases": e["loads"]["cases"][:11]}, "stress": {**e["stress"], "analyses": e["stress"]["analyses"][:11]}},
+     "no analysis for hard_landing_forward"),  # missing from both files
+    ("load_cases", (*STRESS, 9), GONE, "no analysis for handling_two_tips"),
+    ("load_cases", STRESS, lambda x: [*x, x[0]], "2 analyses for hover"),
+    ("load_cases", STRESS, without("leg_front_left_brace"), "hard_landing_one_side: leg_front_left_brace is not covered"),
+    ("load_cases", STRESS, lambda x: [*without("leg_front_left_brace")(x[:1]), *x[1:]], "hover: leg_front_left_brace is not covered"),
+    ("load_cases", ("ev", "stress", "left_out"), [], "cover is not covered"),
+    ("load_cases", ("ev", "stress", "left_out", 0, "why"), "", "cover is left out without a reason"),
+    ("load_cases", ("ev", "stress", "left_out"), lambda x: [*x, {"part": "leg_front_left_brace", "why": "small"}], "leg_front_left_brace is left out but joins 2 parts"),
+    ("load_cases", (*CAD, "contacts_not_joints"), [{"a": "cover", "b": "leg_front_left_guide"}], "cover is left out but joins 2 parts"),
+    ("load_cases", (*LOAD, 7, "applied", 0, "at_mm"), [0, 0, 100], "cover is left out but carries an outside load"),  # such as a parachute lug
+    ("load_cases", (*CAD, "parts"), [], "no structural parts"),
+]
+
+
+def supported(a, share):
+    """The restraints carry a share of the outside load, and the inertia loads carry less."""
+    return {**a, "inertia": scaled(a["inertia"], 1 - share), "reactions": scaled(a["inertia"], share)}
+
+
+def pushed(bolt, n):
+    return {**bolt, "tension_n": 0.0, "shear_n": n / 2, "bearing_n": {**bolt["bearing_n"], HUB: n}}
+
+
 def self_test():
     failed = []
     for name in CHECKS:
         if got := faults_after(name):
             failed.append(f"{name}: sample design should pass, got {got}")
-    for check, path, value, want in CASES:
+    if got := faults_after("load_balance", drawn=True):
+        failed.append(f"load_balance: sample airframe should pass, got {got}")
+    for check, path, value, want, drawn in [(*c, False) for c in CASES] + [(*c, True) for c in DRAWN]:
         try:
-            got = "; ".join(faults_after(check, path, value))
+            got = "; ".join(faults_after(check, path, value, drawn))
         except Exception as e:
             got = f"{type(e).__name__}: {e}"
         if (got != "") if want is None else (want not in got):
             failed.append(f"{check} {path[-3:]}: wanted {want!r}, got {got!r}")
     assert not failed, "\n" + "\n".join(failed)
-    assert {c[0] for c in CASES} == set(CHECKS), "a check has no failing case"
+    assert {c[0] for c in CASES + DRAWN} == set(CHECKS), "a check has no failing case"
 
     # The old motor's table must not pass for the chosen motor; the chosen motor's own table must.
     parts, rev4_curve = load("design/parts.json"), [[r[2], r[3], r[5]] for r in model_table("P80_III_G30_BENCH")]
@@ -3794,11 +4472,52 @@ def self_test():
     assert "7.33 kg, limit 7 kg (the rating allows at most 42 kg" in motor_rating_faults(44.0, 6, [5000, 7000])[0]
     assert not motor_rating_faults(42.0, 6, [5000, 7000]) and motor_rating_faults(42.01, 6, [5000, 7000])
 
-    # Unconfirmed strengths or a proposed safety factor must be named, so the result stays PROVISIONAL.
-    s = sample_design()
-    s["parts"]["_materials"]["alloy"]["confirmed"] = False
-    s["req"]["strength_safety_factor"]["status"] = "proposed"
-    assert run_check(strength, s["req"], s["parts"], lambda n: (s["ev"][n], [])) == ([], {"material alloy", "strength_safety_factor"})
+    # Whatever a strength result leans on without proof must be named, so it stays PROVISIONAL.
+    s = copy.deepcopy(fixed_airframe())
+    s["parts"]["_materials"]["al6061_t651_plate"]["confirmed"], s["req"]["strength_safety_factor"]["status"] = False, "proposed"
+    s["ev"]["stress"]["analyses"][0]["strength"] = told("arm_30_tube", "hoop_tensile", stress_mpa=0, coarse_mpa=0, state_mpa=[0, 0, 0])(s["ev"]["stress"]["analyses"][0]["strength"])
+    s["ev"]["cad"]["bolts"].append({"size": "m5 lock pin", "grade": None, "through": ["hub_plate_lower", "hub_plate_upper"]})
+    for a in s["ev"]["stress"]["analyses"]:
+        a["bolts"].append({"bolt": 15, "tension_n": 1.0, "shear_n": 1.0, "bearing_n": {"hub_plate_lower": 1.0, "hub_plate_upper": 1.0}})
+    files = {**s["files"], OPTIONS: json.dumps(s["options"])}.__getitem__
+    assert run_check(strength, s["req"], s["parts"], lambda n: (s["ev"][n], []), files) == ([], {
+        "material al6061_t651_plate", "strength_safety_factor", "sheet (no strength data)", "laminate modulus (assumed)", "laminate bearing strength (assumed)",
+        "laminate strength across (taken as along)", "woven axial_compressive strength (assumed)", "woven shear strength (assumed)", "woven hoop_tensile strength (missing)",
+        "woven hoop_compressive strength (missing)", "bolt preload, clamp slip and glued joints (not in the stress model)",
+        "hoop stress in arm_tube (not given by the stress model)", "m5 lock pin (no strength data)"})
+    assert run_check(load_cases, s["req"], s["parts"], lambda n: (s["ev"][n], []), files)[1] == {"cover (left out of the stress model)"}
+    # A leg that cannot meet its limits is reported even while the landing calculation is missing.
+    def no_landing(name):
+        if name == "landing":
+            raise NoEvidence("landing.json")
+        return s["ev"][name], []
+    s["ev"]["structure"]["runs"][0]["gear"]["stroke_m"] = 0.1
+    assert any("weakest core" in f for f in run_check(parachute_landing, s["req"], s["parts"], no_landing, files)[0])
+
+    # Loads from the CAD, by hand. 10 kg lifted by 100 N: a 1 kg motor at 1 m holds back 10 N, half a metre of 1 kg/m tube 5 N at 0.75 m.
+    body = SimpleNamespace(kg=10, cg=[0, 0, 0], inertia=[1, 2, 4], motor_kg=1, motor_own=[0, 0.5, 0], motors=[[1, 0, 0.1], [-1, 0, 0.1]], tube_kg_per_m=1, tube_end=1.0)
+    lift = [((0, 0, 100), (0, 0, 0), (0, 0, 0))]
+    for with_tube, force, moment in ((False, -10, 5), (True, -15, 6.25)):
+        (_, _, z), (_, y, _) = arm_section(lift, body, 0, 0.5, with_tube)
+        assert math.isclose(z, force) and math.isclose(y, moment), (z, y)
+    # 2 Nm about y turns it at 1 rad/s2: the motor moves 0.1 m/s2 forward and 1 m/s2 down, and its own 0.5 kg m2 resists.
+    (x, _, z), (_, y, _) = arm_section([((0, 0, 0), (0, 2, 0), (0, 0, 0))], body, 0, 0.5, False)
+    assert math.isclose(x, -0.1) and math.isclose(z, 1) and math.isclose(y, -0.5 - 0.5 * 1 - 0.1 * 0.1)
+    # Three lines at 45 degrees share 300 N as 100 N up and 100 N inwards each.
+    corners = [(math.cos(w), math.sin(w), 0) for w in (0, 2 * math.pi / 3, -2 * math.pi / 3)]
+    assert all(math.isclose(f[2], 100) and math.isclose(dot(f, at), -100) for f, _, at in line_loads(corners, (0, 0, 1), 300))
+    # An upright leg with 1 N sideways at 2 m, braced at 1 m by a 45 degree brace: hinged, 2 N across the leg; over a plate 1 m higher, 2.25 N.
+    upright = SimpleNamespace(node=(0, 0, 0), foot=(0, 0, -2), cos=1, sin=0)
+    assert all(map(math.isclose, brace_range(upright, (1, 0), ((-1, 0), (0, -1)), 1, 0), (2 * math.sqrt(2), 2.25 * math.sqrt(2))))
+    assert combined_index([100, -50, 30], {"axial_tensile": 300, "hoop_compressive": 150, "shear": 90}, 1.5) == (0.75, [])
+    assert combined_index([-100, 0, 0], {"axial_tensile": 300}, 1.5) == (0, ["axial_compressive"])
+    # 4 x 500 N under 40 kg stops at 50 - g: 3 m/s needs 4.5 / 40.19 = 112 mm. 4 x 1000 N gives 4000 / 392.3 - 1 = 9.2 g.
+    legs = SimpleNamespace(weak_n=500, limit_n=1000, cos=1.0, room_m=0.112)
+    assert not crush_faults(legs, {"full": 40}, {"full": 3.0}, 9.2) and len(crush_faults(SimpleNamespace(**{**vars(legs), "room_m": 0.1119}), {"full": 40}, {"full": 3.0}, 9.19)) == 2
+    real = leg_statics({"core_grade": "x", "core_diameter_mm": 36, "foot_half_width_m": 0.33, "height_m": 0.551, "stroke_m": 0.25}, {
+        "structure_data": {"crushable_absorbers": {"x": [0.83, 48]}}, "structure_search": {
+            "gear": {"leg_node_x_m": 0.18, "leg_node_y_m": 0.2}, "clamp": {"crown_mm": 4.0}, "sampled": {"crush_strength_factor": {"range": [0.9, 1.3]}}}}, 40.0)
+    assert math.isclose(math.degrees(math.asin(real.sin)), 13.857, abs_tol=0.001) and math.isclose(real.limit_n, 1098.3, abs_tol=0.1) and math.isclose(real.weak_n, 760.4, abs_tol=0.1)
 
     # Physics against known answers.
     assert math.isclose(air_density(0, 25), 1.184, abs_tol=0.001) and math.isclose(air_density(216, 45), 1.0814, abs_tol=0.001)
@@ -4068,10 +4787,10 @@ def self_test():
             (ROOT / OUT / "cad.json").write_text('{"cad_file": "x.step"}')
             evidence("measured")
         except NoEvidence as e:
-            told = str(e)
+            message = str(e)
         finally:
             ROOT = real_root
-    assert told == f"direct measurement of x.step {hashlib.sha256(b'solid').hexdigest()[:12]}, run with --measure-cad", told
+    assert message == f"direct measurement of x.step {hashlib.sha256(b'solid').hexdigest()[:12]}, run with --measure-cad", message
     s = sample_design()
     s["ev"]["cad"] = with_pins(s["ev"]["cad"], 4)
     assert "m5 lock pin (no strength data)" in run_check(load_path, s["req"], s["parts"], lambda n: (s["ev"][n], []))[1]
@@ -4141,7 +4860,7 @@ def self_test():
 
     used = {p["check"] for p in load("checks/problems.json") if "check" in p}
     assert used == set(CHECKS), f"checks and problems.json disagree: {used ^ set(CHECKS)}"
-    print(f"self-test passed: {len(CHECKS)} checks, {len(CASES)} changed designs")
+    print(f"self-test passed: {len(CHECKS)} checks, {len(CASES) + len(DRAWN)} changed designs")
 
 
 def measuring_test():
