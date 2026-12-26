@@ -43,7 +43,7 @@
  ],
  "inputs": {
   "design/options.json": "c08007a892ada3dad96c1e196e46d539f05e2ac6772326d734756501cb4c241a",
-  "design/parts.json": "ff291f7fbdbd84c1ef6b7e1896f468cf54341daf4db2ca3fc9cc66d586087afd",
+  "design/parts.json": "53db306163ce5b87fffd1edba9b91f78c370d5722cfd1f93788459d01c1401ea",
   "design/requirements.json": "b4d1a160dd76158792e480a6f7a421f8899464eb7c01caf5dff2a49d8d24c3a7",
   "model/rev5.py": "ab6bbeddfe3bc31d9db41e8f0a4360a53a47b82cc6cd54b32c9e1f0c28f9612b",
   "model/structure.py": "1b9694d0f46d806c7b6ef377079d699756ed3e873cccda7e4a65925ef974d4f0"

@@ -4,11 +4,11 @@
   "design/parts.json": "53db306163ce5b87fffd1edba9b91f78c370d5722cfd1f93788459d01c1401ea",
   "design/options.json": "c08007a892ada3dad96c1e196e46d539f05e2ac6772326d734756501cb4c241a",
   "design/airframe.json": "f3cbc28297e7cfab07cec9222dc89be150e8e6a3e099bb54706af1d88db04958",
-  "outputs/rev5/structure.json": "e6948a675e7cab4c1ec94e6a45fcf5a9ac629b69ff9525ebfad593ebb79b9d97",
+  "outputs/rev5/structure.json": "e4c6330873c3477e26ba5f78efb5d8bd28daafe904f27a1b2378e7bdc6303c5b",
   "model/rev5.py": "ab6bbeddfe3bc31d9db41e8f0a4360a53a47b82cc6cd54b32c9e1f0c28f9612b",
   "cad/rev5/build.py": "b7586f675ff15b4c894d3765baa9491e169606c2f2f314ea60bd0f44372865ab",
   "cad/hexa_x_rev5.FCStd": "73ca852828dd7cd8cc4784617ada7578e8bbb53da07f3df8b70664002d63770f",
-  "outputs/rev5/cad.json": "489abb6a74e92dde5aecb767a64a14f24d78788c019f3afababffde1a3f013c5"
+  "outputs/rev5/cad.json": "80159063a82987e17ede982587e54fb8d044d4c04241ef79126d587451a0a4e6"
  },
  "items": [
   {
