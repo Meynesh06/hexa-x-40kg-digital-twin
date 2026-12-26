@@ -28,7 +28,9 @@ cad         [the CAD file]
               material: key in parts.json _materials or null, bought: key in parts.json or null}]   exactly one of the two
               role: motor, battery_pack, arm_tube, payload_mount, landing_gear, parachute, or any other word
             joints: [{a, b, type, fasteners, bolt: "m3", grade: "12.9", contact_area_mm2, gap_mm}]
-              type "bonded" may have 0 fasteners. Each bolt needs a hole in both parts, or in one of them for type "clamped".
+              type "bonded" may have 0 fasteners. Each bolt needs a hole in both parts, or in one of them for "clamped" and "strapped".
+              A tool-free fastener (TOOL_FREE) has grade null. It must be named, as bolt "m5 lock pin" or as size in bolts, and is unconfirmed.
+            bolts: [{size, grade, through: [names]}]   needed only to name tool-free fasteners
             overlaps: [{a, b, volume_mm3}], pairs_checked: number of part pairs tested for overlap (all of them)
             battery_packs: [{center_mm: [x,y,z], size_mm: [x,y,z]}], battery_bay: {min_mm, max_mm}
             motors: [{position_mm: [x,y,z], spin: 1|-1}]   position_mm: middle of the propeller disc
@@ -127,6 +129,7 @@ import subprocess
 import sys
 import tempfile
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -155,6 +158,7 @@ REPLAY_TOLERANCE = 2e-5  # parachute flights, simulator against this file; the s
 STEP_TOLERANCE = 0.005  # the change that specification allows when the time step is halved
 ROLES = ("motor", "battery_pack", "arm_tube", "payload_mount", "landing_gear", "parachute")
 NOT_ELECTRONICS = ("motor", "battery_pack", "arm_tube", "parachute", "harness")
+TOOL_FREE = ("lock pin", "quarter-turn")  # held without a tool, sold without a strength grade
 SETTLED = ("sourced", "decided")  # any other status of a load input keeps results PROVISIONAL
 # Agreed in the search contract, but not yet in requirements.json or options.json. Listed in the docstring:
 REAL_DRONE_RATIO = (0.80, 1.05)  # predicted / published flight time
@@ -644,19 +648,27 @@ def measure(job):
         across = q[0] - p[0]
         return p[1].cross(q[1]).Length < 1e-3 and (across - p[1] * across.dot(p[1])).Length < 0.1
 
-    def sampled(fa, fb, n=48):
-        """Area of fa within reach of fb, for curved faces that do not share one surface."""
-        u0, u1, v0, v1 = fa.ParameterRange
-        hit = seen = 0
-        for i in range(n):
+    def along(p, q):
+        """(from, to) of cylinder q along the axis of cylinder p."""
+        way, base = p[1].dot(q[1]), (q[0] - p[0]).dot(p[1])
+        return sorted((base + way * q[3], base + way * q[4]))
+
+    def sampled(fa, p, fb, q, n=60):
+        """Shared area of two coaxial cylinder faces of slightly different radius. The grid covers only the length they share: a grid over
+        the whole of a long tube steps past a narrow clamp."""
+        if fa.ParameterRange[1] - fa.ParameterRange[0] > fb.ParameterRange[1] - fb.ParameterRange[0]:
+            fa, p, fb, q = fb, q, fa, p
+        lo, hi = along(p, q)
+        lo, hi, (u0, u1) = max(lo, p[3]), min(hi, p[4]), fa.ParameterRange[:2]
+        hit = 0
+        for i in range(n if hi > lo else 0):
             for j in range(n):
-                u, v = u0 + (u1 - u0) * (i + 0.5) / n, v0 + (v1 - v0) * (j + 0.5) / n
+                u, v = u0 + (u1 - u0) * (i + 0.5) / n, lo + (hi - lo) * (j + 0.5) / n
                 if fa.isPartOfDomain(u, v):
-                    seen += 1
-                    p = fa.valueAt(u, v)
-                    s, t = fb.Surface.parameter(p)
-                    hit += (fb.Surface.value(s, t) - p).Length <= touch + 1e-6 and any(fb.isPartOfDomain(s + turn, t) for turn in (0, 2 * math.pi, -2 * math.pi))
-        return fa.Area * hit / seen if seen else 0.0
+                    x = fa.valueAt(u, v)
+                    k, t = fb.Surface.parameter(x)
+                    hit += (fb.Surface.value(k, t) - x).Length <= touch + 1e-6 and any(fb.isPartOfDomain(k + turn, t) for turn in (0, 2 * math.pi, -2 * math.pi))
+        return p[2] * (u1 - u0) * (hi - lo) * hit / n ** 2
 
     def contact(a, b):
         area = 0.0
@@ -675,20 +687,24 @@ def measure(job):
                 elif kinds[0] == "Part::GeomCylinder":
                     p, q = cylinder(fa), cylinder(fb)
                     if p[5] != q[5] and coaxial(p, q) and abs(p[2] - q[2]) <= touch + 1e-6:
-                        area += sampled(fa, fb)
+                        area += fa.common(fb).Area or sampled(fa, p, fb, q)  # exact when both lie on one cylinder
         return area
 
+    def same_hole(p, q):
+        """Two faces of one hole, such as two half cylinders. Holes at opposite ends of a part can share an axis and are two."""
+        lo, hi = along(p, q)
+        return coaxial(p, q) and abs(p[2] - q[2]) < 1e-6 and max(p[3], lo) <= min(p[4], hi) + touch
+
     def shared_holes(a, b):
-        """[radius in a, radius in b] for each pair of holes on one axis that meet at the joint. Two half cylinders count once."""
+        """[radius in a, radius in b] for each pair of holes on one axis that meet at the joint."""
         found = []
         for p in a["holes"]:
             for q in b["holes"]:
                 if coaxial(p, q):
-                    way, base = p[1].dot(q[1]), (q[0] - p[0]).dot(p[1])
-                    lo, hi = sorted((base + way * q[3], base + way * q[4]))
-                    if max(p[3] - hi, lo - p[4]) <= touch + 1e-6 and not any(coaxial(p, f) and abs(f[2] - p[2]) + abs(r - q[2]) < 1e-6 for f, r in found):
-                        found.append((p, q[2]))
-        return [[p[2], r] for p, r in found]
+                    lo, hi = along(p, q)
+                    if max(p[3] - hi, lo - p[4]) <= touch + 1e-6 and not any(same_hole(p, f) and same_hole(q, g) for f, g in found):
+                        found.append((p, q))
+        return [[p[2], q[2]] for p, q in found]
 
     for o in doc.Objects:
         s = getattr(o, "Shape", None)
@@ -706,29 +722,34 @@ def measure(job):
         axes = []
         for p in pieces[first:]:
             for h in p["holes"]:
-                if not any(coaxial(h, k) and abs(h[2] - k[2]) < 1e-6 for k in axes):
+                if not any(same_hole(h, k) for k in axes):
                     axes.append(h)
         parts.append({"name": o.Name, "label": o.Label, "solids": len(solids), "valid": s.isValid(), "volume_mm3": volume, "area_mm2": sum(x.Area for x in solids),
                       "centre_mm": [sum(x.Volume * x.CenterOfMass[k] for x in solids) / volume for k in range(3)], "box_mm": list(box(s)),
                       "hole_radii_mm": [h[2] for h in axes]})
-    pairs = []
-    for i, a in enumerate(pieces):
-        for j in range(i + 1, len(pieces)):
-            b = pieces[j]
-            if far(a["box"], b["box"], near):
-                continue
-            gap = a["solid"].distToShape(b["solid"])[0]
-            if gap > near:
-                continue
-            close = gap <= touch + 1e-6
-            pairs.append({"a": i, "b": j, "gap_mm": gap, "overlap_mm3": a["solid"].common(b["solid"]).Volume if gap < 1e-6 else 0.0,
-                          "contact_mm2": contact(a, b) if close else 0.0, "holes": shared_holes(a, b) if close else []})
+    pairs, (share, shares) = [], job.get("share", (0, 1))
+    close_by = [(i, j) for i in range(len(pieces)) for j in range(i + 1, len(pieces)) if not far(pieces[i]["box"], pieces[j]["box"], near)]
+    for i, j in close_by[share::shares]:
+        a, b = pieces[i], pieces[j]
+        gap = a["solid"].distToShape(b["solid"])[0]
+        if gap > near:
+            continue
+        close = gap <= touch + 1e-6
+        pairs.append({"a": i, "b": j, "gap_mm": gap, "overlap_mm3": a["solid"].common(b["solid"]).Volume if gap < 1e-6 else 0.0,
+                      "contact_mm2": contact(a, b) if close else 0.0, "holes": shared_holes(a, b) if close else []})
     discs = []
-    for d in job["discs"]:
+    for d in job["discs"][share::shares]:
         x, y, z = d["centre_mm"]
         disc = Part.makeCylinder(d["radius_mm"], d["depth_mm"], FreeCAD.Vector(x, y, z - d["depth_mm"] / 2))
-        gaps = [(disc.distToShape(p["solid"])[0], parts[p["part"]]["label"]) for p in pieces if not {parts[p["part"]]["label"], parts[p["part"]]["name"]} & set(job["skip"])]
-        discs.append(min(gaps) if gaps else None)
+        best = None
+        for least, k in sorted((box_gap(box(disc), p["box"]), k) for k, p in enumerate(pieces)):
+            part = parts[pieces[k]["part"]]
+            if best and least > best[0]:
+                break  # the boxes of all the others are farther away than this
+            if not {part["label"], part["name"]} & set(job["skip"]):
+                found = disc.distToShape(pieces[k]["solid"])[0], part["label"]
+                best = min(best or found, found)
+        discs.append(best)
     return {"parts": parts, "pieces": [p["part"] for p in pieces], "pairs": pairs, "discs": discs}
 
 
@@ -753,8 +774,29 @@ def sample_cad(job):
     return {}
 
 
+def sample_clamp(job):
+    """Runs inside FreeCAD's python. A long 40 mm tube in the two halves of a 9 mm block, held 0.5 mm apart, tilted 30 degrees. Two bolt
+    holes on one line cross the lower half, one at each end."""
+    import FreeCAD
+    import Part
+    doc, v = FreeCAD.newDocument("s"), FreeCAD.Vector
+    along, start = v(0, 1, 0), v(0, 0, 0)
+    tube = Part.makeCylinder(20, 920, start, along).cut(Part.makeCylinder(18.5, 920, start, along))
+    bore = Part.makeCylinder(20 + job["loose_mm"], 9, v(0, 45.5, 0), along)
+    upper = Part.makeBox(60, 9, 24, v(-30, 45.5, 0.25)).cut(bore)
+    lower = Part.makeBox(60, 9, 24, v(-30, 45.5, -24.25)).cut(bore)
+    sides = [Part.makeBox(3, 9, 48.5, v(x, 45.5, -24.25)) for x in (-33, 30)]
+    bolt = Part.makeCylinder(1.6, 6, v(-33, 50, -12), v(1, 0, 0)).fuse(Part.makeCylinder(1.6, 6, v(27, 50, -12), v(1, 0, 0)))
+    web = sides[0].fuse(sides[1]).fuse(Part.makeBox(66, 9, 3, v(-33, 45.5, 24.25)))
+    for name, shape in (("tube", tube), ("upper", upper), ("lower", lower.cut(bolt).translated(v(0, 0, -job["down_mm"]))), ("web", web.cut(bolt))):
+        shape.rotate(start, v(0, 0, 1), 30)
+        doc.addObject("Part::Feature", name).Shape = shape
+    doc.saveAs(job["path"])
+    return {}
+
+
 def in_freecad(function, job):
-    """Run one of the two functions above in FreeCAD's python. Importing FreeCAD changes __main__, so this file is imported there."""
+    """Run one of the functions above in FreeCAD's python. Importing FreeCAD changes __main__, so this file is imported there."""
     if not (FREECAD / "bin/python").is_file():
         raise NoEvidence(f"FreeCAD ({FREECAD})")
     with tempfile.TemporaryDirectory() as folder:
@@ -767,11 +809,19 @@ def in_freecad(function, job):
         return json.loads(out.read_text(), parse_float=finite, parse_constant=finite)
 
 
-def measure_cad(path, discs=(), skip=(), near_mm=NEAR_MM):
-    """Measures a copy with a plain name, so neither the file nor its name can influence the result."""
-    with tempfile.TemporaryDirectory() as folder:
+def measure_cad(path, discs=(), skip=(), near_mm=NEAR_MM, shares=6):
+    """Measures a copy with a plain name, so neither the file nor its name can influence the result. Each process takes every sixth
+    pair whose boxes are close; joining their results in order gives the same answer as one process."""
+    with tempfile.TemporaryDirectory() as folder, ThreadPoolExecutor(shares) as pool:
         copied = shutil.copy(path, Path(folder) / f"model{Path(path).suffix}")
-        return in_freecad("measure", {"path": str(copied), "discs": list(discs), "skip": list(skip), "near_mm": near_mm, "touch_mm": JOINT_GAP_MM})
+        job = {"path": str(copied), "discs": list(discs), "skip": list(skip), "near_mm": near_mm, "touch_mm": JOINT_GAP_MM}
+        done = list(pool.map(lambda k: in_freecad("measure", {**job, "share": (k, shares)}), range(shares)))
+    out = done[0]
+    if any((d["parts"], d["pieces"]) != (out["parts"], out["pieces"]) for d in done):
+        raise RuntimeError("FreeCAD processes read the CAD file differently")
+    out["pairs"] = sorted((p for d in done for p in d["pairs"]), key=lambda p: (p["a"], p["b"]))
+    out["discs"] = [done[n % shares]["discs"][n // shares] for n in range(len(discs))]
+    return out
 
 
 # --- Flight simulation: the parts that plain Python can repeat ---
@@ -1677,7 +1727,7 @@ def measured_faults(m):
         left -= group
     for group in sorted(groups, key=lambda g: (-len(g), min(g)))[1:]:
         gap, other = min((nearest[k] for k in group if k in nearest and nearest[k][1] not in {names[g] for g in group}), default=(None, ""))
-        where = f"nearest is {other} at {gap:.2f} mm" if other else "nothing is near"
+        where = "nothing is near" if not other else f"nearest is {other} at {gap:.2f} mm" + ", without a shared face" * (gap <= JOINT_GAP_MM)
         faults.append(f"{' + '.join(sorted({names[k] for k in group}))} touches no part of the frame, {where}")
     return faults
 
@@ -1721,9 +1771,9 @@ def report_faults(cad, m, equipment_mm, propeller_mm):
         faults += at_most(f"{label}: measured gap", real["gap"], JOINT_GAP_MM, "mm") + off(f"{label}: reported gap mm", j["gap_mm"], real["gap"], 0, 0.02)
         faults += off(f"{label}: reported contact mm2", j["contact_area_mm2"], real["area"], 0.05)
         if j["fasteners"]:
-            size = float((j.get("bolt") or "m0")[1:])
+            size = float(re.match(r"m([\d.]+)|", j.get("bolt") or "")[1] or 0)
             low, high = 0.4 * size, 0.6 * size  # from a tapped hole to a wide clearance hole
-            if j["type"] == "clamped":
+            if j["type"] in ("clamped", "strapped"):  # the bolts pass beside the part that is held
                 found = max(sum(low <= h <= high for h in m["parts"][index[n]]["hole_radii_mm"]) for n in (j["a"], j["b"]))
             else:
                 found = sum(low <= h <= high and low <= k <= high for h, k in real["holes"])
@@ -1839,6 +1889,13 @@ def landing_stroke_mm(chute, mass_kg, density, deceleration_g, efficiency):
     return 1000 * speed_squared / (2 * deceleration_g * G * efficiency)
 
 
+def tool_free(cad, j):
+    """The name of a joint's tool-free fastener, or None. It must have no grade, be of a known kind, and be there as often as the joint says."""
+    named = [j.get("bolt") or ""] * j["fasteners"] + [b["size"] for b in cad.get("bolts", []) if b.get("grade") is None and {j["a"], j["b"]} <= set(b["through"])]
+    found = [n for n in named if re.fullmatch(rf"m[\d.]+ ({'|'.join(TOOL_FREE)})", n)]
+    return found[0] if not j.get("grade") and j["fasteners"] and len(found) >= j["fasteners"] else None
+
+
 def load_path_faults(cad, counts):
     """counts: {role: how many parts of it the design must contain}, from parts.json."""
     parts = {p["name"]: p for p in cad["parts"]}
@@ -1858,7 +1915,7 @@ def load_path_faults(cad, counts):
             faults.append(f"{label} has a {j['gap_mm']:g} mm gap, limit {JOINT_GAP_MM:g} mm")
         elif not j["type"] or j["contact_area_mm2"] <= 0 or (j["fasteners"] < 1 and j["type"] != "bonded"):
             faults.append(f"{label} has no type, contact area or fasteners")
-        elif j["fasteners"] and not (re.fullmatch(r"m[\d.]+", j.get("bolt") or "") and j.get("grade")):
+        elif j["fasteners"] and not tool_free(cad, j) and not (re.fullmatch(r"m[\d.]+", j.get("bolt") or "") and j.get("grade")):
             faults.append(f"{label} does not give its bolt size and grade")
         else:
             links[a].add(b)
@@ -2277,7 +2334,7 @@ def weight(d):
     return at_most("worst-case takeoff mass", worst_mass(items), d.req("takeoff_mass_max_kg"), "kg") + \
         made_mass_faults(items, parts, material_densities(d.materials, options), area) + balance_faults(mass, parts) + \
         mass_item_faults(items, {k: d.part(k) for k in d.part_names}, d.req("payload_mass_max_kg"),
-                         [p["name"] for p in cad["parts"] if p["role"] != "payload"])
+                         [p["name"] for p in cad["parts"] if p["role"] != "payload" or any(p["name"] in i["cad_parts"] for i in items if i["name"] == "payload")])
 
 
 def hover_minutes(d, mass_kg, avionics_w):
@@ -2417,6 +2474,8 @@ def load_path(d):
         if p["material"]:
             d.material(p["material"])
     d.unsure("motor shape (no size in parts.json)")
+    for name in filter(None, (tool_free(cad, j) for j in cad["joints"])):
+        d.unsure(f"{name} (no strength data)")
     same = cad["cad_sha256"] == cad["inputs"].get(cad["cad_file"])
     return ([] if same else ["cad_sha256 is not the hash of cad_file"]) + load_path_faults(cad, {k: bought[k]["count"] for k in ("motor", "battery_pack", "arm_tube")}) + component_faults(cad, bought)
 
@@ -3174,6 +3233,18 @@ def resized(a, factor):
     return {**a, "loads": scaled(a["loads"], factor), "reactions": scaled(a["reactions"], factor)}
 
 
+def with_payload(evidence, item):
+    """A sensor drawn in the CAD and listed under one of the mass items."""
+    sensor = {**evidence["cad"]["parts"][0], "name": "sensor", "role": "payload", "material": None}
+    items = [{**i, "cad_parts": [*i["cad_parts"], "sensor"]} if i["name"] == item else i for i in evidence["mass"]["items"]]
+    return {**evidence, "cad": {**evidence["cad"], "parts": [*evidence["cad"]["parts"], sensor]}, "mass": {**evidence["mass"], "items": items}}
+
+
+def with_pins(cad, count, size="m5 lock pin"):
+    first = {**cad["joints"][0], "bolt": "m5", "grade": None}
+    return {**cad, "joints": [first, *cad["joints"][1:]], "bolts": [{"size": size, "grade": None, "through": [first["a"], first["b"]]}] * count}
+
+
 def moved(arms, order):
     """The same arm loads at other arms."""
     return [{**a, "azimuth_deg": arms[k]["azimuth_deg"]} for a, k in zip(arms, order)]
@@ -3226,6 +3297,8 @@ CASES = [
     ("weight", (*MASS, 5, "unit_mass_kg"), -1.0, "above zero"),
     ("weight", (*MASS, 5, "cad_parts"), ["hub", "payload_mount"], "landing_gear is in 0 mass items"),
     ("weight", (*MASS, 5, "part"), "gimbal", "not in parts.json"),
+    ("weight", ("ev",), lambda e: with_payload(e, "payload"), None),
+    ("weight", ("ev",), lambda e: with_payload(e, "radio"), "mass list names sensor, not in the CAD"),
     ("weight", ("parts", "arm_tube", "mass_tolerance_fraction"), GONE, "no mass tolerance for arm_tube"),
     ("weight", ("parts", "arm_tube", "mass_tolerance_fraction"), 0.01 / 0.21, None),
     ("weight", ("parts", "arm_tube", "mass_tolerance_fraction"), 0.048, "arm_tube tolerance 0.01 kg, supplier states"),
@@ -3291,6 +3364,9 @@ CASES = [
     ("cad_measured", ("ev", "measured", "pairs", 6, "holes"), [[1.6, 1.7]] * 3, "4 m3 bolts reported, 3 matching holes") ,
     ("cad_measured", ("ev", "measured", "pairs", 6, "holes"), [[1.6, 2.5]] * 4, "0 matching holes"),
     ("cad_measured", ("ev", "measured", "pairs", 0, "holes"), [], None),  # clamp bolts pass beside the tube
+    ("cad_measured", (*CAD, "joints", 6), lambda j: {**j, "bolt": "m5 lock pin", "grade": None}, "4 m5 lock pin bolts reported, 0 matching holes"),
+    ("cad_measured", ("ev",), lambda e: {**e, "cad": {**e["cad"], "joints": [*e["cad"]["joints"][:12], {**e["cad"]["joints"][12], "type": "strapped"}, *e["cad"]["joints"][13:]]},
+                                         "measured": {**e["measured"], "pairs": [{**p, "holes": []} if k == 12 else p for k, p in enumerate(e["measured"]["pairs"])]}}, None),
     ("cad_measured", ("ev", "measured", "pairs", 0, "overlap_mm3"), 0.02, "arm_tube0 and hub overlap by 0.02 mm3"),
     ("cad_measured", ("ev", "measured", "pairs"), lambda x: x[:12] + x[13:], "battery_pack0 touches no part of the frame, nearest is battery_pack1 at 10.00 mm"),  # Rev 4
     ("cad_measured", ("ev", "measured", "pairs", 19, "gap_mm"), 9.95, "battery_pack0 to battery_pack1: measured gap 9.95 mm"),
@@ -3414,6 +3490,11 @@ CASES = [
     ("load_path", (*CAD, "joints", 0, "bolt"), None, "bolt size and grade"),
     ("load_path", (*CAD, "joints", 0, "grade"), "", "bolt size and grade"),
     ("load_path", (*CAD, "joints", 0), lambda j: {**j, "type": "bonded", "fasteners": 0, "bolt": None, "grade": None}, None),
+    ("load_path", (*CAD, "joints", 0), lambda j: {**j, "bolt": "m5 lock pin", "grade": None}, None),
+    ("load_path", (*CAD, "joints", 0), lambda j: {**j, "bolt": "m5 magic", "grade": None}, "bolt size and grade"),
+    ("load_path", CAD, lambda c: with_pins(c, 4), None),  # named in the list of bolts instead
+    ("load_path", CAD, lambda c: with_pins(c, 3), "bolt size and grade"),
+    ("load_path", CAD, lambda c: with_pins(c, 4, "m5"), "bolt size and grade"),  # a screw without a grade is still a fault
     ("load_path", (*CAD, "parts", 19), GONE, "0 radio in the CAD, should be 1"),
     ("load_path", (*CAD, "parts", 19, "bought"), "ghost", "ghost is not in parts.json"),
     ("load_path", (*CAD, "parts", 19, "bought"), None, "radio needs either a material or a bought part"),
@@ -3991,6 +4072,9 @@ def self_test():
         finally:
             ROOT = real_root
     assert told == f"direct measurement of x.step {hashlib.sha256(b'solid').hexdigest()[:12]}, run with --measure-cad", told
+    s = sample_design()
+    s["ev"]["cad"] = with_pins(s["ev"]["cad"], 4)
+    assert "m5 lock pin (no strength data)" in run_check(load_path, s["req"], s["parts"], lambda n: (s["ev"][n], []))[1]
     # Placeholders are named even if someone marks them confirmed.
     s = sample_design()
     s["parts"]["radio"]["notes"] = "PLACEHOLDER: size"
@@ -4065,7 +4149,7 @@ def measuring_test():
     def sample(**changed):
         job = {"cut_mm": 0, "block_up_mm": 0, "pack_up_mm": 0, **changed}
         with tempfile.TemporaryDirectory() as folder:
-            in_freecad("sample_cad", {**job, "path": f"{folder}/s.FCStd"})
+            in_freecad(changed.get("function", "sample_cad"), {**job, "path": f"{folder}/s.FCStd"})
             return measure_cad(f"{folder}/s.FCStd", [{"centre_mm": [40, 0, 90], "radius_mm": 30, "depth_mm": 40}], ["plate"])
 
     m = sample()
@@ -4086,6 +4170,21 @@ def measuring_test():
                            ({"cut_mm": 4}, "plate is 2 solids, up to 4.00 mm apart"), ({"block_up_mm": 0.1}, None), ({"block_up_mm": 0.11}, "block touches no")):
         got = "; ".join(measured_faults(sample(**changed)))
         assert (got == "") if words is None else (words in got), (changed, got)
+
+    # A narrow split block on a long tube: each half touches it over 180 degrees less the 0.5 mm split.
+    half = 9 * 20 * (math.pi - 2 * math.asin(0.25 / 20))
+
+    def clamp(loose=0, down=0):
+        m = sample(function="sample_clamp", loose_mm=loose, down_mm=down)
+        names = [p["name"] for p in m["parts"]]
+        return m, {frozenset((names[p["a"]], names[p["b"]])): p for p in m["pairs"]}
+    for loose, tolerance in ((0, 1e-6), (0.05, 0.02)):
+        m, pair = clamp(loose)
+        for side in ("upper", "lower"):
+            assert math.isclose(pair[frozenset(("tube", side))]["contact_mm2"], half, rel_tol=tolerance), (loose, side, half, pair)
+        assert len(pair[frozenset(("lower", "web"))]["holes"]) == 2 and not measured_faults(m), (pair, measured_faults(m))
+    assert clamp(0.11)[1][frozenset(("tube", "upper"))]["contact_mm2"] == 0  # looser than a joint may be
+    assert clamp(down=0.5)[1][frozenset(("tube", "lower"))]["contact_mm2"] == 0  # the spoiled clamp, which still meets the tube at its edges
 
     rev4 = measured_faults(measure_cad(ROOT / "cad/hexa_x_rev4_master.FCStd", near_mm=4.0))
     for words in ("CenterPlate_Upper_SIMP is 2 solids", *(f"BoomClamp_{n} is 3 solids, up to 2.60 mm apart" for n in range(6)),
