@@ -1,0 +1,4129 @@
+{
+ "inputs": {
+  "design/requirements.json": "b4d1a160dd76158792e480a6f7a421f8899464eb7c01caf5dff2a49d8d24c3a7",
+  "design/parts.json": "53db306163ce5b87fffd1edba9b91f78c370d5722cfd1f93788459d01c1401ea",
+  "design/options.json": "c08007a892ada3dad96c1e196e46d539f05e2ac6772326d734756501cb4c241a",
+  "design/airframe.json": "f3cbc28297e7cfab07cec9222dc89be150e8e6a3e099bb54706af1d88db04958",
+  "outputs/rev5/structure.json": "e6948a675e7cab4c1ec94e6a45fcf5a9ac629b69ff9525ebfad593ebb79b9d97",
+  "model/rev5.py": "ab6bbeddfe3bc31d9db41e8f0a4360a53a47b82cc6cd54b32c9e1f0c28f9612b",
+  "cad/rev5/build.py": "b7586f675ff15b4c894d3765baa9491e169606c2f2f314ea60bd0f44372865ab",
+  "cad/hexa_x_rev5.FCStd": "73ca852828dd7cd8cc4784617ada7578e8bbb53da07f3df8b70664002d63770f",
+  "outputs/rev5/cad.json": "489abb6a74e92dde5aecb767a64a14f24d78788c019f3afababffde1a3f013c5"
+ },
+ "items": [
+  {
+   "name": "motor",
+   "part": "motor",
+   "qty": 6,
+   "unit_mass_kg": 1.532,
+   "tolerance_kg": 0.031,
+   "position_mm": [
+    0.0,
+    0.0,
+    43.4412
+   ],
+   "cad_parts": [
+    "arm_30_motor",
+    "arm_90_motor",
+    "arm_150_motor",
+    "arm_210_motor",
+    "arm_270_motor",
+    "arm_330_motor"
+   ],
+   "material": null,
+   "volume_mm3": null,
+   "density_kg_m3": null,
+   "positions_mm": [
+    [
+     883.7534,
+     510.2353,
+     43.4412
+    ],
+    [
+     0.0,
+     1020.4705,
+     43.4412
+    ],
+    [
+     -883.7534,
+     510.2353,
+     43.4412
+    ],
+    [
+     -883.7534,
+     -510.2353,
+     43.4412
+    ],
+    [
+     0.0,
+     -1020.4705,
+     43.4412
+    ],
+    [
+     883.7534,
+     -510.2353,
+     43.4412
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    0.011942148,
+    0.011942148,
+    0.020503478
+   ]
+  },
+  {
+   "name": "battery_pack",
+   "part": "battery_pack",
+   "qty": 3,
+   "unit_mass_kg": 5.45,
+   "tolerance_kg": 0.2,
+   "position_mm": [
+    22.6667,
+    0.0,
+    108.75
+   ],
+   "cad_parts": [
+    "battery_pack_1",
+    "battery_pack_2",
+    "battery_pack_3"
+   ],
+   "material": null,
+   "volume_mm3": null,
+   "density_kg_m3": null,
+   "positions_mm": [
+    [
+     124.0,
+     0.0,
+     108.75
+    ],
+    [
+     -28.0,
+     165.5,
+     108.75
+    ],
+    [
+     -28.0,
+     -165.5,
+     108.75
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    0.020472471,
+    0.026230736,
+    0.02530083
+   ]
+  },
+  {
+   "name": "arm_tube",
+   "part": "arm_tube",
+   "qty": 6,
+   "unit_mass_kg": 0.2547874,
+   "tolerance_kg": 0.012739369,
+   "position_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cad_parts": [
+    "arm_30_tube",
+    "arm_90_tube",
+    "arm_150_tube",
+    "arm_210_tube",
+    "arm_270_tube",
+    "arm_330_tube"
+   ],
+   "material": null,
+   "volume_mm3": null,
+   "density_kg_m3": null,
+   "positions_mm": [
+    [
+     502.2125,
+     289.9525,
+     0.0
+    ],
+    [
+     0.0,
+     579.905,
+     0.0
+    ],
+    [
+     -502.2125,
+     289.9525,
+     0.0
+    ],
+    [
+     -502.2125,
+     -289.9525,
+     0.0
+    ],
+    [
+     0.0,
+     -579.905,
+     0.0
+    ],
+    [
+     502.2125,
+     -289.9525,
+     0.0
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    0.009052709,
+    0.009052709,
+    0.018010859
+   ],
+   "length_m": 0.91981
+  },
+  {
+   "name": "flight_controller",
+   "part": "flight_controller",
+   "qty": 1,
+   "unit_mass_kg": 0.074,
+   "tolerance_kg": 0.004,
+   "position_mm": [
+    236.0,
+    0.0,
+    -9.4939
+   ],
+   "cad_parts": [
+    "flight_controller"
+   ],
+   "material": null,
+   "volume_mm3": null,
+   "density_kg_m3": null,
+   "positions_mm": [
+    [
+     236.0,
+     0.0,
+     -9.4939
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    6.9184e-05,
+    2.2964e-05,
+    7.7047e-05
+   ]
+  },
+  {
+   "name": "companion_computer",
+   "part": "companion_computer",
+   "qty": 1,
+   "unit_mass_kg": 0.75,
+   "tolerance_kg": 0.15,
+   "position_mm": [
+    -211.0,
+    43.2459,
+    92.0009
+   ],
+   "cad_parts": [
+    "companion_computer"
+   ],
+   "material": null,
+   "volume_mm3": null,
+   "density_kg_m3": null,
+   "positions_mm": [
+    [
+     -211.0,
+     43.2459,
+     92.0009
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    0.001113719,
+    0.001955901,
+    0.001269863
+   ]
+  },
+  {
+   "name": "gnss_receiver",
+   "part": "gnss_receiver",
+   "qty": 1,
+   "unit_mass_kg": 0.0403,
+   "tolerance_kg": 0.002,
+   "position_mm": [
+    -176.5,
+    104.0,
+    41.2113
+   ],
+   "cad_parts": [
+    "gnss_receiver"
+   ],
+   "material": null,
+   "volume_mm3": null,
+   "density_kg_m3": null,
+   "positions_mm": [
+    [
+     -176.5,
+     104.0,
+     41.2113
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    4.761e-06,
+    1.233e-05,
+    1.5699e-05
+   ]
+  },
+  {
+   "name": "gnss_antenna",
+   "part": "gnss_antenna",
+   "qty": 2,
+   "unit_mass_kg": 0.03,
+   "tolerance_kg": 0.01,
+   "position_mm": [
+    0.0,
+    0.0,
+    253.5214
+   ],
+   "cad_parts": [
+    "gnss_antenna_1",
+    "gnss_antenna_2"
+   ],
+   "material": null,
+   "volume_mm3": null,
+   "density_kg_m3": null,
+   "positions_mm": [
+    [
+     180.0,
+     139.0,
+     253.5214
+    ],
+    [
+     -180.0,
+     -139.0,
+     253.5214
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    1.0584e-05,
+    1.0584e-05,
+    3.784e-06
+   ]
+  },
+  {
+   "name": "control_radio",
+   "part": "control_radio",
+   "qty": 1,
+   "unit_mass_kg": 0.0145,
+   "tolerance_kg": 0.001,
+   "position_mm": [
+    -231.0,
+    112.0,
+    40.4125
+   ],
+   "cad_parts": [
+    "control_radio"
+   ],
+   "material": null,
+   "volume_mm3": null,
+   "density_kg_m3": null,
+   "positions_mm": [
+    [
+     -231.0,
+     112.0,
+     40.4125
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    4.213e-06,
+    1.285e-06,
+    5.102e-06
+   ]
+  },
+  {
+   "name": "video_link",
+   "part": "video_link",
+   "qty": 1,
+   "unit_mass_kg": 0.109,
+   "tolerance_kg": 0.005,
+   "position_mm": [
+    -80.0,
+    175.0,
+    -15.9937
+   ],
+   "cad_parts": [
+    "video_link"
+   ],
+   "material": null,
+   "volume_mm3": null,
+   "density_kg_m3": null,
+   "positions_mm": [
+    [
+     -80.0,
+     175.0,
+     -15.9937
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    4.6792e-05,
+    2.9782e-05,
+    7.1927e-05
+   ]
+  },
+  {
+   "name": "rangefinder",
+   "part": "rangefinder",
+   "qty": 1,
+   "unit_mass_kg": 0.089,
+   "tolerance_kg": 0.003,
+   "position_mm": [
+    -100.0,
+    -173.0,
+    -43.0
+   ],
+   "cad_parts": [
+    "rangefinder"
+   ],
+   "material": null,
+   "volume_mm3": null,
+   "density_kg_m3": null,
+   "positions_mm": [
+    [
+     -100.0,
+     -173.0,
+     -43.0
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    2.125e-05,
+    2.1876e-05,
+    2.7937e-05
+   ]
+  },
+  {
+   "name": "obstacle_camera",
+   "part": "obstacle_camera",
+   "qty": 2,
+   "unit_mass_kg": 0.1,
+   "tolerance_kg": 0.03,
+   "position_mm": [
+    0.0,
+    0.0,
+    -9.4909
+   ],
+   "cad_parts": [
+    "obstacle_camera_1",
+    "obstacle_camera_2"
+   ],
+   "material": null,
+   "volume_mm3": null,
+   "density_kg_m3": null,
+   "positions_mm": [
+    [
+     284.0,
+     0.0,
+     -9.4909
+    ],
+    [
+     -284.0,
+     0.0,
+     -9.4909
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    0.00013508,
+    1.264e-05,
+    0.000133715
+   ]
+  },
+  {
+   "name": "power_module",
+   "part": "power_module",
+   "qty": 1,
+   "unit_mass_kg": 0.185,
+   "tolerance_kg": 0.035,
+   "position_mm": [
+    -169.5,
+    -104.5,
+    47.0155
+   ],
+   "cad_parts": [
+    "power_module"
+   ],
+   "material": null,
+   "volume_mm3": null,
+   "density_kg_m3": null,
+   "positions_mm": [
+    [
+     -169.5,
+     -104.5,
+     47.0155
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    3.631e-05,
+    4.1597e-05,
+    5.7094e-05
+   ]
+  },
+  {
+   "name": "power_board",
+   "part": "power_board",
+   "qty": 1,
+   "unit_mass_kg": 0.35,
+   "tolerance_kg": 0.1,
+   "position_mm": [
+    231.0,
+    0.0,
+    51.5
+   ],
+   "cad_parts": [
+    "power_board"
+   ],
+   "material": null,
+   "volume_mm3": null,
+   "density_kg_m3": null,
+   "positions_mm": [
+    [
+     231.0,
+     0.0,
+     51.5
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    0.000780752,
+    0.000326502,
+    0.001035795
+   ]
+  },
+  {
+   "name": "converter_24v",
+   "part": "converter_24v",
+   "qty": 1,
+   "unit_mass_kg": 0.2,
+   "tolerance_kg": 0.06,
+   "position_mm": [
+    -197.0002,
+    -43.9986,
+    49.0049
+   ],
+   "cad_parts": [
+    "converter_24v"
+   ],
+   "material": null,
+   "volume_mm3": null,
+   "density_kg_m3": null,
+   "positions_mm": [
+    [
+     -197.0002,
+     -43.9986,
+     49.0049
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    7.4992e-05,
+    0.00018159,
+    0.000226595
+   ]
+  },
+  {
+   "name": "converter_5v",
+   "part": "converter_5v",
+   "qty": 1,
+   "unit_mass_kg": 0.016,
+   "tolerance_kg": 0.002,
+   "position_mm": [
+    -227.0,
+    -96.5,
+    41.5189
+   ],
+   "cad_parts": [
+    "converter_5v"
+   ],
+   "material": null,
+   "volume_mm3": null,
+   "density_kg_m3": null,
+   "positions_mm": [
+    [
+     -227.0,
+     -96.5,
+     41.5189
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    1.133e-06,
+    3.624e-06,
+    4.158e-06
+   ]
+  },
+  {
+   "name": "lights",
+   "part": "lights",
+   "qty": 1,
+   "unit_mass_kg": 0.068,
+   "tolerance_kg": 0.01,
+   "position_mm": [
+    55.0,
+    165.0,
+    -34.5
+   ],
+   "cad_parts": [
+    "lights"
+   ],
+   "material": null,
+   "volume_mm3": null,
+   "density_kg_m3": null,
+   "positions_mm": [
+    [
+     55.0,
+     165.0,
+     -34.5
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    6.366e-06,
+    6.366e-06,
+    1.0182e-05
+   ]
+  },
+  {
+   "name": "parachute",
+   "part": "parachute",
+   "qty": 1,
+   "unit_mass_kg": 2.5,
+   "tolerance_kg": 0.4,
+   "position_mm": [
+    -33.0003,
+    0.0,
+    162.0026
+   ],
+   "cad_parts": [
+    "parachute"
+   ],
+   "material": null,
+   "volume_mm3": null,
+   "density_kg_m3": null,
+   "positions_mm": [
+    [
+     -33.0003,
+     0.0,
+     162.0026
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    0.020332638,
+    0.020332813,
+    0.012499849
+   ]
+  },
+  {
+   "name": "harness",
+   "part": "harness",
+   "qty": 1,
+   "unit_mass_kg": 0.5,
+   "tolerance_kg": 0.1,
+   "position_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cad_parts": [
+    "strap_front_left",
+    "strap_front_right",
+    "strap_left_front",
+    "strap_left_rear",
+    "strap_right_front",
+    "strap_right_rear"
+   ],
+   "material": null,
+   "volume_mm3": null,
+   "density_kg_m3": null,
+   "positions_mm": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "hub_plate_lower",
+   "part": null,
+   "qty": 1,
+   "unit_mass_kg": 0.8810605,
+   "tolerance_kg": 0.026431815,
+   "position_mm": [
+    -1.0891,
+    -0.3144,
+    -25.5
+   ],
+   "cad_parts": [
+    "hub_plate_lower"
+   ],
+   "material": "carbon_laminate_2510",
+   "volume_mm3": 586591.531,
+   "density_kg_m3": 1502.0,
+   "positions_mm": [
+    [
+     -1.0891,
+     -0.3144,
+     -25.5
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    0.018597144,
+    0.019043149,
+    0.037638971
+   ]
+  },
+  {
+   "name": "hub_plate_upper",
+   "part": null,
+   "qty": 1,
+   "unit_mass_kg": 0.9416253,
+   "tolerance_kg": 0.028248759,
+   "position_mm": [
+    -0.6693,
+    0.5202,
+    25.5
+   ],
+   "cad_parts": [
+    "hub_plate_upper"
+   ],
+   "material": "carbon_laminate_2510",
+   "volume_mm3": 626914.326,
+   "density_kg_m3": 1502.0,
+   "positions_mm": [
+    [
+     -0.6693,
+     0.5202,
+     25.5
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    0.019979646,
+    0.021092208,
+    0.041070442
+   ]
+  },
+  {
+   "name": "arm_side_plate",
+   "part": null,
+   "qty": 12,
+   "unit_mass_kg": 0.0199956,
+   "tolerance_kg": 0.000599868,
+   "position_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cad_parts": [
+    "arm_30_web_right",
+    "arm_30_web_left",
+    "arm_90_web_right",
+    "arm_90_web_left",
+    "arm_150_web_right",
+    "arm_150_web_left",
+    "arm_210_web_right",
+    "arm_210_web_left",
+    "arm_270_web_right",
+    "arm_270_web_left",
+    "arm_330_web_right",
+    "arm_330_web_left"
+   ],
+   "material": "al6061_t651_plate",
+   "volume_mm3": 7405.788,
+   "density_kg_m3": 2700.0,
+   "positions_mm": [
+    [
+     185.365,
+     73.9384,
+     0.0
+    ],
+    [
+     156.715,
+     123.5616,
+     0.0
+    ],
+    [
+     28.65,
+     197.5,
+     0.0
+    ],
+    [
+     -28.65,
+     197.5,
+     0.0
+    ],
+    [
+     -156.715,
+     123.5616,
+     0.0
+    ],
+    [
+     -185.365,
+     73.9384,
+     0.0
+    ],
+    [
+     -185.365,
+     -73.9384,
+     0.0
+    ],
+    [
+     -156.715,
+     -123.5616,
+     0.0
+    ],
+    [
+     -28.65,
+     -197.5,
+     0.0
+    ],
+    [
+     28.65,
+     -197.5,
+     0.0
+    ],
+    [
+     156.715,
+     -123.5616,
+     0.0
+    ],
+    [
+     185.365,
+     -73.9384,
+     0.0
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    2.3761e-05,
+    2.3761e-05,
+    3.9835e-05
+   ]
+  },
+  {
+   "name": "arm_plug",
+   "part": null,
+   "qty": 12,
+   "unit_mass_kg": 0.0141994,
+   "tolerance_kg": 0.000425982,
+   "position_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cad_parts": [
+    "arm_30_plug_inner",
+    "arm_30_plug_outer",
+    "arm_90_plug_inner",
+    "arm_90_plug_outer",
+    "arm_150_plug_inner",
+    "arm_150_plug_outer",
+    "arm_210_plug_inner",
+    "arm_210_plug_outer",
+    "arm_270_plug_inner",
+    "arm_270_plug_outer",
+    "arm_330_plug_inner",
+    "arm_330_plug_outer"
+   ],
+   "material": "al6061_t651_plate",
+   "volume_mm3": 5259.026,
+   "density_kg_m3": 2700.0,
+   "positions_mm": [
+    [
+     107.8202,
+     62.25,
+     0.0
+    ],
+    [
+     234.2599,
+     135.25,
+     0.0
+    ],
+    [
+     0.0,
+     124.5,
+     0.0
+    ],
+    [
+     0.0,
+     270.5,
+     0.0
+    ],
+    [
+     -107.8202,
+     62.25,
+     0.0
+    ],
+    [
+     -234.2599,
+     135.25,
+     0.0
+    ],
+    [
+     -107.8202,
+     -62.25,
+     0.0
+    ],
+    [
+     -234.2599,
+     -135.25,
+     0.0
+    ],
+    [
+     0.0,
+     -124.5,
+     0.0
+    ],
+    [
+     0.0,
+     -270.5,
+     0.0
+    ],
+    [
+     107.8202,
+     -62.25,
+     0.0
+    ],
+    [
+     234.2599,
+     -135.25,
+     0.0
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    2.702e-06,
+    2.702e-06,
+    1.865e-06
+   ]
+  },
+  {
+   "name": "arm_clamp_half",
+   "part": null,
+   "qty": 24,
+   "unit_mass_kg": 0.0180609,
+   "tolerance_kg": 0.000541827,
+   "position_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cad_parts": [
+    "arm_30_block_inner_lower",
+    "arm_30_block_inner_upper",
+    "arm_30_block_outer_lower",
+    "arm_30_block_outer_upper",
+    "arm_90_block_inner_lower",
+    "arm_90_block_inner_upper",
+    "arm_90_block_outer_lower",
+    "arm_90_block_outer_upper",
+    "arm_150_block_inner_lower",
+    "arm_150_block_inner_upper",
+    "arm_150_block_outer_lower",
+    "arm_150_block_outer_upper",
+    "arm_210_block_inner_lower",
+    "arm_210_block_inner_upper",
+    "arm_210_block_outer_lower",
+    "arm_210_block_outer_upper",
+    "arm_270_block_inner_lower",
+    "arm_270_block_inner_upper",
+    "arm_270_block_outer_lower",
+    "arm_270_block_outer_upper",
+    "arm_330_block_inner_lower",
+    "arm_330_block_inner_upper",
+    "arm_330_block_outer_lower",
+    "arm_330_block_outer_upper"
+   ],
+   "material": "al6061_t651_plate",
+   "volume_mm3": 6689.235,
+   "density_kg_m3": 2700.0,
+   "positions_mm": [
+    [
+     108.5093,
+     62.6479,
+     -15.0262
+    ],
+    [
+     108.5093,
+     62.6479,
+     15.0262
+    ],
+    [
+     233.5707,
+     134.8521,
+     -15.0262
+    ],
+    [
+     233.5707,
+     134.8521,
+     15.0262
+    ],
+    [
+     0.0,
+     125.2958,
+     -15.0262
+    ],
+    [
+     0.0,
+     125.2958,
+     15.0262
+    ],
+    [
+     0.0,
+     269.7042,
+     -15.0262
+    ],
+    [
+     0.0,
+     269.7042,
+     15.0262
+    ],
+    [
+     -108.5093,
+     62.6479,
+     -15.0262
+    ],
+    [
+     -108.5093,
+     62.6479,
+     15.0262
+    ],
+    [
+     -233.5707,
+     134.8521,
+     -15.0262
+    ],
+    [
+     -233.5707,
+     134.8521,
+     15.0262
+    ],
+    [
+     -108.5093,
+     -62.6479,
+     -15.0262
+    ],
+    [
+     -108.5093,
+     -62.6479,
+     15.0262
+    ],
+    [
+     -233.5707,
+     -134.8521,
+     -15.0262
+    ],
+    [
+     -233.5707,
+     -134.8521,
+     15.0262
+    ],
+    [
+     0.0,
+     -125.2958,
+     -15.0262
+    ],
+    [
+     0.0,
+     -125.2958,
+     15.0262
+    ],
+    [
+     0.0,
+     -269.7042,
+     -15.0262
+    ],
+    [
+     0.0,
+     -269.7042,
+     15.0262
+    ],
+    [
+     108.5093,
+     -62.6479,
+     -15.0262
+    ],
+    [
+     108.5093,
+     -62.6479,
+     15.0262
+    ],
+    [
+     233.5707,
+     -134.8521,
+     -15.0262
+    ],
+    [
+     233.5707,
+     -134.8521,
+     15.0262
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    4.644e-06,
+    4.644e-06,
+    7.807e-06
+   ]
+  },
+  {
+   "name": "brace_bracket",
+   "part": null,
+   "qty": 2,
+   "unit_mass_kg": 0.0305722,
+   "tolerance_kg": 0.000917166,
+   "position_mm": [
+    0.0,
+    0.0,
+    -33.6684
+   ],
+   "cad_parts": [
+    "brace_bracket_front",
+    "brace_bracket_rear"
+   ],
+   "material": "al6061_t651_plate",
+   "volume_mm3": 11323.023,
+   "density_kg_m3": 2700.0,
+   "positions_mm": [
+    [
+     180.0,
+     0.0,
+     -33.6684
+    ],
+    [
+     -180.0,
+     0.0,
+     -33.6684
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    6.634e-06,
+    3.564e-06,
+    7.438e-06
+   ]
+  },
+  {
+   "name": "spacer_m4",
+   "part": null,
+   "qty": 12,
+   "unit_mass_kg": 0.0045438,
+   "tolerance_kg": 0.000136314,
+   "position_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cad_parts": [
+    "spacer_brace_bracket_front_rr",
+    "spacer_brace_bracket_front_rl",
+    "spacer_brace_bracket_front_fr",
+    "spacer_brace_bracket_front_fl",
+    "spacer_brace_bracket_rear_rr",
+    "spacer_brace_bracket_rear_rl",
+    "spacer_brace_bracket_rear_fr",
+    "spacer_brace_bracket_rear_fl",
+    "spacer_payload_rail_left_front",
+    "spacer_payload_rail_left_rear",
+    "spacer_payload_rail_right_front",
+    "spacer_payload_rail_right_rear"
+   ],
+   "material": "al6061_t651_plate",
+   "volume_mm3": 1682.888,
+   "density_kg_m3": 2700.0,
+   "positions_mm": [
+    [
+     168.0,
+     -18.0,
+     0.0
+    ],
+    [
+     168.0,
+     18.0,
+     0.0
+    ],
+    [
+     192.0,
+     -18.0,
+     0.0
+    ],
+    [
+     192.0,
+     18.0,
+     0.0
+    ],
+    [
+     -192.0,
+     -18.0,
+     0.0
+    ],
+    [
+     -192.0,
+     18.0,
+     0.0
+    ],
+    [
+     -168.0,
+     -18.0,
+     0.0
+    ],
+    [
+     -168.0,
+     18.0,
+     0.0
+    ],
+    [
+     46.0,
+     80.0,
+     0.0
+    ],
+    [
+     -46.0,
+     80.0,
+     0.0
+    ],
+    [
+     46.0,
+     -80.0,
+     0.0
+    ],
+    [
+     -46.0,
+     -80.0,
+     0.0
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    8.96e-07,
+    8.96e-07,
+    4.7e-08
+   ]
+  },
+  {
+   "name": "leg_guide",
+   "part": null,
+   "qty": 4,
+   "unit_mass_kg": 0.1437648,
+   "tolerance_kg": 0.004312944,
+   "position_mm": [
+    0.0,
+    0.0,
+    -36.9077
+   ],
+   "cad_parts": [
+    "leg_front_left_guide",
+    "leg_rear_left_guide",
+    "leg_front_right_guide",
+    "leg_rear_right_guide"
+   ],
+   "material": "leg_guide_rockwest",
+   "volume_mm3": 94160.859,
+   "density_kg_m3": 1526.8,
+   "positions_mm": [
+    [
+     180.0,
+     203.184,
+     -36.9076
+    ],
+    [
+     -180.0,
+     203.184,
+     -36.9076
+    ],
+    [
+     180.0,
+     -203.1841,
+     -36.9079
+    ],
+    [
+     -180.0,
+     -203.1841,
+     -36.9079
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    0.003253874,
+    0.003070278,
+    0.000236937
+   ]
+  },
+  {
+   "name": "leg_plunger",
+   "part": null,
+   "qty": 4,
+   "unit_mass_kg": 0.0661589,
+   "tolerance_kg": 0.001984768,
+   "position_mm": [
+    0.0,
+    0.0,
+    -333.8226
+   ],
+   "cad_parts": [
+    "leg_front_left_plunger",
+    "leg_rear_left_plunger",
+    "leg_front_right_plunger",
+    "leg_rear_right_plunger"
+   ],
+   "material": "leg_tube_ec_woven",
+   "volume_mm3": 43479.816,
+   "density_kg_m3": 1521.6,
+   "positions_mm": [
+    [
+     180.0,
+     276.4268,
+     -333.8226
+    ],
+    [
+     -180.0,
+     276.4268,
+     -333.8226
+    ],
+    [
+     180.0,
+     -276.4268,
+     -333.8226
+    ],
+    [
+     -180.0,
+     -276.4268,
+     -333.8226
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    0.000854479,
+    0.000805992,
+    5.7658e-05
+   ]
+  },
+  {
+   "name": "leg_honeycomb",
+   "part": null,
+   "qty": 4,
+   "unit_mass_kg": 0.0173516,
+   "tolerance_kg": 0.000520548,
+   "position_mm": [
+    0.0,
+    0.0,
+    31.1222
+   ],
+   "cad_parts": [
+    "leg_front_left_honeycomb",
+    "leg_rear_left_honeycomb",
+    "leg_front_right_honeycomb",
+    "leg_rear_right_honeycomb"
+   ],
+   "material": "hexcel_5052_3.0",
+   "volume_mm3": 361491.543,
+   "density_kg_m3": 48.0,
+   "positions_mm": [
+    [
+     180.0,
+     186.4025,
+     31.1222
+    ],
+    [
+     -180.0,
+     186.4025,
+     31.1222
+    ],
+    [
+     180.0,
+     -186.4025,
+     31.1222
+    ],
+    [
+     -180.0,
+     -186.4025,
+     31.1222
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    0.00018378,
+    0.0001734,
+    1.3191e-05
+   ]
+  },
+  {
+   "name": "leg_piston",
+   "part": null,
+   "qty": 4,
+   "unit_mass_kg": 0.0184278,
+   "tolerance_kg": 0.000552834,
+   "position_mm": [
+    0.0,
+    0.0,
+    -145.5772
+   ],
+   "cad_parts": [
+    "leg_front_left_piston",
+    "leg_rear_left_piston",
+    "leg_front_right_piston",
+    "leg_rear_right_piston"
+   ],
+   "material": "al6061_t651_plate",
+   "volume_mm3": 6825.11,
+   "density_kg_m3": 2700.0,
+   "positions_mm": [
+    [
+     180.0,
+     229.9906,
+     -145.5772
+    ],
+    [
+     -180.0,
+     229.9906,
+     -145.5772
+    ],
+    [
+     180.0,
+     -229.9906,
+     -145.5772
+    ],
+    [
+     -180.0,
+     -229.9906,
+     -145.5772
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    2.238e-06,
+    2.347e-06,
+    4.03e-06
+   ]
+  },
+  {
+   "name": "leg_bush",
+   "part": null,
+   "qty": 4,
+   "unit_mass_kg": 0.0157771,
+   "tolerance_kg": 0.000473313,
+   "position_mm": [
+    0.0,
+    0.0,
+    -284.0031
+   ],
+   "cad_parts": [
+    "leg_front_left_bush",
+    "leg_rear_left_bush",
+    "leg_front_right_bush",
+    "leg_rear_right_bush"
+   ],
+   "material": "al6061_t651_plate",
+   "volume_mm3": 5843.362,
+   "density_kg_m3": 2700.0,
+   "positions_mm": [
+    [
+     180.0,
+     264.1374,
+     -284.0031
+    ],
+    [
+     -180.0,
+     264.1374,
+     -284.0031
+    ],
+    [
+     180.0,
+     -264.1374,
+     -284.0031
+    ],
+    [
+     -180.0,
+     -264.1374,
+     -284.0031
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    2.098e-06,
+    2.203e-06,
+    3.827e-06
+   ]
+  },
+  {
+   "name": "leg_cap",
+   "part": null,
+   "qty": 4,
+   "unit_mass_kg": 0.0264393,
+   "tolerance_kg": 0.000793179,
+   "position_mm": [
+    0.0,
+    0.0,
+    216.745
+   ],
+   "cad_parts": [
+    "leg_front_left_cap",
+    "leg_rear_left_cap",
+    "leg_front_right_cap",
+    "leg_rear_right_cap"
+   ],
+   "material": "al6061_t651_plate",
+   "volume_mm3": 9792.315,
+   "density_kg_m3": 2700.0,
+   "positions_mm": [
+    [
+     180.0,
+     138.688,
+     216.7375
+    ],
+    [
+     -180.0,
+     138.6888,
+     216.7526
+    ],
+    [
+     180.0,
+     -138.6888,
+     216.7526
+    ],
+    [
+     -180.0,
+     -138.688,
+     216.7375
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    4.601e-06,
+    4.583e-06,
+    7.075e-06
+   ]
+  },
+  {
+   "name": "leg_collar",
+   "part": null,
+   "qty": 4,
+   "unit_mass_kg": 0.0210982,
+   "tolerance_kg": 0.000632946,
+   "position_mm": [
+    0.0,
+    0.0,
+    -281.8361
+   ],
+   "cad_parts": [
+    "leg_front_left_collar",
+    "leg_rear_left_collar",
+    "leg_front_right_collar",
+    "leg_rear_right_collar"
+   ],
+   "material": "al6061_t651_plate",
+   "volume_mm3": 7814.164,
+   "density_kg_m3": 2700.0,
+   "positions_mm": [
+    [
+     180.0,
+     256.2206,
+     -281.8361
+    ],
+    [
+     -180.0,
+     256.2206,
+     -281.8361
+    ],
+    [
+     180.0,
+     -256.2206,
+     -281.8361
+    ],
+    [
+     -180.0,
+     -256.2206,
+     -281.8361
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    7.997e-06,
+    4.737e-06,
+    1.0816e-05
+   ]
+  },
+  {
+   "name": "leg_foot",
+   "part": null,
+   "qty": 4,
+   "unit_mass_kg": 0.0251091,
+   "tolerance_kg": 0.000753273,
+   "position_mm": [
+    0.0,
+    0.0,
+    -526.4268
+   ],
+   "cad_parts": [
+    "leg_front_left_foot",
+    "leg_rear_left_foot",
+    "leg_front_right_foot",
+    "leg_rear_right_foot"
+   ],
+   "material": "al6061_t651_plate",
+   "volume_mm3": 9299.672,
+   "density_kg_m3": 2700.0,
+   "positions_mm": [
+    [
+     180.0,
+     323.9383,
+     -526.4268
+    ],
+    [
+     -180.0,
+     323.9383,
+     -526.4268
+    ],
+    [
+     180.0,
+     -323.9383,
+     -526.4268
+    ],
+    [
+     -180.0,
+     -323.9383,
+     -526.4268
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    6.797e-06,
+    6.133e-06,
+    3.087e-06
+   ]
+  },
+  {
+   "name": "leg_ring_lower",
+   "part": null,
+   "qty": 4,
+   "unit_mass_kg": 0.0293021,
+   "tolerance_kg": 0.000879063,
+   "position_mm": [
+    0.0,
+    0.0,
+    -29.5
+   ],
+   "cad_parts": [
+    "leg_front_left_ring_lower",
+    "leg_rear_left_ring_lower",
+    "leg_front_right_ring_lower",
+    "leg_rear_right_ring_lower"
+   ],
+   "material": "al6061_t651_plate",
+   "volume_mm3": 10852.625,
+   "density_kg_m3": 2700.0,
+   "positions_mm": [
+    [
+     180.2728,
+     201.6599,
+     -29.5
+    ],
+    [
+     -179.7272,
+     201.6599,
+     -29.5
+    ],
+    [
+     179.7272,
+     -201.6599,
+     -29.5
+    ],
+    [
+     -180.2728,
+     -201.6599,
+     -29.5
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    1.1241e-05,
+    1.1335e-05,
+    2.2454e-05
+   ]
+  },
+  {
+   "name": "leg_ring_upper",
+   "part": null,
+   "qty": 4,
+   "unit_mass_kg": 0.0175813,
+   "tolerance_kg": 0.000527439,
+   "position_mm": [
+    0.0,
+    0.0,
+    28.5
+   ],
+   "cad_parts": [
+    "leg_front_left_ring_upper",
+    "leg_rear_left_ring_upper",
+    "leg_front_right_ring_upper",
+    "leg_rear_right_ring_upper"
+   ],
+   "material": "al6061_t651_plate",
+   "volume_mm3": 6511.575,
+   "density_kg_m3": 2700.0,
+   "positions_mm": [
+    [
+     180.2728,
+     187.3525,
+     28.5
+    ],
+    [
+     -179.7272,
+     187.3525,
+     28.5
+    ],
+    [
+     179.7272,
+     -187.3525,
+     28.5
+    ],
+    [
+     -180.2728,
+     -187.3525,
+     28.5
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    6.722e-06,
+    6.778e-06,
+    1.3473e-05
+   ]
+  },
+  {
+   "name": "leg_brace",
+   "part": null,
+   "qty": 4,
+   "unit_mass_kg": 0.0500757,
+   "tolerance_kg": 0.001502271,
+   "position_mm": [
+    0.0,
+    0.0,
+    -164.7615
+   ],
+   "cad_parts": [
+    "leg_front_left_brace",
+    "leg_rear_left_brace",
+    "leg_front_right_brace",
+    "leg_rear_right_brace"
+   ],
+   "material": "leg_tube_ec_woven",
+   "volume_mm3": 32909.904,
+   "density_kg_m3": 1521.6,
+   "positions_mm": [
+    [
+     180.0,
+     122.0699,
+     -164.7615
+    ],
+    [
+     -180.0,
+     122.0699,
+     -164.7615
+    ],
+    [
+     180.0,
+     -122.0699,
+     -164.7615
+    ],
+    [
+     -180.0,
+     -122.0699,
+     -164.7615
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    0.000372008,
+    0.000211691,
+    0.000167258
+   ]
+  },
+  {
+   "name": "brace_end",
+   "part": null,
+   "qty": 8,
+   "unit_mass_kg": 0.0157233,
+   "tolerance_kg": 0.000471699,
+   "position_mm": [
+    0.0,
+    0.0,
+    -164.7615
+   ],
+   "cad_parts": [
+    "leg_front_left_brace_end_upper",
+    "leg_front_left_brace_end_lower",
+    "leg_rear_left_brace_end_upper",
+    "leg_rear_left_brace_end_lower",
+    "leg_front_right_brace_end_upper",
+    "leg_front_right_brace_end_lower",
+    "leg_rear_right_brace_end_upper",
+    "leg_rear_right_brace_end_lower"
+   ],
+   "material": "al6061_t651_plate",
+   "volume_mm3": 5823.459,
+   "density_kg_m3": 2700.0,
+   "positions_mm": [
+    [
+     180.0,
+     23.1251,
+     -52.9425
+    ],
+    [
+     180.0,
+     221.0147,
+     -276.5806
+    ],
+    [
+     -180.0,
+     23.1251,
+     -52.9425
+    ],
+    [
+     -180.0,
+     221.0147,
+     -276.5806
+    ],
+    [
+     180.0,
+     -23.1251,
+     -52.9425
+    ],
+    [
+     180.0,
+     -221.0147,
+     -276.5806
+    ],
+    [
+     -180.0,
+     -23.1251,
+     -52.9425
+    ],
+    [
+     -180.0,
+     -221.0147,
+     -276.5806
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    2.212e-06,
+    1.568e-06,
+    1.43e-06
+   ]
+  },
+  {
+   "name": "runner",
+   "part": null,
+   "qty": 2,
+   "unit_mass_kg": 0.1072088,
+   "tolerance_kg": 0.003216264,
+   "position_mm": [
+    0.0,
+    0.0,
+    -538.5
+   ],
+   "cad_parts": [
+    "runner_left",
+    "runner_right"
+   ],
+   "material": "leg_tube_ec_woven",
+   "volume_mm3": 70457.943,
+   "density_kg_m3": 1521.6,
+   "positions_mm": [
+    [
+     0.0,
+     326.9165,
+     -538.5
+    ],
+    [
+     0.0,
+     -326.9165,
+     -538.5
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    1.4862e-05,
+    0.003623953,
+    0.003623953
+   ]
+  },
+  {
+   "name": "cradle_front_pack",
+   "part": null,
+   "qty": 2,
+   "unit_mass_kg": 0.0497846,
+   "tolerance_kg": 0.001493538,
+   "position_mm": [
+    132.5228,
+    0.0,
+    34.899
+   ],
+   "cad_parts": [
+    "cradle_front_left",
+    "cradle_front_right"
+   ],
+   "material": "al6061_t651_plate",
+   "volume_mm3": 18438.748,
+   "density_kg_m3": 2700.0,
+   "positions_mm": [
+    [
+     132.5228,
+     94.5679,
+     34.899
+    ],
+    [
+     132.5228,
+     -94.5679,
+     34.899
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    1.8483e-05,
+    7.6465e-05,
+    8.7784e-05
+   ]
+  },
+  {
+   "name": "spacer_m3",
+   "part": null,
+   "qty": 21,
+   "unit_mass_kg": 0.0025559,
+   "tolerance_kg": 7.6677e-05,
+   "position_mm": [
+    11.2008,
+    0.0,
+    0.0
+   ],
+   "cad_parts": [
+    "spacer_cradle_front_left_1",
+    "spacer_cradle_front_left_2",
+    "spacer_cradle_front_right_1",
+    "spacer_cradle_front_right_2",
+    "spacer_cradle_left_front_1",
+    "spacer_cradle_left_front_2",
+    "spacer_cradle_left_rear_1",
+    "spacer_cradle_left_rear_2",
+    "spacer_cradle_right_front_1",
+    "spacer_cradle_right_front_2",
+    "spacer_cradle_right_rear_1",
+    "spacer_cradle_right_rear_2",
+    "spacer_parachute_lug_1_in",
+    "spacer_parachute_lug_1_out",
+    "spacer_parachute_lug_2_in",
+    "spacer_parachute_lug_2_out",
+    "spacer_parachute_lug_3_in",
+    "spacer_parachute_lug_3_out",
+    "spacer_parachute_1",
+    "spacer_parachute_2",
+    "spacer_parachute_3"
+   ],
+   "material": "al6061_t651_plate",
+   "volume_mm3": 946.625,
+   "density_kg_m3": 2700.0,
+   "positions_mm": [
+    [
+     95.0,
+     101.25,
+     0.0
+    ],
+    [
+     164.0,
+     45.0,
+     0.0
+    ],
+    [
+     95.0,
+     -101.25,
+     0.0
+    ],
+    [
+     164.0,
+     -45.0,
+     0.0
+    ],
+    [
+     73.25,
+     133.5,
+     0.0
+    ],
+    [
+     73.25,
+     197.5,
+     0.0
+    ],
+    [
+     -129.25,
+     133.5,
+     0.0
+    ],
+    [
+     -129.25,
+     197.5,
+     0.0
+    ],
+    [
+     73.25,
+     -197.5,
+     0.0
+    ],
+    [
+     73.25,
+     -133.5,
+     0.0
+    ],
+    [
+     -129.25,
+     -197.5,
+     0.0
+    ],
+    [
+     -129.25,
+     -133.5,
+     0.0
+    ],
+    [
+     112.0812,
+     143.4574,
+     0.0
+    ],
+    [
+     128.0268,
+     163.8668,
+     0.0
+    ],
+    [
+     112.0812,
+     -143.4574,
+     0.0
+    ],
+    [
+     128.0268,
+     -163.8668,
+     0.0
+    ],
+    [
+     -227.05,
+     0.0,
+     0.0
+    ],
+    [
+     -252.95,
+     0.0,
+     0.0
+    ],
+    [
+     -52.0,
+     92.0,
+     0.0
+    ],
+    [
+     -52.0,
+     -92.0,
+     0.0
+    ],
+    [
+     45.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    4.98e-07,
+    4.98e-07,
+    1.5e-08
+   ]
+  },
+  {
+   "name": "cradle_side_pack",
+   "part": null,
+   "qty": 4,
+   "unit_mass_kg": 0.0391534,
+   "tolerance_kg": 0.001174602,
+   "position_mm": [
+    -28.0,
+    0.0,
+    36.365
+   ],
+   "cad_parts": [
+    "cradle_left_front",
+    "cradle_left_rear",
+    "cradle_right_front",
+    "cradle_right_rear"
+   ],
+   "material": "al6061_t651_plate",
+   "volume_mm3": 14501.248,
+   "density_kg_m3": 2700.0,
+   "positions_mm": [
+    [
+     74.1675,
+     165.5,
+     36.365
+    ],
+    [
+     -130.1675,
+     165.5,
+     36.365
+    ],
+    [
+     74.1675,
+     -165.5,
+     36.365
+    ],
+    [
+     -130.1675,
+     -165.5,
+     36.365
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    6.2515e-05,
+    4.609e-06,
+    6.0792e-05
+   ]
+  },
+  {
+   "name": "parachute_lug",
+   "part": null,
+   "qty": 3,
+   "unit_mass_kg": 0.0062576,
+   "tolerance_kg": 0.000187729,
+   "position_mm": [
+    0.036,
+    0.0,
+    31.5696
+   ],
+   "cad_parts": [
+    "parachute_lug_1",
+    "parachute_lug_2",
+    "parachute_lug_3"
+   ],
+   "material": "al6061_t651_plate",
+   "volume_mm3": 2317.647,
+   "density_kg_m3": 2700.0,
+   "positions_mm": [
+    [
+     120.054,
+     153.6621,
+     31.5696
+    ],
+    [
+     120.054,
+     -153.6621,
+     31.5696
+    ],
+    [
+     -240.0,
+     0.0,
+     31.5696
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    4.59e-07,
+    5.25e-07,
+    5.81e-07
+   ]
+  },
+  {
+   "name": "parachute_foot",
+   "part": null,
+   "qty": 3,
+   "unit_mass_kg": 0.0025989,
+   "tolerance_kg": 7.7967e-05,
+   "position_mm": [
+    -19.6667,
+    0.0,
+    29.5
+   ],
+   "cad_parts": [
+    "parachute_foot_1",
+    "parachute_foot_2",
+    "parachute_foot_3"
+   ],
+   "material": "al6061_t651_plate",
+   "volume_mm3": 962.545,
+   "density_kg_m3": 2700.0,
+   "positions_mm": [
+    [
+     -52.0,
+     92.0,
+     29.5
+    ],
+    [
+     -52.0,
+     -92.0,
+     29.5
+    ],
+    [
+     45.0,
+     0.0,
+     29.5
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    4.9e-08,
+    4.9e-08,
+    8.7e-08
+   ]
+  },
+  {
+   "name": "payload_adapter",
+   "part": null,
+   "qty": 1,
+   "unit_mass_kg": 0.0799287,
+   "tolerance_kg": 0.002397862,
+   "position_mm": [
+    -0.2009,
+    0.0,
+    -32.5
+   ],
+   "cad_parts": [
+    "payload_adapter"
+   ],
+   "material": "carbon_laminate_2510",
+   "volume_mm3": 53214.814,
+   "density_kg_m3": 1502.0,
+   "positions_mm": [
+    [
+     -0.2009,
+     0.0,
+     -32.5
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    0.000184511,
+    0.000241045,
+    0.000425437
+   ]
+  },
+  {
+   "name": "payload_rail",
+   "part": null,
+   "qty": 2,
+   "unit_mass_kg": 0.0913452,
+   "tolerance_kg": 0.002740356,
+   "position_mm": [
+    -0.316,
+    0.0,
+    -31.9095
+   ],
+   "cad_parts": [
+    "payload_rail_left",
+    "payload_rail_right"
+   ],
+   "material": "al6061_t651_plate",
+   "volume_mm3": 33831.557,
+   "density_kg_m3": 2700.0,
+   "positions_mm": [
+    [
+     -0.316,
+     76.4058,
+     -31.9095
+    ],
+    [
+     -0.316,
+     -76.4058,
+     -31.9095
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    4.687e-06,
+    0.00022001,
+    0.000222999
+   ]
+  },
+  {
+   "name": "payload_spacer",
+   "part": null,
+   "qty": 4,
+   "unit_mass_kg": 0.0005669,
+   "tolerance_kg": 1.7007e-05,
+   "position_mm": [
+    0.0,
+    0.0,
+    -35.5
+   ],
+   "cad_parts": [
+    "payload_spacer_front_left",
+    "payload_spacer_front_right",
+    "payload_spacer_rear_left",
+    "payload_spacer_rear_right"
+   ],
+   "material": "al6061_t651_plate",
+   "volume_mm3": 209.96,
+   "density_kg_m3": 2700.0,
+   "positions_mm": [
+    [
+     75.0,
+     45.0,
+     -35.5
+    ],
+    [
+     75.0,
+     -45.0,
+     -35.5
+    ],
+    [
+     -75.0,
+     45.0,
+     -35.5
+    ],
+    [
+     -75.0,
+     -45.0,
+     -35.5
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    4e-09,
+    4e-09,
+    8e-09
+   ]
+  },
+  {
+   "name": "tray_front",
+   "part": null,
+   "qty": 1,
+   "unit_mass_kg": 0.034311,
+   "tolerance_kg": 0.00102933,
+   "position_mm": [
+    231.0,
+    0.0,
+    32.8558
+   ],
+   "cad_parts": [
+    "tray_front"
+   ],
+   "material": "placeholder_printed_nylon",
+   "volume_mm3": 33971.313,
+   "density_kg_m3": 1010,
+   "positions_mm": [
+    [
+     231.0,
+     0.0,
+     32.8558
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    7.6184e-05,
+    3.1345e-05,
+    0.000107468
+   ]
+  },
+  {
+   "name": "tray_right",
+   "part": null,
+   "qty": 1,
+   "unit_mass_kg": 0.0252365,
+   "tolerance_kg": 0.000757095,
+   "position_mm": [
+    -199.1616,
+    -66.3743,
+    32.8039
+   ],
+   "cad_parts": [
+    "tray_right"
+   ],
+   "material": "placeholder_printed_nylon",
+   "volume_mm3": 24986.677,
+   "density_kg_m3": 1010,
+   "positions_mm": [
+    [
+     -199.1616,
+     -66.3743,
+     32.8039
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    2.5368e-05,
+    2.6837e-05,
+    5.2151e-05
+   ]
+  },
+  {
+   "name": "tray_left",
+   "part": null,
+   "qty": 1,
+   "unit_mass_kg": 0.0146208,
+   "tolerance_kg": 0.000438624,
+   "position_mm": [
+    -200.0836,
+    106.3952,
+    32.7462
+   ],
+   "cad_parts": [
+    "tray_left"
+   ],
+   "material": "placeholder_printed_nylon",
+   "volume_mm3": 14475.997,
+   "density_kg_m3": 1010,
+   "positions_mm": [
+    [
+     -200.0836,
+     106.3952,
+     32.7462
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    5.128e-06,
+    1.497e-05,
+    2.006e-05
+   ]
+  },
+  {
+   "name": "computer_bracket",
+   "part": null,
+   "qty": 1,
+   "unit_mass_kg": 0.070835,
+   "tolerance_kg": 0.00212505,
+   "position_mm": [
+    -210.9809,
+    71.3481,
+    74.4606
+   ],
+   "cad_parts": [
+    "computer_bracket"
+   ],
+   "material": "al6061_t651_plate",
+   "volume_mm3": 26235.194,
+   "density_kg_m3": 2700.0,
+   "positions_mm": [
+    [
+     -210.9809,
+     71.3481,
+     74.4606
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    9.4695e-05,
+    0.000192375,
+    0.000101286
+   ]
+  },
+  {
+   "name": "hatch",
+   "part": null,
+   "qty": 1,
+   "unit_mass_kg": 0.0283959,
+   "tolerance_kg": 0.000851877,
+   "position_mm": [
+    236.0,
+    0.0,
+    -28.0
+   ],
+   "cad_parts": [
+    "hatch"
+   ],
+   "material": "carbon_laminate_2510",
+   "volume_mm3": 18905.364,
+   "density_kg_m3": 1502.0,
+   "positions_mm": [
+    [
+     236.0,
+     0.0,
+     -28.0
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    4.0995e-05,
+    1.2267e-05,
+    5.3243e-05
+   ]
+  },
+  {
+   "name": "cover",
+   "part": null,
+   "qty": 1,
+   "unit_mass_kg": 0.5086031,
+   "tolerance_kg": 0.015258093,
+   "position_mm": [
+    -14.302,
+    2.5974,
+    119.783
+   ],
+   "cad_parts": [
+    "cover"
+   ],
+   "material": "placeholder_polycarbonate_sheet",
+   "volume_mm3": 423835.9,
+   "density_kg_m3": 1200,
+   "positions_mm": [
+    [
+     -14.302,
+     2.5974,
+     119.783
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    0.012531209,
+    0.014879856,
+    0.02437255
+   ]
+  },
+  {
+   "name": "m3 12.9, grip 54 mm with nut",
+   "part": null,
+   "qty": 24,
+   "unit_mass_kg": 0.0040035,
+   "tolerance_kg": 0.000120105,
+   "position_mm": [
+    0.0,
+    0.0,
+    -0.8301
+   ],
+   "cad_parts": [],
+   "material": "steel_bolt_12_9",
+   "volume_mm3": 509.998,
+   "density_kg_m3": 7850.0,
+   "positions_mm": [
+    [
+     119.6452,
+     41.7685,
+     -0.8301
+    ],
+    [
+     95.9952,
+     82.7315,
+     -0.8301
+    ],
+    [
+     246.0849,
+     114.7685,
+     -0.8301
+    ],
+    [
+     222.4349,
+     155.7315,
+     -0.8301
+    ],
+    [
+     23.65,
+     124.5,
+     -0.8301
+    ],
+    [
+     -23.65,
+     124.5,
+     -0.8301
+    ],
+    [
+     23.65,
+     270.5,
+     -0.8301
+    ],
+    [
+     -23.65,
+     270.5,
+     -0.8301
+    ],
+    [
+     -95.9952,
+     82.7315,
+     -0.8301
+    ],
+    [
+     -119.6452,
+     41.7685,
+     -0.8301
+    ],
+    [
+     -222.4349,
+     155.7315,
+     -0.8301
+    ],
+    [
+     -246.0849,
+     114.7685,
+     -0.8301
+    ],
+    [
+     -119.6452,
+     -41.7685,
+     -0.8301
+    ],
+    [
+     -95.9952,
+     -82.7315,
+     -0.8301
+    ],
+    [
+     -246.0849,
+     -114.7685,
+     -0.8301
+    ],
+    [
+     -222.4349,
+     -155.7315,
+     -0.8301
+    ],
+    [
+     -23.65,
+     -124.5,
+     -0.8301
+    ],
+    [
+     23.65,
+     -124.5,
+     -0.8301
+    ],
+    [
+     -23.65,
+     -270.5,
+     -0.8301
+    ],
+    [
+     23.65,
+     -270.5,
+     -0.8301
+    ],
+    [
+     95.9952,
+     -82.7315,
+     -0.8301
+    ],
+    [
+     119.6452,
+     -41.7685,
+     -0.8301
+    ],
+    [
+     222.4349,
+     -155.7315,
+     -0.8301
+    ],
+    [
+     246.0849,
+     -114.7685,
+     -0.8301
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    1.54e-06,
+    1.54e-06,
+    7e-09
+   ]
+  },
+  {
+   "name": "m3 12.9, grip 6.5 mm",
+   "part": null,
+   "qty": 48,
+   "unit_mass_kg": 0.0009202,
+   "tolerance_kg": 2.7606e-05,
+   "position_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cad_parts": [],
+   "material": "steel_bolt_12_9",
+   "volume_mm3": 117.221,
+   "density_kg_m3": 7850.0,
+   "positions_mm": [
+    [
+     129.5755,
+     41.5687,
+     -12.0
+    ],
+    [
+     129.5755,
+     41.5687,
+     12.0
+    ],
+    [
+     100.7873,
+     91.4313,
+     -12.0
+    ],
+    [
+     100.7873,
+     91.4313,
+     12.0
+    ],
+    [
+     241.2928,
+     106.0687,
+     -12.0
+    ],
+    [
+     241.2928,
+     106.0687,
+     12.0
+    ],
+    [
+     212.5046,
+     155.9313,
+     -12.0
+    ],
+    [
+     212.5046,
+     155.9313,
+     12.0
+    ],
+    [
+     28.7882,
+     133.0,
+     -12.0
+    ],
+    [
+     28.7882,
+     133.0,
+     12.0
+    ],
+    [
+     -28.7882,
+     133.0,
+     -12.0
+    ],
+    [
+     -28.7882,
+     133.0,
+     12.0
+    ],
+    [
+     28.7882,
+     262.0,
+     -12.0
+    ],
+    [
+     28.7882,
+     262.0,
+     12.0
+    ],
+    [
+     -28.7882,
+     262.0,
+     -12.0
+    ],
+    [
+     -28.7882,
+     262.0,
+     12.0
+    ],
+    [
+     -100.7873,
+     91.4313,
+     -12.0
+    ],
+    [
+     -100.7873,
+     91.4313,
+     12.0
+    ],
+    [
+     -129.5755,
+     41.5687,
+     -12.0
+    ],
+    [
+     -129.5755,
+     41.5687,
+     12.0
+    ],
+    [
+     -212.5046,
+     155.9313,
+     -12.0
+    ],
+    [
+     -212.5046,
+     155.9313,
+     12.0
+    ],
+    [
+     -241.2928,
+     106.0687,
+     -12.0
+    ],
+    [
+     -241.2928,
+     106.0687,
+     12.0
+    ],
+    [
+     -129.5755,
+     -41.5687,
+     -12.0
+    ],
+    [
+     -129.5755,
+     -41.5687,
+     12.0
+    ],
+    [
+     -100.7873,
+     -91.4313,
+     -12.0
+    ],
+    [
+     -100.7873,
+     -91.4313,
+     12.0
+    ],
+    [
+     -241.2928,
+     -106.0687,
+     -12.0
+    ],
+    [
+     -241.2928,
+     -106.0687,
+     12.0
+    ],
+    [
+     -212.5046,
+     -155.9313,
+     -12.0
+    ],
+    [
+     -212.5046,
+     -155.9313,
+     12.0
+    ],
+    [
+     -28.7882,
+     -133.0,
+     -12.0
+    ],
+    [
+     -28.7882,
+     -133.0,
+     12.0
+    ],
+    [
+     28.7882,
+     -133.0,
+     -12.0
+    ],
+    [
+     28.7882,
+     -133.0,
+     12.0
+    ],
+    [
+     -28.7882,
+     -262.0,
+     -12.0
+    ],
+    [
+     -28.7882,
+     -262.0,
+     12.0
+    ],
+    [
+     28.7882,
+     -262.0,
+     -12.0
+    ],
+    [
+     28.7882,
+     -262.0,
+     12.0
+    ],
+    [
+     100.7873,
+     -91.4313,
+     -12.0
+    ],
+    [
+     100.7873,
+     -91.4313,
+     12.0
+    ],
+    [
+     129.5755,
+     -41.5687,
+     -12.0
+    ],
+    [
+     129.5755,
+     -41.5687,
+     12.0
+    ],
+    [
+     212.5046,
+     -155.9313,
+     -12.0
+    ],
+    [
+     212.5046,
+     -155.9313,
+     12.0
+    ],
+    [
+     241.2928,
+     -106.0687,
+     -12.0
+    ],
+    [
+     241.2928,
+     -106.0687,
+     12.0
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    5e-09,
+    5e-09,
+    8e-09
+   ]
+  },
+  {
+   "name": "m4 8.8, grip 58 mm with nut",
+   "part": null,
+   "qty": 8,
+   "unit_mass_kg": 0.0078966,
+   "tolerance_kg": 0.000236898,
+   "position_mm": [
+    0.0,
+    0.0,
+    -2.9978
+   ],
+   "cad_parts": [],
+   "material": "steel_bolt_8_8",
+   "volume_mm3": 1005.938,
+   "density_kg_m3": 7850.0,
+   "positions_mm": [
+    [
+     168.0,
+     -18.0,
+     -2.9978
+    ],
+    [
+     168.0,
+     18.0,
+     -2.9978
+    ],
+    [
+     192.0,
+     -18.0,
+     -2.9978
+    ],
+    [
+     192.0,
+     18.0,
+     -2.9978
+    ],
+    [
+     -192.0,
+     -18.0,
+     -2.9978
+    ],
+    [
+     -192.0,
+     18.0,
+     -2.9978
+    ],
+    [
+     -168.0,
+     -18.0,
+     -2.9978
+    ],
+    [
+     -168.0,
+     18.0,
+     -2.9978
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    3.677e-06,
+    3.677e-06,
+    2.5e-08
+   ]
+  },
+  {
+   "name": "m3 8.8, grip 40 mm with nut",
+   "part": null,
+   "qty": 4,
+   "unit_mass_kg": 0.0032266,
+   "tolerance_kg": 9.6798e-05,
+   "position_mm": [
+    0.0,
+    0.0,
+    209.3511
+   ],
+   "cad_parts": [],
+   "material": "steel_bolt_8_8",
+   "volume_mm3": 411.038,
+   "density_kg_m3": 7850.0,
+   "positions_mm": [
+    [
+     180.7872,
+     142.4371,
+     209.3511
+    ],
+    [
+     -179.2128,
+     142.4371,
+     209.3511
+    ],
+    [
+     179.2128,
+     -142.4371,
+     209.3511
+    ],
+    [
+     -180.7872,
+     -142.4371,
+     209.3511
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    6e-09,
+    7.58e-07,
+    7.58e-07
+   ]
+  },
+  {
+   "name": "m4 8.8, grip 8 mm with nut",
+   "part": null,
+   "qty": 16,
+   "unit_mass_kg": 0.0029643,
+   "tolerance_kg": 8.8929e-05,
+   "position_mm": [
+    0.0,
+    0.0,
+    -28.6196
+   ],
+   "cad_parts": [],
+   "material": "steel_bolt_8_8",
+   "volume_mm3": 377.619,
+   "density_kg_m3": 7850.0,
+   "positions_mm": [
+    [
+     156.2513,
+     216.1892,
+     -28.6196
+    ],
+    [
+     153.3723,
+     192.6983,
+     -28.6196
+    ],
+    [
+     174.1846,
+     173.9673,
+     -28.6196
+    ],
+    [
+     197.2434,
+     179.2963,
+     -28.6196
+    ],
+    [
+     -203.7487,
+     216.1892,
+     -28.6196
+    ],
+    [
+     -206.6277,
+     192.6983,
+     -28.6196
+    ],
+    [
+     -185.8154,
+     173.9673,
+     -28.6196
+    ],
+    [
+     -162.7566,
+     179.2963,
+     -28.6196
+    ],
+    [
+     203.7487,
+     -216.1892,
+     -28.6196
+    ],
+    [
+     206.6277,
+     -192.6983,
+     -28.6196
+    ],
+    [
+     185.8154,
+     -173.9673,
+     -28.6196
+    ],
+    [
+     162.7566,
+     -179.2963,
+     -28.6196
+    ],
+    [
+     -156.2513,
+     -216.1892,
+     -28.6196
+    ],
+    [
+     -153.3723,
+     -192.6983,
+     -28.6196
+    ],
+    [
+     -174.1846,
+     -173.9673,
+     -28.6196
+    ],
+    [
+     -197.2434,
+     -179.2963,
+     -28.6196
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    8.7e-08,
+    8.7e-08,
+    1.5e-08
+   ]
+  },
+  {
+   "name": "m4 8.8, grip 6 mm with nut",
+   "part": null,
+   "qty": 16,
+   "unit_mass_kg": 0.002767,
+   "tolerance_kg": 8.301e-05,
+   "position_mm": [
+    0.0,
+    0.0,
+    27.5765
+   ],
+   "cad_parts": [],
+   "material": "steel_bolt_8_8",
+   "volume_mm3": 352.487,
+   "density_kg_m3": 7850.0,
+   "positions_mm": [
+    [
+     156.2513,
+     201.8818,
+     27.5765
+    ],
+    [
+     153.3723,
+     178.3909,
+     27.5765
+    ],
+    [
+     174.1846,
+     159.6599,
+     27.5765
+    ],
+    [
+     197.2434,
+     164.9889,
+     27.5765
+    ],
+    [
+     -203.7487,
+     201.8818,
+     27.5765
+    ],
+    [
+     -206.6277,
+     178.3909,
+     27.5765
+    ],
+    [
+     -185.8154,
+     159.6599,
+     27.5765
+    ],
+    [
+     -162.7566,
+     164.9889,
+     27.5765
+    ],
+    [
+     203.7487,
+     -201.8818,
+     27.5765
+    ],
+    [
+     206.6277,
+     -178.3909,
+     27.5765
+    ],
+    [
+     185.8154,
+     -159.6599,
+     27.5765
+    ],
+    [
+     162.7566,
+     -164.9889,
+     27.5765
+    ],
+    [
+     -156.2513,
+     -201.8818,
+     27.5765
+    ],
+    [
+     -153.3723,
+     -178.3909,
+     27.5765
+    ],
+    [
+     -174.1846,
+     -159.6599,
+     27.5765
+    ],
+    [
+     -197.2434,
+     -164.9889,
+     27.5765
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    6.1e-08,
+    6.1e-08,
+    1.5e-08
+   ]
+  },
+  {
+   "name": "m5 8.8, grip 12 mm with nut",
+   "part": null,
+   "qty": 8,
+   "unit_mass_kg": 0.0056552,
+   "tolerance_kg": 0.000169656,
+   "position_mm": [
+    0.0,
+    0.0,
+    -164.7615
+   ],
+   "cad_parts": [],
+   "material": "steel_bolt_8_8",
+   "volume_mm3": 720.406,
+   "density_kg_m3": 7850.0,
+   "positions_mm": [
+    [
+     181.1149,
+     13.0,
+     -41.5
+    ],
+    [
+     181.1149,
+     231.1398,
+     -288.023
+    ],
+    [
+     -178.8851,
+     13.0,
+     -41.5
+    ],
+    [
+     -178.8851,
+     231.1398,
+     -288.023
+    ],
+    [
+     178.8851,
+     -13.0,
+     -41.5
+    ],
+    [
+     178.8851,
+     -231.1398,
+     -288.023
+    ],
+    [
+     -181.1149,
+     -13.0,
+     -41.5
+    ],
+    [
+     -181.1149,
+     -231.1398,
+     -288.023
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    3.9e-08,
+    3.03e-07,
+    3.03e-07
+   ]
+  },
+  {
+   "name": "m3 8.8, grip 58.5 mm",
+   "part": null,
+   "qty": 12,
+   "unit_mass_kg": 0.0038056,
+   "tolerance_kg": 0.000114168,
+   "position_mm": [
+    24.5,
+    0.0,
+    -2.271
+   ],
+   "cad_parts": [],
+   "material": "steel_bolt_8_8",
+   "volume_mm3": 484.787,
+   "density_kg_m3": 7850.0,
+   "positions_mm": [
+    [
+     95.0,
+     101.25,
+     -2.271
+    ],
+    [
+     164.0,
+     45.0,
+     -2.271
+    ],
+    [
+     95.0,
+     -101.25,
+     -2.271
+    ],
+    [
+     164.0,
+     -45.0,
+     -2.271
+    ],
+    [
+     73.25,
+     133.5,
+     -2.271
+    ],
+    [
+     73.25,
+     197.5,
+     -2.271
+    ],
+    [
+     -129.25,
+     133.5,
+     -2.271
+    ],
+    [
+     -129.25,
+     197.5,
+     -2.271
+    ],
+    [
+     73.25,
+     -197.5,
+     -2.271
+    ],
+    [
+     73.25,
+     -133.5,
+     -2.271
+    ],
+    [
+     -129.25,
+     -197.5,
+     -2.271
+    ],
+    [
+     -129.25,
+     -133.5,
+     -2.271
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    1.38e-06,
+    1.38e-06,
+    6e-09
+   ]
+  },
+  {
+   "name": "m3 8.8, grip 5.4 mm",
+   "part": null,
+   "qty": 12,
+   "unit_mass_kg": 0.0008591,
+   "tolerance_kg": 2.5773e-05,
+   "position_mm": [
+    22.6667,
+    0.0,
+    47.0
+   ],
+   "cad_parts": [],
+   "material": "steel_bolt_8_8",
+   "volume_mm3": 109.445,
+   "density_kg_m3": 7850.0,
+   "positions_mm": [
+    [
+     176.5352,
+     98.25,
+     47.0
+    ],
+    [
+     71.4648,
+     98.25,
+     47.0
+    ],
+    [
+     71.4648,
+     -98.25,
+     47.0
+    ],
+    [
+     176.5352,
+     -98.25,
+     47.0
+    ],
+    [
+     70.25,
+     112.9648,
+     47.0
+    ],
+    [
+     70.25,
+     218.0352,
+     47.0
+    ],
+    [
+     -126.25,
+     218.0352,
+     47.0
+    ],
+    [
+     -126.25,
+     112.9648,
+     47.0
+    ],
+    [
+     70.25,
+     -218.0352,
+     47.0
+    ],
+    [
+     70.25,
+     -112.9648,
+     47.0
+    ],
+    [
+     -126.25,
+     -112.9648,
+     47.0
+    ],
+    [
+     -126.25,
+     -218.0352,
+     47.0
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    5e-09,
+    4e-09,
+    6e-09
+   ]
+  },
+  {
+   "name": "m3 8.8, grip 57 mm with nut",
+   "part": null,
+   "qty": 6,
+   "unit_mass_kg": 0.00417,
+   "tolerance_kg": 0.0001251,
+   "position_mm": [
+    0.036,
+    0.0,
+    0.6627
+   ],
+   "cad_parts": [],
+   "material": "steel_bolt_8_8",
+   "volume_mm3": 531.204,
+   "density_kg_m3": 7850.0,
+   "positions_mm": [
+    [
+     112.0812,
+     143.4574,
+     0.6627
+    ],
+    [
+     128.0268,
+     163.8668,
+     0.6627
+    ],
+    [
+     112.0812,
+     -143.4574,
+     0.6627
+    ],
+    [
+     128.0268,
+     -163.8668,
+     0.6627
+    ],
+    [
+     -227.05,
+     0.0,
+     0.6627
+    ],
+    [
+     -252.95,
+     0.0,
+     0.6627
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    1.756e-06,
+    1.756e-06,
+    7e-09
+   ]
+  },
+  {
+   "name": "m3 8.8, grip 67 mm",
+   "part": null,
+   "qty": 3,
+   "unit_mass_kg": 0.0042772,
+   "tolerance_kg": 0.000128317,
+   "position_mm": [
+    -19.6667,
+    0.0,
+    1.9216
+   ],
+   "cad_parts": [],
+   "material": "steel_bolt_8_8",
+   "volume_mm3": 544.87,
+   "density_kg_m3": 7850.0,
+   "positions_mm": [
+    [
+     -52.0,
+     92.0,
+     1.9216
+    ],
+    [
+     -52.0,
+     -92.0,
+     1.9216
+    ],
+    [
+     45.0,
+     0.0,
+     1.9216
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    1.99e-06,
+    1.99e-06,
+    6e-09
+   ]
+  },
+  {
+   "name": "m4 8.8, grip 60 mm with nut",
+   "part": null,
+   "qty": 4,
+   "unit_mass_kg": 0.0080939,
+   "tolerance_kg": 0.000242817,
+   "position_mm": [
+    0.0,
+    0.0,
+    -4.0033
+   ],
+   "cad_parts": [],
+   "material": "steel_bolt_8_8",
+   "volume_mm3": 1031.071,
+   "density_kg_m3": 7850.0,
+   "positions_mm": [
+    [
+     46.0,
+     80.0,
+     -4.0033
+    ],
+    [
+     -46.0,
+     80.0,
+     -4.0033
+    ],
+    [
+     46.0,
+     -80.0,
+     -4.0033
+    ],
+    [
+     -46.0,
+     -80.0,
+     -4.0033
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    3.985e-06,
+    3.985e-06,
+    2.5e-08
+   ]
+  },
+  {
+   "name": "m5 lock pin tool-free, grip 9 mm",
+   "part": null,
+   "qty": 2,
+   "unit_mass_kg": 0.0044699,
+   "tolerance_kg": 0.000134097,
+   "position_mm": [
+    75.0,
+    0.0,
+    -37.3276
+   ],
+   "cad_parts": [],
+   "material": "steel_bolt_8_8",
+   "volume_mm3": 569.414,
+   "density_kg_m3": 7850.0,
+   "positions_mm": [
+    [
+     75.0,
+     69.0,
+     -37.3276
+    ],
+    [
+     75.0,
+     -69.0,
+     -37.3276
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    8.4e-08,
+    8.4e-08,
+    4.3e-08
+   ]
+  },
+  {
+   "name": "m3 8.8, grip 12 mm",
+   "part": null,
+   "qty": 4,
+   "unit_mass_kg": 0.0012254,
+   "tolerance_kg": 3.6762e-05,
+   "position_mm": [
+    0.0,
+    0.0,
+    -33.5755
+   ],
+   "cad_parts": [],
+   "material": "steel_bolt_8_8",
+   "volume_mm3": 156.098,
+   "density_kg_m3": 7850.0,
+   "positions_mm": [
+    [
+     75.0,
+     45.0,
+     -33.5755
+    ],
+    [
+     75.0,
+     -45.0,
+     -33.5755
+    ],
+    [
+     -75.0,
+     45.0,
+     -33.5755
+    ],
+    [
+     -75.0,
+     -45.0,
+     -33.5755
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    2.7e-08,
+    2.7e-08,
+    3e-09
+   ]
+  },
+  {
+   "name": "m3 8.8, grip 45 mm with nut",
+   "part": null,
+   "qty": 4,
+   "unit_mass_kg": 0.0035041,
+   "tolerance_kg": 0.000105123,
+   "position_mm": [
+    231.0,
+    0.0,
+    47.3048
+   ],
+   "cad_parts": [],
+   "material": "steel_bolt_8_8",
+   "volume_mm3": 446.381,
+   "density_kg_m3": 7850.0,
+   "positions_mm": [
+    [
+     186.0,
+     55.0,
+     47.3048
+    ],
+    [
+     186.0,
+     -55.0,
+     47.3048
+    ],
+    [
+     276.0,
+     75.0,
+     47.3048
+    ],
+    [
+     276.0,
+     -75.0,
+     47.3048
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    9.97e-07,
+    9.97e-07,
+    7e-09
+   ]
+  },
+  {
+   "name": "m3 8.8, grip 10 mm with nut",
+   "part": null,
+   "qty": 7,
+   "unit_mass_kg": 0.001562,
+   "tolerance_kg": 4.686e-05,
+   "position_mm": [
+    -208.9286,
+    13.9286,
+    29.5516
+   ],
+   "cad_parts": [],
+   "material": "steel_bolt_8_8",
+   "volume_mm3": 198.981,
+   "density_kg_m3": 7850.0,
+   "positions_mm": [
+    [
+     -141.0,
+     -20.0,
+     29.5516
+    ],
+    [
+     -250.0,
+     -20.0,
+     29.5516
+    ],
+    [
+     -250.0,
+     -79.0,
+     29.5516
+    ],
+    [
+     -210.0,
+     -79.0,
+     29.5516
+    ],
+    [
+     -250.0,
+     84.0,
+     29.5516
+    ],
+    [
+     -210.5,
+     80.5,
+     29.5516
+    ],
+    [
+     -151.0,
+     131.0,
+     29.5516
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    4.8e-08,
+    4.8e-08,
+    4e-09
+   ]
+  },
+  {
+   "name": "m3 8.8, grip 6.5 mm",
+   "part": null,
+   "qty": 4,
+   "unit_mass_kg": 0.0009202,
+   "tolerance_kg": 2.7606e-05,
+   "position_mm": [
+    -211.0,
+    73.6382,
+    86.0
+   ],
+   "cad_parts": [],
+   "material": "steel_bolt_8_8",
+   "volume_mm3": 117.221,
+   "density_kg_m3": 7850.0,
+   "positions_mm": [
+    [
+     -269.0,
+     73.6382,
+     39.0
+    ],
+    [
+     -269.0,
+     73.6382,
+     133.0
+    ],
+    [
+     -153.0,
+     73.6382,
+     39.0
+    ],
+    [
+     -153.0,
+     73.6382,
+     133.0
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    8e-09,
+    3e-09,
+    8e-09
+   ]
+  },
+  {
+   "name": "m3 8.8, grip 4.5 mm with nut",
+   "part": null,
+   "qty": 3,
+   "unit_mass_kg": 0.0012568,
+   "tolerance_kg": 3.7704e-05,
+   "position_mm": [
+    -224.0,
+    60.0,
+    26.6907
+   ],
+   "cad_parts": [],
+   "material": "steel_bolt_8_8",
+   "volume_mm3": 160.103,
+   "density_kg_m3": 7850.0,
+   "positions_mm": [
+    [
+     -180.0,
+     60.0,
+     26.6907
+    ],
+    [
+     -224.0,
+     60.0,
+     26.6907
+    ],
+    [
+     -268.0,
+     60.0,
+     26.6907
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    1.6e-08,
+    1.6e-08,
+    4e-09
+   ]
+  },
+  {
+   "name": "m3 8.8, grip 5 mm with nut",
+   "part": null,
+   "qty": 4,
+   "unit_mass_kg": 0.0012846,
+   "tolerance_kg": 3.8538e-05,
+   "position_mm": [
+    236.0,
+    0.0,
+    -26.953
+   ],
+   "cad_parts": [],
+   "material": "steel_bolt_8_8",
+   "volume_mm3": 163.638,
+   "density_kg_m3": 7850.0,
+   "positions_mm": [
+    [
+     212.0,
+     60.0,
+     -26.953
+    ],
+    [
+     260.0,
+     60.0,
+     -26.953
+    ],
+    [
+     212.0,
+     -60.0,
+     -26.953
+    ],
+    [
+     260.0,
+     -60.0,
+     -26.953
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    1.8e-08,
+    1.8e-08,
+    4e-09
+   ]
+  },
+  {
+   "name": "m3 8.8, grip 7 mm",
+   "part": null,
+   "qty": 12,
+   "unit_mass_kg": 0.0009479,
+   "tolerance_kg": 2.8437e-05,
+   "position_mm": [
+    -127.4167,
+    -5.4167,
+    22.3821
+   ],
+   "cad_parts": [],
+   "material": "steel_bolt_8_8",
+   "volume_mm3": 120.755,
+   "density_kg_m3": 7850.0,
+   "positions_mm": [
+    [
+     218.0,
+     44.0,
+     -28.4512
+    ],
+    [
+     254.0,
+     -44.0,
+     -28.4512
+    ],
+    [
+     -155.0,
+     93.0,
+     32.5488
+    ],
+    [
+     -198.0,
+     115.0,
+     32.5488
+    ],
+    [
+     -222.0,
+     91.0,
+     32.5488
+    ],
+    [
+     -240.0,
+     133.0,
+     32.5488
+    ],
+    [
+     -153.0,
+     -91.0,
+     32.5488
+    ],
+    [
+     -186.0,
+     -118.0,
+     32.5488
+    ],
+    [
+     -155.0,
+     -65.0,
+     32.5488
+    ],
+    [
+     -238.0,
+     -30.0,
+     32.5488
+    ],
+    [
+     -208.0,
+     -103.0,
+     32.5488
+    ],
+    [
+     -246.0,
+     -90.0,
+     32.5488
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    9e-09,
+    9e-09,
+    3e-09
+   ]
+  },
+  {
+   "name": "m3 8.8, grip 8 mm",
+   "part": null,
+   "qty": 8,
+   "unit_mass_kg": 0.0010034,
+   "tolerance_kg": 3.0102e-05,
+   "position_mm": [
+    -20.0,
+    43.75,
+    35.9332
+   ],
+   "cad_parts": [],
+   "material": "steel_bolt_8_8",
+   "volume_mm3": 127.824,
+   "density_kg_m3": 7850.0,
+   "positions_mm": [
+    [
+     -100.0,
+     148.0,
+     -26.0668
+    ],
+    [
+     -60.0,
+     202.0,
+     -26.0668
+    ],
+    [
+     284.0,
+     45.0,
+     -26.0668
+    ],
+    [
+     284.0,
+     -45.0,
+     -26.0668
+    ],
+    [
+     -284.0,
+     45.0,
+     -26.0668
+    ],
+    [
+     -284.0,
+     -45.0,
+     -26.0668
+    ],
+    [
+     180.0,
+     139.0,
+     221.9332
+    ],
+    [
+     -180.0,
+     -139.0,
+     221.9332
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    1.2e-08,
+    1.2e-08,
+    3e-09
+   ]
+  },
+  {
+   "name": "m3 8.8, grip 35 mm with nut",
+   "part": null,
+   "qty": 2,
+   "unit_mass_kg": 0.0029492,
+   "tolerance_kg": 8.8476e-05,
+   "position_mm": [
+    -100.0,
+    -173.0,
+    -42.2664
+   ],
+   "cad_parts": [],
+   "material": "steel_bolt_8_8",
+   "volume_mm3": 375.695,
+   "density_kg_m3": 7850.0,
+   "positions_mm": [
+    [
+     -116.0,
+     -188.0,
+     -42.2664
+    ],
+    [
+     -84.0,
+     -158.0,
+     -42.2664
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    5.59e-07,
+    5.59e-07,
+    6e-09
+   ]
+  },
+  {
+   "name": "m3 8.8, grip 18 mm with nut",
+   "part": null,
+   "qty": 2,
+   "unit_mass_kg": 0.0020059,
+   "tolerance_kg": 6.0177e-05,
+   "position_mm": [
+    55.0,
+    165.0,
+    -33.6527
+   ],
+   "cad_parts": [],
+   "material": "steel_bolt_8_8",
+   "volume_mm3": 255.529,
+   "density_kg_m3": 7850.0,
+   "positions_mm": [
+    [
+     46.0,
+     174.0,
+     -33.6527
+    ],
+    [
+     64.0,
+     156.0,
+     -33.6527
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    1.37e-07,
+    1.37e-07,
+    5e-09
+   ]
+  },
+  {
+   "name": "m4 quarter-turn tool-free, grip 5 mm with nut",
+   "part": null,
+   "qty": 4,
+   "unit_mass_kg": 0.0055427,
+   "tolerance_kg": 0.000166281,
+   "position_mm": [
+    93.5,
+    0.0,
+    28.302
+   ],
+   "cad_parts": [],
+   "material": "steel_bolt_8_8",
+   "volume_mm3": 706.073,
+   "density_kg_m3": 7850.0,
+   "positions_mm": [
+    [
+     262.0,
+     97.5,
+     28.302
+    ],
+    [
+     262.0,
+     -97.5,
+     28.302
+    ],
+    [
+     -75.0,
+     235.0,
+     28.302
+    ],
+    [
+     -75.0,
+     -235.0,
+     28.302
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    1.25e-07,
+    1.25e-07,
+    8e-08
+   ]
+  },
+  {
+   "name": "payload",
+   "part": null,
+   "qty": 1,
+   "unit_mass_kg": 10.0,
+   "tolerance_kg": 0.0,
+   "position_mm": [
+    0.0,
+    0.0,
+    -144.0
+   ],
+   "cad_parts": [
+    "payload_aa15"
+   ],
+   "material": null,
+   "volume_mm3": null,
+   "density_kg_m3": null,
+   "positions_mm": [
+    [
+     0.0,
+     0.0,
+     -144.0
+    ]
+   ],
+   "own_inertia_kg_m2": [
+    0.090246667,
+    0.113163333,
+    0.127083333
+   ]
+  }
+ ],
+ "total_kg": 48.938888,
+ "worst_case_kg": 50.954695,
+ "centre_of_mass_mm": [
+  2.5316,
+  0.6236,
+  19.6279
+ ],
+ "inertia_kg_m2": [
+  6.512623,
+  6.400958,
+  11.406091
+ ],
+ "notes": [
+  "payload is the full design payload spread over its box; the drawn AA15 is lighter",
+  "wires, glue and sealing tape are not drawn; wires are inside the harness allowance",
+  "motor own inertia is that of the stand-in shape at even density"
+ ]
+}

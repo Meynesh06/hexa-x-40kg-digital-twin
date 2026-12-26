@@ -1,0 +1,130 @@
+{
+  "_about": "Dimensions and component positions for cad/rev5/build.py that no other design file holds. mm, degrees, kg/m3. x forward, y left, z up, origin at the hub centre in the arm plane. The sizing results (tubes, plates, clamps, legs, lugs) stay in outputs/rev5/structure.json. 'list' gives the values the design loop may use; null means it is not a loop variable. 'layout choice' marks a first drawing, not a calculated size.",
+  "values": {
+    "propeller_plane_height": {"value": 95, "unit": "mm", "list": null, "source": "PLACEHOLDER: height of the propeller above the arm axis. The maker's drawing is not in the repo. The 50 mm propeller gap needs at least 90 mm here"},
+    "propeller_disc_depth": {"value": 40, "unit": "mm", "list": null, "source": "CAD contract, rule R4"},
+    "motor_mount": {"value": [60, 58, 52], "unit": "mm along, across, high", "list": null, "source": "PLACEHOLDER: maker's drawing not in the repo"},
+    "motor_can": {"value": [96, 36], "unit": "mm diameter, height", "list": null, "source": "PLACEHOLDER: maker's drawing not in the repo"},
+    "motor_clamp_bolt_offset": {"value": [20, 24.5], "unit": "mm along, across", "list": null, "source": "PLACEHOLDER: maker's drawing not in the repo"},
+    "propeller_blade": {"value": [30, 3], "unit": "mm width, thickness", "list": null, "source": "PLACEHOLDER: plain bars that only show where the blades are"},
+    "arm_tube_past_motor": {"value": 20, "unit": "mm", "list": null, "source": "layout choice: tube end beyond the motor axis, inside the maker's clamp"},
+
+    "clamp_split_gap": {"value": 0.5, "unit": "mm", "list": null, "source": "layout choice: gap between block halves so the bolts squeeze the tube"},
+    "web_screw_ear": {"value": [8, 5.5, 8], "unit": "mm radial, tangential, vertical", "list": null, "source": "layout choice: the 9 mm block has no room for a side screw beside its vertical bolt, so each half gets two small ears"},
+    "web_screw_height": {"value": 12, "unit": "mm above and below the arm plane", "list": null, "source": "layout choice"},
+    "standoff_diameter": {"value": {"m3": 6, "m4": 8}, "unit": "mm", "list": null, "source": "common spacer sizes"},
+
+    "leg_ring_thickness": {"value": {"lower": 5, "upper": 3}, "unit": "mm", "list": null, "source": "layout choice"},
+    "leg_ring_radius": {"value": 33.5, "unit": "mm", "list": null, "source": "layout choice"},
+    "leg_ring_bolt_radius": {"value": 28, "unit": "mm", "list": null, "source": "layout choice"},
+    "leg_ring_bolt_angles": {"value": [100, 150, -150, -100], "unit": "deg from outward", "list": null, "source": "layout choice: keeps bolts away from the plate edge"},
+    "leg_hole_clearance": {"value": 1, "unit": "mm", "list": null, "source": "layout choice: the plates never touch the leg tube"},
+    "leg_cap": {"value": [12, 2.5, 3], "unit": "mm depth in tube, wall, roof", "list": null, "source": "layout choice: closes the guide tube above the honeycomb"},
+    "leg_bush_length": {"value": 10, "unit": "mm", "list": null, "source": "layout choice"},
+    "leg_piston": {"value": [8, 2], "unit": "mm ring length, disc thickness", "list": null, "source": "layout choice"},
+    "leg_collar": {"value": [18, 2.5], "unit": "mm length, wall", "list": null, "source": "layout choice"},
+    "foot_fitting": {"value": [26, 2, 20, 4], "unit": "mm sleeve length, sleeve wall, spigot length, spigot wall", "list": null, "source": "layout choice"},
+
+    "brace_tongue": {"value": [6, 9, 16, 14, 4], "unit": "mm thickness, end radius, pin to tube, plug length, plug wall", "list": null, "source": "layout choice"},
+    "brace_cheek": {"value": 3, "unit": "mm", "list": null, "source": "layout choice"},
+    "brace_pin_from_leg": {"value": 33, "unit": "mm from leg axis", "list": null, "source": "layout choice"},
+    "brace_pin_half_spacing": {"value": 13, "unit": "mm", "list": null, "source": "layout choice: left and right braces share one bracket"},
+    "brace_bracket_base": {"value": [36, 48, 4], "unit": "mm x, y, z", "list": null, "source": "layout choice"},
+    "brace_bracket_bolts": {"value": [12, 18], "unit": "mm x, y from its centre", "list": null, "source": "layout choice"},
+
+    "parachute_line_angle": {"value": 70, "unit": "deg from horizontal, longest line", "list": [45, 60, 70], "source": "layout choice: 60 deg lines would hit the canister from the rear lug. Steeper lines pull less on the lugs than the sized 45 deg"},
+    "lug_positions": {"value": [[195, 52], [195, -52], [240, 180]], "unit": "mm radius, deg azimuth", "list": null, "source": "layout choice: between arms and between packs"},
+    "parachute_bolts": {"value": [[-52, 92], [-52, -92], [45, 0]], "unit": "mm x, y", "list": null, "source": "layout choice; the holes in the canister base are assumed"},
+    "parachute_foot_diameter": {"value": 16, "unit": "mm", "list": null, "source": "layout choice"},
+
+    "pack_lift": {"value": 5, "unit": "mm", "list": null, "source": "layout choice: clears the arm bolt nuts; also the cradle floor thickness"},
+    "cradle": {"value": [14, 4, 20, 25, 3, 18], "unit": "mm floor width, side wall, side wall length, wall height above floor, end lip, end lip length", "list": null, "source": "layout choice"},
+    "side_cradle_bolt_half_spacing": {"value": 32, "unit": "mm", "list": null, "source": "layout choice"},
+    "front_cradle_bolts": {"value": [[95, 101.25], [164, 45]], "unit": "mm x, y", "list": null, "source": "layout choice: the only spots under the front pack clear of the arm strips"},
+    "strap": {"value": [18, 1.5], "unit": "mm width, thickness", "list": null, "source": "layout choice: buckle strap, mass inside the harness allowance"},
+
+    "payload_rail": {"value": [170, 64, 87], "unit": "mm length, inner y, outer y", "list": null, "source": "layout choice; its height is mount_height_m in options.json"},
+    "payload_rail_bolts": {"value": [46, 80], "unit": "mm x, y", "list": null, "source": "layout choice: in the gaps between arm strips"},
+    "payload_adapter": {"value": [3, 9], "unit": "mm thickness, groove depth", "list": null, "source": "layout choice"},
+    "payload_adapter_window": {"value": [100, 70], "unit": "mm x, y", "list": null, "source": "layout choice"},
+    "payload_lock_pins": {"value": [75, 69], "unit": "mm x, y", "list": null, "source": "layout choice: two push-in ball-lock pins at the front, no tool"},
+    "payload_sensor_bolts": {"value": [75, 45], "unit": "mm x, y", "list": null, "source": "ASSUMED: AA15 mounting holes are not in the repo"},
+    "payload_spacer_diameter": {"value": 10, "unit": "mm", "list": null, "source": "layout choice"},
+
+    "hatch": {"value": [200, 272, 66, 2], "unit": "mm x start, x end, half y, thickness", "list": null, "source": "layout choice"},
+    "hatch_opening": {"value": [206, 266, 54], "unit": "mm x start, x end, half y", "list": null, "source": "layout choice: between the load strips"},
+    "hatch_bolts": {"value": [[212, 60], [260, 60], [212, -60], [260, -60]], "unit": "mm x, y", "list": null, "source": "layout choice"},
+
+    "tray_thickness": {"value": 2, "unit": "mm", "list": null, "source": "layout choice, printed with its feet"},
+    "tray_foot_radius": {"value": 5, "unit": "mm", "list": null, "source": "layout choice"},
+    "trays": {"value": {
+      "tray_front": {"outline": [[180, -80], [282, -80], [282, 80], [180, 80]], "feet": [[186, 55], [186, -55], [276, 75], [276, -75]]},
+      "tray_right": {"outline": [[-135, -14], [-255, -14], [-255, -110], [-196, -126], [-146, -126], [-146, -27], [-135, -27]], "feet": [[-141, -20], [-250, -20], [-250, -79], [-210, -79]]},
+      "tray_left": {"outline": [[-145, 76], [-256, 76], [-256, 91], [-247, 142], [-213, 142], [-207, 137], [-145, 137]], "feet": [[-250, 84], [-210.5, 80.5], [-151, 131]]}
+    }, "unit": "mm x, y", "list": null, "source": "layout choice: feet only where their bolts miss the arms"},
+    "computer_bracket": {"value": [1.5, 22, 140, 7], "unit": "mm thickness, foot width, top z, computer edge to screw", "list": null, "source": "layout choice: bent sheet; the strength data in parts.json are for 6 mm and thicker plate"},
+    "computer_bracket_foot_bolts": {"value": [[-180, 60], [-224, 60], [-268, 60]], "unit": "mm x, y", "list": null, "source": "layout choice"},
+
+    "cover_wall": {"value": 1.0, "unit": "mm", "list": [0.8, 1.0, 1.5], "source": "layout choice"},
+    "cover_boxes": {"value": {
+      "main": {"top": 190, "outline": [[181, -113], [181, 113], [165, 120], [150, 158], [139, 171], [92, 222], [-142, 222], [-142, -222], [92, -222], [139, -171], [150, -158], [165, -120]]},
+      "front": {"top": 74, "outline": [[100, -84], [283, -84], [287, -60], [287, 60], [283, 84], [100, 84]]},
+      "rear": {"top": 68, "outline": [[-100, 145], [-257, 145], [-283, 76], [-283, -76], [-257, -145], [-100, -145]]},
+      "computer": {"top": 156, "outline": [[-100, 12], [-100, 78], [-281, 78], [-281, 12]]}
+    }, "unit": "mm, inside faces", "list": null, "source": "layout choice: follows the equipment and misses the leg tubes"},
+    "cover_canister_hole": {"value": 230, "unit": "mm", "list": null, "source": "layout choice: canopy path plus 5 mm each side"},
+    "cover_line_slot": {"value": 22, "unit": "mm", "list": null, "source": "layout choice: tape-covered slot the lines tear through"},
+    "cover_tabs": {"value": [[262, 97.5], [262, -97.5], [-75, 235], [-75, -235]], "unit": "mm x, y", "list": null, "source": "layout choice: four quarter-turn fasteners, no tool"},
+    "cover_tab": {"value": [20, 2, 10, 13], "unit": "mm width, thickness, length outward, length to the wall", "list": null, "source": "layout choice"},
+
+    "plate_rim": {"value": 10, "unit": "mm", "list": null, "source": "layout choice: solid edge outside the lightening holes"},
+    "plate_web": {"value": 6, "unit": "mm", "list": null, "source": "layout choice: least material between lightening holes"},
+    "lightening_hole_radius": {"value": [7, 32], "unit": "mm smallest, largest", "list": null, "source": "layout choice; the plates with these holes are not yet stress-checked"},
+
+    "fasteners": {"value": {
+      "m3": {"diameter": 3, "head_diameter": 5.5, "head_height": 3, "nut_diameter": 5.5, "nut_height": 2.4, "hex_key": 2.5},
+      "m4": {"diameter": 4, "head_diameter": 7, "head_height": 4, "nut_diameter": 7, "nut_height": 3.2, "hex_key": 3},
+      "m5": {"diameter": 5, "head_diameter": 8.5, "head_height": 5, "nut_diameter": 8, "nut_height": 4, "hex_key": 4},
+      "m5 lock pin": {"diameter": 5, "head_diameter": 10, "head_height": 5, "nut_diameter": 0, "nut_height": 0, "hex_key": null},
+      "m4 quarter-turn": {"diameter": 4, "head_diameter": 12, "head_height": 4, "nut_diameter": 9, "nut_height": 3, "hex_key": null}
+    }, "unit": "mm", "list": null, "source": "ISO 4762 heads and ISO 4032 nuts from memory, nuts drawn round; pin and quarter-turn sizes are placeholders"},
+    "made_part_tolerance": {"value": 0.03, "unit": "fraction of mass", "list": null, "source": "assumption set in the CAD contract"}
+  },
+  "materials": {
+    "_about": "Materials with no entry in design/parts.json _materials. Every one is a PLACEHOLDER.",
+    "placeholder_polycarbonate_sheet": {"density_kg_m3": 1200, "source": "PLACEHOLDER: typical handbook density, no datasheet opened"},
+    "placeholder_printed_nylon": {"density_kg_m3": 1010, "source": "PLACEHOLDER: typical nylon 12 density, no datasheet opened"}
+  },
+  "components": {
+    "battery_pack": [
+      {"centre_mm": [124, 0, 108.75], "rotation_deg": [90, 0, 90], "attached_to": "cradle_front_left", "access_from": "top", "connector_side": "+y"},
+      {"centre_mm": [-28, 165.5, 108.75], "rotation_deg": [90, 0, 0], "attached_to": "cradle_left_front", "access_from": "top", "connector_side": "-x"},
+      {"centre_mm": [-28, -165.5, 108.75], "rotation_deg": [90, 0, 0], "attached_to": "cradle_right_front", "access_from": "top", "connector_side": "-x"}
+    ],
+    "parachute": [{"centre_mm": [-33, 0, 162], "rotation_deg": [0, 0, 0], "attached_to": "hub_plate_upper", "access_from": "top", "connector_side": "+x"}],
+    "flight_controller": [{"centre_mm": [236, 0, -9.5], "rotation_deg": [0, 0, 90], "attached_to": "hatch", "access_from": "bottom", "connector_side": "+y", "screws_mm": [[218, 44], [254, -44]]}],
+    "companion_computer": [{"centre_mm": [-211, 43.25, 92], "rotation_deg": [90, 0, 0], "attached_to": "computer_bracket", "access_from": "top", "connector_side": "-x"}],
+    "gnss_receiver": [{"centre_mm": [-176.5, 104, 41.2], "rotation_deg": [0, 0, 0], "attached_to": "tray_left", "access_from": "top", "connector_side": "+x", "screws_mm": [[-155, 93], [-198, 115]]}],
+    "gnss_antenna": [
+      {"centre_mm": [180, 139, 253.5], "rotation_deg": [0, 0, 0], "attached_to": "leg_front_left_cap", "access_from": "top", "connector_side": "-z", "screws_mm": [[180, 139]]},
+      {"centre_mm": [-180, -139, 253.5], "rotation_deg": [0, 0, 0], "attached_to": "leg_rear_right_cap", "access_from": "top", "connector_side": "-z", "screws_mm": [[-180, -139]]}
+    ],
+    "control_radio": [{"centre_mm": [-231, 112, 40.4], "rotation_deg": [0, 0, 90], "attached_to": "tray_left", "access_from": "top", "connector_side": "-x", "screws_mm": [[-222, 91], [-240, 133]]}],
+    "video_link": [{"centre_mm": [-80, 175, -16], "rotation_deg": [0, 0, 90], "attached_to": "hub_plate_lower", "access_from": "side", "connector_side": "+y", "screws_mm": [[-100, 148], [-60, 202]]}],
+    "rangefinder": [{"centre_mm": [-100, -173, -43], "rotation_deg": [0, 0, 0], "attached_to": "hub_plate_lower", "access_from": "bottom", "connector_side": "-y", "screws_mm": [[-116, -188], [-84, -158]]}],
+    "obstacle_camera": [
+      {"centre_mm": [284, 0, -9.5], "rotation_deg": [0, 0, 0], "attached_to": "hub_plate_lower", "access_from": "side", "connector_side": "-x", "screws_mm": [[284, 45], [284, -45]]},
+      {"centre_mm": [-284, 0, -9.5], "rotation_deg": [0, 0, 180], "attached_to": "hub_plate_lower", "access_from": "side", "connector_side": "+x", "screws_mm": [[-284, 45], [-284, -45]]}
+    ],
+    "power_module": [{"centre_mm": [-169.5, -104.5, 47], "rotation_deg": [0, 0, 0], "attached_to": "tray_right", "access_from": "top", "connector_side": "+x", "screws_mm": [[-153, -91], [-186, -118]]}],
+    "power_board": [{"centre_mm": [231, 0, 51.5], "rotation_deg": [0, 0, 90], "attached_to": "tray_front", "access_from": "top", "connector_side": "-x"}],
+    "converter_24v": [{"centre_mm": [-197, -44, 49], "rotation_deg": [0, 0, 0], "attached_to": "tray_right", "access_from": "top", "connector_side": "+x", "screws_mm": [[-155, -65], [-238, -30]]}],
+    "converter_5v": [{"centre_mm": [-227, -96.5, 41.5], "rotation_deg": [0, 0, 0], "attached_to": "tray_right", "access_from": "top", "connector_side": "+x", "screws_mm": [[-208, -103], [-246, -90]]}],
+    "lights": [{"centre_mm": [55, 165, -34.5], "rotation_deg": [0, 0, 0], "attached_to": "hub_plate_lower", "access_from": "bottom", "connector_side": "+y", "screws_mm": [[46, 174], [64, 156]]}],
+    "harness": [{"centre_mm": [0, 0, 0], "rotation_deg": [0, 0, 0], "attached_to": "hub_plate_lower", "access_from": "top", "connector_side": "+x"}]
+  },
+  "service_assumptions": {
+    "seconds_per_screw": 20, "seconds_per_plug": 10, "arm_plugs": 2, "battery_plugs_per_pack": 1, "key_path_length_mm": 150, "canopy_path_width_mm": 220, "lift_out_mm": 120,
+    "basis": "working guess, time it on a mock-up. A strap buckle or a quarter-turn fastener is counted as long as a plug"
+  }
+}
