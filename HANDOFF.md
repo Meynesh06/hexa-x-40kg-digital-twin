@@ -1,8 +1,228 @@
 # Handoff
 
-Updated 2026-12-27, on branch `rev5`. Read this first. [PROJECT.md](PROJECT.md) and [README.md](README.md) are older and describe six-rotor aircraft.
+Updated 2026-12-28, on branch `rev5`. Read this first. [PROJECT.md](PROJECT.md) and [README.md](README.md) are older and describe six-rotor aircraft.
 
-## The project is now a winged drone
+**Slides:** [checkpoint 09 in ten slides](outputs/slides/long_range_drone_checkpoint_09.pptx). Open them in PowerPoint; Keynote leaves the charts blank.
+
+## Where the work is heading: the long-range drone
+
+On 2026-12-27 the owner asked for at least twice the range, with stocky landing skids and swivelling motors, and **approved a limit of 13.5 kg** for it. It lives in `swift/`. The step before it, a sleeker 12 kg drone with folding front legs, is in `sleek/`. The compact drone further down is unchanged, and is still the only one of the three that has been stress-tested and flown in simulation.
+
+**All three went through the same airflow test (OpenFOAM), which replaces the hand figures for drag. The long-range drone flies 2.2 times as far as the compact one, but misses its 102 km goal. The compact drone misses its 50 km target.**
+
+| | Compact | Sleeker | Long-range |
+|---|---:|---:|---:|
+| Weight, nominal / worst case, kg | 11.30 / 11.96 | 11.27 / 11.95 | 12.51 / 13.19 |
+| Weight limit, kg | 12 | 12 | 13.5 |
+| Survey line by hand, km | 51 | 71 | 108 |
+| **Survey line from the airflow test, km** | **42** | **67** | **91** |
+| The same at the worst-case weight, km | 40 | 64 | 87 |
+| The same at drawn weight with a 40 W sensor, km | 47 | 79 | 104 |
+| Power in cruise, W | 644 | 420 | 504 |
+| Drawing checks | 22 of 22 | 24 of 24 | 26 of 26 |
+
+- **The 102 km goal** was twice the compact drone's 51 km by hand. It is judged with the 100 W sensor allowance of the targets. The chosen LiDAR draws about 40 W.
+- **The skids are the main reason for the miss:** 137 cm2 of drag area against 74 by hand. The covered motors come to 75. Taking about 90 cm2 off the whole aircraft would reach 102 km. That is worked out from the airflow results, not drawn.
+- **Flying slower does not help:** 16 to 18 m/s all give 91 to 92 km.
+- **Long-range design:** one 26.3 Ah semi-solid battery, a 2.6 m wing, front motors that swivel 25 degrees forward in cruise, rear motors fixed at 8, one broad sliding leg with a foam runner on each side, a smooth body holding battery, sensor and parachute. It hovers and stands level.
+- **Swivelling itself saves about 2% of cruise power at most.** Its value is the level hover and landing. Range comes from the bigger battery and the lower drag.
+- **Little is spare:** lift in reserve is 1.505 against 1.5, and a hard landing is 7.4 g by hand.
+
+**What the airflow test does not show:** rotor wash, gaps, hinges and wires, so real drag is somewhat higher. No finer mesh was tried on the whole drones, and each mesh has a few poor cells. The tool passes three tests on two known shapes. Differences between the drones are surer than any one figure.
+
+**Not done on the sleeker and long-range drones:** stress, shaking, flight, a jammed swivel or leg, motor cooling inside the covers, cost. The sleeker drone's leg locks are only a weight allowance.
+
+**Patents:** FIXAR holds patents on a similar layout (US12397935B2, EP4337526B1, and US20260326933A1 pending). The drawings avoid its curved booms, rear rotors below the booms and tail joined to the booms. A patent attorney must check before anything is sold.
+
+**Next:** 1. Cut the drag of the skids and motor covers and repeat the airflow test. 2. Stress, shaking and flight tests on that shape. 3. NVIDIA Omniverse, asking the owner first. Isaac Sim does not run on a Mac. The owner has a G4 machine on Colab with a suitable card, but whether Colab lets it draw graphics is not tested, and Isaac Sim's drone add-on Pegasus covers multirotors only, so our own flight model has to be connected.
+
+**Where work stopped (2026-12-28, checkpoint 09):** the airflow comparison is finished and nothing is running. Waiting for the owner: reshape the skids and motor covers for the 102 km goal, or keep this shape at 91 km and go on to the stress, shaking and flight tests. Also open: a cost limit per aircraft, and the output of the Colab graphics test.
+
+Files: [airflow results](sleek/results/airflow.md), [airflow tool](sleek/airflow.py), [its settings](sleek/airflow.json); [long-range drawing results](swift/results/cad.md), [search results](swift/results/optimise.md), [dimensions](swift/drawing.json), [targets](swift/design.json), `swift/cad/`; [sleeker drawing results](sleek/results/cad.md), [dimensions](sleek/drawing.json), `sleek/cad/`.
+
+```bash
+.venv/bin/python swift/optimise.py
+```
+
+```bash
+/Applications/FreeCAD.app/Contents/Resources/bin/python swift/build.py
+```
+
+```bash
+/Applications/FreeCAD.app/Contents/Resources/bin/python sleek/airflow.py --report
+```
+
+`sleek/airflow.py --run swift` repeats one airflow run and takes about an hour and a half. The report refuses a drone whose drawing changed after its run. Both need the Colima machine `airflow`, which is stopped with the runs kept. Start it first, on mains power, then the container inside it:
+
+```bash
+colima start airflow --activate=false
+```
+
+```bash
+docker --context colima-airflow start airflow-run
+```
+
+---
+
+## The compact winged drone
+
+On 2026-12-27 the owner chose **forest fires, roads and mapping** as the first job, when asked directly. Nothing hangs on a cable for these, and a LiDAR with a camera weighs about 1.4 kg. Certified drones of about 5 to 10 kg already do this work in India, so the 21 kg drone below is the wrong size for it.
+
+| Need | Location |
+|---|---|
+| Targets, set by the owner | [compact/requirements.json](compact/requirements.json) |
+| Parts, guesses and real aircraft to test against | [compact/design.json](compact/design.json) |
+| Sizing tool and results | [compact/sizing.py](compact/sizing.py), [compact/results/sizing.md](compact/results/sizing.md) |
+| Drawing dimensions | [compact/drawing.json](compact/drawing.json) |
+| CAD script, drawing and results | [compact/build.py](compact/build.py), `compact/cad/`, [compact/results/cad.md](compact/results/cad.md) |
+| Stress test, its loads and results | [compact/stress.py](compact/stress.py), [compact/stress.json](compact/stress.json), [compact/results/stress.md](compact/results/stress.md) |
+| Cost of one aircraft, its prices and results | [compact/cost.py](compact/cost.py), [compact/cost.json](compact/cost.json), [compact/results/cost.md](compact/results/cost.md) |
+| Flight simulation, its inputs and results | [compact/flight.py](compact/flight.py), [compact/flight.json](compact/flight.json), [compact/results/flight.md](compact/results/flight.md) |
+
+**Targets:** 1.5 kg payload, at most 12 kg at takeoff in the worst case, 50 km of survey line, wind of 12 m/s at flying height and 8 m/s on the ground.
+
+**Design:** four shared rotors leaning 20 degrees, as on the 21 kg drone, with 22 inch propellers, a 2.4 m wing in three pieces and one 17 Ah battery. In the sizing the four shared rotors are the lightest and fly furthest. With the real parts a two-motor delta also meets every limit as expected, at 11.8 kg.
+
+**State:** drawn, streamlined, fitted with real onboard parts, stress-tested, repaired and flown in simulation. **It meets all 22 drawing checks, which use hand figures for drag, and every part passes the stress test, with almost nothing to spare. In simulation it never went out of control, but two of six flight cases miss the 99% mark.**
+
+| | Result | Needed |
+|---|---:|---:|
+| Weight, nominal / worst case | 11.30 / 11.96 kg | at most 12 worst case |
+| Survey line, nominal / worst-case weight | **42 / 40 km from the airflow test, misses**; 51 / 49 by hand | at least 50 |
+| Stall speed, nominal / worst-case weight | 14.4 / 14.8 m/s | at most 14.5 |
+| Lowest reserve in the stress test | 1.01, pod shell under the parachute | at least 1 |
+
+**Stress test, finer mesh.** Reserve is strength over 1.5 x stress. The first version failed in 14 of 25 kinds of part, down to 0.04. Now:
+
+| Load | Weakest part | Reserve |
+|---|---|---:|
+| Five flight loads | wing centre skin, pull-up | 2.1 |
+| Normal landing, 1 m/s | wing centre skin | 1.9 |
+| Hard landing, 3 m/s, all legs, 7.4 g | wing centre skin | 1.12 |
+| Hard landings on one or both front legs, drifting | wing centre ribs | 1.05 |
+| Tail first, also drifting backwards | leg clamps | 1.57 |
+| Parachute opening and landing | pod shell | 1.01 |
+| Lifted by the wing tips | wing centre skin | 1.02 |
+
+**What the repairs were:** the tail leg now slides, with foam round it that is also its fairing, and stands 220 mm further forward; leg clamps and mounts under the wing are aluminium; booms are 35/32 mm; the wing centre has more cloth, glued patches under every mount, a third rib in the middle and heavier ribs; pod frames, hangers and parachute seat are stronger. They cost 0.67 kg. The outer wing and tail got the lightest cloth allowed to help pay for it.
+
+**What this does not prove:**
+- Reserves of 1.01 to 1.1 rest on assumed strengths for cloth, glue and printed parts. A real figure could move them by a third either way.
+- The wing skin and the leg pistons still changed by 15 to 30% between the two meshes, so a still finer mesh may bring them under 1.
+- **The outer wing's and tail's cloth is not in the test at all,** and it was made lighter twice.
+- **The motors shake near rotor speed.** The whole aircraft has such motions at 36, 40, 42, 43, 44 and 46 times a second; the rotors turn 33 to 40 in cruise. Thicker booms did not cure it. Propeller balance and soft mounts are the likely answer.
+- The foam does not exist yet: 0.57 MPa in the front legs and 0.29 at the tail are what it must deliver, over 65% squash.
+- The drawing's results page quotes 5.7 g for a landing from the front legs' travel alone. The stress test's 7.4 g, with the shorter tail leg, is the one to use.
+
+**Flight simulation, 1,000 flights a case, 23,000 in all, none out of control in the six cases judged:**
+
+| Case | Flights that pass | |
+|---|---:|---|
+| Hover and land, 8 m/s at the ground (9.4 at 10 m) | 95.9% within 2 m | misses 99% |
+| Hover to cruise and back | 99.8% | passes |
+| Cruise and turns in 12 m/s wind, gusts to 15 | 99.9% | passes |
+| A motor fails in cruise | 100% | passes |
+| The battery fails in cruise: glides, sinks 2.4 m/s | 97.7%, the rest stall briefly | misses 99% |
+| A motor fails in hover or change-over: parachute | 99.6% within 30 m, worst 1 in 100: 18 m | passes |
+
+- **The fin is large enough.** The leg covers cancel about 40% of it, the covers on the rear posts give some back, and a fin half as large again changed nothing.
+- **Drifting in hover is the nose rocking,** an autopilot matter. Two searches did not get this simple autopilot past about 97%. PX4 needs its own tuning.
+- Cruising at 20 m/s is not needed and would cut the survey line, from 51 to 45 km by hand.
+- It does nearly as well without an angle-of-attack sensor, which the drawing does not have.
+- Touchdown is at most 2.2 m/s in the worst 1 in 100, and 2.8 in 12 m/s wind; the stress test allows 3.
+- Battery current reaches 47 A of 51 in the worst 1 in 100. That is tight.
+- Loads in normal flight reached 2.3 g, against the 3.8 g of the stress test. The parachute pulled at most 341 N when opened from hover or the change-over, against 1,150; opening at cruising speed was not flown.
+- If a motor fails below 30 m it comes down 28 m away typically, 90 m in the worst 1 in 100, at about 10 m/s.
+- The airframe is taken as stiff. It really has motions from about 14 times a second, which a fast autopilot could excite; the roll and pitch settings were held down for that reason.
+- **Do not tune on the judging flights:** they use seed 7.
+
+**Real parts, chosen 2026-12-27:** listed with sources in the `boxes` section of [compact/drawing.json](compact/drawing.json). Pixhawk 6X, two UM982 satellite receivers, SIYI HM30 radio (2.4 GHz), Raspberry Pi CM5, LightWare height sensor, KST servos, DRS-15R V2 parachute, T-Motor V40A motor controllers. Equipment comes to 1.15 kg with wiring and cases, against the 1.6 kg assumed before; motor controllers and propellers are 0.11 kg heavier than assumed. The parachute maker states opening within 25 to 30 m, which fits the 30 m rule.
+
+**Why it is streamlined:** the first drawing had 1,040 cm2 of drag area by hand, where the sizing assumed 380, and flew only 33 km. Aerofoil sleeves on legs and rear rotor posts, a rounded pod, covers ahead of and behind the sensor, a fairing round the parachute and antennas inside the wing bring it to 580 cm2. They weigh 0.31 kg. To pay for them, the outer wing, tail and pod cloth and three metal saddles were made lighter; the stress test then showed that the pod and saddles had to be strengthened again.
+
+**Known soft spots:**
+- No weight is spare any more: 0.04 kg.
+- Still allowances, not parts: cases and cooling for bare boards 0.10 kg, the sensor's quick-release 0.09, bolts 0.15, glue and hinges 0.15. Wires, 0.32, are worked out by run.
+- No heat limit was found for the satellite receivers and antennas, power parts, small computer and lights. The radio, height sensor and LiDAR stop at 50 C, and the pod gets warmer than the 45 C air.
+- Several weights come from search summaries, not the maker's page; they are marked in the file.
+- The motor controllers give 20 A constant and 40 A for 10 s. Hover takes about 10 A each, full throttle about 24.
+- Drag coefficients in the drawing are handbook guesses, and the airflow test found more: 764 cm2 at 3 degrees nose up, against 606 by hand. Part of the gap is drag from making lift, which the hand figure leaves out. The parachute, front legs and sensor cause about 30% of it.
+- The wing skin above each antenna must be glass cloth, because carbon blocks satellite signals. The antennas must be tuned to the wing.
+- The motor outline is a placeholder.
+- No bolts yet. The stress test does not cover tube walls under clamps, buckling, or a leg jamming under a sideways push.
+- The parachute's opening force, 1,150 N, is scaled from the 21 kg drone's and looks high. The maker's figure is needed.
+- Both ailerons must be able to go up 20 degrees together, and the motors must report their speed.
+- The edge over rivals is not settled. DeltaQuad Evo carries 3 kg at 10 kg takeoff weight.
+
+**Cost to build in India, first estimate, without GST** (1 lakh = 100,000 rupees):
+
+| | Low | Expected | High |
+|---|---:|---:|---:|
+| One aircraft without its LiDAR | 6.5 lakh | 10.1 lakh | 20.0 lakh |
+| Each of a batch of ten, without LiDAR | 5.3 lakh | 8.6 lakh | 17.0 lakh |
+| The LiDAR with its camera, landed | 30 lakh | 42 lakh | 74 lakh |
+
+No supplier has confirmed a price. The LiDAR, parachute and 12-cell battery have no published price and are the biggest guesses. Type certificate, moulds, development and profit are left out. Published prices abroad for rival aircraft without sensors run from about 11 to 23 lakh, but those are selling prices. **Waiting for the owner:** a cost limit per aircraft (`unit_cost_max_inr` in `compact/requirements.json` is still empty).
+
+**Type certificate:** in late 2026 the DGCA had stopped registering drones without one ([GIS Resources, 30 November 2026](https://gisresources.com/indian-made-survey-drones-in-2026-what-the-import-ban-dgca-type-certificate-and-gst-rules-mean-for-survey-buyers/)). Its cost and the tests it asks for have not been looked at.
+
+**The 21 kg drone's range was never checked against its drawn drag either,** so its 64 km may be too high as well.
+
+**Next:** 1. Suppliers' quotes and data: LiDAR price, parachute price and opening force, battery price and constant current, leg foam. 2. A cost limit from the owner, the edge over rivals, and what a type certificate asks for. 3. The outer wing's cloth, boom shaking and heat inside the pod. 4. PX4 with this aircraft, before any hardware.
+
+```bash
+.venv/bin/python compact/sizing.py
+```
+
+```bash
+/Applications/FreeCAD.app/Contents/Resources/bin/python compact/build.py
+```
+
+```bash
+/Applications/FreeCAD.app/Contents/Resources/bin/python compact/build.py --self-test
+```
+
+```bash
+/Applications/FreeCAD.app/Contents/Resources/bin/python compact/stress.py
+```
+
+```bash
+.venv/bin/python compact/flight.py
+```
+
+```bash
+.venv/bin/python compact/cost.py
+```
+
+The stress test takes about 12 minutes and reads the drawing itself. The flight simulation takes about 10 and reads weights from `compact/results/cad.json`, so draw first. `build.py --self-test` spoils the drawing in 18 ways and takes over two minutes; add `1/4`, `2/4`, `3/4` and `4/4` to run shares side by side. The compact scripts reuse formulas and drawing code from `winged/`, so changes there can change them.
+
+---
+
+## Experiment: tandem wings and swivelling motors
+
+Asked for by the owner on 2026-12-27 and kept apart in `tandem/`; the compact drone above is unchanged. Ranges here are by hand and probably too high for both. **It fits together, but drawn it is 1.7 kg heavier and flies 12 km less than the compact drone.**
+
+| As drawn | Compact drone | Tandem |
+|---|---:|---:|
+| Weight, nominal / worst case | 11.30 / 11.96 kg | 13.02 / 13.75 kg |
+| Drag area, by hand | 606 cm2 | 807 cm2 |
+| Survey line | 51 km | 38 km |
+| Drawing checks | 22 of 22 | 23 of 27 |
+
+It misses weight, survey line, lift in reserve (1.45 against 1.5) and battery current in hover (52 A against 51). Not stress-tested or flown.
+
+- **What it does well:** it hovers, lands and stands level, so nothing tips back 20 degrees.
+- **Where the weight goes:** two sets of wing skins, spars and mounts, the swivels (0.49 kg), and a beam for the main legs, because the front wing is too thin to carry a landing.
+- **Swivel angle:** 25 to 30 degrees forward is best in cruise. At 90 degrees these lifting propellers waste power.
+- **Swivels on today's single wing** come to about 11.7 kg (12.6 at worst) and 48 km in the corrected sizing. The first estimate of 53 km counted too little drag for the swivels and wrongly made the legs shorter. This version has not been drawn.
+
+Files: [sizing](tandem/results/sizing.md), [drawing results](tandem/results/cad.md), [dimensions](tandem/drawing.json), [figures and guesses](tandem/design.json), `tandem/cad/`. Run `.venv/bin/python tandem/sizing.py`, and `tandem/build.py` with FreeCAD's Python. Its `--self-test 1/3`, `2/3` and `3/3` can run side by side, in about 3 minutes.
+
+# The 21 kg winged drone (paused)
+
+Made for magnetic surveys, before the first job was settled. Round 2 of its frame loop is on hold. "Current design" below means the current one of this size.
+
+## How it came about
 
 On 2026-12-27 the owner chose a **winged drone with vertical takeoff, under 25 kg, carrying 3 kg**, for magnetic surveys first. It should survey several times further per flight than any rotor layout: see [outputs/concepts/concepts.md](outputs/concepts/concepts.md).
 
@@ -207,7 +427,7 @@ No replies have been recorded.
 | Problem list and checker | [checks/problems.json](checks/problems.json), [checks/run.py](checks/run.py) |
 | Colab flight simulation | [colab_rev5/](colab_rev5/) |
 | Agent roles | [.claude/agents/](.claude/agents/) |
-| How we got here | [Checkpoint 06](checkpoints/checkpoint_06_rev5_real_parts_loads_checks_t4_sim_log.md), [checkpoint 07](checkpoints/checkpoint_07_rev5_loaded_cad_stress_test_log.md), [checkpoint 08](checkpoints/checkpoint_08_winged_four_rotor_flight_stress_loop_log.md) (the move to the winged drone) |
+| How we got here | [Checkpoint 06](checkpoints/checkpoint_06_rev5_real_parts_loads_checks_t4_sim_log.md), [checkpoint 07](checkpoints/checkpoint_07_rev5_loaded_cad_stress_test_log.md), [checkpoint 08](checkpoints/checkpoint_08_winged_four_rotor_flight_stress_loop_log.md) (the move to the winged drone), [checkpoint 09](checkpoints/checkpoint_09_compact_to_long_range_drone_log.md) (the compact, tandem, sleeker and long-range drones) |
 
 ## Running it (macOS)
 

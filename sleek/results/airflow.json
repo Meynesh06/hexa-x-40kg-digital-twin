@@ -1,0 +1,931 @@
+{
+ "runs": {
+  "wing": {
+   "cells": 80099,
+   "minutes": 2.0572946508725485,
+   "angles": {
+    "0": {
+     "drag_area_m2": 0.0007810925733580247,
+     "lift_area_m2": -0.0006137706347407408,
+     "drag_swing": 1.5946324392553993e-05,
+     "drag_drift": -1.285315789119833e-07,
+     "parts": {
+      "wing": {
+       "drag_area_m2": 0.0007810925733580247,
+       "lift_area_m2": -0.0006137706347407408
+      }
+     }
+    },
+    "4": {
+     "drag_area_m2": 0.0008799228558838156,
+     "lift_area_m2": 0.018762998372082743,
+     "drag_swing": 0.002645625459548741,
+     "drag_drift": -0.0013293748045924683,
+     "parts": {
+      "wing": {
+       "drag_area_m2": 0.0008799228558838156,
+       "lift_area_m2": 0.018762998372082743
+      }
+     }
+    }
+   },
+   "left_out": [],
+   "drawing": {}
+  },
+  "car": {
+   "cells": 578462,
+   "minutes": 8.508461916446686,
+   "angles": {
+    "0": {
+     "drag_area_m2": 0.0309812475775,
+     "lift_area_m2": 0.0014893472981237499,
+     "drag_swing": 0.07882887846561898,
+     "drag_drift": 0.004902500928022808,
+     "parts": {
+      "car": {
+       "drag_area_m2": 0.0309812475775,
+       "lift_area_m2": 0.0014893472981237499
+      }
+     }
+    }
+   },
+   "left_out": [],
+   "drawing": {}
+  },
+  "sleeker": {
+   "cells": 2532139,
+   "minutes": 114.98576269944509,
+   "angles": {
+    "0": {
+     "drag_area_m2": 0.036989684697679014,
+     "lift_area_m2": 0.15202096715482716,
+     "drag_swing": 0.010620154941214722,
+     "drag_drift": -0.0004090940521304641,
+     "parts": {
+      "wing": {
+       "drag_area_m2": 0.013597586285185186,
+       "lift_area_m2": 0.16655390295061728
+      },
+      "booms": {
+       "drag_area_m2": 0.002348857443580247,
+       "lift_area_m2": -0.0025455097272839506
+      },
+      "posts": {
+       "drag_area_m2": 0.0016294738611111112,
+       "lift_area_m2": -0.0015181889074074072
+      },
+      "motors": {
+       "drag_area_m2": 0.007132744252345679,
+       "lift_area_m2": -0.0013217756023456788
+      },
+      "mounts": {
+       "drag_area_m2": 0.0011956325940987655,
+       "lift_area_m2": -0.0021416537137037036
+      },
+      "tail": {
+       "drag_area_m2": 0.004653441638641976,
+       "lift_area_m2": -0.0035748876844444444
+      },
+      "tail leg": {
+       "drag_area_m2": 0.0018493471145679013,
+       "lift_area_m2": -0.0004055737677407408
+      },
+      "front legs": {
+       "drag_area_m2": 0.0020104970191358023,
+       "lift_area_m2": -0.00024793127014814816
+      },
+      "body": {
+       "drag_area_m2": 0.0025721044890123458,
+       "lift_area_m2": -0.0027774151227160492
+      }
+     }
+    },
+    "3": {
+     "drag_area_m2": 0.04224544874154902,
+     "lift_area_m2": 0.3214847298838349,
+     "drag_swing": 0.04212489952492064,
+     "drag_drift": 0.017346616649280788,
+     "parts": {
+      "wing": {
+       "drag_area_m2": 0.017939096554862134,
+       "lift_area_m2": 0.31792597016484053
+      },
+      "booms": {
+       "drag_area_m2": 0.0024714486021803705,
+       "lift_area_m2": -0.001909636465653652
+      },
+      "posts": {
+       "drag_area_m2": 0.001540510764320423,
+       "lift_area_m2": -0.0018112748261153268
+      },
+      "motors": {
+       "drag_area_m2": 0.006395166056404337,
+       "lift_area_m2": -0.0008485545362964145
+      },
+      "mounts": {
+       "drag_area_m2": 0.0019704552965699204,
+       "lift_area_m2": 8.811990798724292e-05
+      },
+      "tail": {
+       "drag_area_m2": 0.005388709569656703,
+       "lift_area_m2": 0.004402933724960042
+      },
+      "tail leg": {
+       "drag_area_m2": 0.0017522429843537244,
+       "lift_area_m2": -0.000497800828916007
+      },
+      "front legs": {
+       "drag_area_m2": 0.002281636890578496,
+       "lift_area_m2": 3.229483290368393e-05
+      },
+      "body": {
+       "drag_area_m2": 0.0025061820226229127,
+       "lift_area_m2": 0.0041026779101248
+      }
+     }
+    },
+    "6": {
+     "drag_area_m2": 0.0525437146673015,
+     "lift_area_m2": 0.48717101483628283,
+     "drag_swing": 0.01209246726299736,
+     "drag_drift": -1.6233262275526216e-05,
+     "parts": {
+      "wing": {
+       "drag_area_m2": 0.02617913540432593,
+       "lift_area_m2": 0.46500852071044574
+      },
+      "booms": {
+       "drag_area_m2": 0.002495358792131161,
+       "lift_area_m2": -0.0012057316739749174
+      },
+      "posts": {
+       "drag_area_m2": 0.0015208740947151283,
+       "lift_area_m2": -0.001932735926389228
+      },
+      "motors": {
+       "drag_area_m2": 0.006213962379406512,
+       "lift_area_m2": -0.00036827697322627454
+      },
+      "mounts": {
+       "drag_area_m2": 0.0023172497502057937,
+       "lift_area_m2": 0.00232520573143393
+      },
+      "tail": {
+       "drag_area_m2": 0.006796888633345983,
+       "lift_area_m2": 0.01217994773412802
+      },
+      "tail leg": {
+       "drag_area_m2": 0.0016586068406011273,
+       "lift_area_m2": -0.0005727592235637843
+      },
+      "front legs": {
+       "drag_area_m2": 0.002426451697085704,
+       "lift_area_m2": 0.00048403876447595374
+      },
+      "body": {
+       "drag_area_m2": 0.0029351870754841546,
+       "lift_area_m2": 0.011252805692953423
+      }
+     }
+    }
+   },
+   "left_out": [
+    "spar_centre",
+    "wing_skin_centre",
+    "wing_skin_left",
+    "wing_skin_right",
+    "spar_left",
+    "spar_sleeve_left",
+    "spar_right",
+    "spar_sleeve_right",
+    "rib_centre_0",
+    "rib_centre_1",
+    "rib_centre_2",
+    "rib_centre_3",
+    "rib_centre_4",
+    "rib_centre_5",
+    "rib_centre_6",
+    "rib_centre_7",
+    "rib_centre_8",
+    "rib_left_9",
+    "rib_left_10",
+    "rib_left_11",
+    "rib_left_12",
+    "rib_right_13",
+    "rib_right_14",
+    "rib_right_15",
+    "rib_right_16",
+    "servo_left",
+    "servo_right",
+    "boom_right",
+    "mount_front_right",
+    "motor_front_right",
+    "mount_rear_right",
+    "motor_rear_right",
+    "fairing_post_rear_right",
+    "patch_saddle_right_front",
+    "saddle_right_front",
+    "patch_saddle_right_rear",
+    "saddle_right_rear",
+    "leg_piston_tail",
+    "leg_piston_front_left",
+    "leg_foam_front_left",
+    "hinge_pin_front_left",
+    "hinge_link_front_left",
+    "leg_guide_front_right",
+    "leg_piston_front_right",
+    "leg_front_right",
+    "leg_collar_front_right",
+    "leg_clamp_front_right",
+    "leg_foam_front_right",
+    "foot_front_right",
+    "hinge_front_right",
+    "hinge_pin_front_right",
+    "servo_leg_right",
+    "hinge_strap_front_right",
+    "hinge_link_front_right",
+    "cover_mount_right_1",
+    "cover_mount_right_2",
+    "cover_mount_right_3",
+    "cover_mount_right_4",
+    "cover_hinge_right",
+    "pod",
+    "pod_nose",
+    "pod_tail",
+    "pod_frame_1",
+    "pod_frame_2",
+    "pod_frame_3",
+    "pod_frame_4",
+    "pod_frame_5",
+    "saddle_tail_front",
+    "patch_saddle_body_front",
+    "saddle_body_front",
+    "patch_saddle_body_rear",
+    "saddle_body_rear",
+    "battery_1",
+    "battery_backup",
+    "shelf",
+    "pod_deck",
+    "flight_controller",
+    "satellite_receiver_1",
+    "satellite_receiver_2",
+    "small_computer",
+    "power_board",
+    "power_module",
+    "sensor_converter",
+    "converter_autopilot",
+    "converter_computer",
+    "converter_servos",
+    "airspeed_sensor",
+    "video_link",
+    "rangefinder",
+    "lights",
+    "payload_plate",
+    "payload",
+    "saddle_parachute",
+    "parachute",
+    "satellite_antenna_1",
+    "satellite_antenna_2"
+   ],
+   "drawing": {
+    "sleek/build.py": "d124e094ac62dcae7e25daa452a278058a41946a24305b345dd2e8b6db26ead3",
+    "sleek/drawing.json": "9f3a7efbe0bb72d88868ec6e146d9496e3d9ba58bad9b28444c453aa083a4450",
+    "compact/build.py": "32c95541c2b6e5ad114ee68589c0e012f6679c3939eb80d4952cf51d70515731",
+    "compact/drawing.json": "7f9866163bbecfdf149ae04cd67f249a37abd68695e72b291b9bb517f768a9e2"
+   }
+  },
+  "today": {
+   "cells": 2760491,
+   "minutes": 112.13168870210647,
+   "angles": {
+    "0": {
+     "drag_area_m2": 0.07085369536938271,
+     "lift_area_m2": 0.11465906657273024,
+     "drag_swing": 0.039380213548137546,
+     "drag_drift": 0.009410296115749303,
+     "parts": {
+      "wing": {
+       "drag_area_m2": 0.020454570208641974,
+       "lift_area_m2": 0.12171118293209876
+      },
+      "booms": {
+       "drag_area_m2": 0.0028552340930864195,
+       "lift_area_m2": -0.00022511138495555556
+      },
+      "posts": {
+       "drag_area_m2": 0.0021875468762962962,
+       "lift_area_m2": -0.001336750828271605
+      },
+      "motors": {
+       "drag_area_m2": 0.007084408192716049,
+       "lift_area_m2": -0.0012086772406790123
+      },
+      "mounts": {
+       "drag_area_m2": 0.003143186139382716,
+       "lift_area_m2": -0.006562694182222222
+      },
+      "tail": {
+       "drag_area_m2": 0.004905231163333333,
+       "lift_area_m2": -0.001468658179687037
+      },
+      "tail leg": {
+       "drag_area_m2": 0.0018959638972839508,
+       "lift_area_m2": 0.00011884753159506173
+      },
+      "front legs": {
+       "drag_area_m2": 0.008877742164814816,
+       "lift_area_m2": 0.0009145370504074074
+      },
+      "body": {
+       "drag_area_m2": 0.005296924849135802,
+       "lift_area_m2": 0.004551480921358025
+      },
+      "sensor": {
+       "drag_area_m2": 0.004626255773333333,
+       "lift_area_m2": -0.010786977145925927
+      },
+      "parachute": {
+       "drag_area_m2": 0.009526632011358026,
+       "lift_area_m2": 0.008951887099012346
+      }
+     }
+    },
+    "3": {
+     "drag_area_m2": 0.07641646506964736,
+     "lift_area_m2": 0.2700818847080268,
+     "drag_swing": 0.025286797711454482,
+     "drag_drift": 0.007017024597060235,
+     "parts": {
+      "wing": {
+       "drag_area_m2": 0.024757878254498267,
+       "lift_area_m2": 0.25204432878460187
+      },
+      "booms": {
+       "drag_area_m2": 0.0031558182635276037,
+       "lift_area_m2": 0.0007779985011091864
+      },
+      "posts": {
+       "drag_area_m2": 0.00207768798033171,
+       "lift_area_m2": -0.0015812091905776768
+      },
+      "motors": {
+       "drag_area_m2": 0.006479403907820836,
+       "lift_area_m2": -0.000574803369539744
+      },
+      "mounts": {
+       "drag_area_m2": 0.004021032611062562,
+       "lift_area_m2": -0.004017859794239935
+      },
+      "tail": {
+       "drag_area_m2": 0.006092778718400466,
+       "lift_area_m2": 0.018226997426591295
+      },
+      "tail leg": {
+       "drag_area_m2": 0.001903330829272188,
+       "lift_area_m2": 7.713932376564124e-05
+      },
+      "front legs": {
+       "drag_area_m2": 0.008847098889191806,
+       "lift_area_m2": 0.0006100037226214222
+      },
+      "body": {
+       "drag_area_m2": 0.0055525055644409516,
+       "lift_area_m2": 0.004587339399722442
+      },
+      "sensor": {
+       "drag_area_m2": 0.0043284373895576675,
+       "lift_area_m2": -0.009649240864254604
+      },
+      "parachute": {
+       "drag_area_m2": 0.009200492661543304,
+       "lift_area_m2": 0.00958119076822688
+      }
+     }
+    },
+    "6": {
+     "drag_area_m2": 0.08644793911792908,
+     "lift_area_m2": 0.418854640845884,
+     "drag_swing": 0.012457103583169437,
+     "drag_drift": -0.0016735708033996913,
+     "parts": {
+      "wing": {
+       "drag_area_m2": 0.03356545178475612,
+       "lift_area_m2": 0.38134206811244403
+      },
+      "booms": {
+       "drag_area_m2": 0.0033206873190105447,
+       "lift_area_m2": 0.0013553546738729577
+      },
+      "posts": {
+       "drag_area_m2": 0.002007382381501781,
+       "lift_area_m2": -0.001667016228927871
+      },
+      "motors": {
+       "drag_area_m2": 0.006331021891601015,
+       "lift_area_m2": -0.0002843424691264648
+      },
+      "mounts": {
+       "drag_area_m2": 0.00444102392562413,
+       "lift_area_m2": -0.0034516244056771793
+      },
+      "tail": {
+       "drag_area_m2": 0.007730730339904095,
+       "lift_area_m2": 0.0316329391312129
+      },
+      "tail leg": {
+       "drag_area_m2": 0.0017743637512415938,
+       "lift_area_m2": -6.752917269351313e-05
+      },
+      "front legs": {
+       "drag_area_m2": 0.008776788917624585,
+       "lift_area_m2": 0.0004886932262472672
+      },
+      "body": {
+       "drag_area_m2": 0.005129700019569612,
+       "lift_area_m2": 0.00775205726828802
+      },
+      "sensor": {
+       "drag_area_m2": 0.004003414976750075,
+       "lift_area_m2": -0.008603603818132242
+      },
+      "parachute": {
+       "drag_area_m2": 0.009367373810345539,
+       "lift_area_m2": 0.010357644528376087
+      }
+     }
+    }
+   },
+   "left_out": [
+    "spar_centre",
+    "wing_skin_centre",
+    "wing_skin_left",
+    "wing_skin_right",
+    "spar_left",
+    "spar_sleeve_left",
+    "spar_right",
+    "spar_sleeve_right",
+    "rib_centre_0",
+    "rib_centre_1",
+    "rib_centre_2",
+    "rib_centre_3",
+    "rib_centre_4",
+    "rib_centre_5",
+    "rib_centre_6",
+    "rib_centre_7",
+    "rib_centre_8",
+    "rib_left_9",
+    "rib_left_10",
+    "rib_left_11",
+    "rib_left_12",
+    "rib_right_13",
+    "rib_right_14",
+    "rib_right_15",
+    "rib_right_16",
+    "servo_left",
+    "servo_right",
+    "boom_right",
+    "mount_front_right",
+    "motor_front_right",
+    "mount_rear_right",
+    "motor_rear_right",
+    "fairing_post_rear_right",
+    "patch_saddle_right_front",
+    "saddle_right_front",
+    "patch_saddle_right_rear",
+    "saddle_right_rear",
+    "leg_piston_tail",
+    "leg_piston_front_left",
+    "leg_foam_front_left",
+    "leg_fairing_floor_front_left",
+    "leg_clamp_front_right",
+    "leg_guide_front_right",
+    "leg_piston_front_right",
+    "leg_front_right",
+    "leg_collar_front_right",
+    "leg_foam_front_right",
+    "foot_front_right",
+    "leg_fairing_upper_front_right",
+    "leg_fairing_lower_front_right",
+    "leg_fairing_floor_front_right",
+    "pod_frame_front",
+    "pod_frame_rear",
+    "battery_1",
+    "battery_backup",
+    "shelf",
+    "small_computer",
+    "satellite_receiver_1",
+    "satellite_receiver_2",
+    "power_board",
+    "power_module",
+    "sensor_converter",
+    "converter_autopilot",
+    "converter_computer",
+    "converter_servos",
+    "flight_controller",
+    "video_link",
+    "airspeed_sensor",
+    "rangefinder",
+    "lights",
+    "satellite_antenna_1",
+    "satellite_antenna_2"
+   ],
+   "drawing": {
+    "compact/build.py": "32c95541c2b6e5ad114ee68589c0e012f6679c3939eb80d4952cf51d70515731",
+    "compact/drawing.json": "7f9866163bbecfdf149ae04cd67f249a37abd68695e72b291b9bb517f768a9e2"
+   }
+  },
+  "swift": {
+   "cells": 2835215,
+   "minutes": 92.03712995052338,
+   "angles": {
+    "0": {
+     "drag_area_m2": 0.05278764598123457,
+     "lift_area_m2": 0.25395934128544745,
+     "drag_swing": 0.008780160819302676,
+     "drag_drift": -0.000287294075979354,
+     "parts": {
+      "wing": {
+       "drag_area_m2": 0.01683808852839506,
+       "lift_area_m2": 0.26256957786419755
+      },
+      "booms": {
+       "drag_area_m2": 0.0018533174114814816,
+       "lift_area_m2": -0.0021894956550617285
+      },
+      "posts": {
+       "drag_area_m2": 0.0008672959123456791,
+       "lift_area_m2": -0.0005348582008641976
+      },
+      "swivels": {
+       "drag_area_m2": 0.0018015778686419754,
+       "lift_area_m2": -0.0004889300599135802
+      },
+      "motors": {
+       "drag_area_m2": 0.0092229112554321,
+       "lift_area_m2": -0.005425508903580247
+      },
+      "mounts": {
+       "drag_area_m2": 0.0014133578533333333,
+       "lift_area_m2": -0.0019477056650617282
+      },
+      "tail": {
+       "drag_area_m2": 0.00450547259,
+       "lift_area_m2": -0.0032309918329723086
+      },
+      "skids": {
+       "drag_area_m2": 0.013527697885185186,
+       "lift_area_m2": 0.006750169894938271
+      },
+      "body": {
+       "drag_area_m2": 0.002757926676419753,
+       "lift_area_m2": -0.001542916156234568
+      }
+     }
+    },
+    "3": {
+     "drag_area_m2": 0.05749600356510607,
+     "lift_area_m2": 0.44089846123102056,
+     "drag_swing": 0.017504046331428717,
+     "drag_drift": 0.007252250791389531,
+     "parts": {
+      "wing": {
+       "drag_area_m2": 0.021511231220232005,
+       "lift_area_m2": 0.42793229250308845
+      },
+      "booms": {
+       "drag_area_m2": 0.0019521624093056392,
+       "lift_area_m2": -0.002477002958826355
+      },
+      "posts": {
+       "drag_area_m2": 0.0009716549340323012,
+       "lift_area_m2": -0.0005670537429404597
+      },
+      "swivels": {
+       "drag_area_m2": 0.0019139376343337853,
+       "lift_area_m2": -0.0003201058165737512
+      },
+      "motors": {
+       "drag_area_m2": 0.0075432979184308245,
+       "lift_area_m2": -0.004535158581078422
+      },
+      "mounts": {
+       "drag_area_m2": 0.0020011388880889695,
+       "lift_area_m2": 0.0002556922946066238
+      },
+      "tail": {
+       "drag_area_m2": 0.00495510182403014,
+       "lift_area_m2": 0.006985275195383979
+      },
+      "skids": {
+       "drag_area_m2": 0.013697374862457614,
+       "lift_area_m2": 0.008203951547668434
+      },
+      "body": {
+       "drag_area_m2": 0.002950103874194788,
+       "lift_area_m2": 0.005420570789692067
+      }
+     }
+    },
+    "6": {
+     "drag_area_m2": 0.07108386413666545,
+     "lift_area_m2": 0.6386717177073113,
+     "drag_swing": 0.029915756404061977,
+     "drag_drift": -0.011620835306548777,
+     "parts": {
+      "wing": {
+       "drag_area_m2": 0.031673295234057264,
+       "lift_area_m2": 0.6000132730696517
+      },
+      "booms": {
+       "drag_area_m2": 0.0018385870113923402,
+       "lift_area_m2": -0.0018098830575960267
+      },
+      "posts": {
+       "drag_area_m2": 0.0010579290608425133,
+       "lift_area_m2": -0.0005615183134944576
+      },
+      "swivels": {
+       "drag_area_m2": 0.002076396635060923,
+       "lift_area_m2": -3.7507210844718765e-05
+      },
+      "motors": {
+       "drag_area_m2": 0.006706258213342642,
+       "lift_area_m2": -0.004025875619615108
+      },
+      "mounts": {
+       "drag_area_m2": 0.0028017474394164037,
+       "lift_area_m2": 0.0028142296144236813
+      },
+      "tail": {
+       "drag_area_m2": 0.007739527856763362,
+       "lift_area_m2": 0.020557808647559753
+      },
+      "skids": {
+       "drag_area_m2": 0.013537347316337458,
+       "lift_area_m2": 0.00821708646935476
+      },
+      "body": {
+       "drag_area_m2": 0.0036527753694525493,
+       "lift_area_m2": 0.013504104107871817
+      }
+     }
+    }
+   },
+   "left_out": [
+    "spar_centre",
+    "wing_skin_centre",
+    "wing_skin_left",
+    "wing_skin_right",
+    "spar_left",
+    "spar_sleeve_left",
+    "spar_right",
+    "spar_sleeve_right",
+    "rib_centre_0",
+    "rib_centre_1",
+    "rib_centre_2",
+    "rib_centre_3",
+    "rib_centre_4",
+    "rib_centre_5",
+    "rib_centre_6",
+    "rib_centre_7",
+    "rib_centre_8",
+    "rib_left_9",
+    "rib_left_10",
+    "rib_left_11",
+    "rib_left_12",
+    "rib_right_13",
+    "rib_right_14",
+    "rib_right_15",
+    "rib_right_16",
+    "servo_left",
+    "servo_right",
+    "boom_right",
+    "mount_front_right",
+    "axle_front_right",
+    "cradle_front_right",
+    "motor_front_right",
+    "cover_motor_front_right",
+    "servo_swivel_front_right",
+    "bracket_front_right",
+    "link_front_right",
+    "cover_servo_nose_front_right",
+    "cover_servo_tail_front_right",
+    "mount_rear_right",
+    "motor_rear_right",
+    "fairing_post_rear_right",
+    "cover_motor_rear_right",
+    "patch_saddle_right_front",
+    "saddle_right_front",
+    "patch_saddle_right_rear",
+    "saddle_right_rear",
+    "cover_mount_right_1",
+    "cover_mount_right_2",
+    "cover_mount_right_3",
+    "cover_mount_right_4",
+    "pod",
+    "pod_nose",
+    "pod_tail",
+    "pod_frame_1",
+    "pod_frame_2",
+    "pod_frame_3",
+    "pod_frame_4",
+    "pod_frame_5",
+    "saddle_tail_front",
+    "battery_1",
+    "shelf",
+    "flight_controller",
+    "satellite_receiver_1",
+    "satellite_receiver_2",
+    "small_computer",
+    "video_link",
+    "battery_backup",
+    "pod_deck",
+    "power_board",
+    "power_module",
+    "sensor_converter",
+    "converter_autopilot",
+    "converter_computer",
+    "converter_servos",
+    "converter_swivels",
+    "airspeed_sensor",
+    "rangefinder",
+    "lights",
+    "payload_plate",
+    "payload",
+    "saddle_parachute",
+    "parachute",
+    "patch_saddle_body_front",
+    "saddle_body_front",
+    "patch_saddle_body_rear",
+    "saddle_body_rear",
+    "leg_piston_skid_left",
+    "leg_foam_skid_left",
+    "leg_fairing_floor_skid_left",
+    "leg_guide_skid_right",
+    "leg_piston_skid_right",
+    "leg_skid_right",
+    "leg_collar_skid_right",
+    "leg_cap_skid_right",
+    "leg_foam_skid_right",
+    "skid_arm_right_1",
+    "skid_arm_right_2",
+    "runner_right",
+    "foot_skid_right",
+    "runner_shoe_right",
+    "leg_fairing_upper_skid_right",
+    "leg_fairing_top_skid_right",
+    "leg_fairing_lower_skid_right",
+    "leg_fairing_floor_skid_right",
+    "satellite_antenna_1",
+    "satellite_antenna_2"
+   ],
+   "drawing": {
+    "swift/build.py": "4b192d6ee31b4c201582f392a73c1e42d016d240a8e51a2e3672c64b88c0ef87",
+    "swift/drawing.json": "af1efdea53cb8bf848421603b1a441acc768205dc29d4c22a08c9439902a1c14",
+    "sleek/build.py": "d124e094ac62dcae7e25daa452a278058a41946a24305b345dd2e8b6db26ead3",
+    "sleek/drawing.json": "9f3a7efbe0bb72d88868ec6e146d9496e3d9ba58bad9b28444c453aa083a4450",
+    "compact/build.py": "32c95541c2b6e5ad114ee68589c0e012f6679c3939eb80d4952cf51d70515731",
+    "compact/drawing.json": "7f9866163bbecfdf149ae04cd67f249a37abd68695e72b291b9bb517f768a9e2"
+   }
+  }
+ },
+ "tests": [
+  {
+   "what": "wing section, drag coefficient at 0 degrees",
+   "result": 0.01677604324222562,
+   "accepted": [
+    0.0119,
+    0.0179
+   ],
+   "passes": true
+  },
+  {
+   "what": "wing section, lift coefficient at 4 degrees",
+   "result": 0.40298536022514486,
+   "accepted": [
+    0.36,
+    0.46
+   ],
+   "passes": true
+  },
+  {
+   "what": "car-shaped body, drag coefficient",
+   "result": 0.2765392707217581,
+   "accepted": [
+    0.23,
+    0.31
+   ],
+   "passes": true
+  }
+ ],
+ "cruise": {
+  "today": {
+   "nominal": {
+    "angle_deg": 4.448335301166967,
+    "drag_area_m2": 0.08070151902450826,
+    "drag_n": 14.132611414609933,
+    "weight_over_drag": 7.840262055564217,
+    "carried_by_rotors": 0.4583135325212066,
+    "rotor_turns_a_second": [
+     44.262831905474215,
+     44.262831905474215
+    ],
+    "cruise_w": 644.2379317045119,
+    "flight_min": 49.785479453780404,
+    "survey_km": 42.11830026200575,
+    "cruise_w_40_w_sensor": 584.2379317045119,
+    "flight_min_40_w_sensor": 55.15508761680101,
+    "survey_km_40_w_sensor": 47.168123813248954
+   },
+   "worst case": {
+    "angle_deg": 4.895217316819837,
+    "drag_area_m2": 0.08223392908017761,
+    "drag_n": 14.400970128378862,
+    "weight_over_drag": 8.141558868937018,
+    "carried_by_rotors": 0.45506458486425494,
+    "rotor_turns_a_second": [
+     44.92428072634476,
+     44.92428072634476
+    ],
+    "cruise_w": 664.2418536617371,
+    "flight_min": 47.752748144190676,
+    "survey_km": 40.20662735611139,
+    "cruise_w_40_w_sensor": 604.2418536617371,
+    "flight_min_40_w_sensor": 52.74274489860182,
+    "survey_km_40_w_sensor": 44.89944708634612
+   }
+  },
+  "sleeker": {
+   "nominal": {
+    "angle_deg": 5.213333357457367,
+    "drag_area_m2": 0.04935551501891656,
+    "drag_n": 8.643236501142704,
+    "weight_over_drag": 12.786191935207274,
+    "carried_by_rotors": 0.296289744818108,
+    "rotor_turns_a_second": [
+     35.50624239974753,
+     35.50624239974753
+    ],
+    "cruise_w": 420.4646544587129,
+    "flight_min": 76.31871317377986,
+    "survey_km": 67.0713591188219,
+    "cruise_w_40_w_sensor": 360.4646544587129,
+    "flight_min_40_w_sensor": 89.43823191696487,
+    "survey_km_40_w_sensor": 79.40955079295023
+   },
+   "worst case": {
+    "angle_deg": 5.667180838521782,
+    "drag_area_m2": 0.051152551651755446,
+    "drag_n": 8.957937150358717,
+    "weight_over_drag": 13.08197458890491,
+    "carried_by_rotors": 0.2991741364687914,
+    "rotor_turns_a_second": [
+     36.28072717180951,
+     36.28072717180951
+    ],
+    "cruise_w": 436.4109845415996,
+    "flight_min": 72.68988403215808,
+    "survey_km": 63.65864327318543,
+    "cruise_w_40_w_sensor": 376.4109845415996,
+    "flight_min_40_w_sensor": 84.67516933785538,
+    "survey_km_40_w_sensor": 74.93015027473777
+   }
+  },
+  "swift": {
+   "nominal": {
+    "angle_deg": 3.2678944400511547,
+    "drag_area_m2": 0.05834831603574405,
+    "drag_n": 10.218073800811569,
+    "weight_over_drag": 12.00619737403503,
+    "carried_by_rotors": 0.3460504836532027,
+    "rotor_turns_a_second": [
+     46.102919735563844,
+     32.48634820433644
+    ],
+    "cruise_w": 503.8382588801088,
+    "flight_min": 101.64815545306915,
+    "survey_km": 90.89231779560116,
+    "cruise_w_40_w_sensor": 443.8382588801088,
+    "flight_min_40_w_sensor": 115.72735931204095,
+    "survey_km_40_w_sensor": 104.13304096781025
+   },
+   "worst case": {
+    "angle_deg": 3.6491105431742645,
+    "drag_area_m2": 0.059683233233827494,
+    "drag_n": 10.451847170374338,
+    "weight_over_drag": 12.371647052639483,
+    "carried_by_rotors": 0.3461736803259332,
+    "rotor_turns_a_second": [
+     46.75937556330318,
+     33.25719908915766
+    ],
+    "cruise_w": 520.1787817300888,
+    "flight_min": 97.70825258117218,
+    "survey_km": 87.18705407652115,
+    "cruise_w_40_w_sensor": 460.1787817300887,
+    "flight_min_40_w_sensor": 110.7738162133452,
+    "survey_km_40_w_sensor": 99.47450391213421
+   }
+  }
+ }
+}

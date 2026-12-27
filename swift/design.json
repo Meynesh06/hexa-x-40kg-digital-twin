@@ -1,0 +1,28 @@
+{
+ "_about": "Targets and guesses for the long-range drone: sleek/'s body on stocky skids, front motors that swivel and a 26 Ah battery. Limits not listed here are compact/requirements.json's. basis: decided | sourced | calculated | assumed. range: [cautious, optimistic].",
+ "targets": {
+  "takeoff_mass_max_kg": {"value": 13.5, "basis": "decided", "source": "Owner approved for this drone on 2026-12-27, when asked directly. compact/ keeps 12"},
+  "survey_line_goal_km": {"value": 102, "basis": "decided", "source": "Owner, 2026-12-27: at least twice better. Taken as twice compact/'s 51 km"}
+ },
+ "weights": {
+  "_about": "Changes to sleek/'s drawn weight, kg.",
+  "skids": {"value": 0.67, "range": [0.8, 0.6], "basis": "assumed", "source": "Two broad sliding legs with runners, in place of 0.58 kg of folding legs and tail leg"},
+  "front_swivels": {"value": 0.245, "range": [0.29, 0.23], "basis": "calculated", "source": "Two of the swivels drawn in tandem/, 0.122 kg each with a KST X20-2208 servo of 72 g"},
+  "rear_mounts": {"value": 0.07, "range": [0.09, 0.06], "basis": "assumed", "source": "Fixed, with a shorter post than sleek/'s"},
+  "motor_covers": {"value": 0.03, "range": [0.05, 0.02], "basis": "assumed", "source": "Foam, four"},
+  "wing_kg_m2": {"value": 1.75, "range": [2.0, 1.6], "basis": "calculated", "source": "sleek/'s wing skins, ribs and spar tubes, 1.50 kg on 0.70 m2, less what does not grow"}
+ },
+ "drag_cm2": {
+  "_about": "Drag areas without the drag of making lift.",
+  "sleek": {"value": 345, "range": [380, 330], "basis": "assumed", "source": "331 by hand in sleek/results/cad.md; its unfinished airflow run pointed to about 355"},
+  "legs_swapped": {"value": 5, "range": [20, -10], "basis": "assumed", "source": "Two broad skid legs about 44, folding legs and tail leg 39 in the airflow run"},
+  "motors_covered": {"value": -40, "range": [-20, -50], "basis": "assumed", "source": "Four bare motors 72 in the airflow run; smooth covers about 25 to 30"},
+  "swivels": {"value": 15, "range": [30, 8], "basis": "assumed", "source": "Two servos and cradles; four bare ones came to 70 by hand in tandem/"},
+  "rear_posts": {"value": -6, "range": [0, -8], "basis": "assumed", "source": "Shorter rear posts"}
+ },
+ "swivel": {
+  "travel_deg": {"value": [-5, 40], "basis": "assumed", "source": "Front motors. 0 is square to the booms, forwards is positive"},
+  "rear_lean_deg": {"value": 8, "basis": "calculated", "source": "Rear motors are fixed. The front ones do the turning; hovering, the nose sits 4 degrees up, so that the rears' forward pull cancels the fronts' backward one"}
+ },
+ "search": {"span_m": [2.4, 2.6, 2.8, 3.0], "front_deg": [15, 20, 25, 30, 35, 40], "rear_deg": [0, 4, 8, 12, 16, 20], "stall_m_s": 14.45}
+}

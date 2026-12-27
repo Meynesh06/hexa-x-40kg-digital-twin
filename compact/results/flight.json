@@ -1,0 +1,1797 @@
+{
+ "inputs": {
+  "compact/flight.py": "38d21fb73790a98636260b663d0ca543cef1a5b547861f6f4bc8efc19cb38e5e",
+  "compact/flight.json": "3d08512518a81021a8e247207e96b09fdc1107415d6e441a3a7a8d6777183b30",
+  "compact/drawing.json": "7f9866163bbecfdf149ae04cd67f249a37abd68695e72b291b9bb517f768a9e2",
+  "compact/results/cad.json": "dfd1acc9d34a92bc759950034c82a240228bc80204159dc55f26cf06bbf47900",
+  "compact/design.json": "fc7c35b95b9c2df6c8c6504128a71086cdfdd690195875a26add7047e3afe180",
+  "compact/requirements.json": "193ae43f30bed801d102690f36738470d2891e5dc86253060bbcb1cc8e4098b9",
+  "winged/flight.py": "3aad8e0af65094ad1fdd32e48c76e7f21f30010cf368f4c8e9cc9d0e1bcbaf4c"
+ },
+ "flights_each": 500,
+ "autopilot": {
+  "HOLD": [
+   1.24,
+   1.103
+  ],
+  "TURN_TO": [
+   5.255,
+   5.568,
+   0.4101
+  ],
+  "SPIN": [
+   14.0,
+   14.0,
+   3.28
+  ],
+  "SUM": 1.582,
+  "LEAD": [
+   1.32
+  ],
+  "LIMITS": [
+   0.1899,
+   23.47,
+   11.58,
+   1.41
+  ],
+  "SPOIL": [
+   19.89
+  ]
+ },
+ "weathercock_nm_per_deg": {
+  "fin": 0.5685157957750606,
+  "front legs": -0.22139934145678536,
+  "rear posts": 0.08779085678946168,
+  "parachute cover": -0.011023934045647247,
+  "pod": -0.028797959430681884
+ },
+ "survey_km_by_speed": {
+  "18.0": 50.704924410869424,
+  "19.0": 47.85642843215598,
+  "20.0": 44.75190695735793
+ },
+ "cases": [
+  {
+   "case": "hover and land",
+   "changed": null,
+   "wind_m_s": 9.4,
+   "pass_share": 0.959,
+   "pass_share_by_payload": {
+    "none": 0.966,
+    "fixed": 0.952
+   },
+   "out_of_control": 0,
+   "flights": 1000,
+   "typical_and_worst_1_in_100": {
+    "off_m": [
+     0.353,
+     5.298
+    ],
+    "height_loss_m": [
+     0.361,
+     0.885
+    ],
+    "stuck_s": [
+     0.0,
+     0.0
+    ],
+    "stall_s": [
+     0.0,
+     0.0
+    ],
+    "amps": [
+     26.776,
+     41.202
+    ],
+    "touch_speed": [
+     0.864,
+     2.163
+    ],
+    "touch_tilt": [
+     6.63,
+     16.159
+    ],
+    "touch_off_m": [
+     0.128,
+     8.718
+    ],
+    "heading_off": [
+     2.212,
+     12.015
+    ],
+    "tilt": [
+     13.874,
+     21.24
+    ],
+    "slowest": [
+     99.0,
+     99.0
+    ],
+    "thrown_m": [
+     0.128,
+     8.718
+    ],
+    "fell_from_m": [
+     0.0,
+     0.0
+    ],
+    "end_sink": [
+     0.825,
+     1.772
+    ],
+    "end_speed": [
+     9.672,
+     13.739
+    ],
+    "glide_ratio": [
+     11.455,
+     19.943
+    ]
+   }
+  },
+  {
+   "case": "wind from any side",
+   "changed": null,
+   "wind_m_s": 9.4,
+   "pass_share": 1.0,
+   "pass_share_by_payload": {
+    "none": 1.0,
+    "fixed": 1.0
+   },
+   "out_of_control": 0,
+   "flights": 1000,
+   "typical_and_worst_1_in_100": {
+    "off_m": [
+     0.738,
+     4.588
+    ],
+    "height_loss_m": [
+     0.35,
+     1.278
+    ],
+    "stuck_s": [
+     0.0,
+     0.0
+    ],
+    "stall_s": [
+     0.0,
+     0.0
+    ],
+    "amps": [
+     27.09,
+     42.026
+    ],
+    "touch_speed": [
+     0.0,
+     0.0
+    ],
+    "touch_tilt": [
+     0.0,
+     0.0
+    ],
+    "touch_off_m": [
+     0.0,
+     0.0
+    ],
+    "heading_off": [
+     2.155,
+     13.758
+    ],
+    "tilt": [
+     13.098,
+     24.092
+    ],
+    "slowest": [
+     99.0,
+     99.0
+    ],
+    "fell_from_m": [
+     0.0,
+     0.0
+    ],
+    "end_sink": [
+     -0.006,
+     0.394
+    ],
+    "end_speed": [
+     9.668,
+     13.684
+    ],
+    "glide_ratio": [
+     928.977,
+     961.044
+    ]
+   }
+  },
+  {
+   "case": "to cruise and back",
+   "changed": null,
+   "wind_m_s": null,
+   "pass_share": 0.998,
+   "pass_share_by_payload": {
+    "none": 1.0,
+    "fixed": 0.996
+   },
+   "out_of_control": 0,
+   "flights": 1000,
+   "typical_and_worst_1_in_100": {
+    "off_m": [
+     15.435,
+     71.334
+    ],
+    "height_loss_m": [
+     0.819,
+     1.891
+    ],
+    "stuck_s": [
+     0.0,
+     0.185
+    ],
+    "stall_s": [
+     0.0,
+     0.0
+    ],
+    "amps": [
+     35.695,
+     47.183
+    ],
+    "touch_speed": [
+     0.0,
+     0.0
+    ],
+    "touch_tilt": [
+     0.0,
+     0.0
+    ],
+    "touch_off_m": [
+     0.0,
+     0.0
+    ],
+    "heading_off": [
+     0.67,
+     12.669
+    ],
+    "tilt": [
+     30.336,
+     37.968
+    ],
+    "slowest": [
+     99.0,
+     99.0
+    ],
+    "fell_from_m": [
+     0.0,
+     0.0
+    ],
+    "end_sink": [
+     0.0,
+     0.487
+    ],
+    "end_speed": [
+     6.021,
+     15.149
+    ],
+    "glide_ratio": [
+     300.695,
+     1204.644
+    ]
+   }
+  },
+  {
+   "case": "cruise and turns",
+   "changed": null,
+   "wind_m_s": null,
+   "pass_share": 0.999,
+   "pass_share_by_payload": {
+    "none": 1.0,
+    "fixed": 0.998
+   },
+   "out_of_control": 0,
+   "flights": 1000,
+   "typical_and_worst_1_in_100": {
+    "off_m": [
+     4.013,
+     4.039
+    ],
+    "height_loss_m": [
+     1.203,
+     2.408
+    ],
+    "stuck_s": [
+     0.0,
+     0.0
+    ],
+    "stall_s": [
+     0.0,
+     0.055
+    ],
+    "amps": [
+     30.456,
+     41.838
+    ],
+    "touch_speed": [
+     0.0,
+     0.0
+    ],
+    "touch_tilt": [
+     0.0,
+     0.0
+    ],
+    "touch_off_m": [
+     0.0,
+     0.0
+    ],
+    "heading_off": [
+     4.869,
+     18.922
+    ],
+    "tilt": [
+     35.989,
+     38.138
+    ],
+    "slowest": [
+     15.378,
+     13.036
+    ],
+    "fell_from_m": [
+     0.0,
+     0.0
+    ],
+    "end_sink": [
+     -0.051,
+     0.927
+    ],
+    "end_speed": [
+     18.097,
+     20.815
+    ],
+    "glide_ratio": [
+     1575.154,
+     2192.786
+    ]
+   }
+  },
+  {
+   "case": "motor fails in cruise",
+   "changed": null,
+   "wind_m_s": null,
+   "pass_share": 1.0,
+   "pass_share_by_payload": {
+    "none": 1.0,
+    "fixed": 1.0
+   },
+   "out_of_control": 0,
+   "flights": 1000,
+   "typical_and_worst_1_in_100": {
+    "off_m": [
+     4.011,
+     4.039
+    ],
+    "height_loss_m": [
+     1.267,
+     3.215
+    ],
+    "stuck_s": [
+     0.0,
+     6.037
+    ],
+    "stall_s": [
+     0.0,
+     0.02
+    ],
+    "amps": [
+     33.724,
+     48.029
+    ],
+    "touch_speed": [
+     0.0,
+     0.0
+    ],
+    "touch_tilt": [
+     0.0,
+     0.0
+    ],
+    "touch_off_m": [
+     0.0,
+     0.0
+    ],
+    "heading_off": [
+     5.376,
+     19.856
+    ],
+    "tilt": [
+     7.267,
+     15.186
+    ],
+    "slowest": [
+     15.841,
+     13.456
+    ],
+    "fell_from_m": [
+     59.926,
+     60.939
+    ],
+    "end_sink": [
+     -0.042,
+     1.26
+    ],
+    "end_speed": [
+     18.214,
+     20.546
+    ],
+    "glide_ratio": [
+     1544.562,
+     2190.12
+    ]
+   }
+  },
+  {
+   "case": "battery fails in cruise",
+   "changed": null,
+   "wind_m_s": null,
+   "pass_share": 0.977,
+   "pass_share_by_payload": {
+    "none": 0.992,
+    "fixed": 0.962
+   },
+   "out_of_control": 0,
+   "flights": 1000,
+   "typical_and_worst_1_in_100": {
+    "off_m": [
+     4.014,
+     4.032
+    ],
+    "height_loss_m": [
+     42.401,
+     72.598
+    ],
+    "stuck_s": [
+     0.0,
+     0.0
+    ],
+    "stall_s": [
+     0.0,
+     1.48
+    ],
+    "amps": [
+     17.882,
+     34.718
+    ],
+    "touch_speed": [
+     0.0,
+     0.0
+    ],
+    "touch_tilt": [
+     0.0,
+     0.0
+    ],
+    "touch_off_m": [
+     0.0,
+     0.0
+    ],
+    "heading_off": [
+     1.048,
+     3.927
+    ],
+    "tilt": [
+     7.205,
+     14.08
+    ],
+    "slowest": [
+     15.201,
+     13.399
+    ],
+    "fell_from_m": [
+     119.903,
+     120.848
+    ],
+    "end_sink": [
+     2.371,
+     5.53
+    ],
+    "end_speed": [
+     17.139,
+     19.027
+    ],
+    "glide_ratio": [
+     7.123,
+     1785.213
+    ]
+   }
+  },
+  {
+   "case": "motor fails in hover or change-over",
+   "changed": null,
+   "wind_m_s": null,
+   "pass_share": 0.996,
+   "pass_share_by_payload": {
+    "none": 0.998,
+    "fixed": 0.994
+   },
+   "out_of_control": 0,
+   "flights": 1000,
+   "typical_and_worst_1_in_100": {
+    "off_m": [
+     0.203,
+     9.035
+    ],
+    "height_loss_m": [
+     0.034,
+     0.922
+    ],
+    "stuck_s": [
+     0.0,
+     0.0
+    ],
+    "stall_s": [
+     0.0,
+     0.0
+    ],
+    "amps": [
+     32.6,
+     44.629
+    ],
+    "touch_speed": [
+     0.0,
+     0.0
+    ],
+    "touch_tilt": [
+     0.0,
+     0.0
+    ],
+    "touch_off_m": [
+     0.0,
+     0.0
+    ],
+    "heading_off": [
+     90.591,
+     177.44
+    ],
+    "tilt": [
+     18.895,
+     27.049
+    ],
+    "slowest": [
+     99.0,
+     99.0
+    ],
+    "opened_after_m": [
+     5.833,
+     18.149
+    ],
+    "fell_from_m": [
+     100.047,
+     101.351
+    ],
+    "end_sink": [
+     3.673,
+     5.403
+    ],
+    "end_speed": [
+     3.679,
+     4.268
+    ],
+    "glide_ratio": [
+     0.279,
+     1.685
+    ]
+   }
+  },
+  {
+   "case": "motor fails low",
+   "changed": null,
+   "wind_m_s": 9.4,
+   "pass_share": 1.0,
+   "pass_share_by_payload": {
+    "none": 1.0,
+    "fixed": 1.0
+   },
+   "out_of_control": 0,
+   "flights": 1000,
+   "typical_and_worst_1_in_100": {
+    "off_m": [
+     0.181,
+     1.67
+    ],
+    "height_loss_m": [
+     0.045,
+     0.503
+    ],
+    "stuck_s": [
+     0.0,
+     0.0
+    ],
+    "stall_s": [
+     0.0,
+     0.0
+    ],
+    "amps": [
+     19.005,
+     35.143
+    ],
+    "touch_speed": [
+     9.957,
+     13.674
+    ],
+    "touch_tilt": [
+     22.177,
+     78.529
+    ],
+    "touch_off_m": [
+     27.952,
+     89.571
+    ],
+    "heading_off": [
+     93.358,
+     177.94
+    ],
+    "tilt": [
+     7.608,
+     15.667
+    ],
+    "slowest": [
+     99.0,
+     99.0
+    ],
+    "opened_after_m": [
+     6.517,
+     16.542
+    ],
+    "thrown_m": [
+     27.944,
+     89.634
+    ],
+    "fell_from_m": [
+     16.215,
+     29.792
+    ],
+    "end_sink": [
+     3.945,
+     7.69
+    ],
+    "end_speed": [
+     4.466,
+     11.982
+    ],
+    "glide_ratio": [
+     0.558,
+     1.86
+    ]
+   }
+  },
+  {
+   "case": "hover and land",
+   "changed": null,
+   "wind_m_s": 4.0,
+   "pass_share": 1.0,
+   "pass_share_by_payload": {
+    "none": 1.0,
+    "fixed": 1.0
+   },
+   "out_of_control": 0,
+   "flights": 1000,
+   "typical_and_worst_1_in_100": {
+    "off_m": [
+     0.131,
+     0.667
+    ],
+    "height_loss_m": [
+     0.112,
+     0.248
+    ],
+    "stuck_s": [
+     0.0,
+     0.0
+    ],
+    "stall_s": [
+     0.0,
+     0.0
+    ],
+    "amps": [
+     32.434,
+     41.697
+    ],
+    "touch_speed": [
+     0.801,
+     1.508
+    ],
+    "touch_tilt": [
+     1.656,
+     10.704
+    ],
+    "touch_off_m": [
+     0.015,
+     5.247
+    ],
+    "heading_off": [
+     0.285,
+     6.51
+    ],
+    "tilt": [
+     3.526,
+     16.099
+    ],
+    "slowest": [
+     99.0,
+     99.0
+    ],
+    "thrown_m": [
+     0.015,
+     5.247
+    ],
+    "fell_from_m": [
+     0.0,
+     0.0
+    ],
+    "end_sink": [
+     0.798,
+     0.846
+    ],
+    "end_speed": [
+     4.17,
+     6.049
+    ],
+    "glide_ratio": [
+     5.015,
+     6.407
+    ]
+   }
+  },
+  {
+   "case": "hover and land",
+   "changed": null,
+   "wind_m_s": 8.0,
+   "pass_share": 0.98,
+   "pass_share_by_payload": {
+    "none": 0.986,
+    "fixed": 0.974
+   },
+   "out_of_control": 0,
+   "flights": 1000,
+   "typical_and_worst_1_in_100": {
+    "off_m": [
+     0.248,
+     5.423
+    ],
+    "height_loss_m": [
+     0.228,
+     0.67
+    ],
+    "stuck_s": [
+     0.0,
+     0.0
+    ],
+    "stall_s": [
+     0.0,
+     0.0
+    ],
+    "amps": [
+     27.284,
+     40.84
+    ],
+    "touch_speed": [
+     0.826,
+     2.365
+    ],
+    "touch_tilt": [
+     5.056,
+     14.005
+    ],
+    "touch_off_m": [
+     0.08,
+     10.083
+    ],
+    "heading_off": [
+     1.426,
+     9.428
+    ],
+    "tilt": [
+     11.072,
+     18.704
+    ],
+    "slowest": [
+     99.0,
+     99.0
+    ],
+    "thrown_m": [
+     0.08,
+     10.083
+    ],
+    "fell_from_m": [
+     0.0,
+     0.0
+    ],
+    "end_sink": [
+     0.806,
+     1.054
+    ],
+    "end_speed": [
+     8.261,
+     11.644
+    ],
+    "glide_ratio": [
+     9.929,
+     14.892
+    ]
+   }
+  },
+  {
+   "case": "hover and land",
+   "changed": null,
+   "wind_m_s": 12.0,
+   "pass_share": 0.988,
+   "pass_share_by_payload": {
+    "none": 0.986,
+    "fixed": 0.99
+   },
+   "out_of_control": 0,
+   "flights": 1000,
+   "typical_and_worst_1_in_100": {
+    "off_m": [
+     0.517,
+     2.055
+    ],
+    "height_loss_m": [
+     0.728,
+     2.966
+    ],
+    "stuck_s": [
+     0.0,
+     0.0
+    ],
+    "stall_s": [
+     0.0,
+     0.0
+    ],
+    "amps": [
+     27.487,
+     43.295
+    ],
+    "touch_speed": [
+     1.032,
+     2.759
+    ],
+    "touch_tilt": [
+     10.234,
+     23.318
+    ],
+    "touch_off_m": [
+     0.17,
+     1.341
+    ],
+    "heading_off": [
+     3.289,
+     16.635
+    ],
+    "tilt": [
+     19.711,
+     36.807
+    ],
+    "slowest": [
+     99.0,
+     99.0
+    ],
+    "thrown_m": [
+     0.17,
+     1.341
+    ],
+    "fell_from_m": [
+     0.0,
+     0.0
+    ],
+    "end_sink": [
+     0.982,
+     2.609
+    ],
+    "end_speed": [
+     12.329,
+     17.318
+    ],
+    "glide_ratio": [
+     12.214,
+     38.682
+    ]
+   }
+  },
+  {
+   "case": "cruise and turns",
+   "changed": "cruise at 20 m/s",
+   "wind_m_s": null,
+   "pass_share": 1.0,
+   "pass_share_by_payload": {
+    "none": 1.0,
+    "fixed": 1.0
+   },
+   "out_of_control": 0,
+   "flights": 1000,
+   "typical_and_worst_1_in_100": {
+    "off_m": [
+     4.013,
+     4.033
+    ],
+    "height_loss_m": [
+     1.226,
+     2.569
+    ],
+    "stuck_s": [
+     0.0,
+     0.0
+    ],
+    "stall_s": [
+     0.0,
+     0.0
+    ],
+    "amps": [
+     33.365,
+     44.873
+    ],
+    "touch_speed": [
+     0.0,
+     0.0
+    ],
+    "touch_tilt": [
+     0.0,
+     0.0
+    ],
+    "touch_off_m": [
+     0.0,
+     0.0
+    ],
+    "heading_off": [
+     5.149,
+     18.504
+    ],
+    "tilt": [
+     35.737,
+     37.316
+    ],
+    "slowest": [
+     17.332,
+     15.071
+    ],
+    "fell_from_m": [
+     0.0,
+     0.0
+    ],
+    "end_sink": [
+     -0.024,
+     1.086
+    ],
+    "end_speed": [
+     20.023,
+     22.376
+    ],
+    "glide_ratio": [
+     1677.118,
+     2377.917
+    ]
+   }
+  },
+  {
+   "case": "motor fails in cruise",
+   "changed": "cruise at 20 m/s",
+   "wind_m_s": null,
+   "pass_share": 1.0,
+   "pass_share_by_payload": {
+    "none": 1.0,
+    "fixed": 1.0
+   },
+   "out_of_control": 0,
+   "flights": 1000,
+   "typical_and_worst_1_in_100": {
+    "off_m": [
+     4.01,
+     4.034
+    ],
+    "height_loss_m": [
+     1.27,
+     3.08
+    ],
+    "stuck_s": [
+     0.0,
+     5.551
+    ],
+    "stall_s": [
+     0.0,
+     0.0
+    ],
+    "amps": [
+     35.738,
+     50.011
+    ],
+    "touch_speed": [
+     0.0,
+     0.0
+    ],
+    "touch_tilt": [
+     0.0,
+     0.0
+    ],
+    "touch_off_m": [
+     0.0,
+     0.0
+    ],
+    "heading_off": [
+     4.332,
+     18.294
+    ],
+    "tilt": [
+     6.396,
+     13.574
+    ],
+    "slowest": [
+     17.823,
+     15.555
+    ],
+    "fell_from_m": [
+     59.893,
+     60.87
+    ],
+    "end_sink": [
+     -0.085,
+     1.109
+    ],
+    "end_speed": [
+     20.067,
+     22.268
+    ],
+    "glide_ratio": [
+     1782.999,
+     2398.669
+    ]
+   }
+  },
+  {
+   "case": "battery fails in cruise",
+   "changed": "cruise at 20 m/s",
+   "wind_m_s": null,
+   "pass_share": 0.98,
+   "pass_share_by_payload": {
+    "none": 0.994,
+    "fixed": 0.966
+   },
+   "out_of_control": 0,
+   "flights": 1000,
+   "typical_and_worst_1_in_100": {
+    "off_m": [
+     4.015,
+     4.036
+    ],
+    "height_loss_m": [
+     39.736,
+     70.083
+    ],
+    "stuck_s": [
+     0.0,
+     0.0
+    ],
+    "stall_s": [
+     0.0,
+     1.48
+    ],
+    "amps": [
+     20.743,
+     37.671
+    ],
+    "touch_speed": [
+     0.0,
+     0.0
+    ],
+    "touch_tilt": [
+     0.0,
+     0.0
+    ],
+    "touch_off_m": [
+     0.0,
+     0.0
+    ],
+    "heading_off": [
+     1.048,
+     3.926
+    ],
+    "tilt": [
+     6.196,
+     13.648
+    ],
+    "slowest": [
+     15.235,
+     13.4
+    ],
+    "fell_from_m": [
+     119.863,
+     120.85
+    ],
+    "end_sink": [
+     2.371,
+     5.53
+    ],
+    "end_speed": [
+     17.139,
+     19.027
+    ],
+    "glide_ratio": [
+     7.123,
+     1785.213
+    ]
+   }
+  },
+  {
+   "case": "cruise and turns",
+   "changed": "fin half as large again",
+   "wind_m_s": null,
+   "pass_share": 0.999,
+   "pass_share_by_payload": {
+    "none": 1.0,
+    "fixed": 0.998
+   },
+   "out_of_control": 0,
+   "flights": 1000,
+   "typical_and_worst_1_in_100": {
+    "off_m": [
+     4.011,
+     4.032
+    ],
+    "height_loss_m": [
+     1.147,
+     2.347
+    ],
+    "stuck_s": [
+     0.0,
+     0.0
+    ],
+    "stall_s": [
+     0.0,
+     0.08
+    ],
+    "amps": [
+     30.398,
+     41.731
+    ],
+    "touch_speed": [
+     0.0,
+     0.0
+    ],
+    "touch_tilt": [
+     0.0,
+     0.0
+    ],
+    "touch_off_m": [
+     0.0,
+     0.0
+    ],
+    "heading_off": [
+     4.33,
+     17.53
+    ],
+    "tilt": [
+     35.741,
+     37.73
+    ],
+    "slowest": [
+     15.383,
+     12.937
+    ],
+    "fell_from_m": [
+     0.0,
+     0.0
+    ],
+    "end_sink": [
+     0.004,
+     0.958
+    ],
+    "end_speed": [
+     18.045,
+     20.543
+    ],
+    "glide_ratio": [
+     1446.633,
+     2177.923
+    ]
+   }
+  },
+  {
+   "case": "motor fails in cruise",
+   "changed": "fin half as large again",
+   "wind_m_s": null,
+   "pass_share": 1.0,
+   "pass_share_by_payload": {
+    "none": 1.0,
+    "fixed": 1.0
+   },
+   "out_of_control": 0,
+   "flights": 1000,
+   "typical_and_worst_1_in_100": {
+    "off_m": [
+     4.008,
+     4.033
+    ],
+    "height_loss_m": [
+     1.113,
+     2.639
+    ],
+    "stuck_s": [
+     0.0,
+     6.107
+    ],
+    "stall_s": [
+     0.0,
+     0.0
+    ],
+    "amps": [
+     33.015,
+     47.026
+    ],
+    "touch_speed": [
+     0.0,
+     0.0
+    ],
+    "touch_tilt": [
+     0.0,
+     0.0
+    ],
+    "touch_off_m": [
+     0.0,
+     0.0
+    ],
+    "heading_off": [
+     4.281,
+     17.81
+    ],
+    "tilt": [
+     5.778,
+     11.897
+    ],
+    "slowest": [
+     15.827,
+     13.585
+    ],
+    "fell_from_m": [
+     59.938,
+     60.945
+    ],
+    "end_sink": [
+     -0.018,
+     0.919
+    ],
+    "end_speed": [
+     18.087,
+     20.381
+    ],
+    "glide_ratio": [
+     1485.879,
+     2199.131
+    ]
+   }
+  },
+  {
+   "case": "hover and land",
+   "changed": "fin half as large again",
+   "wind_m_s": 9.4,
+   "pass_share": 0.956,
+   "pass_share_by_payload": {
+    "none": 0.962,
+    "fixed": 0.95
+   },
+   "out_of_control": 0,
+   "flights": 1000,
+   "typical_and_worst_1_in_100": {
+    "off_m": [
+     0.423,
+     5.399
+    ],
+    "height_loss_m": [
+     0.37,
+     0.881
+    ],
+    "stuck_s": [
+     0.0,
+     0.0
+    ],
+    "stall_s": [
+     0.0,
+     0.0
+    ],
+    "amps": [
+     26.692,
+     41.386
+    ],
+    "touch_speed": [
+     0.87,
+     2.191
+    ],
+    "touch_tilt": [
+     6.638,
+     16.019
+    ],
+    "touch_off_m": [
+     0.146,
+     8.775
+    ],
+    "heading_off": [
+     2.843,
+     13.527
+    ],
+    "tilt": [
+     14.023,
+     22.274
+    ],
+    "slowest": [
+     99.0,
+     99.0
+    ],
+    "thrown_m": [
+     0.146,
+     8.775
+    ],
+    "fell_from_m": [
+     0.0,
+     0.0
+    ],
+    "end_sink": [
+     0.825,
+     1.796
+    ],
+    "end_speed": [
+     9.705,
+     13.827
+    ],
+    "glide_ratio": [
+     11.43,
+     20.885
+    ]
+   }
+  },
+  {
+   "case": "cruise and turns",
+   "changed": "no covers",
+   "wind_m_s": null,
+   "pass_share": 0.999,
+   "pass_share_by_payload": {
+    "none": 1.0,
+    "fixed": 0.998
+   },
+   "out_of_control": 0,
+   "flights": 1000,
+   "typical_and_worst_1_in_100": {
+    "off_m": [
+     4.01,
+     4.03
+    ],
+    "height_loss_m": [
+     1.187,
+     2.528
+    ],
+    "stuck_s": [
+     0.0,
+     0.0
+    ],
+    "stall_s": [
+     0.0,
+     0.01
+    ],
+    "amps": [
+     30.443,
+     41.879
+    ],
+    "touch_speed": [
+     0.0,
+     0.0
+    ],
+    "touch_tilt": [
+     0.0,
+     0.0
+    ],
+    "touch_off_m": [
+     0.0,
+     0.0
+    ],
+    "heading_off": [
+     4.34,
+     17.213
+    ],
+    "tilt": [
+     35.644,
+     37.454
+    ],
+    "slowest": [
+     15.418,
+     12.954
+    ],
+    "fell_from_m": [
+     0.0,
+     0.0
+    ],
+    "end_sink": [
+     -0.006,
+     0.951
+    ],
+    "end_speed": [
+     18.047,
+     20.595
+    ],
+    "glide_ratio": [
+     1472.473,
+     2182.031
+    ]
+   }
+  },
+  {
+   "case": "motor fails in cruise",
+   "changed": "no covers",
+   "wind_m_s": null,
+   "pass_share": 1.0,
+   "pass_share_by_payload": {
+    "none": 1.0,
+    "fixed": 1.0
+   },
+   "out_of_control": 0,
+   "flights": 1000,
+   "typical_and_worst_1_in_100": {
+    "off_m": [
+     4.007,
+     4.032
+    ],
+    "height_loss_m": [
+     1.183,
+     2.967
+    ],
+    "stuck_s": [
+     0.0,
+     6.139
+    ],
+    "stall_s": [
+     0.0,
+     0.0
+    ],
+    "amps": [
+     33.641,
+     48.492
+    ],
+    "touch_speed": [
+     0.0,
+     0.0
+    ],
+    "touch_tilt": [
+     0.0,
+     0.0
+    ],
+    "touch_off_m": [
+     0.0,
+     0.0
+    ],
+    "heading_off": [
+     4.351,
+     18.215
+    ],
+    "tilt": [
+     4.578,
+     11.489
+    ],
+    "slowest": [
+     15.862,
+     13.535
+    ],
+    "fell_from_m": [
+     59.938,
+     60.947
+    ],
+    "end_sink": [
+     -0.047,
+     0.992
+    ],
+    "end_speed": [
+     18.119,
+     20.459
+    ],
+    "glide_ratio": [
+     1539.774,
+     2204.537
+    ]
+   }
+  },
+  {
+   "case": "hover and land",
+   "changed": "no covers",
+   "wind_m_s": 9.4,
+   "pass_share": 0.958,
+   "pass_share_by_payload": {
+    "none": 0.964,
+    "fixed": 0.952
+   },
+   "out_of_control": 0,
+   "flights": 1000,
+   "typical_and_worst_1_in_100": {
+    "off_m": [
+     0.384,
+     4.569
+    ],
+    "height_loss_m": [
+     0.326,
+     0.795
+    ],
+    "stuck_s": [
+     0.0,
+     0.0
+    ],
+    "stall_s": [
+     0.0,
+     0.0
+    ],
+    "amps": [
+     26.417,
+     41.019
+    ],
+    "touch_speed": [
+     0.859,
+     2.175
+    ],
+    "touch_tilt": [
+     5.807,
+     13.421
+    ],
+    "touch_off_m": [
+     0.134,
+     8.59
+    ],
+    "heading_off": [
+     2.54,
+     13.842
+    ],
+    "tilt": [
+     12.102,
+     18.93
+    ],
+    "slowest": [
+     99.0,
+     99.0
+    ],
+    "thrown_m": [
+     0.134,
+     8.59
+    ],
+    "fell_from_m": [
+     0.0,
+     0.0
+    ],
+    "end_sink": [
+     0.824,
+     1.704
+    ],
+    "end_speed": [
+     9.683,
+     13.796
+    ],
+    "glide_ratio": [
+     11.477,
+     20.969
+    ]
+   }
+  },
+  {
+   "case": "hover and land",
+   "changed": "angle of attack only estimated",
+   "wind_m_s": 9.4,
+   "pass_share": 0.952,
+   "pass_share_by_payload": {
+    "none": 0.962,
+    "fixed": 0.942
+   },
+   "out_of_control": 0,
+   "flights": 1000,
+   "typical_and_worst_1_in_100": {
+    "off_m": [
+     0.356,
+     5.725
+    ],
+    "height_loss_m": [
+     0.355,
+     0.884
+    ],
+    "stuck_s": [
+     0.0,
+     0.0
+    ],
+    "stall_s": [
+     0.0,
+     0.0
+    ],
+    "amps": [
+     26.773,
+     41.048
+    ],
+    "touch_speed": [
+     0.866,
+     2.163
+    ],
+    "touch_tilt": [
+     6.686,
+     15.337
+    ],
+    "touch_off_m": [
+     0.131,
+     10.091
+    ],
+    "heading_off": [
+     2.288,
+     11.148
+    ],
+    "tilt": [
+     13.96,
+     21.952
+    ],
+    "slowest": [
+     99.0,
+     99.0
+    ],
+    "thrown_m": [
+     0.131,
+     10.091
+    ],
+    "fell_from_m": [
+     0.0,
+     0.0
+    ],
+    "end_sink": [
+     0.821,
+     1.789
+    ],
+    "end_speed": [
+     9.682,
+     13.816
+    ],
+    "glide_ratio": [
+     11.499,
+     19.264
+    ]
+   }
+  },
+  {
+   "case": "to cruise and back",
+   "changed": "angle of attack only estimated",
+   "wind_m_s": null,
+   "pass_share": 0.998,
+   "pass_share_by_payload": {
+    "none": 1.0,
+    "fixed": 0.996
+   },
+   "out_of_control": 0,
+   "flights": 1000,
+   "typical_and_worst_1_in_100": {
+    "off_m": [
+     15.42,
+     71.346
+    ],
+    "height_loss_m": [
+     0.813,
+     1.899
+    ],
+    "stuck_s": [
+     0.0,
+     0.165
+    ],
+    "stall_s": [
+     0.0,
+     0.0
+    ],
+    "amps": [
+     35.695,
+     47.405
+    ],
+    "touch_speed": [
+     0.0,
+     0.0
+    ],
+    "touch_tilt": [
+     0.0,
+     0.0
+    ],
+    "touch_off_m": [
+     0.0,
+     0.0
+    ],
+    "heading_off": [
+     0.66,
+     11.809
+    ],
+    "tilt": [
+     30.403,
+     37.989
+    ],
+    "slowest": [
+     99.0,
+     99.0
+    ],
+    "fell_from_m": [
+     0.0,
+     0.0
+    ],
+    "end_sink": [
+     0.0,
+     0.434
+    ],
+    "end_speed": [
+     6.03,
+     15.149
+    ],
+    "glide_ratio": [
+     298.851,
+     1204.184
+    ]
+   }
+  },
+  {
+   "case": "cruise and turns",
+   "changed": "angle of attack only estimated",
+   "wind_m_s": null,
+   "pass_share": 0.998,
+   "pass_share_by_payload": {
+    "none": 1.0,
+    "fixed": 0.996
+   },
+   "out_of_control": 0,
+   "flights": 1000,
+   "typical_and_worst_1_in_100": {
+    "off_m": [
+     4.013,
+     4.039
+    ],
+    "height_loss_m": [
+     1.197,
+     2.429
+    ],
+    "stuck_s": [
+     0.0,
+     0.0
+    ],
+    "stall_s": [
+     0.0,
+     0.045
+    ],
+    "amps": [
+     30.504,
+     41.823
+    ],
+    "touch_speed": [
+     0.0,
+     0.0
+    ],
+    "touch_tilt": [
+     0.0,
+     0.0
+    ],
+    "touch_off_m": [
+     0.0,
+     0.0
+    ],
+    "heading_off": [
+     4.834,
+     18.923
+    ],
+    "tilt": [
+     35.986,
+     38.317
+    ],
+    "slowest": [
+     15.373,
+     13.035
+    ],
+    "fell_from_m": [
+     0.0,
+     0.0
+    ],
+    "end_sink": [
+     -0.049,
+     0.921
+    ],
+    "end_speed": [
+     18.095,
+     20.813
+    ],
+    "glide_ratio": [
+     1573.958,
+     2192.17
+    ]
+   }
+  }
+ ]
+}

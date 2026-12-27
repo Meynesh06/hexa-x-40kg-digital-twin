@@ -1,0 +1,57 @@
+{
+ "_about": "Dimensions for swift/build.py: sleek/'s body made to fit a 26 Ah battery, broad skid legs, front motors that swivel and covered motors. mm and kg; x forward, y left, z up, origin at the balance point on the wing's chord line, level in cruise and when standing. basis: decided | sourced | calculated | assumed. Anything not here comes from sleek/drawing.json, then compact/drawing.json.",
+ "design": {"rotor": "mn6007_22", "battery": "tattu_350_26", "battery_count": 1, "span_m": 2.6, "wing_m2": 0.785, "cruise_deg": 25, "swivel_deg": [-5, 40], "rear_lean_deg": 8},
+ "targets": {
+  "worst_case_kg": {"value": 13.5, "basis": "decided", "source": "Owner approved for this drone, 2026-12-27"},
+  "survey_goal_km": {"value": 102, "basis": "decided", "source": "Twice compact/'s 51 km, asked for by the owner, 2026-12-27"},
+  "swivel_clear_mm": {"value": 1, "basis": "assumed", "source": "As tandem/"}
+ },
+ "drag": {
+  "stocky_leg": {"value": 0.15, "source": "Aerofoil 3.4 times longer than thick, on its thickness: as compact/'s parachute fairing"},
+  "runner": {"value": 0.3, "source": "Long rounded shoe, on its end area"},
+  "covered_motor": {"value": 0.25, "source": "Short aerofoil cover round a motor, open on top, on its frontal area"}
+ },
+ "cad": {
+  "body_rings_mm": {"value": [[441, 8, -96, -80, 8], [435, 24, -112, -64, 24], [417, 41, -129, -47, 38], [385, 54, -143, -30, 34], [347, 61, -151, -14, 20], [317, 63, -153, -4, 8], [312, 63, -153, -3.6, 8], [122, 63, -153, 9, 8], [40, 63, -153, 19, 8], [-120, 63, -153, 19, 8], [-205, 63, -153, 29, 8], [-322, 63, -153, 29, 8], [-328, 63, -153, 29, 8], [-400, 57, -140, 24, 20], [-480, 45, -113, 12, 30], [-570, 29, -76, -2, 28], [-665, 13.1, -40.1, -13.9, 13]], "basis": "calculated", "source": "sleek/'s body with tighter corners, for the taller battery. The whole body slides along the wing to balance the aircraft"},
+  "body_joints_mm": {"value": [317, -345], "basis": "assumed", "source": "As sleek/"},
+  "body_shift_mm": {"value": -45, "basis": "calculated", "source": "Moved by the script to balance the aircraft in cruise"},
+  "battery_mm": {"value": [197, 76.5, 129.7], "basis": "sourced", "source": "Tattu TARBG3526312S10X, 26.3 Ah, 3.574 kg, https://www.grepow.com/uav-battery/tattu-12s-lipo-drone-battery.html. Drawn 5 mm larger"},
+  "battery_side_mm": {"value": -54.6, "basis": "calculated", "source": "Its right side; the electronics stand on edge in the space on its left"},
+  "side_boards": {"value": {"flight_controller": ["flight_controller", 4, 6], "satellite_receiver_1": ["gnss_receiver", 82, 6], "satellite_receiver_2": ["gnss_receiver", 143, 6], "small_computer": ["small_computer", 4, 56], "video_link": ["video_link", 130, 48]}, "basis": "assumed", "source": "Boards on edge on an upright panel beside the battery: part, mm forward of the frame, mm above the floor"},
+  "backup_battery_at_mm": {"value": [64, 58], "basis": "assumed", "source": "On the same panel: mm forward, mm above the floor"},
+  "equipment_places": {"value": {
+   "power_board": ["power_board", "deck", -84, -30], "power_module": ["power_module", "deck", -20, -40], "sensor_converter": ["sensor_converter", "deck", -20, 40], "converter_autopilot": ["converter_5v", "deck", -84, 14], "converter_computer": ["converter_5v", "deck", -84, 42], "converter_servos": ["converter_5v", "deck", -48, 14], "converter_swivels": ["converter_5v", "deck", 30, -10], "airspeed_sensor": ["airspeed_sensor", "deck", -46, 45],
+   "rangefinder": ["rangefinder", "belly", -128, 33], "lights": ["lights", "belly", -200, 30]}, "basis": "assumed", "source": "As sleek/, with a converter for the swivel servos"},
+  "undrawn_kg": {"value": {"wires and connectors": [0.34, 0.05, 0], "payload quick-release": [0.09, 0.04, 0], "cases, mounts and cooling": [0.1, 0.05, 0], "bolts, pins and inserts": [0.15, 0.03, 0], "hinges, horns and glue": [0.15, 0.03, -100]}, "basis": "assumed", "source": "As compact/, with 20 g more wire for the swivels"},
+  "spar_centre_tube_mm": {"value": [25, 22], "basis": "calculated", "source": "25/23 would reach about 470 MPa with the longer wing and the extra weight; a size that is sold"},
+  "spar_outer_tube_mm": {"value": [25, 22], "basis": "calculated", "source": "As the middle"},
+  "spar_stops_mm": {"value": 1030, "basis": "calculated", "source": "Outer end of the spar tubes, just past the third rib. Saves 90 g; the tip's skin is strong enough by hand"},
+  "spar_sleeve_mm": {"value": [70, 18], "basis": "assumed", "source": "Length and bore"},
+  "rear_post_mm": {"value": 65, "basis": "calculated", "source": "Keeps the rear rotors, leaning 8 degrees, 50 mm above the booms"},
+  "post_fairing_mm": {"value": [88, 24], "basis": "assumed", "source": "As sleek/"},
+  "leg_guide_tube_mm": {"value": [30, 27], "basis": "assumed", "source": "Sold size"},
+  "leg_slider_tube_mm": {"value": [25, 22], "basis": "assumed", "source": "Sold size; 1 mm free all round in the guide"},
+  "skid_leg_top_mm": {"value": [40, 80.5, -26], "basis": "calculated", "source": "Top of each leg: forward, sideways, height. Beside the frame behind the battery and just under the wing"},
+  "skid_splay_deg": {"value": 24, "basis": "calculated", "source": "Leans the legs outwards: a wide stance, and clear of the sensor's view"},
+  "leg_foam_mm": {"value": 185, "basis": "calculated", "source": "Squashes by 65% to give the travel"},
+  "leg_travel_mm": {"value": 120, "basis": "calculated", "source": "By hand: (1 + v2 / 2gh) / 0.65 = 7.4 g at 3 m/s and 4.7 at the 2.2 m/s that the flight simulation reached. compact/ was stress-tested for 7.4 g"},
+  "leg_overlap_mm": {"value": 45, "basis": "assumed", "source": "Slider in guide when fully out: 1.8 diameters. Short; jamming needs a test"},
+  "skid_bracket_at_mm": {"value": [22, 84], "basis": "calculated", "source": "Two arms from the body's side to each leg: places along the leg"},
+  "skid_bracket_mm": {"value": [14, 16, 2.4, 44], "basis": "assumed", "source": "Aluminium: thickness along the leg, width along the body, ring wall, flange length on the body"},
+  "skid_fairing_upper_mm": {"value": [130, 38], "basis": "decided", "source": "Broad foam aerofoil on the guide: the stocky leg the owner asked for"},
+  "skid_fairing_lower_mm": {"value": [144, 47], "basis": "calculated", "source": "Hollow one on the slider, passes over the upper"},
+  "runner_tube_mm": {"value": [18, 16], "basis": "assumed", "source": "Sold size"},
+  "runner_mm": {"value": [268, -290, 36, 38], "basis": "calculated", "source": "Front end, back end, width and height of the foam shoe"},
+  "axle_height_mm": {"value": 26, "basis": "calculated", "source": "2 mm less than in tandem/, as the boom is thinner"},
+  "boom_tube_mm": {"value": [30, 27], "basis": "calculated", "source": "Thinner than compact/'s 35/32, which had to take the twist of a foot pushed sideways. No leg stands on these booms. To be proved by the stress test"},
+  "boom_z_mm": {"value": -28.5, "basis": "assumed", "source": "Just under the wing and its patches"},
+  "backbone_tube_mm": {"value": [22, 20], "basis": "calculated", "source": "Thinner than compact/'s 25/22: no tail leg stands on it. To be proved by the stress test"},
+  "axle_mm": {"value": 8, "basis": "assumed", "source": "As tandem/"},
+  "cradle_mm": {"value": [40, 18, 2.0], "basis": "calculated", "source": "As tandem/: 50 mm between blades and boom at 5 degrees backwards"},
+  "swivel_lug_mm": {"value": [22, 15], "basis": "assumed", "source": "As tandem/"},
+  "swivel_arm_mm": {"value": 20, "basis": "assumed", "source": "As tandem/"},
+  "swivel_servo_mm": {"value": [40, 40, 20], "basis": "sourced", "source": "KST X20-2208 laid flat, see tandem/design.json"},
+  "swivel_servo_kg": {"value": [0.072, 0.007], "basis": "sourced", "source": "As above"},
+  "motor_cover_mm": {"value": [150, 80, 2.2, 2.0], "basis": "assumed", "source": "Aerofoil-shaped foam cover round each motor: length, width, gap to the motor, floor. Its effect on the motor's cooling is not known"}
+ }
+}

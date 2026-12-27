@@ -1,0 +1,44 @@
+{
+ "_about": "Dimensions for sleek/build.py: compact/'s drone with one smooth body, front legs that fold back under the booms and covers over the wing mounts. mm and kg; x forward, y left, z up, origin at the balance point on the wing's chord line, level as in cruise. basis: decided | sourced | calculated | assumed. Anything not here comes from compact/drawing.json.",
+ "targets": {
+  "folded_leg_clear_mm": {"value": 1, "basis": "assumed", "source": "Folded leg to everything it is not joined to"}
+ },
+ "drag": {
+  "smooth_body": {"value": 0.15, "source": "On the body's frontal area. A clean body six times as long as it is thick reaches about 0.05 to 0.1; this one has a flat belly, a hump and a steep tail. To be replaced by the airflow test"},
+  "folded_leg": {"value": 0.3, "source": "A rod lying along the wind behind a small nose, on its end area"}
+ },
+ "cad": {
+  "body_rings_mm": {"value": [[437, 8, -96, -80, 8], [431, 24, -112, -64, 24], [413, 41, -129, -47, 38], [381, 54, -143, -30, 40], [343, 61, -151, -14, 28], [313, 63, -153, -4, 12], [308, 63, -153, -3.6, 12], [122, 63, -153, 9, 12], [40, 63, -153, 19, 12], [-120, 63, -153, 19, 12], [-205, 63, -153, 29, 12], [-322, 63, -153, 29, 12], [-328, 63, -153, 29, 12], [-400, 57, -140, 24, 22], [-480, 45, -113, 12, 30], [-570, 29, -76, -2, 28], [-665, 14.6, -41.6, -12.4, 14.5]], "basis": "calculated", "source": "The outside, from the nose to where the tail tube comes out: x, half width, bottom, top, corner radius. As small as goes round the battery, sensor and parachute"},
+  "body_joints_mm": {"value": [313, -345], "basis": "assumed", "source": "The nose comes off for the battery; the tail cone is glued on"},
+  "body_skin": {"value": "layup_0.36_2.5", "basis": "assumed", "source": "As compact/'s pod. The skin now carries the tail's loads too, as a closed box. To be proved by the stress test"},
+  "body_ends_skin": {"value": "layup_0.2_2.5", "basis": "assumed", "source": "Nose and tail cone"},
+  "body_frames_mm": {"value": [96, -98, -204, -331, -470], "basis": "assumed", "source": "Front faces: behind the battery, behind the sensor, either side of the parachute, and one inside the tail cone that holds the tail tube"},
+  "body_frame_mm": {"value": 5, "basis": "assumed", "source": "As compact/'s pod frames"},
+  "body_frame_skin": {"value": "layup_0.6_5", "basis": "assumed", "source": "As compact/'s pod frames"},
+  "wing_bracket_mm": {"value": [24, 70, 3], "basis": "assumed", "source": "Aluminium angle between a frame and the wing's patch: length along the wing, width, wall"},
+  "battery_front_gap_mm": {"value": 4, "basis": "calculated", "source": "Free space behind the battery. Moved by the script to balance the aircraft"},
+  "sensor_bay_mm": {"value": [181, 119], "basis": "calculated", "source": "Hole in the belly for the sensor, 3 mm free all round"},
+  "deck_z_mm": {"value": -44, "basis": "calculated", "source": "Floor above the sensor, which also carries its plate"},
+  "shelf_z_mm": {"value": -36, "basis": "calculated", "source": "Shelf above the battery, for the electronics"},
+  "parachute_at_mm": {"value": [-267, -146], "basis": "assumed", "source": "Middle, and height of its foot. Behind the wing, pointing square to the body, so that it hides inside. Hovering it points 20 degrees back from upright"},
+  "parachute_rise_mm": {"value": 45, "basis": "assumed", "source": "It leaves square to the body for this far; then the check follows the upright path"},
+  "tail_tube_mm": {"value": [-342, -1005], "basis": "assumed", "source": "Front and back end. It no longer runs under the wing"},
+  "tail_leg_foam_mm": {"value": [120, 37], "basis": "assumed", "source": "Longer than compact/'s 96, for less drag"},
+  "post_fairing_mm": {"value": [88, 24], "basis": "assumed", "source": "Longer than compact/'s 72, for less drag"},
+  "mount_cover_mm": {"value": [212, 57], "basis": "assumed", "source": "Foam, aerofoil-shaped cover round each boom's two wing mounts, seen from below: length, width"},
+  "mount_cover_x_mm": {"value": 122, "basis": "assumed", "source": "Its front edge"},
+  "hinge_z_mm": {"value": -68, "basis": "calculated", "source": "Hinge pin of a folding leg. The folded leg clears the boom and its mounts"},
+  "hinge_mm": {"value": [27, 3.0, 5], "basis": "assumed", "source": "Aluminium: length along the boom, cheek wall, pin"},
+  "hinge_nose_mm": {"value": [46, 40], "basis": "assumed", "source": "Cover ahead of the hinge: length, width"},
+  "leg_servo_at_mm": {"value": [-105, 1.5], "basis": "assumed", "source": "Folding servo on top of the boom: its middle behind the hinge, gap above the boom. KST X15-908 as in the wing"},
+  "front_leg_x_mm": {"value": 280, "basis": "calculated", "source": "With the tail leg at -730 it stands to 30 degrees; further forward narrows the stance beside the balance point"},
+  "leg_overlap_mm": {"value": 61, "basis": "assumed", "source": "compact/ has 65; still 2.8 diameters"},
+  "tail_skid_mm": {"value": [-730, 204], "basis": "calculated", "source": "Slightly taller and further back than compact/'s, so that the hinged front legs keep their 170 mm of travel"},
+  "leg_arm_mm": {"value": 20, "basis": "assumed", "source": "Lever from the hinge to the folding rod"},
+  "equipment_places": {"value": {
+   "flight_controller": ["flight_controller", "shelf", 30, 34], "satellite_receiver_1": ["gnss_receiver", "shelf", 108, 36], "satellite_receiver_2": ["gnss_receiver", "shelf", 108, -30], "small_computer": ["small_computer", "shelf", 36, -32],
+   "power_board": ["power_board", "deck", -84, -30], "power_module": ["power_module", "deck", -20, -40], "sensor_converter": ["sensor_converter", "deck", -20, 40], "converter_autopilot": ["converter_5v", "deck", -84, 14], "converter_computer": ["converter_5v", "deck", -84, 42], "converter_servos": ["converter_5v", "deck", -48, 14], "airspeed_sensor": ["airspeed_sensor", "deck", -46, 45],
+   "video_link": ["video_link", "belly", -180, -20], "rangefinder": ["rangefinder", "belly", -128, 33], "lights": ["lights", "belly", -200, 30]}, "basis": "assumed", "source": "Part, where (above the battery, above the sensor, on the belly behind it), mm forward of the shelf's back edge or of the balance point, mm left"},
+  "undrawn_kg": {"value": {"wires and connectors": [0.33, 0.05, 0], "payload quick-release": [0.09, 0.04, 0], "cases, mounts and cooling": [0.1, 0.05, 0], "bolts, pins and inserts": [0.15, 0.03, 0], "hinges, horns and glue": [0.15, 0.03, -100], "leg locks and springs": [0.03, 0.02, 250]}, "basis": "assumed", "source": "As compact/, with 10 g more wire for two folding servos and 30 g for locks that hold the legs down when landing"}
+ }
+}

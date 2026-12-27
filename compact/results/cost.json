@@ -1,0 +1,936 @@
+{
+ "one": {
+  "low": {
+   "Motors": [
+    "bought",
+    40079
+   ],
+   "Motor controllers": [
+    "bought",
+    36763
+   ],
+   "Propellers, pairs": [
+    "bought",
+    18398
+   ],
+   "Main battery": [
+    "bought",
+    59800
+   ],
+   "Backup battery": [
+    "bought",
+    1380
+   ],
+   "Autopilot": [
+    "bought",
+    21527
+   ],
+   "Satellite receivers": [
+    "bought",
+    45998
+   ],
+   "Satellite antennas": [
+    "bought",
+    5520
+   ],
+   "Radio, with its ground unit": [
+    "bought",
+    27508
+   ],
+   "Height sensor": [
+    "bought",
+    25668
+   ],
+   "Power sensor": [
+    "bought",
+    4145
+   ],
+   "Power board": [
+    "bought",
+    2759
+   ],
+   "5 V converters": [
+    "bought",
+    4996
+   ],
+   "Sensor converter": [
+    "bought",
+    2300
+   ],
+   "Small computer": [
+    "bought",
+    8137
+   ],
+   "Its carrier board and cooler": [
+    "bought",
+    1656
+   ],
+   "Lights": [
+    "bought",
+    8280
+   ],
+   "Airspeed sensor": [
+    "bought",
+    6440
+   ],
+   "Wing servos": [
+    "bought",
+    13798
+   ],
+   "Tail servos": [
+    "bought",
+    7358
+   ],
+   "Parachute": [
+    "bought",
+    138000
+   ],
+   "Freight and insurance": [
+    "import",
+    29737
+   ],
+   "Customs duty": [
+    "import",
+    19612
+   ],
+   "Carbon tubes": [
+    "frame materials",
+    14575
+   ],
+   "Cloth, foam core and resin": [
+    "frame materials",
+    9056
+   ],
+   "Shaped foam": [
+    "frame materials",
+    270
+   ],
+   "Printed parts": [
+    "frame materials",
+    1872
+   ],
+   "Aluminium": [
+    "frame materials",
+    2132
+   ],
+   "Wires and connectors": [
+    "frame materials",
+    6000
+   ],
+   "Payload quick-release": [
+    "frame materials",
+    4000
+   ],
+   "Cases, mounts and cooling": [
+    "frame materials",
+    3000
+   ],
+   "Bolts, pins and inserts": [
+    "frame materials",
+    3000
+   ],
+   "Hinges, horns and glue": [
+    "frame materials",
+    3000
+   ],
+   "Machining": [
+    "work",
+    18900
+   ],
+   "Laminating": [
+    "work",
+    28000
+   ],
+   "Assembly and wiring": [
+    "work",
+    20000
+   ],
+   "Testing and first flights": [
+    "work",
+    9600
+   ]
+  },
+  "expected": {
+   "Motors": [
+    "bought",
+    46372
+   ],
+   "Motor controllers": [
+    "bought",
+    37123
+   ],
+   "Propellers, pairs": [
+    "bought",
+    31584
+   ],
+   "Main battery": [
+    "bought",
+    68746
+   ],
+   "Backup battery": [
+    "bought",
+    1672
+   ],
+   "Autopilot": [
+    "bought",
+    26754
+   ],
+   "Satellite receivers": [
+    "bought",
+    46448
+   ],
+   "Satellite antennas": [
+    "bought",
+    8361
+   ],
+   "Radio, with its ground unit": [
+    "bought",
+    35473
+   ],
+   "Height sensor": [
+    "bought",
+    25919
+   ],
+   "Power sensor": [
+    "bought",
+    4672
+   ],
+   "Power board": [
+    "bought",
+    3622
+   ],
+   "5 V converters": [
+    "bought",
+    5772
+   ],
+   "Sensor converter": [
+    "bought",
+    3252
+   ],
+   "Small computer": [
+    "bought",
+    14643
+   ],
+   "Its carrier board and cooler": [
+    "bought",
+    1858
+   ],
+   "Lights": [
+    "bought",
+    12542
+   ],
+   "Airspeed sensor": [
+    "bought",
+    8361
+   ],
+   "Wing servos": [
+    "bought",
+    13935
+   ],
+   "Tail servos": [
+    "bought",
+    7432
+   ],
+   "Parachute": [
+    "bought",
+    204380
+   ],
+   "Freight and insurance": [
+    "import",
+    59513
+   ],
+   "Customs duty": [
+    "import",
+    81599
+   ],
+   "Carbon tubes": [
+    "frame materials",
+    21719
+   ],
+   "Cloth, foam core and resin": [
+    "frame materials",
+    15094
+   ],
+   "Shaped foam": [
+    "frame materials",
+    539
+   ],
+   "Printed parts": [
+    "frame materials",
+    3744
+   ],
+   "Aluminium": [
+    "frame materials",
+    2666
+   ],
+   "Wires and connectors": [
+    "frame materials",
+    10000
+   ],
+   "Payload quick-release": [
+    "frame materials",
+    8000
+   ],
+   "Cases, mounts and cooling": [
+    "frame materials",
+    6000
+   ],
+   "Bolts, pins and inserts": [
+    "frame materials",
+    5000
+   ],
+   "Hinges, horns and glue": [
+    "frame materials",
+    5000
+   ],
+   "Machining": [
+    "work",
+    50400
+   ],
+   "Laminating": [
+    "work",
+    60000
+   ],
+   "Assembly and wiring": [
+    "work",
+    48000
+   ],
+   "Testing and first flights": [
+    "work",
+    24000
+   ]
+  },
+  "high": {
+   "Motors": [
+    "bought",
+    63940
+   ],
+   "Motor controllers": [
+    "bought",
+    54801
+   ],
+   "Propellers, pairs": [
+    "bought",
+    40118
+   ],
+   "Main battery": [
+    "bought",
+    88320
+   ],
+   "Backup battery": [
+    "bought",
+    2400
+   ],
+   "Autopilot": [
+    "bought",
+    40607
+   ],
+   "Satellite receivers": [
+    "bought",
+    68928
+   ],
+   "Satellite antennas": [
+    "bought",
+    13440
+   ],
+   "Radio, with its ground unit": [
+    "bought",
+    75051
+   ],
+   "Height sensor": [
+    "bought",
+    33312
+   ],
+   "Power sensor": [
+    "bought",
+    5280
+   ],
+   "Power board": [
+    "bought",
+    3743
+   ],
+   "5 V converters": [
+    "bought",
+    7197
+   ],
+   "Sensor converter": [
+    "bought",
+    4320
+   ],
+   "Small computer": [
+    "bought",
+    16426
+   ],
+   "Its carrier board and cooler": [
+    "bought",
+    2880
+   ],
+   "Lights": [
+    "bought",
+    17280
+   ],
+   "Airspeed sensor": [
+    "bought",
+    12480
+   ],
+   "Wing servos": [
+    "bought",
+    20160
+   ],
+   "Tail servos": [
+    "bought",
+    13246
+   ],
+   "Parachute": [
+    "bought",
+    364800
+   ],
+   "Freight and insurance": [
+    "import",
+    162525
+   ],
+   "Customs duty": [
+    "import",
+    134402
+   ],
+   "Carbon tubes": [
+    "frame materials",
+    44244
+   ],
+   "Cloth, foam core and resin": [
+    "frame materials",
+    24150
+   ],
+   "Shaped foam": [
+    "frame materials",
+    1079
+   ],
+   "Printed parts": [
+    "frame materials",
+    6552
+   ],
+   "Aluminium": [
+    "frame materials",
+    4798
+   ],
+   "Wires and connectors": [
+    "frame materials",
+    18000
+   ],
+   "Payload quick-release": [
+    "frame materials",
+    20000
+   ],
+   "Cases, mounts and cooling": [
+    "frame materials",
+    15000
+   ],
+   "Bolts, pins and inserts": [
+    "frame materials",
+    9000
+   ],
+   "Hinges, horns and glue": [
+    "frame materials",
+    10000
+   ],
+   "Machining": [
+    "work",
+    210000
+   ],
+   "Laminating": [
+    "work",
+    170000
+   ],
+   "Assembly and wiring": [
+    "work",
+    140000
+   ],
+   "Testing and first flights": [
+    "work",
+    80000
+   ]
+  }
+ },
+ "ten": {
+  "low": {
+   "Motors": [
+    "bought",
+    34067
+   ],
+   "Motor controllers": [
+    "bought",
+    31249
+   ],
+   "Propellers, pairs": [
+    "bought",
+    15638
+   ],
+   "Main battery": [
+    "bought",
+    50830
+   ],
+   "Backup battery": [
+    "bought",
+    1173
+   ],
+   "Autopilot": [
+    "bought",
+    18298
+   ],
+   "Satellite receivers": [
+    "bought",
+    39098
+   ],
+   "Satellite antennas": [
+    "bought",
+    4692
+   ],
+   "Radio, with its ground unit": [
+    "bought",
+    23382
+   ],
+   "Height sensor": [
+    "bought",
+    21818
+   ],
+   "Power sensor": [
+    "bought",
+    3523
+   ],
+   "Power board": [
+    "bought",
+    2345
+   ],
+   "5 V converters": [
+    "bought",
+    4246
+   ],
+   "Sensor converter": [
+    "bought",
+    1955
+   ],
+   "Small computer": [
+    "bought",
+    6916
+   ],
+   "Its carrier board and cooler": [
+    "bought",
+    1408
+   ],
+   "Lights": [
+    "bought",
+    7038
+   ],
+   "Airspeed sensor": [
+    "bought",
+    5474
+   ],
+   "Wing servos": [
+    "bought",
+    11728
+   ],
+   "Tail servos": [
+    "bought",
+    6254
+   ],
+   "Parachute": [
+    "bought",
+    117300
+   ],
+   "Freight and insurance": [
+    "import",
+    25276
+   ],
+   "Customs duty": [
+    "import",
+    16671
+   ],
+   "Carbon tubes": [
+    "frame materials",
+    14575
+   ],
+   "Cloth, foam core and resin": [
+    "frame materials",
+    9056
+   ],
+   "Shaped foam": [
+    "frame materials",
+    270
+   ],
+   "Printed parts": [
+    "frame materials",
+    1872
+   ],
+   "Aluminium": [
+    "frame materials",
+    2132
+   ],
+   "Wires and connectors": [
+    "frame materials",
+    6000
+   ],
+   "Payload quick-release": [
+    "frame materials",
+    4000
+   ],
+   "Cases, mounts and cooling": [
+    "frame materials",
+    3000
+   ],
+   "Bolts, pins and inserts": [
+    "frame materials",
+    3000
+   ],
+   "Hinges, horns and glue": [
+    "frame materials",
+    3000
+   ],
+   "Machining": [
+    "work",
+    5670
+   ],
+   "Laminating": [
+    "work",
+    16000
+   ],
+   "Assembly and wiring": [
+    "work",
+    12000
+   ],
+   "Testing and first flights": [
+    "work",
+    3200
+   ]
+  },
+  "expected": {
+   "Motors": [
+    "bought",
+    42662
+   ],
+   "Motor controllers": [
+    "bought",
+    34153
+   ],
+   "Propellers, pairs": [
+    "bought",
+    29057
+   ],
+   "Main battery": [
+    "bought",
+    63246
+   ],
+   "Backup battery": [
+    "bought",
+    1538
+   ],
+   "Autopilot": [
+    "bought",
+    24614
+   ],
+   "Satellite receivers": [
+    "bought",
+    42732
+   ],
+   "Satellite antennas": [
+    "bought",
+    7692
+   ],
+   "Radio, with its ground unit": [
+    "bought",
+    32635
+   ],
+   "Height sensor": [
+    "bought",
+    23846
+   ],
+   "Power sensor": [
+    "bought",
+    4298
+   ],
+   "Power board": [
+    "bought",
+    3332
+   ],
+   "5 V converters": [
+    "bought",
+    5310
+   ],
+   "Sensor converter": [
+    "bought",
+    2991
+   ],
+   "Small computer": [
+    "bought",
+    13472
+   ],
+   "Its carrier board and cooler": [
+    "bought",
+    1709
+   ],
+   "Lights": [
+    "bought",
+    11538
+   ],
+   "Airspeed sensor": [
+    "bought",
+    7692
+   ],
+   "Wing servos": [
+    "bought",
+    12820
+   ],
+   "Tail servos": [
+    "bought",
+    6837
+   ],
+   "Parachute": [
+    "bought",
+    188030
+   ],
+   "Freight and insurance": [
+    "import",
+    54752
+   ],
+   "Customs duty": [
+    "import",
+    75072
+   ],
+   "Carbon tubes": [
+    "frame materials",
+    21719
+   ],
+   "Cloth, foam core and resin": [
+    "frame materials",
+    15094
+   ],
+   "Shaped foam": [
+    "frame materials",
+    539
+   ],
+   "Printed parts": [
+    "frame materials",
+    3744
+   ],
+   "Aluminium": [
+    "frame materials",
+    2666
+   ],
+   "Wires and connectors": [
+    "frame materials",
+    10000
+   ],
+   "Payload quick-release": [
+    "frame materials",
+    8000
+   ],
+   "Cases, mounts and cooling": [
+    "frame materials",
+    6000
+   ],
+   "Bolts, pins and inserts": [
+    "frame materials",
+    5000
+   ],
+   "Hinges, horns and glue": [
+    "frame materials",
+    5000
+   ],
+   "Machining": [
+    "work",
+    16800
+   ],
+   "Laminating": [
+    "work",
+    36000
+   ],
+   "Assembly and wiring": [
+    "work",
+    27000
+   ],
+   "Testing and first flights": [
+    "work",
+    8400
+   ]
+  },
+  "high": {
+   "Motors": [
+    "bought",
+    63940
+   ],
+   "Motor controllers": [
+    "bought",
+    54801
+   ],
+   "Propellers, pairs": [
+    "bought",
+    40118
+   ],
+   "Main battery": [
+    "bought",
+    88320
+   ],
+   "Backup battery": [
+    "bought",
+    2400
+   ],
+   "Autopilot": [
+    "bought",
+    40607
+   ],
+   "Satellite receivers": [
+    "bought",
+    68928
+   ],
+   "Satellite antennas": [
+    "bought",
+    13440
+   ],
+   "Radio, with its ground unit": [
+    "bought",
+    75051
+   ],
+   "Height sensor": [
+    "bought",
+    33312
+   ],
+   "Power sensor": [
+    "bought",
+    5280
+   ],
+   "Power board": [
+    "bought",
+    3743
+   ],
+   "5 V converters": [
+    "bought",
+    7197
+   ],
+   "Sensor converter": [
+    "bought",
+    4320
+   ],
+   "Small computer": [
+    "bought",
+    16426
+   ],
+   "Its carrier board and cooler": [
+    "bought",
+    2880
+   ],
+   "Lights": [
+    "bought",
+    17280
+   ],
+   "Airspeed sensor": [
+    "bought",
+    12480
+   ],
+   "Wing servos": [
+    "bought",
+    20160
+   ],
+   "Tail servos": [
+    "bought",
+    13246
+   ],
+   "Parachute": [
+    "bought",
+    364800
+   ],
+   "Freight and insurance": [
+    "import",
+    162525
+   ],
+   "Customs duty": [
+    "import",
+    134402
+   ],
+   "Carbon tubes": [
+    "frame materials",
+    44244
+   ],
+   "Cloth, foam core and resin": [
+    "frame materials",
+    24150
+   ],
+   "Shaped foam": [
+    "frame materials",
+    1079
+   ],
+   "Printed parts": [
+    "frame materials",
+    6552
+   ],
+   "Aluminium": [
+    "frame materials",
+    4798
+   ],
+   "Wires and connectors": [
+    "frame materials",
+    18000
+   ],
+   "Payload quick-release": [
+    "frame materials",
+    20000
+   ],
+   "Cases, mounts and cooling": [
+    "frame materials",
+    15000
+   ],
+   "Bolts, pins and inserts": [
+    "frame materials",
+    9000
+   ],
+   "Hinges, horns and glue": [
+    "frame materials",
+    10000
+   ],
+   "Machining": [
+    "work",
+    84000
+   ],
+   "Laminating": [
+    "work",
+    110000
+   ],
+   "Assembly and wiring": [
+    "work",
+    80000
+   ],
+   "Testing and first flights": [
+    "work",
+    30000
+   ]
+  }
+ },
+ "lidar": {
+  "low": 2977695,
+  "expected": 4232004,
+  "high": 7352640
+ },
+ "to_operate": {
+  "low": 116037,
+  "expected": 182796,
+  "high": 310158
+ },
+ "gst_in": 158075,
+ "gst_in_lidar": 761761,
+ "rivals": {
+  "Quantum Systems Trinity Pro, aircraft only": [
+   1975054,
+   2320642
+  ],
+  "WingtraRAY, aircraft only": [
+   2145990,
+   2145990
+  ],
+  "DeltaQuad Pro, older than the Evo": [
+   1114800,
+   1579300
+  ],
+  "ideaForge SWITCH": [
+   6000000,
+   6000000
+  ]
+ }
+}

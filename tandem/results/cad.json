@@ -1,0 +1,5088 @@
+{
+ "inputs": {
+  "tandem/drawing.json": "8bb56bce615490a0769938df6ef71b93775c0ab1a631b403ef9db16e1a408041",
+  "tandem/design.json": "1797c5c46d981cde6f3a4297814a310ef72ebb1c9f43c670f013bbc98c406a1e",
+  "tandem/build.py": "8778260e8060d0b1c938de4fbc778cd9f1aa2c5bd078979781ef97108a06f6d6",
+  "tandem/sizing.py": "62cdfe52c1c9e57db86d3bb99a71ecca425faf2da11c595154f2baceb5cbad15",
+  "compact/drawing.json": "7f9866163bbecfdf149ae04cd67f249a37abd68695e72b291b9bb517f768a9e2",
+  "compact/design.json": "fc7c35b95b9c2df6c8c6504128a71086cdfdd690195875a26add7047e3afe180",
+  "compact/requirements.json": "193ae43f30bed801d102690f36738470d2891e5dc86253060bbcb1cc8e4098b9",
+  "compact/build.py": "32c95541c2b6e5ad114ee68589c0e012f6679c3939eb80d4952cf51d70515731",
+  "compact/sizing.py": "b82e0d274b2400924d5dc252929d5713b5ba565dfcb1810c75e332d801dbb5b9",
+  "winged/build.py": "46c89726d0888b8f2328575a4e197c9e526ae84d336e3b0b3dc4df18ebe540cd",
+  "winged/design.json": "35a68eb773b3d94f5491db52611a1307d8560c9dc4cdbdac0328996de953eee9",
+  "winged/guards.py": "dae70bd012c36cb119262dafbe8cb5e9f88fc42436fa5f223709dfb005d5850f",
+  "winged/stress.json": "e193899006ae6bc0b0dea95becb283989636bfc053fd2f353f48d2ecbe4f7aa4",
+  "winged/shared_rotors.py": "c417981a4d6747051ad3ad0f0f7493feb190da0dd40228cdc428244ed2e2e2b2",
+  "winged/sizing.py": "18051b370c5b4a263b67a875df05562a6149cbefe67898c39d8fe2b5275444f9",
+  "cad/rev5/build.py": "9a5eac19f8bb3cc11c19d5b87b62d0e078ecfd132489ff7274fcf260b69010e6",
+  "design/parts.json": "53db306163ce5b87fffd1edba9b91f78c370d5722cfd1f93788459d01c1401ea"
+ },
+ "cad_sha256": "a3eea1fd7d65930512940b60d1c7051d996f9bec6414fdf7d7856ed3742ff209",
+ "checks": [
+  {
+   "what": "parts joined to the frame",
+   "result": "198 of 198",
+   "needed": "all",
+   "passes": true
+  },
+  {
+   "what": "overlapping parts",
+   "result": "0",
+   "needed": "0",
+   "passes": true
+  },
+  {
+   "what": "worst-case weight, kg",
+   "result": "13.75",
+   "needed": "at most 12",
+   "passes": false
+  },
+  {
+   "what": "steady in flight: balance point ahead of the neutral one, mean chords",
+   "result": "0.10 with payload, 0.10 without",
+   "needed": "at least 0.05",
+   "passes": true
+  },
+  {
+   "what": "balance point in hover, mm forward of the rotors' centre",
+   "result": "0 with payload, 0 without",
+   "needed": "within 20",
+   "passes": true
+  },
+  {
+   "what": "sideways balance, mm",
+   "result": "-2",
+   "needed": "within 20",
+   "passes": true
+  },
+  {
+   "what": "smallest rotor gap over the swivels' travel, mm",
+   "result": "51, rear left at -5 degrees to boom_left_rear",
+   "needed": "at least 50",
+   "passes": true
+  },
+  {
+   "what": "swivels turn freely over their travel",
+   "result": "free",
+   "needed": "free",
+   "passes": true
+  },
+  {
+   "what": "lowest rotor above the ground, mm",
+   "result": "403",
+   "needed": "at least 200",
+   "passes": true
+  },
+  {
+   "what": "tips over when standing, degrees",
+   "result": "32 with payload, 31 without",
+   "needed": "at least 30",
+   "passes": true
+  },
+  {
+   "what": "lowest part above the ground, legs aside, mm",
+   "result": "183, payload",
+   "needed": "at least 50",
+   "passes": true
+  },
+  {
+   "what": "the same with the legs fully in, mm",
+   "result": "13",
+   "needed": "at least 10",
+   "passes": true
+  },
+  {
+   "what": "legs have room to slide, mm",
+   "result": "170",
+   "needed": "at least 170",
+   "passes": true
+  },
+  {
+   "what": "stall speed with the drawn weight, m/s",
+   "result": "14.4; 14.8 at the worst-case weight",
+   "needed": "at most 14.5",
+   "passes": true
+  },
+  {
+   "what": "the front wing stalls first",
+   "result": "front at 14.4 m/s, rear at 12.5",
+   "needed": "front at the higher speed",
+   "passes": true
+  },
+  {
+   "what": "fin area x arm, m3",
+   "result": "0.089",
+   "needed": "at least 0.086",
+   "passes": true
+  },
+  {
+   "what": "sensor's view, 40 degrees either side of straight down",
+   "result": "clear",
+   "needed": "clear",
+   "passes": true
+  },
+  {
+   "what": "parachute's way out",
+   "result": "clear",
+   "needed": "clear",
+   "passes": true
+  },
+  {
+   "what": "way out for battery and payload",
+   "result": "clear",
+   "needed": "clear, no tools",
+   "passes": true
+  },
+  {
+   "what": "longest carried piece, m",
+   "result": "1.42, backbone",
+   "needed": "at most 1.5",
+   "passes": true
+  },
+  {
+   "what": "highest tube bending stress by hand x 1.5, MPa",
+   "result": "324, front wing spar at the middle",
+   "needed": "at most 450",
+   "passes": true
+  },
+  {
+   "what": "booms away from the rotors' cruise speed, turns a second",
+   "result": "59, front boom end, against 47",
+   "needed": "at least 20% apart",
+   "passes": true
+  },
+  {
+   "what": "lift in reserve at 2000 m, thrust over weight",
+   "result": "1.45",
+   "needed": "at least 1.5",
+   "passes": false
+  },
+  {
+   "what": "battery current in hover, A",
+   "result": "52; 56 at the worst-case weight",
+   "needed": "at most 51",
+   "passes": false
+  },
+  {
+   "what": "survey line with the drawn weight and drag, km",
+   "result": "38.4; 36.8 at the worst-case weight",
+   "needed": "at least 50",
+   "passes": false
+  },
+  {
+   "what": "thinnest wall, mm",
+   "result": "carbon_tube 1.00, layup 2.00, aluminium 1.70, printed 1.60, fairing_foam 2.03, foam_column 22.99, carbon_plate 1.00",
+   "needed": "printed 1.5, aluminium 1.5, tube 1, cloth over foam 2 and as its material says, flat plate and strip 1 to 10",
+   "passes": true
+  },
+  {
+   "what": "tubes are sold in this size, printed parts fit the printer",
+   "result": "tubes 18/15, 22/20, 25/22, 25/23, 30/27, 35/32",
+   "needed": "outside/inside 5/3, 6/4, 7/5, 8/6, 10/9, 10/8, 12/11, 12/10, 14/12, 15/12, 16/14, 18/16, 18/15, 20/18, 20/17, 22/20, 25/23, 25/22, 30/27, 35/32, 40/37, 50/47, 60/57; up to 2000 long; print up to 375 x 370 x 274",
+   "passes": true
+  }
+ ],
+ "mass": {
+  "total_kg": 13.0162,
+  "worst_case_kg": 13.7463,
+  "balance_mm": [
+   0.0,
+   -2.3169,
+   -39.7847
+  ],
+  "balance_without_payload_mm": [
+   0.0,
+   -2.6187,
+   -16.7673
+  ],
+  "groups_kg": {
+   "backbone and sleeves": 0.2928,
+   "spar tubes": 0.5732,
+   "wing skins": 1.4792,
+   "ribs": 0.1604,
+   "equipment": 1.0158,
+   "patches under the wing": 0.1427,
+   "saddles and hangers": 0.5105,
+   "fins and post": 0.3081,
+   "booms": 0.5368,
+   "swivels": 0.4932,
+   "lift motors": 1.092,
+   "fairings": 0.3503,
+   "landing legs": 0.6242,
+   "pod and shelf": 0.2437,
+   "batteries": 2.737,
+   "payload plate": 0.0164,
+   "payload": 1.5,
+   "not drawn: wires and connectors": 0.45,
+   "not drawn: payload quick-release": 0.09,
+   "not drawn: cases, mounts and cooling": 0.1,
+   "not drawn: bolts, pins and inserts": 0.15,
+   "not drawn: hinges, horns and glue": 0.15
+  },
+  "items": [
+   {
+    "name": "backbone_rear",
+    "group": "backbone and sleeves",
+    "kg": 0.2928,
+    "tolerance_kg": 0.0088,
+    "at_mm": [
+     -116.6009,
+     0.0,
+     -27.0
+    ]
+   },
+   {
+    "name": "spar_centre_front",
+    "group": "spar tubes",
+    "kg": 0.1094,
+    "tolerance_kg": 0.0033,
+    "at_mm": [
+     548.4982,
+     0.0,
+     7.6242
+    ]
+   },
+   {
+    "name": "wing_skin_centre_front",
+    "group": "wing skins",
+    "kg": 0.3106,
+    "tolerance_kg": 0.0093,
+    "at_mm": [
+     511.0773,
+     0.0,
+     5.414
+    ]
+   },
+   {
+    "name": "wing_skin_left_front",
+    "group": "wing skins",
+    "kg": 0.1628,
+    "tolerance_kg": 0.0049,
+    "at_mm": [
+     511.0773,
+     780.0,
+     5.414
+    ]
+   },
+   {
+    "name": "wing_skin_right_front",
+    "group": "wing skins",
+    "kg": 0.1628,
+    "tolerance_kg": 0.0049,
+    "at_mm": [
+     511.0773,
+     -780.0,
+     5.414
+    ]
+   },
+   {
+    "name": "spar_left_front",
+    "group": "spar tubes",
+    "kg": 0.0761,
+    "tolerance_kg": 0.0023,
+    "at_mm": [
+     548.4982,
+     780.0,
+     7.6242
+    ]
+   },
+   {
+    "name": "spar_sleeve_left_front",
+    "group": "spar tubes",
+    "kg": 0.0132,
+    "tolerance_kg": 0.0004,
+    "at_mm": [
+     548.4982,
+     460.0,
+     7.6242
+    ]
+   },
+   {
+    "name": "spar_right_front",
+    "group": "spar tubes",
+    "kg": 0.0761,
+    "tolerance_kg": 0.0023,
+    "at_mm": [
+     548.4982,
+     -780.0,
+     7.6242
+    ]
+   },
+   {
+    "name": "spar_sleeve_right_front",
+    "group": "spar tubes",
+    "kg": 0.0132,
+    "tolerance_kg": 0.0004,
+    "at_mm": [
+     548.4982,
+     -460.0,
+     7.6242
+    ]
+   },
+   {
+    "name": "rib_centre_0_front",
+    "group": "ribs",
+    "kg": 0.0051,
+    "tolerance_kg": 0.0002,
+    "at_mm": [
+     528.962,
+     -458.0,
+     6.267
+    ]
+   },
+   {
+    "name": "rib_centre_1_front",
+    "group": "ribs",
+    "kg": 0.0051,
+    "tolerance_kg": 0.0002,
+    "at_mm": [
+     528.962,
+     -426.4,
+     6.267
+    ]
+   },
+   {
+    "name": "rib_centre_2_front",
+    "group": "ribs",
+    "kg": 0.0051,
+    "tolerance_kg": 0.0002,
+    "at_mm": [
+     528.962,
+     -392.4,
+     6.267
+    ]
+   },
+   {
+    "name": "rib_centre_3_front",
+    "group": "ribs",
+    "kg": 0.0051,
+    "tolerance_kg": 0.0002,
+    "at_mm": [
+     528.962,
+     -17.0,
+     6.267
+    ]
+   },
+   {
+    "name": "rib_centre_4_front",
+    "group": "ribs",
+    "kg": 0.0051,
+    "tolerance_kg": 0.0002,
+    "at_mm": [
+     528.962,
+     0.0,
+     6.267
+    ]
+   },
+   {
+    "name": "rib_centre_5_front",
+    "group": "ribs",
+    "kg": 0.0051,
+    "tolerance_kg": 0.0002,
+    "at_mm": [
+     528.962,
+     17.0,
+     6.267
+    ]
+   },
+   {
+    "name": "rib_centre_6_front",
+    "group": "ribs",
+    "kg": 0.0051,
+    "tolerance_kg": 0.0002,
+    "at_mm": [
+     528.962,
+     392.4,
+     6.267
+    ]
+   },
+   {
+    "name": "rib_centre_7_front",
+    "group": "ribs",
+    "kg": 0.0051,
+    "tolerance_kg": 0.0002,
+    "at_mm": [
+     528.962,
+     426.4,
+     6.267
+    ]
+   },
+   {
+    "name": "rib_centre_8_front",
+    "group": "ribs",
+    "kg": 0.0051,
+    "tolerance_kg": 0.0002,
+    "at_mm": [
+     528.962,
+     458.0,
+     6.267
+    ]
+   },
+   {
+    "name": "rib_left_9_front",
+    "group": "ribs",
+    "kg": 0.0018,
+    "tolerance_kg": 0.0001,
+    "at_mm": [
+     528.962,
+     462.0,
+     6.267
+    ]
+   },
+   {
+    "name": "rib_left_10_front",
+    "group": "ribs",
+    "kg": 0.0018,
+    "tolerance_kg": 0.0001,
+    "at_mm": [
+     528.962,
+     674.0,
+     6.267
+    ]
+   },
+   {
+    "name": "rib_left_11_front",
+    "group": "ribs",
+    "kg": 0.0018,
+    "tolerance_kg": 0.0001,
+    "at_mm": [
+     528.962,
+     886.0,
+     6.267
+    ]
+   },
+   {
+    "name": "rib_left_12_front",
+    "group": "ribs",
+    "kg": 0.0018,
+    "tolerance_kg": 0.0001,
+    "at_mm": [
+     528.962,
+     1098.0,
+     6.267
+    ]
+   },
+   {
+    "name": "rib_right_13_front",
+    "group": "ribs",
+    "kg": 0.0018,
+    "tolerance_kg": 0.0001,
+    "at_mm": [
+     528.962,
+     -462.0,
+     6.267
+    ]
+   },
+   {
+    "name": "rib_right_14_front",
+    "group": "ribs",
+    "kg": 0.0018,
+    "tolerance_kg": 0.0001,
+    "at_mm": [
+     528.962,
+     -674.0,
+     6.267
+    ]
+   },
+   {
+    "name": "rib_right_15_front",
+    "group": "ribs",
+    "kg": 0.0018,
+    "tolerance_kg": 0.0001,
+    "at_mm": [
+     528.962,
+     -886.0,
+     6.267
+    ]
+   },
+   {
+    "name": "rib_right_16_front",
+    "group": "ribs",
+    "kg": 0.0018,
+    "tolerance_kg": 0.0001,
+    "at_mm": [
+     528.962,
+     -1098.0,
+     6.267
+    ]
+   },
+   {
+    "name": "servo_left_front",
+    "group": "equipment",
+    "kg": 0.02,
+    "tolerance_kg": 0.001,
+    "at_mm": [
+     516.6182,
+     689.75,
+     7.6242
+    ]
+   },
+   {
+    "name": "servo_right_front",
+    "group": "equipment",
+    "kg": 0.02,
+    "tolerance_kg": 0.001,
+    "at_mm": [
+     516.6182,
+     -689.75,
+     7.6242
+    ]
+   },
+   {
+    "name": "patch_saddle_left_fore_front",
+    "group": "patches under the wing",
+    "kg": 0.0093,
+    "tolerance_kg": 0.0003,
+    "at_mm": [
+     563.8982,
+     409.4,
+     -6.0663
+    ]
+   },
+   {
+    "name": "saddle_left_fore_front",
+    "group": "saddles and hangers",
+    "kg": 0.0273,
+    "tolerance_kg": 0.0008,
+    "at_mm": [
+     563.8683,
+     409.4,
+     -24.6768
+    ]
+   },
+   {
+    "name": "patch_saddle_left_aft_front",
+    "group": "patches under the wing",
+    "kg": 0.0093,
+    "tolerance_kg": 0.0003,
+    "at_mm": [
+     455.8982,
+     409.4,
+     -1.9422
+    ]
+   },
+   {
+    "name": "saddle_left_aft_front",
+    "group": "saddles and hangers",
+    "kg": 0.0338,
+    "tolerance_kg": 0.001,
+    "at_mm": [
+     455.8838,
+     409.4,
+     -20.9166
+    ]
+   },
+   {
+    "name": "patch_saddle_right_fore_front",
+    "group": "patches under the wing",
+    "kg": 0.0093,
+    "tolerance_kg": 0.0003,
+    "at_mm": [
+     563.8982,
+     -409.4,
+     -6.0663
+    ]
+   },
+   {
+    "name": "saddle_right_fore_front",
+    "group": "saddles and hangers",
+    "kg": 0.0273,
+    "tolerance_kg": 0.0008,
+    "at_mm": [
+     563.8683,
+     -409.4,
+     -24.6768
+    ]
+   },
+   {
+    "name": "patch_saddle_right_aft_front",
+    "group": "patches under the wing",
+    "kg": 0.0093,
+    "tolerance_kg": 0.0003,
+    "at_mm": [
+     455.8982,
+     -409.4,
+     -1.9422
+    ]
+   },
+   {
+    "name": "saddle_right_aft_front",
+    "group": "saddles and hangers",
+    "kg": 0.0338,
+    "tolerance_kg": 0.001,
+    "at_mm": [
+     455.8838,
+     -409.4,
+     -20.9166
+    ]
+   },
+   {
+    "name": "patch_saddle_middle_fore_front",
+    "group": "patches under the wing",
+    "kg": 0.0191,
+    "tolerance_kg": 0.0006,
+    "at_mm": [
+     560.8982,
+     0.0,
+     -6.6912
+    ]
+   },
+   {
+    "name": "saddle_middle_fore_front",
+    "group": "saddles and hangers",
+    "kg": 0.0257,
+    "tolerance_kg": 0.0008,
+    "at_mm": [
+     563.8445,
+     0.0,
+     -24.1112
+    ]
+   },
+   {
+    "name": "patch_saddle_middle_aft_front",
+    "group": "patches under the wing",
+    "kg": 0.0191,
+    "tolerance_kg": 0.0006,
+    "at_mm": [
+     455.8982,
+     0.0,
+     -2.7238
+    ]
+   },
+   {
+    "name": "saddle_middle_aft_front",
+    "group": "saddles and hangers",
+    "kg": 0.0327,
+    "tolerance_kg": 0.001,
+    "at_mm": [
+     455.8731,
+     0.0,
+     -20.3454
+    ]
+   },
+   {
+    "name": "spar_centre_rear",
+    "group": "spar tubes",
+    "kg": 0.0929,
+    "tolerance_kg": 0.0028,
+    "at_mm": [
+     -653.7518,
+     0.0,
+     129.357
+    ]
+   },
+   {
+    "name": "wing_skin_centre_rear",
+    "group": "wing skins",
+    "kg": 0.3812,
+    "tolerance_kg": 0.0114,
+    "at_mm": [
+     -699.2809,
+     0.0,
+     126.597
+    ]
+   },
+   {
+    "name": "wing_skin_left_rear",
+    "group": "wing skins",
+    "kg": 0.2309,
+    "tolerance_kg": 0.0069,
+    "at_mm": [
+     -699.2809,
+     830.0,
+     126.597
+    ]
+   },
+   {
+    "name": "wing_skin_right_rear",
+    "group": "wing skins",
+    "kg": 0.2309,
+    "tolerance_kg": 0.0069,
+    "at_mm": [
+     -699.2809,
+     -830.0,
+     126.597
+    ]
+   },
+   {
+    "name": "spar_left_rear",
+    "group": "spar tubes",
+    "kg": 0.0747,
+    "tolerance_kg": 0.0022,
+    "at_mm": [
+     -653.7518,
+     830.0,
+     129.357
+    ]
+   },
+   {
+    "name": "spar_sleeve_left_rear",
+    "group": "spar tubes",
+    "kg": 0.0214,
+    "tolerance_kg": 0.0006,
+    "at_mm": [
+     -653.7518,
+     460.0,
+     129.357
+    ]
+   },
+   {
+    "name": "spar_right_rear",
+    "group": "spar tubes",
+    "kg": 0.0747,
+    "tolerance_kg": 0.0022,
+    "at_mm": [
+     -653.7518,
+     -830.0,
+     129.357
+    ]
+   },
+   {
+    "name": "spar_sleeve_right_rear",
+    "group": "spar tubes",
+    "kg": 0.0214,
+    "tolerance_kg": 0.0006,
+    "at_mm": [
+     -653.7518,
+     -460.0,
+     129.357
+    ]
+   },
+   {
+    "name": "rib_centre_0_rear",
+    "group": "ribs",
+    "kg": 0.0085,
+    "tolerance_kg": 0.0003,
+    "at_mm": [
+     -679.6912,
+     -458.0,
+     127.6227
+    ]
+   },
+   {
+    "name": "rib_centre_1_rear",
+    "group": "ribs",
+    "kg": 0.0085,
+    "tolerance_kg": 0.0003,
+    "at_mm": [
+     -679.6912,
+     -426.4,
+     127.6227
+    ]
+   },
+   {
+    "name": "rib_centre_2_rear",
+    "group": "ribs",
+    "kg": 0.0085,
+    "tolerance_kg": 0.0003,
+    "at_mm": [
+     -679.6912,
+     -392.4,
+     127.6227
+    ]
+   },
+   {
+    "name": "rib_centre_3_rear",
+    "group": "ribs",
+    "kg": 0.0085,
+    "tolerance_kg": 0.0003,
+    "at_mm": [
+     -679.6912,
+     -17.0,
+     127.6227
+    ]
+   },
+   {
+    "name": "rib_centre_4_rear",
+    "group": "ribs",
+    "kg": 0.0085,
+    "tolerance_kg": 0.0003,
+    "at_mm": [
+     -679.6912,
+     0.0,
+     127.6227
+    ]
+   },
+   {
+    "name": "rib_centre_5_rear",
+    "group": "ribs",
+    "kg": 0.0085,
+    "tolerance_kg": 0.0003,
+    "at_mm": [
+     -679.6912,
+     17.0,
+     127.6227
+    ]
+   },
+   {
+    "name": "rib_centre_6_rear",
+    "group": "ribs",
+    "kg": 0.0085,
+    "tolerance_kg": 0.0003,
+    "at_mm": [
+     -679.6912,
+     392.4,
+     127.6227
+    ]
+   },
+   {
+    "name": "rib_centre_7_rear",
+    "group": "ribs",
+    "kg": 0.0085,
+    "tolerance_kg": 0.0003,
+    "at_mm": [
+     -679.6912,
+     426.4,
+     127.6227
+    ]
+   },
+   {
+    "name": "rib_centre_8_rear",
+    "group": "ribs",
+    "kg": 0.0085,
+    "tolerance_kg": 0.0003,
+    "at_mm": [
+     -679.6912,
+     458.0,
+     127.6227
+    ]
+   },
+   {
+    "name": "rib_left_9_rear",
+    "group": "ribs",
+    "kg": 0.0029,
+    "tolerance_kg": 0.0001,
+    "at_mm": [
+     -679.6912,
+     462.0,
+     127.6227
+    ]
+   },
+   {
+    "name": "rib_left_10_rear",
+    "group": "ribs",
+    "kg": 0.0029,
+    "tolerance_kg": 0.0001,
+    "at_mm": [
+     -679.6912,
+     707.3333,
+     127.6227
+    ]
+   },
+   {
+    "name": "rib_left_11_rear",
+    "group": "ribs",
+    "kg": 0.0029,
+    "tolerance_kg": 0.0001,
+    "at_mm": [
+     -679.6912,
+     952.6667,
+     127.6227
+    ]
+   },
+   {
+    "name": "rib_left_12_rear",
+    "group": "ribs",
+    "kg": 0.0029,
+    "tolerance_kg": 0.0001,
+    "at_mm": [
+     -679.6912,
+     1198.0,
+     127.6227
+    ]
+   },
+   {
+    "name": "rib_right_13_rear",
+    "group": "ribs",
+    "kg": 0.0029,
+    "tolerance_kg": 0.0001,
+    "at_mm": [
+     -679.6912,
+     -462.0,
+     127.6227
+    ]
+   },
+   {
+    "name": "rib_right_14_rear",
+    "group": "ribs",
+    "kg": 0.0029,
+    "tolerance_kg": 0.0001,
+    "at_mm": [
+     -679.6912,
+     -707.3333,
+     127.6227
+    ]
+   },
+   {
+    "name": "rib_right_15_rear",
+    "group": "ribs",
+    "kg": 0.0029,
+    "tolerance_kg": 0.0001,
+    "at_mm": [
+     -679.6912,
+     -952.6667,
+     127.6227
+    ]
+   },
+   {
+    "name": "rib_right_16_rear",
+    "group": "ribs",
+    "kg": 0.0029,
+    "tolerance_kg": 0.0001,
+    "at_mm": [
+     -679.6912,
+     -1198.0,
+     127.6227
+    ]
+   },
+   {
+    "name": "servo_left_rear",
+    "group": "equipment",
+    "kg": 0.02,
+    "tolerance_kg": 0.001,
+    "at_mm": [
+     -688.3318,
+     723.0833,
+     129.357
+    ]
+   },
+   {
+    "name": "servo_right_rear",
+    "group": "equipment",
+    "kg": 0.02,
+    "tolerance_kg": 0.001,
+    "at_mm": [
+     -688.3318,
+     -723.0833,
+     129.357
+    ]
+   },
+   {
+    "name": "patch_saddle_left_fore_rear",
+    "group": "patches under the wing",
+    "kg": 0.0093,
+    "tolerance_kg": 0.0003,
+    "at_mm": [
+     -624.8518,
+     409.4,
+     112.4309
+    ]
+   },
+   {
+    "name": "saddle_left_fore_rear",
+    "group": "saddles and hangers",
+    "kg": 0.0279,
+    "tolerance_kg": 0.0008,
+    "at_mm": [
+     -624.8755,
+     409.4,
+     93.6995
+    ]
+   },
+   {
+    "name": "patch_saddle_left_aft_rear",
+    "group": "patches under the wing",
+    "kg": 0.0093,
+    "tolerance_kg": 0.0003,
+    "at_mm": [
+     -777.8518,
+     409.4,
+     118.1394
+    ]
+   },
+   {
+    "name": "saddle_left_aft_rear",
+    "group": "saddles and hangers",
+    "kg": 0.0369,
+    "tolerance_kg": 0.0011,
+    "at_mm": [
+     -777.8633,
+     409.4,
+     98.6777
+    ]
+   },
+   {
+    "name": "patch_saddle_right_fore_rear",
+    "group": "patches under the wing",
+    "kg": 0.0093,
+    "tolerance_kg": 0.0003,
+    "at_mm": [
+     -624.8518,
+     -409.4,
+     112.4309
+    ]
+   },
+   {
+    "name": "saddle_right_fore_rear",
+    "group": "saddles and hangers",
+    "kg": 0.0279,
+    "tolerance_kg": 0.0008,
+    "at_mm": [
+     -624.8755,
+     -409.4,
+     93.6995
+    ]
+   },
+   {
+    "name": "patch_saddle_right_aft_rear",
+    "group": "patches under the wing",
+    "kg": 0.0093,
+    "tolerance_kg": 0.0003,
+    "at_mm": [
+     -777.8518,
+     -409.4,
+     118.1394
+    ]
+   },
+   {
+    "name": "saddle_right_aft_rear",
+    "group": "saddles and hangers",
+    "kg": 0.0369,
+    "tolerance_kg": 0.0011,
+    "at_mm": [
+     -777.8633,
+     -409.4,
+     98.6777
+    ]
+   },
+   {
+    "name": "patch_middle_rear",
+    "group": "patches under the wing",
+    "kg": 0.0298,
+    "tolerance_kg": 0.0009,
+    "at_mm": [
+     -692.8518,
+     0.0,
+     114.3495
+    ]
+   },
+   {
+    "name": "post_rear",
+    "group": "fins and post",
+    "kg": 0.0892,
+    "tolerance_kg": 0.0027,
+    "at_mm": [
+     -693.0732,
+     0.0,
+     50.7961
+    ]
+   },
+   {
+    "name": "post_block_fore_rear",
+    "group": "fins and post",
+    "kg": 0.0318,
+    "tolerance_kg": 0.001,
+    "at_mm": [
+     -617.1042,
+     0.0,
+     -11.5478
+    ]
+   },
+   {
+    "name": "post_block_aft_rear",
+    "group": "fins and post",
+    "kg": 0.0338,
+    "tolerance_kg": 0.001,
+    "at_mm": [
+     -706.0568,
+     0.0,
+     -10.9112
+    ]
+   },
+   {
+    "name": "satellite_antenna_1_rear",
+    "group": "equipment",
+    "kg": 0.032,
+    "tolerance_kg": 0.002,
+    "at_mm": [
+     -689.7103,
+     230.0,
+     135.4744
+    ]
+   },
+   {
+    "name": "satellite_antenna_2_rear",
+    "group": "equipment",
+    "kg": 0.032,
+    "tolerance_kg": 0.002,
+    "at_mm": [
+     -689.7103,
+     -230.0,
+     135.4744
+    ]
+   },
+   {
+    "name": "tip_fin_left_rear",
+    "group": "fins and post",
+    "kg": 0.067,
+    "tolerance_kg": 0.002,
+    "at_mm": [
+     -721.0611,
+     1207.6,
+     155.0
+    ]
+   },
+   {
+    "name": "tip_root_left_rear",
+    "group": "fins and post",
+    "kg": 0.0096,
+    "tolerance_kg": 0.0003,
+    "at_mm": [
+     -717.1431,
+     1201.6032,
+     127.6547
+    ]
+   },
+   {
+    "name": "tip_fin_right_rear",
+    "group": "fins and post",
+    "kg": 0.067,
+    "tolerance_kg": 0.002,
+    "at_mm": [
+     -721.0611,
+     -1207.6,
+     155.0
+    ]
+   },
+   {
+    "name": "tip_root_right_rear",
+    "group": "fins and post",
+    "kg": 0.0096,
+    "tolerance_kg": 0.0003,
+    "at_mm": [
+     -717.1431,
+     -1201.6032,
+     127.6547
+    ]
+   },
+   {
+    "name": "boom_left_front",
+    "group": "booms",
+    "kg": 0.1548,
+    "tolerance_kg": 0.0046,
+    "at_mm": [
+     722.4491,
+     409.4,
+     -29.0
+    ]
+   },
+   {
+    "name": "mount_front_left",
+    "group": "swivels",
+    "kg": 0.0197,
+    "tolerance_kg": 0.0006,
+    "at_mm": [
+     1030.0,
+     409.4,
+     -18.2678
+    ]
+   },
+   {
+    "name": "axle_front_left",
+    "group": "swivels",
+    "kg": 0.0027,
+    "tolerance_kg": 0.0001,
+    "at_mm": [
+     1030.0,
+     409.4,
+     -1.0
+    ]
+   },
+   {
+    "name": "cradle_front_left",
+    "group": "swivels",
+    "kg": 0.0193,
+    "tolerance_kg": 0.0006,
+    "at_mm": [
+     1035.9026,
+     412.8134,
+     20.7875
+    ]
+   },
+   {
+    "name": "motor_front_left",
+    "group": "lift motors",
+    "kg": 0.273,
+    "tolerance_kg": 0.0082,
+    "at_mm": [
+     1056.9588,
+     409.4,
+     56.8133
+    ]
+   },
+   {
+    "name": "servo_swivel_front_left",
+    "group": "swivels",
+    "kg": 0.072,
+    "tolerance_kg": 0.007,
+    "at_mm": [
+     1005.0,
+     417.4,
+     -60.2
+    ]
+   },
+   {
+    "name": "bracket_front_left",
+    "group": "swivels",
+    "kg": 0.0068,
+    "tolerance_kg": 0.0002,
+    "at_mm": [
+     994.0,
+     410.7341,
+     -33.0008
+    ]
+   },
+   {
+    "name": "link_front_left",
+    "group": "swivels",
+    "kg": 0.0028,
+    "tolerance_kg": 0.0001,
+    "at_mm": [
+     1011.8739,
+     434.4,
+     -23.5328
+    ]
+   },
+   {
+    "name": "cover_nose_front_left",
+    "group": "fairings",
+    "kg": 0.0015,
+    "tolerance_kg": 0.0,
+    "at_mm": [
+     1035.7085,
+     417.4,
+     -60.2
+    ]
+   },
+   {
+    "name": "cover_tail_front_left",
+    "group": "fairings",
+    "kg": 0.0021,
+    "tolerance_kg": 0.0001,
+    "at_mm": [
+     967.3013,
+     417.4,
+     -60.2
+    ]
+   },
+   {
+    "name": "boom_right_front",
+    "group": "booms",
+    "kg": 0.1548,
+    "tolerance_kg": 0.0046,
+    "at_mm": [
+     722.4491,
+     -409.4,
+     -29.0
+    ]
+   },
+   {
+    "name": "mount_front_right",
+    "group": "swivels",
+    "kg": 0.0197,
+    "tolerance_kg": 0.0006,
+    "at_mm": [
+     1030.0,
+     -409.4,
+     -18.2678
+    ]
+   },
+   {
+    "name": "axle_front_right",
+    "group": "swivels",
+    "kg": 0.0027,
+    "tolerance_kg": 0.0001,
+    "at_mm": [
+     1030.0,
+     -409.4,
+     -1.0
+    ]
+   },
+   {
+    "name": "cradle_front_right",
+    "group": "swivels",
+    "kg": 0.0193,
+    "tolerance_kg": 0.0006,
+    "at_mm": [
+     1035.9026,
+     -405.9866,
+     20.7875
+    ]
+   },
+   {
+    "name": "motor_front_right",
+    "group": "lift motors",
+    "kg": 0.273,
+    "tolerance_kg": 0.0082,
+    "at_mm": [
+     1056.9588,
+     -409.4,
+     56.8133
+    ]
+   },
+   {
+    "name": "servo_swivel_front_right",
+    "group": "swivels",
+    "kg": 0.072,
+    "tolerance_kg": 0.007,
+    "at_mm": [
+     1005.0,
+     -401.4,
+     -60.2
+    ]
+   },
+   {
+    "name": "bracket_front_right",
+    "group": "swivels",
+    "kg": 0.0068,
+    "tolerance_kg": 0.0002,
+    "at_mm": [
+     994.0,
+     -408.0659,
+     -33.0008
+    ]
+   },
+   {
+    "name": "link_front_right",
+    "group": "swivels",
+    "kg": 0.0028,
+    "tolerance_kg": 0.0001,
+    "at_mm": [
+     1011.8739,
+     -384.4,
+     -23.5328
+    ]
+   },
+   {
+    "name": "cover_nose_front_right",
+    "group": "fairings",
+    "kg": 0.0015,
+    "tolerance_kg": 0.0,
+    "at_mm": [
+     1035.7085,
+     -401.4,
+     -60.2
+    ]
+   },
+   {
+    "name": "cover_tail_front_right",
+    "group": "fairings",
+    "kg": 0.0021,
+    "tolerance_kg": 0.0001,
+    "at_mm": [
+     967.3013,
+     -401.4,
+     -60.2
+    ]
+   },
+   {
+    "name": "boom_left_rear",
+    "group": "booms",
+    "kg": 0.1136,
+    "tolerance_kg": 0.0034,
+    "at_mm": [
+     -807.9259,
+     409.4,
+     89.0
+    ]
+   },
+   {
+    "name": "mount_rear_left",
+    "group": "swivels",
+    "kg": 0.0197,
+    "tolerance_kg": 0.0006,
+    "at_mm": [
+     -1030.0,
+     409.4,
+     78.2678
+    ]
+   },
+   {
+    "name": "axle_rear_left",
+    "group": "swivels",
+    "kg": 0.0027,
+    "tolerance_kg": 0.0001,
+    "at_mm": [
+     -1030.0,
+     409.4,
+     61.0
+    ]
+   },
+   {
+    "name": "cradle_rear_left",
+    "group": "swivels",
+    "kg": 0.0193,
+    "tolerance_kg": 0.0006,
+    "at_mm": [
+     -1035.9026,
+     412.8134,
+     39.2125
+    ]
+   },
+   {
+    "name": "motor_rear_left",
+    "group": "lift motors",
+    "kg": 0.273,
+    "tolerance_kg": 0.0082,
+    "at_mm": [
+     -1056.9588,
+     409.4,
+     3.1867
+    ]
+   },
+   {
+    "name": "servo_swivel_rear_left",
+    "group": "swivels",
+    "kg": 0.072,
+    "tolerance_kg": 0.007,
+    "at_mm": [
+     -1005.0,
+     417.4,
+     120.2
+    ]
+   },
+   {
+    "name": "bracket_rear_left",
+    "group": "swivels",
+    "kg": 0.0068,
+    "tolerance_kg": 0.0002,
+    "at_mm": [
+     -994.0,
+     410.7341,
+     93.0008
+    ]
+   },
+   {
+    "name": "link_rear_left",
+    "group": "swivels",
+    "kg": 0.0028,
+    "tolerance_kg": 0.0001,
+    "at_mm": [
+     -1011.8738,
+     434.4,
+     83.533
+    ]
+   },
+   {
+    "name": "cover_nose_rear_left",
+    "group": "fairings",
+    "kg": 0.0015,
+    "tolerance_kg": 0.0,
+    "at_mm": [
+     -974.2915,
+     417.4,
+     120.2
+    ]
+   },
+   {
+    "name": "cover_tail_rear_left",
+    "group": "fairings",
+    "kg": 0.0021,
+    "tolerance_kg": 0.0001,
+    "at_mm": [
+     -1042.6987,
+     417.4,
+     120.2
+    ]
+   },
+   {
+    "name": "boom_right_rear",
+    "group": "booms",
+    "kg": 0.1136,
+    "tolerance_kg": 0.0034,
+    "at_mm": [
+     -807.9259,
+     -409.4,
+     89.0
+    ]
+   },
+   {
+    "name": "mount_rear_right",
+    "group": "swivels",
+    "kg": 0.0197,
+    "tolerance_kg": 0.0006,
+    "at_mm": [
+     -1030.0,
+     -409.4,
+     78.2678
+    ]
+   },
+   {
+    "name": "axle_rear_right",
+    "group": "swivels",
+    "kg": 0.0027,
+    "tolerance_kg": 0.0001,
+    "at_mm": [
+     -1030.0,
+     -409.4,
+     61.0
+    ]
+   },
+   {
+    "name": "cradle_rear_right",
+    "group": "swivels",
+    "kg": 0.0193,
+    "tolerance_kg": 0.0006,
+    "at_mm": [
+     -1035.9026,
+     -405.9866,
+     39.2125
+    ]
+   },
+   {
+    "name": "motor_rear_right",
+    "group": "lift motors",
+    "kg": 0.273,
+    "tolerance_kg": 0.0082,
+    "at_mm": [
+     -1056.9588,
+     -409.4,
+     3.1867
+    ]
+   },
+   {
+    "name": "servo_swivel_rear_right",
+    "group": "swivels",
+    "kg": 0.072,
+    "tolerance_kg": 0.007,
+    "at_mm": [
+     -1005.0,
+     -401.4,
+     120.2
+    ]
+   },
+   {
+    "name": "bracket_rear_right",
+    "group": "swivels",
+    "kg": 0.0068,
+    "tolerance_kg": 0.0002,
+    "at_mm": [
+     -994.0,
+     -408.0659,
+     93.0008
+    ]
+   },
+   {
+    "name": "link_rear_right",
+    "group": "swivels",
+    "kg": 0.0028,
+    "tolerance_kg": 0.0001,
+    "at_mm": [
+     -1011.8738,
+     -384.4,
+     83.533
+    ]
+   },
+   {
+    "name": "cover_nose_rear_right",
+    "group": "fairings",
+    "kg": 0.0015,
+    "tolerance_kg": 0.0,
+    "at_mm": [
+     -974.2915,
+     -401.4,
+     120.2
+    ]
+   },
+   {
+    "name": "cover_tail_rear_right",
+    "group": "fairings",
+    "kg": 0.0021,
+    "tolerance_kg": 0.0001,
+    "at_mm": [
+     -1042.6987,
+     -401.4,
+     120.2
+    ]
+   },
+   {
+    "name": "beam",
+    "group": "landing legs",
+    "kg": 0.1159,
+    "tolerance_kg": 0.0035,
+    "at_mm": [
+     258.0,
+     0.0,
+     2.5
+    ]
+   },
+   {
+    "name": "saddle_beam",
+    "group": "saddles and hangers",
+    "kg": 0.0521,
+    "tolerance_kg": 0.0016,
+    "at_mm": [
+     258.0,
+     0.0,
+     -12.1472
+    ]
+   },
+   {
+    "name": "beam_fairing_left",
+    "group": "landing legs",
+    "kg": 0.0216,
+    "tolerance_kg": 0.0006,
+    "at_mm": [
+     243.5598,
+     166.55,
+     2.5
+    ]
+   },
+   {
+    "name": "beam_fairing_right",
+    "group": "landing legs",
+    "kg": 0.0216,
+    "tolerance_kg": 0.0006,
+    "at_mm": [
+     243.5598,
+     -166.55,
+     2.5
+    ]
+   },
+   {
+    "name": "leg_guide_tail",
+    "group": "landing legs",
+    "kg": 0.0389,
+    "tolerance_kg": 0.0012,
+    "at_mm": [
+     -845.0,
+     0.0,
+     -100.5
+    ]
+   },
+   {
+    "name": "leg_piston_tail",
+    "group": "landing legs",
+    "kg": 0.0123,
+    "tolerance_kg": 0.0004,
+    "at_mm": [
+     -845.0,
+     0.0,
+     -202.5662
+    ]
+   },
+   {
+    "name": "leg_tail",
+    "group": "landing legs",
+    "kg": 0.0241,
+    "tolerance_kg": 0.0007,
+    "at_mm": [
+     -845.0,
+     0.0,
+     -323.5
+    ]
+   },
+   {
+    "name": "leg_collar_tail",
+    "group": "landing legs",
+    "kg": 0.0094,
+    "tolerance_kg": 0.0003,
+    "at_mm": [
+     -845.0,
+     0.0,
+     -264.8868
+    ]
+   },
+   {
+    "name": "leg_clamp_tail",
+    "group": "landing legs",
+    "kg": 0.0455,
+    "tolerance_kg": 0.0014,
+    "at_mm": [
+     -831.7673,
+     0.0,
+     -27.0
+    ]
+   },
+   {
+    "name": "leg_cap_tail",
+    "group": "landing legs",
+    "kg": 0.0108,
+    "tolerance_kg": 0.0003,
+    "at_mm": [
+     -845.0,
+     0.0,
+     65.6994
+    ]
+   },
+   {
+    "name": "leg_foam_tail",
+    "group": "fairings",
+    "kg": 0.0098,
+    "tolerance_kg": 0.0003,
+    "at_mm": [
+     -845.0,
+     0.0,
+     -63.0
+    ]
+   },
+   {
+    "name": "foot_tail",
+    "group": "landing legs",
+    "kg": 0.0104,
+    "tolerance_kg": 0.0003,
+    "at_mm": [
+     -845.0,
+     0.0,
+     -443.4277
+    ]
+   },
+   {
+    "name": "leg_fairing_upper_tail",
+    "group": "fairings",
+    "kg": 0.0164,
+    "tolerance_kg": 0.0005,
+    "at_mm": [
+     -859.5547,
+     0.0,
+     -151.0
+    ]
+   },
+   {
+    "name": "leg_fairing_top_tail",
+    "group": "fairings",
+    "kg": 0.0048,
+    "tolerance_kg": 0.0001,
+    "at_mm": [
+     -859.5547,
+     0.0,
+     25.0
+    ]
+   },
+   {
+    "name": "leg_fairing_lower_tail",
+    "group": "fairings",
+    "kg": 0.0273,
+    "tolerance_kg": 0.0008,
+    "at_mm": [
+     -862.1603,
+     0.0,
+     -342.5
+    ]
+   },
+   {
+    "name": "leg_fairing_floor_tail",
+    "group": "fairings",
+    "kg": 0.0014,
+    "tolerance_kg": 0.0,
+    "at_mm": [
+     -860.3818,
+     0.0,
+     -440.0
+    ]
+   },
+   {
+    "name": "leg_guide_front_left",
+    "group": "landing legs",
+    "kg": 0.0389,
+    "tolerance_kg": 0.0012,
+    "at_mm": [
+     258.0,
+     358.0,
+     -100.5
+    ]
+   },
+   {
+    "name": "leg_piston_front_left",
+    "group": "landing legs",
+    "kg": 0.0123,
+    "tolerance_kg": 0.0004,
+    "at_mm": [
+     258.0,
+     358.0,
+     -202.5662
+    ]
+   },
+   {
+    "name": "leg_front_left",
+    "group": "landing legs",
+    "kg": 0.0241,
+    "tolerance_kg": 0.0007,
+    "at_mm": [
+     258.0,
+     358.0,
+     -323.5
+    ]
+   },
+   {
+    "name": "leg_collar_front_left",
+    "group": "landing legs",
+    "kg": 0.0094,
+    "tolerance_kg": 0.0003,
+    "at_mm": [
+     258.0,
+     358.0,
+     -264.8868
+    ]
+   },
+   {
+    "name": "leg_clamp_front_left",
+    "group": "landing legs",
+    "kg": 0.0409,
+    "tolerance_kg": 0.0012,
+    "at_mm": [
+     258.0,
+     345.896,
+     2.5
+    ]
+   },
+   {
+    "name": "leg_cap_front_left",
+    "group": "landing legs",
+    "kg": 0.0108,
+    "tolerance_kg": 0.0003,
+    "at_mm": [
+     258.0,
+     358.0,
+     65.6994
+    ]
+   },
+   {
+    "name": "leg_foam_front_left",
+    "group": "landing legs",
+    "kg": 0.0098,
+    "tolerance_kg": 0.0003,
+    "at_mm": [
+     258.0,
+     358.0,
+     -63.0
+    ]
+   },
+   {
+    "name": "foot_front_left",
+    "group": "landing legs",
+    "kg": 0.0104,
+    "tolerance_kg": 0.0003,
+    "at_mm": [
+     258.0,
+     358.0,
+     -443.4277
+    ]
+   },
+   {
+    "name": "leg_fairing_upper_front_left",
+    "group": "fairings",
+    "kg": 0.0188,
+    "tolerance_kg": 0.0006,
+    "at_mm": [
+     243.4453,
+     358.0,
+     -136.25
+    ]
+   },
+   {
+    "name": "leg_fairing_top_front_left",
+    "group": "fairings",
+    "kg": 0.0025,
+    "tolerance_kg": 0.0001,
+    "at_mm": [
+     243.4453,
+     358.0,
+     39.75
+    ]
+   },
+   {
+    "name": "leg_fairing_lower_front_left",
+    "group": "fairings",
+    "kg": 0.0273,
+    "tolerance_kg": 0.0008,
+    "at_mm": [
+     240.8397,
+     358.0,
+     -342.5
+    ]
+   },
+   {
+    "name": "leg_fairing_floor_front_left",
+    "group": "fairings",
+    "kg": 0.0014,
+    "tolerance_kg": 0.0,
+    "at_mm": [
+     242.6182,
+     358.0,
+     -440.0
+    ]
+   },
+   {
+    "name": "leg_guide_front_right",
+    "group": "landing legs",
+    "kg": 0.0389,
+    "tolerance_kg": 0.0012,
+    "at_mm": [
+     258.0,
+     -358.0,
+     -100.5
+    ]
+   },
+   {
+    "name": "leg_piston_front_right",
+    "group": "landing legs",
+    "kg": 0.0123,
+    "tolerance_kg": 0.0004,
+    "at_mm": [
+     258.0,
+     -358.0,
+     -202.5662
+    ]
+   },
+   {
+    "name": "leg_front_right",
+    "group": "landing legs",
+    "kg": 0.0241,
+    "tolerance_kg": 0.0007,
+    "at_mm": [
+     258.0,
+     -358.0,
+     -323.5
+    ]
+   },
+   {
+    "name": "leg_collar_front_right",
+    "group": "landing legs",
+    "kg": 0.0094,
+    "tolerance_kg": 0.0003,
+    "at_mm": [
+     258.0,
+     -358.0,
+     -264.8868
+    ]
+   },
+   {
+    "name": "leg_clamp_front_right",
+    "group": "landing legs",
+    "kg": 0.0409,
+    "tolerance_kg": 0.0012,
+    "at_mm": [
+     258.0,
+     -345.896,
+     2.5
+    ]
+   },
+   {
+    "name": "leg_cap_front_right",
+    "group": "landing legs",
+    "kg": 0.0108,
+    "tolerance_kg": 0.0003,
+    "at_mm": [
+     258.0,
+     -358.0,
+     65.6994
+    ]
+   },
+   {
+    "name": "leg_foam_front_right",
+    "group": "landing legs",
+    "kg": 0.0098,
+    "tolerance_kg": 0.0003,
+    "at_mm": [
+     258.0,
+     -358.0,
+     -63.0
+    ]
+   },
+   {
+    "name": "foot_front_right",
+    "group": "landing legs",
+    "kg": 0.0104,
+    "tolerance_kg": 0.0003,
+    "at_mm": [
+     258.0,
+     -358.0,
+     -443.4277
+    ]
+   },
+   {
+    "name": "leg_fairing_upper_front_right",
+    "group": "fairings",
+    "kg": 0.0188,
+    "tolerance_kg": 0.0006,
+    "at_mm": [
+     243.4453,
+     -358.0,
+     -136.25
+    ]
+   },
+   {
+    "name": "leg_fairing_top_front_right",
+    "group": "fairings",
+    "kg": 0.0025,
+    "tolerance_kg": 0.0001,
+    "at_mm": [
+     243.4453,
+     -358.0,
+     39.75
+    ]
+   },
+   {
+    "name": "leg_fairing_lower_front_right",
+    "group": "fairings",
+    "kg": 0.0273,
+    "tolerance_kg": 0.0008,
+    "at_mm": [
+     240.8397,
+     -358.0,
+     -342.5
+    ]
+   },
+   {
+    "name": "leg_fairing_floor_front_right",
+    "group": "fairings",
+    "kg": 0.0014,
+    "tolerance_kg": 0.0,
+    "at_mm": [
+     242.6182,
+     -358.0,
+     -440.0
+    ]
+   },
+   {
+    "name": "pod",
+    "group": "pod and shelf",
+    "kg": 0.1877,
+    "tolerance_kg": 0.0056,
+    "at_mm": [
+     98.8662,
+     0.0,
+     -106.5
+    ]
+   },
+   {
+    "name": "pod_nose",
+    "group": "fairings",
+    "kg": 0.0256,
+    "tolerance_kg": 0.0008,
+    "at_mm": [
+     367.2234,
+     0.0,
+     -106.5
+    ]
+   },
+   {
+    "name": "pod_tail",
+    "group": "fairings",
+    "kg": 0.0317,
+    "tolerance_kg": 0.001,
+    "at_mm": [
+     -162.1188,
+     0.0,
+     -93.9479
+    ]
+   },
+   {
+    "name": "pod_frame_front",
+    "group": "pod and shelf",
+    "kg": 0.0186,
+    "tolerance_kg": 0.0006,
+    "at_mm": [
+     115.2119,
+     0.0,
+     -106.5
+    ]
+   },
+   {
+    "name": "pod_hanger_front",
+    "group": "saddles and hangers",
+    "kg": 0.043,
+    "tolerance_kg": 0.0013,
+    "at_mm": [
+     115.2119,
+     0.0,
+     -39.6944
+    ]
+   },
+   {
+    "name": "pod_frame_rear",
+    "group": "pod and shelf",
+    "kg": 0.0186,
+    "tolerance_kg": 0.0006,
+    "at_mm": [
+     -95.7881,
+     0.0,
+     -106.5
+    ]
+   },
+   {
+    "name": "pod_hanger_rear",
+    "group": "saddles and hangers",
+    "kg": 0.043,
+    "tolerance_kg": 0.0013,
+    "at_mm": [
+     -78.2881,
+     0.0,
+     -39.6944
+    ]
+   },
+   {
+    "name": "battery_1",
+    "group": "batteries",
+    "kg": 2.655,
+    "tolerance_kg": 0.2,
+    "at_mm": [
+     221.9619,
+     -12.0,
+     -108.05
+    ]
+   },
+   {
+    "name": "battery_backup",
+    "group": "batteries",
+    "kg": 0.082,
+    "tolerance_kg": 0.02,
+    "at_mm": [
+     292.2119,
+     43.75,
+     -149.0
+    ]
+   },
+   {
+    "name": "shelf",
+    "group": "pod and shelf",
+    "kg": 0.0187,
+    "tolerance_kg": 0.0006,
+    "at_mm": [
+     9.7119,
+     0.0,
+     -104.5
+    ]
+   },
+   {
+    "name": "small_computer",
+    "group": "equipment",
+    "kg": 0.058,
+    "tolerance_kg": 0.015,
+    "at_mm": [
+     -62.2881,
+     -36.0,
+     -148.5
+    ]
+   },
+   {
+    "name": "satellite_receiver_1",
+    "group": "equipment",
+    "kg": 0.0403,
+    "tolerance_kg": 0.002,
+    "at_mm": [
+     -60.8381,
+     12.0,
+     -154.3
+    ]
+   },
+   {
+    "name": "satellite_receiver_2",
+    "group": "equipment",
+    "kg": 0.0403,
+    "tolerance_kg": 0.002,
+    "at_mm": [
+     3.1619,
+     12.0,
+     -154.3
+    ]
+   },
+   {
+    "name": "power_board",
+    "group": "equipment",
+    "kg": 0.021,
+    "tolerance_kg": 0.002,
+    "at_mm": [
+     1.2119,
+     -33.0,
+     -155.5
+    ]
+   },
+   {
+    "name": "power_module",
+    "group": "equipment",
+    "kg": 0.05,
+    "tolerance_kg": 0.003,
+    "at_mm": [
+     58.4619,
+     -30.0,
+     -154.0
+    ]
+   },
+   {
+    "name": "sensor_converter",
+    "group": "equipment",
+    "kg": 0.0065,
+    "tolerance_kg": 0.001,
+    "at_mm": [
+     49.4119,
+     10.0,
+     -156.05
+    ]
+   },
+   {
+    "name": "converter_autopilot",
+    "group": "equipment",
+    "kg": 0.005,
+    "tolerance_kg": 0.001,
+    "at_mm": [
+     84.2119,
+     10.0,
+     -158.75
+    ]
+   },
+   {
+    "name": "converter_computer",
+    "group": "equipment",
+    "kg": 0.005,
+    "tolerance_kg": 0.001,
+    "at_mm": [
+     84.2119,
+     40.0,
+     -158.75
+    ]
+   },
+   {
+    "name": "converter_servos",
+    "group": "equipment",
+    "kg": 0.005,
+    "tolerance_kg": 0.001,
+    "at_mm": [
+     -72.7881,
+     45.0,
+     -158.75
+    ]
+   },
+   {
+    "name": "flight_controller",
+    "group": "equipment",
+    "kg": 0.0495,
+    "tolerance_kg": 0.003,
+    "at_mm": [
+     48.1119,
+     33.0,
+     -89.1
+    ]
+   },
+   {
+    "name": "video_link",
+    "group": "equipment",
+    "kg": 0.109,
+    "tolerance_kg": 0.005,
+    "at_mm": [
+     46.7119,
+     -31.0,
+     -95.5
+    ]
+   },
+   {
+    "name": "airspeed_sensor",
+    "group": "equipment",
+    "kg": 0.0122,
+    "tolerance_kg": 0.001,
+    "at_mm": [
+     96.3619,
+     -30.0,
+     -96.75
+    ]
+   },
+   {
+    "name": "rangefinder",
+    "group": "equipment",
+    "kg": 0.02,
+    "tolerance_kg": 0.002,
+    "at_mm": [
+     -110.0,
+     0.0,
+     -185.5
+    ]
+   },
+   {
+    "name": "lights",
+    "group": "equipment",
+    "kg": 0.03,
+    "tolerance_kg": 0.003,
+    "at_mm": [
+     -115.7881,
+     0.0,
+     -106.5
+    ]
+   },
+   {
+    "name": "converter_swivels",
+    "group": "equipment",
+    "kg": 0.005,
+    "tolerance_kg": 0.001,
+    "at_mm": [
+     -72.7881,
+     0.0,
+     -100.75
+    ]
+   },
+   {
+    "name": "payload_plate",
+    "group": "payload plate",
+    "kg": 0.0164,
+    "tolerance_kg": 0.0005,
+    "at_mm": [
+     0.0,
+     0.0,
+     -164.5
+    ]
+   },
+   {
+    "name": "payload",
+    "group": "payload",
+    "kg": 1.5,
+    "tolerance_kg": 0.0,
+    "at_mm": [
+     0.0,
+     0.0,
+     -216.5
+    ]
+   },
+   {
+    "name": "sensor_nose",
+    "group": "fairings",
+    "kg": 0.0174,
+    "tolerance_kg": 0.0005,
+    "at_mm": [
+     121.927,
+     0.0,
+     -209.4319
+    ]
+   },
+   {
+    "name": "sensor_tail",
+    "group": "fairings",
+    "kg": 0.024,
+    "tolerance_kg": 0.0007,
+    "at_mm": [
+     -146.6255,
+     0.0,
+     -204.1475
+    ]
+   },
+   {
+    "name": "saddle_parachute",
+    "group": "saddles and hangers",
+    "kg": 0.0624,
+    "tolerance_kg": 0.0019,
+    "at_mm": [
+     0.0,
+     0.0,
+     -13.9764
+    ]
+   },
+   {
+    "name": "parachute",
+    "group": "equipment",
+    "kg": 0.415,
+    "tolerance_kg": 0.025,
+    "at_mm": [
+     0.0,
+     0.0,
+     91.0
+    ]
+   },
+   {
+    "name": "parachute_fairing",
+    "group": "fairings",
+    "kg": 0.0705,
+    "tolerance_kg": 0.0021,
+    "at_mm": [
+     -47.0047,
+     0.0,
+     65.96
+    ]
+   },
+   {
+    "name": "parachute_fairing_lid",
+    "group": "fairings",
+    "kg": 0.007,
+    "tolerance_kg": 0.0002,
+    "at_mm": [
+     -55.4448,
+     0.0,
+     156.0
+    ]
+   },
+   {
+    "name": "wires and connectors",
+    "group": "not drawn: wires and connectors",
+    "kg": 0.45,
+    "tolerance_kg": 0.06,
+    "at_mm": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "name": "payload quick-release",
+    "group": "not drawn: payload quick-release",
+    "kg": 0.09,
+    "tolerance_kg": 0.04,
+    "at_mm": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "name": "cases, mounts and cooling",
+    "group": "not drawn: cases, mounts and cooling",
+    "kg": 0.1,
+    "tolerance_kg": 0.05,
+    "at_mm": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "name": "bolts, pins and inserts",
+    "group": "not drawn: bolts, pins and inserts",
+    "kg": 0.15,
+    "tolerance_kg": 0.03,
+    "at_mm": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "name": "hinges, horns and glue",
+    "group": "not drawn: hinges, horns and glue",
+    "kg": 0.15,
+    "tolerance_kg": 0.03,
+    "at_mm": [
+     -100,
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ "front_share": 0.5347,
+ "pieces_mm": {
+  "backbone": 1424.9982,
+  "pod": 425.5,
+  "leg beam": 684.2,
+  "leg": 511.0,
+  "front wing's middle": 920.0,
+  "front wing's outer piece": 670.0,
+  "front boom, propeller off": 641.1018,
+  "rear wing's middle": 920.0,
+  "rear wing's outer piece": 775.0,
+  "rear boom, propeller off": 470.1482
+ },
+ "tube_stress_mpa": {
+  "front wing spar at the middle": 323.5157,
+  "front wing spar's metal sleeve at the joint": 111.2087,
+  "rear wing spar at the middle": 274.7822,
+  "rear wing spar's metal sleeve at the joint": 61.7501,
+  "booms, motor at full thrust": 37.8778,
+  "leg beam, hard landing": 256.9924,
+  "backbone, pod hanging in a gust": 104.1796,
+  "backbone, front wing and rotors in a hard landing": 101.8861
+ },
+ "boom_turns_a_second": {
+  "front boom end": 59.3245,
+  "rear boom end": 151.2289
+ },
+ "rotor_turns_a_second_in_cruise": 46.5677,
+ "hard_landing_g": 5.6912,
+ "tail_overhang_mm": 802.275,
+ "hubs_in_cruise_mm": {
+  "front_left": [
+   1060.4285,
+   409.4,
+   64.2542
+  ],
+  "front_right": [
+   1060.4285,
+   -409.4,
+   64.2542
+  ],
+  "rear_left": [
+   -1060.4285,
+   409.4,
+   -4.2542
+  ],
+  "rear_right": [
+   -1060.4285,
+   -409.4,
+   -4.2542
+  ]
+ },
+ "axles_mm": {
+  "front_left": [
+   1030.0,
+   409.4,
+   -1.0
+  ],
+  "front_right": [
+   1030.0,
+   -409.4,
+   -1.0
+  ],
+  "rear_left": [
+   -1030.0,
+   409.4,
+   61.0
+  ],
+  "rear_right": [
+   -1030.0,
+   -409.4,
+   61.0
+  ]
+ },
+ "wings_mm": {
+  "front": 558.3982,
+  "rear": -641.6018,
+  "steady": -22.1478,
+  "mean_chord": 221.4783,
+  "areas_m2": [
+   0.4356,
+   0.5832
+  ]
+ },
+ "ground_mm": -451.0,
+ "pod_front_mm": 324.7119,
+ "drag_area_m2": {
+  "wings and tip fins": 0.015,
+  "pod": 0.0043,
+  "sensor": 0.0035,
+  "legs": 0.019,
+  "leg beam": 0.0046,
+  "parachute": 0.0041,
+  "motors": 0.0048,
+  "swivels": 0.007,
+  "post under the rear wing": 0.0005,
+  "mounts under the wings": 0.0087,
+  "tubes along the wind": 0.0019,
+  "where parts meet": 0.0073
+ },
+ "as_drawn": {
+  "nominal": {
+   "survey_km": 38.3747,
+   "flight_min": 45.8048,
+   "cruise_w": 679.4599,
+   "hover_a": 51.5949
+  },
+  "worst case": {
+   "survey_km": 36.8188,
+   "flight_min": 44.1504,
+   "cruise_w": 695.2155,
+   "hover_a": 55.9231
+  }
+ },
+ "joints": [
+  {
+   "a": "spar_sleeve_left_front",
+   "b": "spar_centre_front",
+   "type": "slides in and is pinned",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1413.717,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "spar_sleeve_left_front",
+   "b": "spar_left_front",
+   "type": "slides in and is pinned",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1413.717,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "spar_sleeve_right_front",
+   "b": "spar_centre_front",
+   "type": "slides in and is pinned",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1413.717,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "spar_sleeve_right_front",
+   "b": "spar_right_front",
+   "type": "slides in and is pinned",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1413.717,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_centre_0_front",
+   "b": "wing_skin_centre_front",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1336.48,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_centre_0_front",
+   "b": "spar_centre_front",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 226.195,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_centre_1_front",
+   "b": "wing_skin_centre_front",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1336.48,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_centre_1_front",
+   "b": "spar_centre_front",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 226.195,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_centre_2_front",
+   "b": "wing_skin_centre_front",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1336.48,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_centre_2_front",
+   "b": "spar_centre_front",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 226.195,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_centre_3_front",
+   "b": "wing_skin_centre_front",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1336.48,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_centre_3_front",
+   "b": "spar_centre_front",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 226.195,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_centre_4_front",
+   "b": "wing_skin_centre_front",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1336.48,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_centre_4_front",
+   "b": "spar_centre_front",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 226.195,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_centre_5_front",
+   "b": "wing_skin_centre_front",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1336.48,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_centre_5_front",
+   "b": "spar_centre_front",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 226.195,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_centre_6_front",
+   "b": "wing_skin_centre_front",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1336.48,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_centre_6_front",
+   "b": "spar_centre_front",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 226.195,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_centre_7_front",
+   "b": "wing_skin_centre_front",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1336.48,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_centre_7_front",
+   "b": "spar_centre_front",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 226.195,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_centre_8_front",
+   "b": "wing_skin_centre_front",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1336.48,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_centre_8_front",
+   "b": "spar_centre_front",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 226.195,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_left_9_front",
+   "b": "wing_skin_left_front",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1336.48,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_left_9_front",
+   "b": "spar_left_front",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 226.195,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_left_10_front",
+   "b": "wing_skin_left_front",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1336.48,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_left_10_front",
+   "b": "spar_left_front",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 226.195,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_left_11_front",
+   "b": "wing_skin_left_front",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1336.48,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_left_11_front",
+   "b": "spar_left_front",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 226.195,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_left_12_front",
+   "b": "wing_skin_left_front",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1336.48,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_left_12_front",
+   "b": "spar_left_front",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 226.195,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_right_13_front",
+   "b": "wing_skin_right_front",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1336.48,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_right_13_front",
+   "b": "spar_right_front",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 226.195,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_right_14_front",
+   "b": "wing_skin_right_front",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1336.48,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_right_14_front",
+   "b": "spar_right_front",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 226.195,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_right_15_front",
+   "b": "wing_skin_right_front",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1336.48,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_right_15_front",
+   "b": "spar_right_front",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 226.195,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_right_16_front",
+   "b": "wing_skin_right_front",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1336.48,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_right_16_front",
+   "b": "spar_right_front",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 226.195,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_centre_8_front",
+   "b": "rib_left_9_front",
+   "type": "pressed together",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1966.847,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_left_10_front",
+   "b": "servo_left_front",
+   "type": "screwed",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 276.0,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_centre_0_front",
+   "b": "rib_right_13_front",
+   "type": "pressed together",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1966.847,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_right_14_front",
+   "b": "servo_right_front",
+   "type": "screwed",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 276.0,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "patch_saddle_left_fore_front",
+   "b": "wing_skin_centre_front",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 5212.748,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "saddle_left_fore_front",
+   "b": "patch_saddle_left_fore_front",
+   "type": "bolted",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 552.571,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "patch_saddle_left_aft_front",
+   "b": "wing_skin_centre_front",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 5210.021,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "saddle_left_aft_front",
+   "b": "patch_saddle_left_aft_front",
+   "type": "bolted",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 552.2,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "patch_saddle_right_fore_front",
+   "b": "wing_skin_centre_front",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 5212.748,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "saddle_right_fore_front",
+   "b": "patch_saddle_right_fore_front",
+   "type": "bolted",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 552.571,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "patch_saddle_right_aft_front",
+   "b": "wing_skin_centre_front",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 5210.021,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "saddle_right_aft_front",
+   "b": "patch_saddle_right_aft_front",
+   "type": "bolted",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 552.2,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "patch_saddle_middle_fore_front",
+   "b": "wing_skin_centre_front",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 7707.045,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "saddle_middle_fore_front",
+   "b": "patch_saddle_middle_fore_front",
+   "type": "bolted",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 600.615,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "patch_saddle_middle_aft_front",
+   "b": "wing_skin_centre_front",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 7703.037,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "saddle_middle_aft_front",
+   "b": "patch_saddle_middle_aft_front",
+   "type": "bolted",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 600.217,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "saddle_left_fore_front",
+   "b": "boom_left_front",
+   "type": "clamped",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1319.469,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "saddle_left_aft_front",
+   "b": "boom_left_front",
+   "type": "clamped",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1319.469,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "saddle_right_fore_front",
+   "b": "boom_right_front",
+   "type": "clamped",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1319.469,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "saddle_right_aft_front",
+   "b": "boom_right_front",
+   "type": "clamped",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1319.469,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "saddle_middle_fore_front",
+   "b": "backbone_rear",
+   "type": "clamped",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1413.717,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "saddle_middle_aft_front",
+   "b": "backbone_rear",
+   "type": "clamped",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1413.717,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "spar_sleeve_left_rear",
+   "b": "spar_centre_rear",
+   "type": "slides in and is pinned",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 2199.115,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "spar_sleeve_left_rear",
+   "b": "spar_left_rear",
+   "type": "slides in and is pinned",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 2199.115,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "spar_sleeve_right_rear",
+   "b": "spar_centre_rear",
+   "type": "slides in and is pinned",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 2199.115,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "spar_sleeve_right_rear",
+   "b": "spar_right_rear",
+   "type": "slides in and is pinned",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 2199.115,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_centre_0_rear",
+   "b": "wing_skin_centre_rear",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1723.285,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_centre_0_rear",
+   "b": "spar_centre_rear",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 276.46,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_centre_1_rear",
+   "b": "wing_skin_centre_rear",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1723.285,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_centre_1_rear",
+   "b": "spar_centre_rear",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 276.46,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_centre_2_rear",
+   "b": "wing_skin_centre_rear",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1723.285,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_centre_2_rear",
+   "b": "spar_centre_rear",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 276.46,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_centre_3_rear",
+   "b": "wing_skin_centre_rear",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1723.285,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_centre_3_rear",
+   "b": "spar_centre_rear",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 276.46,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_centre_4_rear",
+   "b": "wing_skin_centre_rear",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1723.285,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_centre_4_rear",
+   "b": "spar_centre_rear",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 276.46,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_centre_5_rear",
+   "b": "wing_skin_centre_rear",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1723.285,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_centre_5_rear",
+   "b": "spar_centre_rear",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 276.46,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_centre_6_rear",
+   "b": "wing_skin_centre_rear",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1723.285,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_centre_6_rear",
+   "b": "spar_centre_rear",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 276.46,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_centre_7_rear",
+   "b": "wing_skin_centre_rear",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1723.285,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_centre_7_rear",
+   "b": "spar_centre_rear",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 276.46,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_centre_8_rear",
+   "b": "wing_skin_centre_rear",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1723.285,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_centre_8_rear",
+   "b": "spar_centre_rear",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 276.46,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_left_9_rear",
+   "b": "wing_skin_left_rear",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1723.285,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_left_9_rear",
+   "b": "spar_left_rear",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 276.46,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_left_10_rear",
+   "b": "wing_skin_left_rear",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1723.285,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_left_10_rear",
+   "b": "spar_left_rear",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 276.46,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_left_11_rear",
+   "b": "wing_skin_left_rear",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1723.285,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_left_11_rear",
+   "b": "spar_left_rear",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 276.46,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_left_12_rear",
+   "b": "wing_skin_left_rear",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1723.285,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_left_12_rear",
+   "b": "spar_left_rear",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 276.46,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_right_13_rear",
+   "b": "wing_skin_right_rear",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1723.285,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_right_13_rear",
+   "b": "spar_right_rear",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 276.46,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_right_14_rear",
+   "b": "wing_skin_right_rear",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1723.285,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_right_14_rear",
+   "b": "spar_right_rear",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 276.46,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_right_15_rear",
+   "b": "wing_skin_right_rear",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1723.285,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_right_15_rear",
+   "b": "spar_right_rear",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 276.46,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_right_16_rear",
+   "b": "wing_skin_right_rear",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1723.285,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_right_16_rear",
+   "b": "spar_right_rear",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 276.46,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_centre_8_rear",
+   "b": "rib_left_9_rear",
+   "type": "pressed together",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 3237.582,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_left_10_rear",
+   "b": "servo_left_rear",
+   "type": "screwed",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 276.0,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_centre_0_rear",
+   "b": "rib_right_13_rear",
+   "type": "pressed together",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 3237.582,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rib_right_14_rear",
+   "b": "servo_right_rear",
+   "type": "screwed",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 276.0,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "patch_saddle_left_fore_rear",
+   "b": "wing_skin_centre_rear",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 5213.552,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "saddle_left_fore_rear",
+   "b": "patch_saddle_left_fore_rear",
+   "type": "bolted",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 552.36,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "patch_saddle_left_aft_rear",
+   "b": "wing_skin_centre_rear",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 5209.56,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "saddle_left_aft_rear",
+   "b": "patch_saddle_left_aft_rear",
+   "type": "bolted",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 552.154,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "patch_saddle_right_fore_rear",
+   "b": "wing_skin_centre_rear",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 5213.552,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "saddle_right_fore_rear",
+   "b": "patch_saddle_right_fore_rear",
+   "type": "bolted",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 552.36,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "patch_saddle_right_aft_rear",
+   "b": "wing_skin_centre_rear",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 5209.56,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "saddle_right_aft_rear",
+   "b": "patch_saddle_right_aft_rear",
+   "type": "bolted",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 552.154,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "patch_middle_rear",
+   "b": "wing_skin_centre_rear",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 12010.166,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "post_rear",
+   "b": "patch_middle_rear",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1184.269,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "post_block_fore_rear",
+   "b": "post_rear",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1023.959,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "post_block_aft_rear",
+   "b": "post_rear",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 971.035,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "satellite_antenna_1_rear",
+   "b": "wing_skin_centre_rear",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1227.71,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "satellite_antenna_2_rear",
+   "b": "wing_skin_centre_rear",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1227.71,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "tip_root_left_rear",
+   "b": "tip_fin_left_rear",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 3504.904,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "tip_root_left_rear",
+   "b": "wing_skin_left_rear",
+   "type": "bolted to the end rib",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 886.652,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "tip_root_right_rear",
+   "b": "tip_fin_right_rear",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 3504.904,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "tip_root_right_rear",
+   "b": "wing_skin_right_rear",
+   "type": "bolted to the end rib",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 886.652,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "saddle_left_fore_rear",
+   "b": "boom_left_rear",
+   "type": "clamped",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1319.469,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "saddle_left_aft_rear",
+   "b": "boom_left_rear",
+   "type": "clamped",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1319.469,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "saddle_right_fore_rear",
+   "b": "boom_right_rear",
+   "type": "clamped",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1319.469,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "saddle_right_aft_rear",
+   "b": "boom_right_rear",
+   "type": "clamped",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1319.469,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "post_block_fore_rear",
+   "b": "backbone_rear",
+   "type": "clamped",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 2261.947,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "post_block_aft_rear",
+   "b": "backbone_rear",
+   "type": "clamped",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 2261.947,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "mount_front_left",
+   "b": "boom_left_front",
+   "type": "clamped",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 2419.026,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "axle_front_left",
+   "b": "mount_front_left",
+   "type": "turns in bearings",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 376.991,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "axle_front_left",
+   "b": "cradle_front_left",
+   "type": "pinned",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 100.531,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "motor_front_left",
+   "b": "cradle_front_left",
+   "type": "bolted",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1256.637,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "bracket_front_left",
+   "b": "boom_left_front",
+   "type": "clamped",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1979.203,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "bracket_front_left",
+   "b": "servo_swivel_front_left",
+   "type": "screwed",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 468.0,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "link_front_left",
+   "b": "cradle_front_left",
+   "type": "ball joint",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 20.498,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "link_front_left",
+   "b": "servo_swivel_front_left",
+   "type": "ball joint",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 19.635,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "cover_nose_front_left",
+   "b": "servo_swivel_front_left",
+   "type": "clipped",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 240.995,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "cover_tail_front_left",
+   "b": "servo_swivel_front_left",
+   "type": "clipped",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 231.662,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "mount_front_right",
+   "b": "boom_right_front",
+   "type": "clamped",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 2419.026,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "axle_front_right",
+   "b": "mount_front_right",
+   "type": "turns in bearings",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 376.991,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "axle_front_right",
+   "b": "cradle_front_right",
+   "type": "pinned",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 100.531,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "motor_front_right",
+   "b": "cradle_front_right",
+   "type": "bolted",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1256.637,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "bracket_front_right",
+   "b": "boom_right_front",
+   "type": "clamped",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1979.203,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "bracket_front_right",
+   "b": "servo_swivel_front_right",
+   "type": "screwed",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 468.0,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "link_front_right",
+   "b": "cradle_front_right",
+   "type": "ball joint",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 20.498,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "link_front_right",
+   "b": "servo_swivel_front_right",
+   "type": "ball joint",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 19.635,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "cover_nose_front_right",
+   "b": "servo_swivel_front_right",
+   "type": "clipped",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 240.995,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "cover_tail_front_right",
+   "b": "servo_swivel_front_right",
+   "type": "clipped",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 231.662,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "mount_rear_left",
+   "b": "boom_left_rear",
+   "type": "clamped",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 2419.026,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "axle_rear_left",
+   "b": "mount_rear_left",
+   "type": "turns in bearings",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 376.991,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "axle_rear_left",
+   "b": "cradle_rear_left",
+   "type": "pinned",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 100.531,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "motor_rear_left",
+   "b": "cradle_rear_left",
+   "type": "bolted",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1256.637,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "bracket_rear_left",
+   "b": "boom_left_rear",
+   "type": "clamped",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1979.203,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "bracket_rear_left",
+   "b": "servo_swivel_rear_left",
+   "type": "screwed",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 468.0,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "link_rear_left",
+   "b": "cradle_rear_left",
+   "type": "ball joint",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 20.498,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "link_rear_left",
+   "b": "servo_swivel_rear_left",
+   "type": "ball joint",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 19.635,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "cover_nose_rear_left",
+   "b": "servo_swivel_rear_left",
+   "type": "clipped",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 240.995,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "cover_tail_rear_left",
+   "b": "servo_swivel_rear_left",
+   "type": "clipped",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 231.662,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "mount_rear_right",
+   "b": "boom_right_rear",
+   "type": "clamped",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 2419.026,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "axle_rear_right",
+   "b": "mount_rear_right",
+   "type": "turns in bearings",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 376.991,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "axle_rear_right",
+   "b": "cradle_rear_right",
+   "type": "pinned",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 100.531,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "motor_rear_right",
+   "b": "cradle_rear_right",
+   "type": "bolted",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1256.637,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "bracket_rear_right",
+   "b": "boom_right_rear",
+   "type": "clamped",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1979.203,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "bracket_rear_right",
+   "b": "servo_swivel_rear_right",
+   "type": "screwed",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 468.0,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "link_rear_right",
+   "b": "cradle_rear_right",
+   "type": "ball joint",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 20.498,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "link_rear_right",
+   "b": "servo_swivel_rear_right",
+   "type": "ball joint",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 19.635,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "cover_nose_rear_right",
+   "b": "servo_swivel_rear_right",
+   "type": "clipped",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 240.995,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "cover_tail_rear_right",
+   "b": "servo_swivel_rear_right",
+   "type": "clipped",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 231.662,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "saddle_beam",
+   "b": "beam",
+   "type": "clamped",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 2827.433,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "saddle_beam",
+   "b": "backbone_rear",
+   "type": "clamped",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 2921.681,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "beam_fairing_left",
+   "b": "beam",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 23177.1,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "beam_fairing_right",
+   "b": "beam",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 23177.1,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "leg_piston_tail",
+   "b": "leg_guide_tail",
+   "type": "slides",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 722.566,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "leg_piston_tail",
+   "b": "leg_tail",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 819.956,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "leg_collar_tail",
+   "b": "leg_guide_tail",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1174.956,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "leg_collar_tail",
+   "b": "leg_tail",
+   "type": "slides",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 276.46,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "leg_clamp_tail",
+   "b": "backbone_rear",
+   "type": "clamped",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 2678.993,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "leg_clamp_tail",
+   "b": "leg_guide_tail",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 3141.593,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "foot_tail",
+   "b": "leg_tail",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1171.814,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "leg_fairing_top_tail",
+   "b": "leg_guide_tail",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 4712.389,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "leg_cap_tail",
+   "b": "leg_guide_tail",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1017.876,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "leg_foam_tail",
+   "b": "leg_cap_tail",
+   "type": "rests",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 415.476,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "leg_foam_tail",
+   "b": "leg_guide_tail",
+   "type": "slides",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 18931.237,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "leg_piston_tail",
+   "b": "leg_foam_tail",
+   "type": "rests",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 415.476,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "leg_fairing_upper_tail",
+   "b": "leg_guide_tail",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 16022.123,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "leg_fairing_floor_tail",
+   "b": "foot_tail",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 339.292,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "leg_fairing_floor_tail",
+   "b": "leg_fairing_lower_tail",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 855.418,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "leg_piston_front_left",
+   "b": "leg_guide_front_left",
+   "type": "slides",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 722.566,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "leg_piston_front_left",
+   "b": "leg_front_left",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 819.956,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "leg_collar_front_left",
+   "b": "leg_guide_front_left",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1174.956,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "leg_collar_front_left",
+   "b": "leg_front_left",
+   "type": "slides",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 276.46,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "leg_clamp_front_left",
+   "b": "beam",
+   "type": "clamped",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 2231.316,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "leg_clamp_front_left",
+   "b": "leg_guide_front_left",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 3141.593,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "foot_front_left",
+   "b": "leg_front_left",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1171.814,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "leg_fairing_top_front_left",
+   "b": "leg_guide_front_left",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 2395.464,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "leg_cap_front_left",
+   "b": "leg_guide_front_left",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1017.876,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "leg_foam_front_left",
+   "b": "leg_cap_front_left",
+   "type": "rests",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 415.476,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "leg_foam_front_left",
+   "b": "leg_guide_front_left",
+   "type": "slides",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 18931.237,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "leg_piston_front_left",
+   "b": "leg_foam_front_left",
+   "type": "rests",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 415.476,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "leg_fairing_upper_front_left",
+   "b": "leg_guide_front_left",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 18339.047,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "leg_fairing_floor_front_left",
+   "b": "foot_front_left",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 339.292,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "leg_fairing_floor_front_left",
+   "b": "leg_fairing_lower_front_left",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 855.418,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "leg_piston_front_right",
+   "b": "leg_guide_front_right",
+   "type": "slides",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 722.566,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "leg_piston_front_right",
+   "b": "leg_front_right",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 819.956,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "leg_collar_front_right",
+   "b": "leg_guide_front_right",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1174.956,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "leg_collar_front_right",
+   "b": "leg_front_right",
+   "type": "slides",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 276.46,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "leg_clamp_front_right",
+   "b": "beam",
+   "type": "clamped",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 2231.316,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "leg_clamp_front_right",
+   "b": "leg_guide_front_right",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 3141.593,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "foot_front_right",
+   "b": "leg_front_right",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1171.814,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "leg_fairing_top_front_right",
+   "b": "leg_guide_front_right",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 2395.464,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "leg_cap_front_right",
+   "b": "leg_guide_front_right",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1017.876,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "leg_foam_front_right",
+   "b": "leg_cap_front_right",
+   "type": "rests",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 415.476,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "leg_foam_front_right",
+   "b": "leg_guide_front_right",
+   "type": "slides",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 18931.237,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "leg_piston_front_right",
+   "b": "leg_foam_front_right",
+   "type": "rests",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 415.476,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "leg_fairing_upper_front_right",
+   "b": "leg_guide_front_right",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 18339.047,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "leg_fairing_floor_front_right",
+   "b": "foot_front_right",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 339.292,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "leg_fairing_floor_front_right",
+   "b": "leg_fairing_lower_front_right",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 855.418,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "pod",
+   "b": "pod_nose",
+   "type": "quarter-turn, no tool",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1024.953,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "pod",
+   "b": "pod_tail",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 999.29,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "pod_frame_front",
+   "b": "pod",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 2300.0,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "pod_hanger_front",
+   "b": "backbone_rear",
+   "type": "clamped",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 2073.451,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "pod_hanger_front",
+   "b": "pod",
+   "type": "bolted",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 2640.0,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "pod_frame_rear",
+   "b": "pod",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 15500.0,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "pod_hanger_rear",
+   "b": "backbone_rear",
+   "type": "clamped",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 2073.451,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "pod_hanger_rear",
+   "b": "pod",
+   "type": "bolted",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 2640.0,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "battery_1",
+   "b": "pod",
+   "type": "strapped",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 15414.75,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "battery_backup",
+   "b": "pod",
+   "type": "strapped",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1891.0,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "shelf",
+   "b": "pod",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 824.0,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "shelf",
+   "b": "pod_frame_front",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 240.0,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "shelf",
+   "b": "pod_frame_rear",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 240.0,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "small_computer",
+   "b": "pod",
+   "type": "screwed",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 2296.0,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "satellite_receiver_1",
+   "b": "pod",
+   "type": "screwed",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 2049.72,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "satellite_receiver_2",
+   "b": "pod",
+   "type": "screwed",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 2049.72,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "power_board",
+   "b": "pod",
+   "type": "screwed",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 2750.0,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "power_module",
+   "b": "pod",
+   "type": "screwed",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1000.5,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "sensor_converter",
+   "b": "pod",
+   "type": "screwed",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 645.16,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "converter_autopilot",
+   "b": "pod",
+   "type": "screwed",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 840.0,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "converter_computer",
+   "b": "pod",
+   "type": "screwed",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 840.0,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "converter_servos",
+   "b": "pod",
+   "type": "screwed",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 840.0,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "flight_controller",
+   "b": "shelf",
+   "type": "screwed",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 3159.52,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "video_link",
+   "b": "shelf",
+   "type": "screwed",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 3850.0,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "airspeed_sensor",
+   "b": "shelf",
+   "type": "screwed",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 347.4,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "rangefinder",
+   "b": "pod",
+   "type": "screwed",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 23.643,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "lights",
+   "b": "pod",
+   "type": "screwed",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1140.0,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "converter_swivels",
+   "b": "shelf",
+   "type": "screwed",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 840.0,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "payload_plate",
+   "b": "pod",
+   "type": "bolted",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 10800.0,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "payload",
+   "b": "payload_plate",
+   "type": "two pins, no tool",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 10500.0,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "sensor_nose",
+   "b": "pod",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 5434.306,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "sensor_tail",
+   "b": "pod",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 935.595,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "saddle_parachute",
+   "b": "backbone_rear",
+   "type": "clamped",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 7916.813,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "saddle_parachute",
+   "b": "parachute",
+   "type": "bolted",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 5541.769,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "parachute_fairing",
+   "b": "backbone_rear",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 350.922,
+   "gap_mm": 0.0
+  },
+  {
+   "a": "parachute_fairing_lid",
+   "b": "parachute_fairing",
+   "type": "bonded",
+   "fasteners": 0,
+   "bolt": null,
+   "grade": null,
+   "contact_area_mm2": 1242.913,
+   "gap_mm": 0.0
+  }
+ ],
+ "bad_joints": [],
+ "overlaps": [],
+ "pairs_checked": 19503
+}

@@ -1,0 +1,240 @@
+{
+ "tried": 6000,
+ "passing": 0,
+ "passing_cautious": 0,
+ "today": {
+  "expected": {
+   "kg": 11.2988,
+   "km": 50.3626,
+   "min": 58.5518,
+   "hover_w": 1662.6823,
+   "cruise_w": 547.7831,
+   "amps": 41.9869,
+   "turns": 41.301,
+   "drag_cm2": 606.0,
+   "lean_deg": 20
+  },
+  "cautious": {
+   "kg": 11.9558,
+   "km": 43.5989,
+   "min": 51.3598,
+   "hover_w": 1861.1744,
+   "cruise_w": 560.4712,
+   "amps": 46.9994,
+   "turns": 41.7448,
+   "drag_cm2": 606.0,
+   "lean_deg": 20
+  }
+ },
+ "swivel only": {
+  "expected": {
+   "kg": 11.7124,
+   "km": 47.7005,
+   "min": 55.7212,
+   "hover_w": 1751.3451,
+   "cruise_w": 571.6324,
+   "amps": 44.2259,
+   "turns": 43.4003,
+   "drag_cm2": 646.0,
+   "lean_deg": 25
+  },
+  "cautious": {
+   "kg": 12.5824,
+   "km": 39.5136,
+   "min": 47.0158,
+   "hover_w": 2005.6174,
+   "cruise_w": 599.967,
+   "amps": 50.6469,
+   "turns": 44.2757,
+   "drag_cm2": 666.0,
+   "lean_deg": 25
+  }
+ },
+ "tandem": {
+  "expected": {
+   "front_span": 2.2,
+   "rear_span": 2.4,
+   "ratio": 1.75,
+   "between": 1.05,
+   "lean": 30,
+   "rotor": "mn6007_22",
+   "kg": 13.2185,
+   "km": 37.3115,
+   "min": 44.6742,
+   "hover_w": 2090.0864,
+   "cruise_w": 694.0283,
+   "amps": 52.78,
+   "turns": 48.6514,
+   "drag_cm2": 832.8936,
+   "lean_deg": 30,
+   "areas_m2": [
+    0.3898,
+    0.6821
+   ],
+   "chords_m": [
+    0.1772,
+    0.2842
+   ],
+   "front_share": 0.4716,
+   "balance_behind_front_m": 0.5548,
+   "steady_behind_front_m": 0.5781,
+   "ahead_m": 0.473,
+   "behind_m": 0.5326,
+   "fin_m2": 0.1818,
+   "stall_m_s": 14.395,
+   "rear_lift_at_stall": 0.8956,
+   "spars": [
+    [
+     17,
+     15,
+     428.4882,
+     0.1692
+    ],
+    [
+     27,
+     25,
+     194.2985,
+     0.2999
+    ]
+   ],
+   "weights_kg": {
+    "bought and pod": 7.5399,
+    "wing skins and ribs": 1.8865,
+    "spars": 0.4691,
+    "booms and backbone": 0.8168,
+    "fins": 0.2182,
+    "swivels": 0.488,
+    "legs": 0.62,
+    "saddles, patches, post, covers": 1.18
+   },
+   "length_m": 2.6143,
+   "shaking": 67.815,
+   "reserve": 1.4239
+  },
+  "cautious": {
+   "front_span": 2.2,
+   "rear_span": 2.4,
+   "ratio": 1.75,
+   "between": 1.05,
+   "lean": 30,
+   "rotor": "mn6007_22",
+   "kg": 14.5851,
+   "km": 27.5378,
+   "min": 34.2817,
+   "hover_w": 2496.5243,
+   "cruise_w": 765.5483,
+   "amps": 63.0435,
+   "turns": 50.3824,
+   "drag_cm2": 890.7662,
+   "lean_deg": 30,
+   "areas_m2": [
+    0.3898,
+    0.6821
+   ],
+   "chords_m": [
+    0.1772,
+    0.2842
+   ],
+   "front_share": 0.5211,
+   "balance_behind_front_m": 0.5029,
+   "steady_behind_front_m": 0.5378,
+   "ahead_m": 0.5769,
+   "behind_m": 0.5326,
+   "fin_m2": 0.1646,
+   "stall_m_s": 16.4939,
+   "rear_lift_at_stall": 0.8957,
+   "spars": [
+    [
+     17,
+     14.0,
+     380.7104,
+     0.2459
+    ],
+    [
+     27,
+     25,
+     194.1812,
+     0.2999
+    ]
+   ],
+   "weights_kg": {
+    "bought and pod": 7.5799,
+    "wing skins and ribs": 2.0901,
+    "spars": 0.5458,
+    "booms and backbone": 0.8658,
+    "fins": 0.2304,
+    "swivels": 0.636,
+    "legs": 0.68,
+    "saddles, patches, post, covers": 1.3
+   },
+   "length_m": 2.7182,
+   "shaking": 46.6516,
+   "reserve": 1.2633
+  }
+ },
+ "angles": [
+  {
+   "lean": 10,
+   "km": 27.5206
+  },
+  {
+   "lean": 20,
+   "km": 36.1931
+  },
+  {
+   "lean": 25,
+   "km": 37.1383
+  },
+  {
+   "lean": 30,
+   "km": 37.3115
+  },
+  {
+   "lean": 40,
+   "km": 36.4491
+  },
+  {
+   "lean": 50,
+   "km": 34.7917
+  },
+  {
+   "lean": 60,
+   "km": 32.945
+  },
+  {
+   "lean": 75,
+   "km": 30.6496
+  },
+  {
+   "lean": 90,
+   "km": 29.4596
+  }
+ ],
+ "spans": [
+  {
+   "span": 1.6,
+   "kg": 13.0774,
+   "km": 32.895
+  },
+  {
+   "span": 1.8,
+   "kg": 13.0432,
+   "km": 34.7397
+  },
+  {
+   "span": 2.0,
+   "kg": 13.2234,
+   "km": 35.3991
+  },
+  {
+   "span": 2.2,
+   "kg": 13.2193,
+   "km": 36.6442
+  },
+  {
+   "span": 2.4,
+   "kg": 13.2185,
+   "km": 37.3115
+  }
+ ]
+}

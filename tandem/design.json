@@ -1,0 +1,38 @@
+{
+ "_about": "Figures for the tandem-wing drone with swivelling motors, an experiment beside compact/. Limits are the owner's, read from compact/requirements.json. Motors, batteries, sensors and equipment are compact/design.json's. basis: sourced | calculated | assumed. range: [cautious, optimistic].",
+ "tandem": {
+  "front_max_lift": {"value": 1.4, "range": [1.3, 1.5], "basis": "assumed", "source": "As max_lift_coefficient in compact/design.json. The front wing must stall first, or the nose would rise instead of dropping"},
+  "rear_max_lift": {"value": 1.2, "range": [1.1, 1.3], "basis": "assumed", "source": "Lower than the front wing's, because it must never stall first"},
+  "rear_wing_effect": {"value": 0.7, "range": [0.6, 0.8], "basis": "assumed", "source": "How much of a change in angle the rear wing feels behind the front one's downwash. Theory for a wing of this shape gives a loss of about 0.25 to 0.4"},
+  "margin_chords": {"value": 0.1, "range": [0.15, 0.05], "basis": "assumed", "source": "Balance point ahead of the point where the aircraft stops steadying itself, in mean chords. 0.05 to 0.15 is usual"},
+  "wing_gap_m": {"value": 0.12, "range": [0.12, 0.12], "basis": "assumed", "source": "Rear wing above the front one, out of its wake"},
+  "span_efficiency": {"value": 0.8, "range": [0.75, 0.85], "basis": "assumed", "source": "As for the single wing in compact/design.json, on top of the loss of one wing working in the other's wash"},
+  "fin_volume": {"value": 0.035, "range": [0.035, 0.035], "basis": "assumed", "source": "As for compact/. Fin area x arm over wing area x span"},
+  "hover_lift_kept": {"value": 0.95, "range": [0.93, 0.97], "basis": "assumed", "source": "Share of the rotors' push left after their wash on booms and wings, as compact/ comes out"}
+ },
+ "swivel": {
+  "servo": {"name": "KST X20-2208 V8.0", "mass_kg": 0.072, "mass_tolerance_kg": 0.007, "size_mm": [40, 20, 40], "torque_nm": 2.2, "basis": "sourced", "source": "2.2 N m at 7.4 V, 72 g give or take 10%, https://originhobbies.com/wp-content/uploads/2025/05/X20-2208_V8.0_Specification.pdf (search summary). A model helicopter servo, not proven for swivelling a drone's motor"},
+  "bracket_kg": {"value": 0.05, "range": [0.08, 0.045], "basis": "calculated", "source": "Clamp, cradle, axle, rod and servo strap for one motor in tandem/drawing; bearings left out. First guess 0.06"},
+  "range_deg": {"value": [-10, 40], "basis": "assumed", "source": "Straight up is 0, forwards is positive. Backwards for braking and steering in hover"},
+  "drag_cm2": {"value": 70, "range": [85, 45], "basis": "calculated", "source": "Four clamps, cradles, rods and covered servos in tandem/'s drawing. The first guess counted only the servo covers, 13 cm2, and was far too kind"}
+ },
+ "weights": {
+  "_about": "Rates measured on compact/'s drawing, for parts whose size changes.",
+  "skin_kg_m2": {"value": 1.46, "range": [1.6, 1.4], "basis": "calculated", "source": "1.02 kg on 0.70 m2 in compact/results/cad.md"},
+  "ribs_kg_m2": {"value": 0.3, "range": [0.35, 0.25], "basis": "calculated", "source": "0.16 kg on 0.70 m2, and a third more because two wings have two middles"},
+  "boom_kg_m": {"value": 0.236, "range": [0.236, 0.236], "basis": "calculated", "source": "35/32 mm carbon tube at 1530 kg/m3"},
+  "fin_kg_m2": {"value": 1.2, "range": [1.4, 1.1], "basis": "calculated", "source": "0.25 kg of tail on 0.21 m2 in compact/"},
+  "other_kg": {"value": 1.18, "range": [1.3, 1.0], "basis": "calculated", "source": "From tandem/'s drawing: saddles 0.51, covers 0.35, patches 0.14, post and roots 0.18. First guess 0.79"},
+  "legs_kg": {"value": 0.62, "range": [0.68, 0.55], "basis": "calculated", "source": "Tandem, from its drawing: three full legs and a beam to carry them. First guess 0.42"},
+  "legs_one_wing_kg": {"value": 0.5, "range": [0.55, 0.45], "basis": "assumed", "source": "Today's wing with swivels: 0.47 kg in compact/, with a longer tail leg, because the aircraft lands level on all three"},
+  "wires_extra_kg": {"value": 0.13, "range": [0.17, 0.1], "basis": "calculated", "source": "Tandem: rotors twice as far out, and four swivel servos"},
+  "wires_one_wing_kg": {"value": 0.045, "range": [0.06, 0.04], "basis": "calculated", "source": "Today's wing: four swivel servos"},
+  "servos_extra_kg": {"value": -0.04, "range": [-0.04, -0.04], "basis": "calculated", "source": "Four wing servos of 20 g, where compact/ has two of 40 g and two of 20 g"}
+ },
+ "drag": {
+  "posts_saved_cm2": {"value": 30, "range": [25, 30], "basis": "calculated", "source": "Rear rotor posts, which rotors hung under their booms do not need. The first guess also saved 32 on legs, but legs that can soak up a landing cannot be shorter"},
+  "tandem_frame_cm2": {"value": 110, "range": [130, 80], "basis": "calculated", "source": "From tandem/'s drawing, beyond compact/'s: ten wing mounts instead of six 37, a beam for the legs 46, a full third leg 25"},
+  "thin_wing_share": {"value": 1.1, "range": [1.2, 1.05], "basis": "assumed", "source": "A narrow wing has more friction for its area, about chord to the power -0.2"}
+ },
+ "search": {"front_span_m": [1.6, 1.8, 2.0, 2.2, 2.4], "rear_span_m": [1.6, 1.8, 2.0, 2.2, 2.4], "rear_over_front_area": [0.8, 1.0, 1.1, 1.2, 1.3, 1.4, 1.5, 1.75], "between_wings_m": [0.9, 1.05, 1.2], "swivel_deg": [10, 15, 20, 25, 30, 35, 40], "stall_m_s": 14.4}
+}

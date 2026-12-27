@@ -1,0 +1,15 @@
+{
+ "_about": "Settings and tests for sleek/airflow.py, which blows air past the drawn drones with OpenFOAM. Lengths in m, speeds in m/s. basis: decided | sourced | calculated | assumed.",
+ "tool": {"image": "opencfd/openfoam-default:2512", "docker_context": "colima-airflow", "cores": 8, "source": "OpenFOAM v2512, https://hub.docker.com/r/opencfd/openfoam-default"},
+ "air": {"density": 1.081, "viscosity_m2_s": 1.79e-5, "speed": 18.0, "basis": "calculated", "source": "Delhi at 45 C, as in winged/sizing.py; cruise speed of compact/"},
+ "turbulence": {"model": "kOmegaSST", "intensity": 0.005, "viscosity_ratio": 5, "basis": "assumed", "source": "The usual choice for aircraft. It treats the whole skin's flow as turbulent, which is a little unkind: part of a clean wing's flow stays smooth"},
+ "mesh": {"coarsest": 0.16, "surface_levels": {"default": [5, 6], "wing": [6, 7], "tail": [6, 7], "motors": [6, 6], "posts": [6, 6], "mounts": [6, 6], "front legs": [6, 6], "tail leg": [6, 6]}, "layers": 3, "basis": "assumed", "source": "Each level halves the cells: level 5 is 5 mm, 7 is 1.25 mm"},
+ "angles_deg": [0, 3, 6],
+ "steps": {"first": 450, "next": 250, "averaged": 100},
+ "tests": {
+  "wing": {"chord": 0.291, "angles_deg": [0, 4], "drag_coefficient": [0.0119, 0.0179], "lift_coefficient_at_4": [0.36, 0.46], "basis": "calculated",
+   "source": "NACA 0012 section at our wing's size and speed, a slice between two mirrors. Drag by hand for all-turbulent flow: 2 x 0.074 / Re^0.2 x (1 + 2 t + 60 t^4) = 0.0149 at Re 293,000 and t = 0.12, give or take 20%. Lift: thin-wing theory gives 0.44 at 4 degrees; real sections reach 85 to 100% of it"},
+  "car": {"speed": 40.0, "viscosity_m2_s": 1.5e-5, "slant_deg": 35, "drag_coefficient": [0.23, 0.31], "basis": "sourced",
+   "source": "Ahmed body, a car-shaped block much used for such tests, with a 35 degree sloping back. Wind tunnels measured 0.26 to 0.28 (Ahmed 1984 and later work, read in search summaries: https://www.researchgate.net/publication/330383775_Experiments_and_numerical_simulations_on_the_aerodynamics_of_the_Ahmed_body, https://www.jafmonline.net/article_1067_31857b449c407203749ae32dd0e7d64a.pdf). Accepted within about 12% of that range"}
+ }
+}

@@ -1,0 +1,368 @@
+{
+ "counts": {
+  "delta": {
+   "fly": 1752,
+   "meet_limits": 6,
+   "meet_limits_cautious": 0
+  },
+  "shared": {
+   "fly": 2808,
+   "meet_limits": 89,
+   "meet_limits_cautious": 0
+  },
+  "separate": {
+   "fly": 2796,
+   "meet_limits": 28,
+   "meet_limits_cautious": 0
+  }
+ },
+ "best": {
+  "delta": {
+   "expected": {
+    "layout": "delta",
+    "rotor": "v605_22",
+    "battery": "tattu_300_22",
+    "battery_count": 1,
+    "span_m": 2.8,
+    "stall_m_s": 14.5,
+    "cruise_m_s": 18.0,
+    "kg": 11.816,
+    "wing_m2": 0.927,
+    "min": 70.895,
+    "km": 61.971,
+    "hover_w": 2325.195,
+    "cruise_w": 579.354,
+    "reserve": 1.65,
+    "stall": 14.5,
+    "weights": {
+     "payload": 1.5,
+     "batteries": 3.621,
+     "motors, controllers, propellers": 1.088,
+     "equipment": 1.15,
+     "parachute": 0.415,
+     "backup battery": 0.082,
+     "wing and fin skins": 2.039,
+     "spar": 0.404,
+     "wing joints": 0.1,
+     "body, legs and fittings": 1.418
+    },
+    "ground_wind": 8.944,
+    "amps": 58.717,
+    "amps_max": 66,
+    "spar_mpa": 286.547,
+    "breaks": []
+   },
+   "cautious": {
+    "layout": "delta",
+    "rotor": "v605_22",
+    "battery": "tattu_300_22",
+    "battery_count": 1,
+    "span_m": 2.8,
+    "stall_m_s": 14.5,
+    "cruise_m_s": 18.0,
+    "kg": 12.839,
+    "wing_m2": 0.927,
+    "min": 50.062,
+    "km": 42.379,
+    "hover_w": 2619.41,
+    "cruise_w": 727.267,
+    "reserve": 1.518,
+    "stall": 15.852,
+    "weights": {
+     "payload": 1.5,
+     "batteries": 3.621,
+     "motors, controllers, propellers": 1.088,
+     "equipment": 1.34,
+     "parachute": 0.44,
+     "backup battery": 0.102,
+     "wing and fin skins": 2.446,
+     "spar": 0.404,
+     "wing joints": 0.1,
+     "body, legs and fittings": 1.797
+    },
+    "ground_wind": 9.323,
+    "amps": 66.147,
+    "amps_max": 66,
+    "spar_mpa": 311.334,
+    "breaks": [
+     "weight",
+     "survey line",
+     "stall speed",
+     "battery current"
+    ]
+   }
+  },
+  "shared": {
+   "expected": {
+    "layout": "shared",
+    "rotor": "mn6007_22",
+    "battery": "tattu_300_17",
+    "battery_count": 1,
+    "span_m": 2.8,
+    "stall_m_s": 14.5,
+    "cruise_m_s": 18.0,
+    "kg": 10.913,
+    "wing_m2": 0.672,
+    "min": 82.51,
+    "km": 72.894,
+    "hover_w": 1506.247,
+    "cruise_w": 393.466,
+    "reserve": 1.785,
+    "stall": 14.5,
+    "weights": {
+     "payload": 1.5,
+     "batteries": 2.855,
+     "rotors, motors, controllers": 1.092,
+     "equipment": 1.15,
+     "parachute": 0.415,
+     "backup battery": 0.082,
+     "legs for standing tipped back": 0.15,
+     "wing and tail skins": 1.725,
+     "spar": 0.434,
+     "wing, boom and fuselage joints": 0.2,
+     "fuselage, booms and gear": 1.31
+    },
+    "amps": 38.037,
+    "amps_max": 51,
+    "spar_mpa": 354.282,
+    "breaks": []
+   },
+   "cautious": {
+    "layout": "shared",
+    "rotor": "mn6007_22",
+    "battery": "tattu_300_17",
+    "battery_count": 1,
+    "span_m": 2.8,
+    "stall_m_s": 14.5,
+    "cruise_m_s": 18.0,
+    "kg": 11.958,
+    "wing_m2": 0.672,
+    "min": 59.466,
+    "km": 51.222,
+    "hover_w": 1756.491,
+    "cruise_w": 491.111,
+    "reserve": 1.604,
+    "stall": 15.751,
+    "weights": {
+     "payload": 1.5,
+     "batteries": 2.855,
+     "rotors, motors, controllers": 1.092,
+     "equipment": 1.34,
+     "parachute": 0.44,
+     "backup battery": 0.102,
+     "legs for standing tipped back": 0.25,
+     "wing and tail skins": 2.07,
+     "spar": 0.434,
+     "wing, boom and fuselage joints": 0.2,
+     "fuselage, booms and gear": 1.674
+    },
+    "amps": 44.356,
+    "amps_max": 51,
+    "spar_mpa": 388.194,
+    "breaks": [
+     "stall speed"
+    ]
+   }
+  },
+  "separate": {
+   "expected": {
+    "layout": "separate",
+    "rotor": "mn6007_22",
+    "battery": "tattu_300_17",
+    "battery_count": 1,
+    "span_m": 2.4,
+    "stall_m_s": 14.5,
+    "cruise_m_s": 18.0,
+    "kg": 11.018,
+    "wing_m2": 0.679,
+    "min": 67.208,
+    "km": 58.503,
+    "hover_w": 1555.261,
+    "cruise_w": 481.225,
+    "reserve": 1.768,
+    "stall": 14.5,
+    "weights": {
+     "payload": 1.5,
+     "batteries": 2.855,
+     "lift motors, controllers, propellers": 1.092,
+     "cruise motor, controller, propeller": 0.35,
+     "equipment": 1.647,
+     "wing and tail skins": 1.752,
+     "spar": 0.3,
+     "wing, boom and fuselage joints": 0.2,
+     "fuselage, booms and gear": 1.322
+    },
+    "amps": 39.274,
+    "amps_max": 51,
+    "spar_mpa": 306.304,
+    "breaks": []
+   },
+   "cautious": {
+    "layout": "separate",
+    "rotor": "mn6007_22",
+    "battery": "tattu_300_17",
+    "battery_count": 1,
+    "span_m": 2.4,
+    "stall_m_s": 14.5,
+    "cruise_m_s": 18.0,
+    "kg": 12.071,
+    "wing_m2": 0.679,
+    "min": 46.237,
+    "km": 38.781,
+    "hover_w": 1799.383,
+    "cruise_w": 627.914,
+    "reserve": 1.589,
+    "stall": 15.75,
+    "weights": {
+     "payload": 1.5,
+     "batteries": 2.855,
+     "lift motors, controllers, propellers": 1.092,
+     "cruise motor, controller, propeller": 0.45,
+     "equipment": 1.882,
+     "wing and tail skins": 2.102,
+     "spar": 0.3,
+     "wing, boom and fuselage joints": 0.2,
+     "fuselage, booms and gear": 1.69
+    },
+    "amps": 45.439,
+    "amps_max": 51,
+    "spar_mpa": 335.584,
+    "breaks": [
+     "weight",
+     "survey line",
+     "stall speed"
+    ]
+   }
+  }
+ },
+ "one_change": {
+  "Sensor draws 60 W instead of 100 W / delta": {
+   "kg": 11.816,
+   "km": 67.09,
+   "breaks": []
+  },
+  "Sensor draws 60 W instead of 100 W / shared": {
+   "kg": 10.913,
+   "km": 81.941,
+   "breaks": []
+  },
+  "Sensor draws 60 W instead of 100 W / separate": {
+   "kg": 11.018,
+   "km": 64.447,
+   "breaks": []
+  },
+  "Equipment weighs 3.2 kg, as on the 21 kg drone / delta": {
+   "kg": 14.866,
+   "km": 47.547,
+   "breaks": [
+    "weight",
+    "survey line",
+    "lift reserve",
+    "battery current"
+   ]
+  },
+  "Equipment weighs 3.2 kg, as on the 21 kg drone / shared": {
+   "kg": 13.75,
+   "km": 56.509,
+   "breaks": [
+    "weight",
+    "lift reserve",
+    "battery current"
+   ]
+  },
+  "Equipment weighs 3.2 kg, as on the 21 kg drone / separate": {
+   "kg": 14.067,
+   "km": 42.586,
+   "breaks": [
+    "weight",
+    "survey line",
+    "lift reserve",
+    "battery current"
+   ]
+  },
+  "Payload of 1.0 kg / delta": {
+   "kg": 11.072,
+   "km": 65.903,
+   "breaks": []
+  },
+  "Payload of 1.0 kg / shared": {
+   "kg": 10.149,
+   "km": 77.983,
+   "breaks": []
+  },
+  "Payload of 1.0 kg / separate": {
+   "kg": 10.275,
+   "km": 63.237,
+   "breaks": []
+  },
+  "Payload of 2.0 kg / delta": {
+   "kg": 12.561,
+   "km": 58.198,
+   "breaks": [
+    "weight"
+   ]
+  },
+  "Payload of 2.0 kg / shared": {
+   "kg": 11.651,
+   "km": 68.266,
+   "breaks": []
+  },
+  "Payload of 2.0 kg / separate": {
+   "kg": 11.747,
+   "km": 54.207,
+   "breaks": []
+  }
+ },
+ "tests": [
+  {
+   "what": "DeltaQuad Evo, flight minutes",
+   "ours": 210.702,
+   "published": 272
+  },
+  {
+   "what": "Foxtech Baby Shark 260, flight minutes",
+   "ours": 140.854,
+   "published": 150
+  },
+  {
+   "what": "Foxtech Baby Shark 260, frame kg",
+   "ours": 3.423,
+   "published": 2.7
+  },
+  {
+   "what": "WingtraRAY, 0.456 kg payload at 0 m, minutes",
+   "ours": 52.016,
+   "published": 59
+  },
+  {
+   "what": "WingtraRAY, 1.06 kg payload at 0 m, minutes",
+   "ours": 40.261,
+   "published": 45
+  },
+  {
+   "what": "WingtraRAY, 0.456 kg payload at 2000 m, minutes",
+   "ours": 47.199,
+   "published": 45
+  },
+  {
+   "what": "WingtraRAY, 1.06 kg payload at 2000 m, minutes",
+   "ours": 36.665,
+   "published": 30
+  },
+  {
+   "what": "WingtraRAY, empty weight with batteries, kg",
+   "ours": 3.712,
+   "published": 3.95
+  },
+  {
+   "what": "Trinity F90+ if its battery has 6 cells, minutes",
+   "ours": 79.802,
+   "published": 90
+  },
+  {
+   "what": "Trinity F90+ if its battery has 8 cells, minutes",
+   "ours": 108.941,
+   "published": 90
+  }
+ ]
+}

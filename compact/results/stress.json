@@ -1,0 +1,2501 @@
+{
+ "inputs": {
+  "compact/stress.json": "627d6cfd18d74c54bd3a30561433f2fd4fab35eda5ea4a9587d1427fd6c5962c",
+  "compact/stress.py": "9af153ebe3d543c7d3de6b6ba0da678d28e651fe72d8ea30ed5c46f2c16920b3",
+  "compact/build.py": "32c95541c2b6e5ad114ee68589c0e012f6679c3939eb80d4952cf51d70515731",
+  "compact/drawing.json": "7f9866163bbecfdf149ae04cd67f249a37abd68695e72b291b9bb517f768a9e2",
+  "compact/design.json": "fc7c35b95b9c2df6c8c6504128a71086cdfdd690195875a26add7047e3afe180",
+  "compact/requirements.json": "193ae43f30bed801d102690f36738470d2891e5dc86253060bbcb1cc8e4098b9",
+  "compact/sizing.py": "b82e0d274b2400924d5dc252929d5713b5ba565dfcb1810c75e332d801dbb5b9",
+  "winged/stress.py": "5c08d08b0fd859f64a025dcbfd69481e892c75b1f9d5e00315c5a6c95a71b62f",
+  "winged/stress.json": "e193899006ae6bc0b0dea95becb283989636bfc053fd2f353f48d2ecbe4f7aa4",
+  "winged/build.py": "46c89726d0888b8f2328575a4e197c9e526ae84d336e3b0b3dc4df18ebe540cd",
+  "cad/rev5/fea.py": "f2a9597c30ec270d8b819b8bff2ce643122c00fff19b75cf8fbeea061eff246d"
+ },
+ "weight_kg": 11.978,
+ "score": 1.0097,
+ "weak_kinds": 0,
+ "kinds": 24,
+ "worst_by_kind": {
+  "wing centre, skin": {
+   "part": "wing_skin_centre",
+   "case": "lifted by the wing tips",
+   "kind": "stress",
+   "stress_mpa": 18.3,
+   "strength_mpa": 28.0,
+   "reserve": 1.02,
+   "at_mm": [
+    35,
+    453,
+    -4
+   ]
+  },
+  "wing centre, ribs": {
+   "part": "rib_centre_6",
+   "case": "one front leg, drifting inwards",
+   "kind": "stress",
+   "stress_mpa": 47.662,
+   "strength_mpa": 75.0,
+   "reserve": 1.049,
+   "at_mm": [
+    41,
+    391,
+    0
+   ]
+  },
+  "patches under the wing": {
+   "part": "patch_saddle_left_front",
+   "case": "one front leg, drifting inwards",
+   "kind": "stress",
+   "stress_mpa": 56.746,
+   "strength_mpa": 100.0,
+   "reserve": 1.1748,
+   "at_mm": [
+    107,
+    367,
+    -8
+   ]
+  },
+  "spar sleeves": {
+   "part": "spar_sleeve_right",
+   "case": "lifted by the wing tips",
+   "kind": "stress",
+   "stress_mpa": 102.83,
+   "strength_mpa": 224.0,
+   "reserve": 1.4522,
+   "at_mm": [
+    33,
+    -460,
+    0
+   ]
+  },
+  "motor mounts": {
+   "part": "mount_rear_left",
+   "case": "parachute opening",
+   "kind": "stress",
+   "stress_mpa": 71.301,
+   "strength_mpa": 224.0,
+   "reserve": 2.0944,
+   "at_mm": [
+    -525,
+    420,
+    -15
+   ]
+  },
+  "saddles, booms": {
+   "part": "saddle_left_front",
+   "case": "hard landing on one front leg",
+   "kind": "stress",
+   "stress_mpa": 102.27,
+   "strength_mpa": 224.0,
+   "reserve": 1.4602,
+   "at_mm": [
+    82,
+    404,
+    -14
+   ]
+  },
+  "saddles, tail tube": {
+   "part": "saddle_middle_rear",
+   "case": "hard landing on all legs",
+   "kind": "stress",
+   "stress_mpa": 112.28,
+   "strength_mpa": 224.0,
+   "reserve": 1.33,
+   "at_mm": [
+    -100,
+    0,
+    -40
+   ]
+  },
+  "saddle, tail": {
+   "part": "tail_saddle",
+   "case": "fin at full deflection",
+   "kind": "stress",
+   "stress_mpa": 1.4378,
+   "strength_mpa": 25.0,
+   "reserve": 11.592,
+   "at_mm": [
+    -936,
+    12,
+    -27
+   ]
+  },
+  "leg clamps": {
+   "part": "leg_clamp_front_right",
+   "case": "both front legs, drifting forwards",
+   "kind": "stress",
+   "stress_mpa": 124.71,
+   "strength_mpa": 224.0,
+   "reserve": 1.1975,
+   "at_mm": [
+    314,
+    -427,
+    -27
+   ]
+  },
+  "leg pistons and collars": {
+   "part": "leg_piston_front_left",
+   "case": "hard landing on one front leg",
+   "kind": "stress",
+   "stress_mpa": 137.44,
+   "strength_mpa": 224.0,
+   "reserve": 1.0865,
+   "at_mm": [
+    201,
+    421,
+    -302
+   ]
+  },
+  "feet": {
+   "part": "foot_tail",
+   "case": "tail first, drifting backwards",
+   "kind": "stress",
+   "stress_mpa": 2.0261,
+   "strength_mpa": 25.0,
+   "reserve": 8.2261,
+   "at_mm": [
+    -739,
+    -4,
+    -237
+   ]
+  },
+  "pod shell": {
+   "part": "pod_frame_front",
+   "case": "parachute landing",
+   "kind": "stress",
+   "stress_mpa": 15.846,
+   "strength_mpa": 24.0,
+   "reserve": 1.0097,
+   "at_mm": [
+    42,
+    -10,
+    -49
+   ]
+  },
+  "shelf": {
+   "part": "shelf",
+   "case": "parachute landing",
+   "kind": "stress",
+   "stress_mpa": 2.0281,
+   "strength_mpa": 30.0,
+   "reserve": 9.8613,
+   "at_mm": [
+    37,
+    -10,
+    -103
+   ]
+  },
+  "pod hangers": {
+   "part": "pod_hanger_front",
+   "case": "hard landing on all legs",
+   "kind": "stress",
+   "stress_mpa": 12.658,
+   "strength_mpa": 25.0,
+   "reserve": 1.3167,
+   "at_mm": [
+    59,
+    12,
+    -27
+   ]
+  },
+  "payload plate": {
+   "part": "payload_plate",
+   "case": "parachute opening",
+   "kind": "stress",
+   "stress_mpa": 31.86,
+   "strength_mpa": 230.0,
+   "reserve": 4.8127,
+   "at_mm": [
+    42,
+    -29,
+    -162
+   ]
+  },
+  "parachute seat": {
+   "part": "saddle_parachute",
+   "case": "parachute opening",
+   "kind": "stress",
+   "stress_mpa": 15.504,
+   "strength_mpa": 25.0,
+   "reserve": 1.075,
+   "at_mm": [
+    53,
+    1,
+    37
+   ]
+  },
+  "wing spar, centre": {
+   "part": "spar_centre",
+   "case": "hard landing on one front leg",
+   "kind": "twist",
+   "stress_mpa": 24.946,
+   "strength_mpa": 50.0,
+   "reserve": 1.3362,
+   "at_mm": [
+    35,
+    392,
+    11
+   ]
+  },
+  "wing spar, outer": {
+   "part": "spar_right",
+   "case": "lifted by the wing tips",
+   "kind": "bending",
+   "stress_mpa": 140.87,
+   "strength_mpa": 450.0,
+   "reserve": 2.1296,
+   "at_mm": [
+    35,
+    -478,
+    11
+   ]
+  },
+  "booms": {
+   "part": "boom_left",
+   "case": "one front leg, drifting inwards",
+   "kind": "twist",
+   "stress_mpa": 26.782,
+   "strength_mpa": 50.0,
+   "reserve": 1.2446,
+   "at_mm": [
+    76,
+    409,
+    -31
+   ]
+  },
+  "tail tube": {
+   "part": "backbone_rear",
+   "case": "hard landing on all legs",
+   "kind": "bending",
+   "stress_mpa": 204.24,
+   "strength_mpa": 450.0,
+   "reserve": 1.4688,
+   "at_mm": [
+    -154,
+    0,
+    -27
+   ]
+  },
+  "leg guides": {
+   "part": "leg_guide_front_left",
+   "case": "one front leg, drifting inwards",
+   "kind": "bending",
+   "stress_mpa": 139.31,
+   "strength_mpa": 450.0,
+   "reserve": 2.1534,
+   "at_mm": [
+    285,
+    409,
+    -72
+   ]
+  },
+  "legs": {
+   "part": "leg_front_left",
+   "case": "one front leg, drifting inwards",
+   "kind": "bending",
+   "stress_mpa": 68.726,
+   "strength_mpa": 450.0,
+   "reserve": 4.3651,
+   "at_mm": [
+    175,
+    409,
+    -374
+   ]
+  },
+  "tailplane": {
+   "part": "tailplane",
+   "case": "fin at full deflection",
+   "kind": "glue",
+   "stress_mpa": 0.11407,
+   "strength_mpa": 8.0,
+   "reserve": 46.755,
+   "at_mm": [
+    -968,
+    0,
+    11
+   ]
+  },
+  "parachute fairing": {
+   "part": "parachute_fairing",
+   "case": "parachute opening",
+   "kind": "glue",
+   "stress_mpa": 0.0010102,
+   "strength_mpa": 8.0,
+   "reserve": 5279.3,
+   "at_mm": [
+    27,
+    0,
+    211
+   ]
+  }
+ },
+ "worst_by_kind_first_mesh": {
+  "wing centre, skin": 1.1878,
+  "wing centre, ribs": 1.0648,
+  "patches under the wing": 1.3376,
+  "spar sleeves": 1.4741,
+  "motor mounts": 2.399,
+  "saddles, booms": 1.4001,
+  "saddles, tail tube": 1.2968,
+  "saddle, tail": 15.652,
+  "leg clamps": 1.2196,
+  "leg pistons and collars": 1.5074,
+  "feet": 7.978,
+  "pod shell": 1.0949,
+  "shelf": 10.713,
+  "pod hangers": 1.4219,
+  "payload plate": 5.0318,
+  "parachute seat": 1.0743,
+  "wing spar, centre": 1.4583,
+  "wing spar, outer": 2.1296,
+  "booms": 1.2443,
+  "tail tube": 1.4687,
+  "leg guides": 2.1527,
+  "legs": 4.362,
+  "tailplane": 46.755,
+  "parachute fairing": 5279.3
+ },
+ "reserve_by_kind_and_case": {
+  "pod shell": {
+   "hard pull-up in cruise": 2.4966,
+   "full thrust": 3.9258,
+   "full thrust, one motor stopped": 5.7508,
+   "tailplane at full deflection": 7.3708,
+   "fin at full deflection": 7.607,
+   "normal landing": 2.2096,
+   "hard landing on all legs": 1.3258,
+   "hard landing on one front leg": 1.773,
+   "one front leg, drifting inwards": 2.4854,
+   "one front leg, drifting forwards": 3.4229,
+   "both front legs, drifting forwards": 2.0745,
+   "tail first": 2.0064,
+   "tail first, drifting backwards": 3.9657,
+   "parachute opening": 1.0125,
+   "parachute landing": 1.0097,
+   "lifted by the wing tips": 6.0832
+  },
+  "wing centre, skin": {
+   "hard pull-up in cruise": 2.0773,
+   "full thrust": 5.9488,
+   "full thrust, one motor stopped": 3.5471,
+   "tailplane at full deflection": 5.6867,
+   "fin at full deflection": 7.1356,
+   "normal landing": 1.8651,
+   "hard landing on all legs": 1.1191,
+   "hard landing on one front leg": 1.2786,
+   "one front leg, drifting inwards": 1.2333,
+   "one front leg, drifting forwards": 4.023,
+   "both front legs, drifting forwards": 2.7387,
+   "tail first": 1.6429,
+   "tail first, drifting backwards": 2.3258,
+   "parachute opening": 1.2364,
+   "lifted by the wing tips": 1.02
+  },
+  "wing centre, ribs": {
+   "hard pull-up in cruise": 3.1066,
+   "full thrust": 11.629,
+   "full thrust, one motor stopped": 8.9611,
+   "tailplane at full deflection": 10.434,
+   "fin at full deflection": 10.938,
+   "normal landing": 2.7321,
+   "hard landing on all legs": 1.6393,
+   "hard landing on one front leg": 1.1188,
+   "one front leg, drifting inwards": 1.049,
+   "one front leg, drifting forwards": 5.775,
+   "both front legs, drifting forwards": 8.1184,
+   "tail first": 2.4031,
+   "tail first, drifting backwards": 4.026,
+   "parachute opening": 2.1635,
+   "lifted by the wing tips": 1.5702
+  },
+  "parachute seat": {
+   "hard pull-up in cruise": 8.6411,
+   "full thrust": 19.468,
+   "full thrust, one motor stopped": 21.24,
+   "tailplane at full deflection": 25.135,
+   "fin at full deflection": 29.79,
+   "normal landing": 26.47,
+   "hard landing on all legs": 15.882,
+   "hard landing on one front leg": 8.825,
+   "one front leg, drifting inwards": 10.039,
+   "one front leg, drifting forwards": 20.805,
+   "both front legs, drifting forwards": 10.34,
+   "tail first": 17.104,
+   "tail first, drifting backwards": 19.6,
+   "parachute opening": 1.075,
+   "lifted by the wing tips": 6.2053
+  },
+  "leg pistons and collars": {
+   "hard pull-up in cruise": 193.3,
+   "full thrust": 1337.3,
+   "full thrust, one motor stopped": 193.12,
+   "tailplane at full deflection": 217.79,
+   "fin at full deflection": 451.36,
+   "normal landing": 38.213,
+   "hard landing on all legs": 22.928,
+   "hard landing on one front leg": 1.0865,
+   "one front leg, drifting inwards": 1.1403,
+   "one front leg, drifting forwards": 1.1692,
+   "both front legs, drifting forwards": 1.1629,
+   "tail first": 22.989,
+   "tail first, drifting backwards": 24.591,
+   "parachute opening": 71.266,
+   "lifted by the wing tips": 668.74
+  },
+  "patches under the wing": {
+   "hard pull-up in cruise": 3.5589,
+   "full thrust": 8.2177,
+   "full thrust, one motor stopped": 6.797,
+   "tailplane at full deflection": 11.953,
+   "fin at full deflection": 11.317,
+   "normal landing": 2.5426,
+   "hard landing on all legs": 1.5256,
+   "hard landing on one front leg": 2.2388,
+   "one front leg, drifting inwards": 1.1748,
+   "one front leg, drifting forwards": 5.7041,
+   "both front legs, drifting forwards": 3.8203,
+   "tail first": 2.9232,
+   "tail first, drifting backwards": 4.5121,
+   "parachute opening": 2.3276,
+   "parachute landing": 1.5017,
+   "lifted by the wing tips": 3.0073
+  },
+  "leg clamps": {
+   "hard pull-up in cruise": 101.98,
+   "full thrust": 1061.1,
+   "full thrust, one motor stopped": 110.41,
+   "tailplane at full deflection": 140.63,
+   "fin at full deflection": 211.67,
+   "normal landing": 44.426,
+   "hard landing on all legs": 26.655,
+   "hard landing on one front leg": 1.265,
+   "one front leg, drifting inwards": 1.2051,
+   "one front leg, drifting forwards": 1.2072,
+   "both front legs, drifting forwards": 1.1975,
+   "tail first": 26.137,
+   "tail first, drifting backwards": 1.5709,
+   "parachute opening": 34.064,
+   "lifted by the wing tips": 324.44
+  },
+  "booms": {
+   "hard pull-up in cruise": 44.955,
+   "full thrust": 14.598,
+   "full thrust, one motor stopped": 12.941,
+   "tailplane at full deflection": 42.139,
+   "fin at full deflection": 121.62,
+   "normal landing": 10.295,
+   "hard landing on all legs": 6.177,
+   "hard landing on one front leg": 1.3055,
+   "one front leg, drifting inwards": 1.2446,
+   "one front leg, drifting forwards": 5.4449,
+   "both front legs, drifting forwards": 5.4529,
+   "tail first": 9.4058,
+   "tail first, drifting backwards": 14.067,
+   "parachute opening": 14.593,
+   "lifted by the wing tips": 55.143
+  },
+  "pod hangers": {
+   "hard pull-up in cruise": 6.5681,
+   "full thrust": 10.101,
+   "full thrust, one motor stopped": 9.0853,
+   "tailplane at full deflection": 8.1415,
+   "fin at full deflection": 5.9969,
+   "normal landing": 2.1945,
+   "hard landing on all legs": 1.3167,
+   "hard landing on one front leg": 2.6114,
+   "one front leg, drifting inwards": 4.6659,
+   "one front leg, drifting forwards": 7.9776,
+   "both front legs, drifting forwards": 5.5359,
+   "tail first": 2.131,
+   "tail first, drifting backwards": 3.2834,
+   "parachute opening": 2.4372,
+   "parachute landing": 1.3364,
+   "lifted by the wing tips": 15.792
+  },
+  "saddles, tail tube": {
+   "hard pull-up in cruise": 18.262,
+   "full thrust": 33.936,
+   "full thrust, one motor stopped": 10.793,
+   "tailplane at full deflection": 8.8849,
+   "fin at full deflection": 14.585,
+   "normal landing": 2.2166,
+   "hard landing on all legs": 1.33,
+   "hard landing on one front leg": 5.5046,
+   "one front leg, drifting inwards": 7.5478,
+   "one front leg, drifting forwards": 14.009,
+   "both front legs, drifting forwards": 17.459,
+   "tail first": 1.8997,
+   "tail first, drifting backwards": 3.0427,
+   "parachute opening": 7.3752,
+   "parachute landing": 1.4625,
+   "lifted by the wing tips": 26.036
+  },
+  "wing spar, centre": {
+   "hard pull-up in cruise": 5.5246,
+   "full thrust": 13.599,
+   "full thrust, one motor stopped": 17.352,
+   "tailplane at full deflection": 17.854,
+   "fin at full deflection": 18.303,
+   "normal landing": 13.226,
+   "hard landing on all legs": 7.9358,
+   "hard landing on one front leg": 1.3362,
+   "one front leg, drifting inwards": 1.4383,
+   "one front leg, drifting forwards": 9.7483,
+   "both front legs, drifting forwards": 6.9038,
+   "tail first": 14.786,
+   "tail first, drifting backwards": 12.498,
+   "parachute opening": 4.5605,
+   "lifted by the wing tips": 2.6326
+  },
+  "spar sleeves": {
+   "hard pull-up in cruise": 3.1347,
+   "full thrust": 23.889,
+   "full thrust, one motor stopped": 14.382,
+   "tailplane at full deflection": 10.048,
+   "fin at full deflection": 10.37,
+   "normal landing": 11.948,
+   "hard landing on all legs": 7.1687,
+   "hard landing on one front leg": 4.3811,
+   "one front leg, drifting inwards": 11.363,
+   "one front leg, drifting forwards": 5.546,
+   "both front legs, drifting forwards": 12.191,
+   "tail first": 13.02,
+   "tail first, drifting backwards": 12.008,
+   "parachute opening": 5.5835,
+   "lifted by the wing tips": 1.4522
+  },
+  "saddles, booms": {
+   "hard pull-up in cruise": 19.966,
+   "full thrust": 7.1766,
+   "full thrust, one motor stopped": 6.4506,
+   "tailplane at full deflection": 16.202,
+   "fin at full deflection": 51.864,
+   "normal landing": 5.4899,
+   "hard landing on all legs": 3.294,
+   "hard landing on one front leg": 1.4602,
+   "one front leg, drifting inwards": 1.4944,
+   "one front leg, drifting forwards": 10.432,
+   "both front legs, drifting forwards": 13.261,
+   "tail first": 4.1856,
+   "tail first, drifting backwards": 5.9644,
+   "parachute opening": 6.8597,
+   "lifted by the wing tips": 11.99
+  },
+  "tail tube": {
+   "hard pull-up in cruise": 7.9644,
+   "full thrust": 15.559,
+   "full thrust, one motor stopped": 9.9386,
+   "tailplane at full deflection": 7.1589,
+   "fin at full deflection": 8.5669,
+   "normal landing": 2.448,
+   "hard landing on all legs": 1.4688,
+   "hard landing on one front leg": 3.1286,
+   "one front leg, drifting inwards": 5.8172,
+   "one front leg, drifting forwards": 7.944,
+   "both front legs, drifting forwards": 7.8441,
+   "tail first": 1.8637,
+   "tail first, drifting backwards": 2.8107,
+   "parachute opening": 4.1568,
+   "parachute landing": 1.7078,
+   "lifted by the wing tips": 23.345
+  },
+  "motor mounts": {
+   "hard pull-up in cruise": 7.4658,
+   "full thrust": 9.9457,
+   "full thrust, one motor stopped": 6.8515,
+   "tailplane at full deflection": 14.638,
+   "fin at full deflection": 7.4443,
+   "normal landing": 15.597,
+   "hard landing on all legs": 9.3582,
+   "hard landing on one front leg": 5.9959,
+   "one front leg, drifting inwards": 6.4416,
+   "one front leg, drifting forwards": 2.7321,
+   "both front legs, drifting forwards": 5.0711,
+   "tail first": 3.8515,
+   "tail first, drifting backwards": 4.3653,
+   "parachute opening": 2.0944,
+   "lifted by the wing tips": 19.116
+  },
+  "wing spar, outer": {
+   "hard pull-up in cruise": 4.9632,
+   "full thrust": 36.195,
+   "full thrust, one motor stopped": 22.44,
+   "tailplane at full deflection": 16.005,
+   "fin at full deflection": 16.433,
+   "normal landing": 18.161,
+   "hard landing on all legs": 10.897,
+   "hard landing on one front leg": 6.5993,
+   "one front leg, drifting inwards": 16.981,
+   "one front leg, drifting forwards": 8.4282,
+   "both front legs, drifting forwards": 18.842,
+   "tail first": 19.721,
+   "tail first, drifting backwards": 18.209,
+   "parachute opening": 8.63,
+   "lifted by the wing tips": 2.1296
+  },
+  "leg guides": {
+   "hard pull-up in cruise": 201.72,
+   "full thrust": 2381.4,
+   "full thrust, one motor stopped": 257.87,
+   "tailplane at full deflection": 268.44,
+   "fin at full deflection": 423.18,
+   "normal landing": 59.783,
+   "hard landing on all legs": 35.87,
+   "hard landing on one front leg": 2.2234,
+   "one front leg, drifting inwards": 2.1534,
+   "one front leg, drifting forwards": 2.18,
+   "both front legs, drifting forwards": 2.1697,
+   "tail first": 36.636,
+   "tail first, drifting backwards": 3.3477,
+   "parachute opening": 67.891,
+   "lifted by the wing tips": 666.7
+  },
+  "legs": {
+   "hard pull-up in cruise": 944.24,
+   "full thrust": 5325.5,
+   "full thrust, one motor stopped": 978.77,
+   "tailplane at full deflection": 1061.2,
+   "fin at full deflection": 2311.9,
+   "normal landing": 82.544,
+   "hard landing on all legs": 49.527,
+   "hard landing on one front leg": 4.4319,
+   "one front leg, drifting inwards": 4.3651,
+   "one front leg, drifting forwards": 4.3945,
+   "both front legs, drifting forwards": 4.3844,
+   "tail first": 49.456,
+   "tail first, drifting backwards": 46.241,
+   "parachute opening": 354.89,
+   "lifted by the wing tips": 3239.3
+  },
+  "payload plate": {
+   "hard pull-up in cruise": 12.042,
+   "full thrust": 19.008,
+   "full thrust, one motor stopped": 31.746,
+   "tailplane at full deflection": 44.29,
+   "fin at full deflection": 40.962,
+   "normal landing": 11.389,
+   "hard landing on all legs": 6.8337,
+   "hard landing on one front leg": 13.946,
+   "one front leg, drifting inwards": 12.893,
+   "one front leg, drifting forwards": 18.333,
+   "both front legs, drifting forwards": 10.009,
+   "tail first": 37.203,
+   "tail first, drifting backwards": 25.48,
+   "parachute opening": 4.8127,
+   "parachute landing": 5.3443,
+   "lifted by the wing tips": 29.525
+  },
+  "feet": {
+   "hard pull-up in cruise": 418.08,
+   "full thrust": 778.88,
+   "full thrust, one motor stopped": 332.16,
+   "tailplane at full deflection": 247.29,
+   "fin at full deflection": 766.77,
+   "normal landing": 17.027,
+   "hard landing on all legs": 10.216,
+   "hard landing on one front leg": 9.681,
+   "one front leg, drifting inwards": 9.4415,
+   "one front leg, drifting forwards": 10.04,
+   "both front legs, drifting forwards": 10.058,
+   "tail first": 10.217,
+   "tail first, drifting backwards": 8.2261,
+   "parachute opening": 141.97,
+   "lifted by the wing tips": 2157.8
+  },
+  "shelf": {
+   "hard pull-up in cruise": 26.016,
+   "full thrust": 45.522,
+   "full thrust, one motor stopped": 46.546,
+   "tailplane at full deflection": 86.018,
+   "fin at full deflection": 86.772,
+   "normal landing": 18.793,
+   "hard landing on all legs": 11.276,
+   "hard landing on one front leg": 27.927,
+   "one front leg, drifting inwards": 33.517,
+   "one front leg, drifting forwards": 46.08,
+   "both front legs, drifting forwards": 22.295,
+   "tail first": 18.912,
+   "tail first, drifting backwards": 27.557,
+   "parachute opening": 10.003,
+   "parachute landing": 9.8613,
+   "lifted by the wing tips": 65.985
+  },
+  "saddle, tail": {
+   "hard pull-up in cruise": 53.348,
+   "full thrust": 192.94,
+   "full thrust, one motor stopped": 93.756,
+   "tailplane at full deflection": 21.205,
+   "fin at full deflection": 11.592,
+   "normal landing": 40.254,
+   "hard landing on all legs": 24.152,
+   "hard landing on one front leg": 125.09,
+   "one front leg, drifting inwards": 124.81,
+   "one front leg, drifting forwards": 114.14,
+   "both front legs, drifting forwards": 191.62,
+   "tail first": 17.473,
+   "tail first, drifting backwards": 24.534,
+   "parachute opening": 65.393,
+   "lifted by the wing tips": 450.62
+  },
+  "tailplane": {
+   "hard pull-up in cruise": 1625.1,
+   "full thrust": 1754.0,
+   "full thrust, one motor stopped": 1067.6,
+   "tailplane at full deflection": 1244.2,
+   "fin at full deflection": 46.755,
+   "normal landing": 452.88,
+   "hard landing on all legs": 271.73,
+   "hard landing on one front leg": 1864.0,
+   "one front leg, drifting inwards": 1377.6,
+   "one front leg, drifting forwards": 605.61,
+   "both front legs, drifting forwards": 962.31,
+   "tail first": 219.3,
+   "tail first, drifting backwards": 227.09,
+   "parachute opening": 378.46,
+   "lifted by the wing tips": 4237.1
+  },
+  "parachute fairing": {
+   "hard pull-up in cruise": 16555.0,
+   "full thrust": 36314.0,
+   "full thrust, one motor stopped": 28306.0,
+   "tailplane at full deflection": 28927.0,
+   "fin at full deflection": 53014.0,
+   "normal landing": 13149.0,
+   "hard landing on all legs": 7889.7,
+   "hard landing on one front leg": 14712.0,
+   "one front leg, drifting inwards": 16530.0,
+   "one front leg, drifting forwards": 14371.0,
+   "both front legs, drifting forwards": 11492.0,
+   "tail first": 6443.2,
+   "tail first, drifting backwards": 6808.3,
+   "parachute opening": 5279.3,
+   "lifted by the wing tips": 38844.0
+  }
+ },
+ "not_settled_between_meshes": [
+  "leg pistons and collars",
+  "saddle, tail"
+ ],
+ "worst_in_flight": {
+  "wing centre, skin": {
+   "part": "wing_skin_centre",
+   "case": "hard pull-up in cruise",
+   "kind": "stress",
+   "stress_mpa": 8.986,
+   "strength_mpa": 28.0,
+   "reserve": 2.0773,
+   "at_mm": [
+    35,
+    -453,
+    -4
+   ]
+  },
+  "wing centre, ribs": {
+   "part": "rib_centre_8",
+   "case": "hard pull-up in cruise",
+   "kind": "stress",
+   "stress_mpa": 16.095,
+   "strength_mpa": 75.0,
+   "reserve": 3.1066,
+   "at_mm": [
+    35,
+    456,
+    24
+   ]
+  },
+  "patches under the wing": {
+   "part": "patch_saddle_middle_front",
+   "case": "hard pull-up in cruise",
+   "kind": "stress",
+   "stress_mpa": 14.986,
+   "strength_mpa": 80.0,
+   "reserve": 3.5589,
+   "at_mm": [
+    111,
+    -55,
+    -7
+   ]
+  },
+  "spar sleeves": {
+   "part": "spar_sleeve_right",
+   "case": "hard pull-up in cruise",
+   "kind": "stress",
+   "stress_mpa": 47.639,
+   "strength_mpa": 224.0,
+   "reserve": 3.1347,
+   "at_mm": [
+    33,
+    -460,
+    0
+   ]
+  },
+  "motor mounts": {
+   "part": "mount_front_right",
+   "case": "full thrust, one motor stopped",
+   "kind": "stress",
+   "stress_mpa": 21.796,
+   "strength_mpa": 224.0,
+   "reserve": 6.8515,
+   "at_mm": [
+    565,
+    -398,
+    -15
+   ]
+  },
+  "saddles, booms": {
+   "part": "saddle_left_rear",
+   "case": "full thrust, one motor stopped",
+   "kind": "stress",
+   "stress_mpa": 23.15,
+   "strength_mpa": 224.0,
+   "reserve": 6.4506,
+   "at_mm": [
+    -91,
+    406,
+    -4
+   ]
+  },
+  "saddles, tail tube": {
+   "part": "saddle_middle_rear",
+   "case": "tailplane at full deflection",
+   "kind": "stress",
+   "stress_mpa": 16.808,
+   "strength_mpa": 224.0,
+   "reserve": 8.8849,
+   "at_mm": [
+    -100,
+    0,
+    -40
+   ]
+  },
+  "saddle, tail": {
+   "part": "tail_saddle",
+   "case": "fin at full deflection",
+   "kind": "stress",
+   "stress_mpa": 1.4378,
+   "strength_mpa": 25.0,
+   "reserve": 11.592,
+   "at_mm": [
+    -936,
+    12,
+    -27
+   ]
+  },
+  "leg clamps": {
+   "part": "leg_clamp_front_left",
+   "case": "hard pull-up in cruise",
+   "kind": "stress",
+   "stress_mpa": 1.4643,
+   "strength_mpa": 224.0,
+   "reserve": 101.98,
+   "at_mm": [
+    286,
+    427,
+    -27
+   ]
+  },
+  "leg pistons and collars": {
+   "part": "leg_piston_front_right",
+   "case": "full thrust, one motor stopped",
+   "kind": "stress",
+   "stress_mpa": 0.77328,
+   "strength_mpa": 224.0,
+   "reserve": 193.12,
+   "at_mm": [
+    192,
+    -414,
+    -298
+   ]
+  },
+  "feet": {
+   "part": "foot_front_right",
+   "case": "tailplane at full deflection",
+   "kind": "stress",
+   "stress_mpa": 0.067398,
+   "strength_mpa": 25.0,
+   "reserve": 247.29,
+   "at_mm": [
+    129,
+    -411,
+    -540
+   ]
+  },
+  "pod shell": {
+   "part": "pod_frame_front",
+   "case": "hard pull-up in cruise",
+   "kind": "stress",
+   "stress_mpa": 6.4087,
+   "strength_mpa": 24.0,
+   "reserve": 2.4966,
+   "at_mm": [
+    42,
+    -10,
+    -49
+   ]
+  },
+  "shelf": {
+   "part": "shelf",
+   "case": "hard pull-up in cruise",
+   "kind": "stress",
+   "stress_mpa": 0.76876,
+   "strength_mpa": 30.0,
+   "reserve": 26.016,
+   "at_mm": [
+    -46,
+    -60,
+    -101
+   ]
+  },
+  "pod hangers": {
+   "part": "pod_hanger_rear",
+   "case": "fin at full deflection",
+   "kind": "stress",
+   "stress_mpa": 2.7792,
+   "strength_mpa": 25.0,
+   "reserve": 5.9969,
+   "at_mm": [
+    -132,
+    0,
+    -41
+   ]
+  },
+  "payload plate": {
+   "part": "payload_plate",
+   "case": "hard pull-up in cruise",
+   "kind": "stress",
+   "stress_mpa": 12.733,
+   "strength_mpa": 230.0,
+   "reserve": 12.042,
+   "at_mm": [
+    42,
+    -29,
+    -162
+   ]
+  },
+  "parachute seat": {
+   "part": "saddle_parachute",
+   "case": "hard pull-up in cruise",
+   "kind": "stress",
+   "stress_mpa": 1.9288,
+   "strength_mpa": 25.0,
+   "reserve": 8.6411,
+   "at_mm": [
+    -35,
+    0,
+    26
+   ]
+  },
+  "wing spar, centre": {
+   "part": "spar_centre",
+   "case": "hard pull-up in cruise",
+   "kind": "bending",
+   "stress_mpa": 54.303,
+   "strength_mpa": 450.0,
+   "reserve": 5.5246,
+   "at_mm": [
+    35,
+    -443,
+    11
+   ]
+  },
+  "wing spar, outer": {
+   "part": "spar_right",
+   "case": "hard pull-up in cruise",
+   "kind": "bending",
+   "stress_mpa": 60.445,
+   "strength_mpa": 450.0,
+   "reserve": 4.9632,
+   "at_mm": [
+    35,
+    -478,
+    11
+   ]
+  },
+  "booms": {
+   "part": "boom_right",
+   "case": "full thrust, one motor stopped",
+   "kind": "bending",
+   "stress_mpa": 23.182,
+   "strength_mpa": 450.0,
+   "reserve": 12.941,
+   "at_mm": [
+    76,
+    -409,
+    -31
+   ]
+  },
+  "tail tube": {
+   "part": "backbone_rear",
+   "case": "tailplane at full deflection",
+   "kind": "bending",
+   "stress_mpa": 41.906,
+   "strength_mpa": 450.0,
+   "reserve": 7.1589,
+   "at_mm": [
+    -154,
+    0,
+    -27
+   ]
+  },
+  "leg guides": {
+   "part": "leg_guide_front_left",
+   "case": "hard pull-up in cruise",
+   "kind": "bending",
+   "stress_mpa": 1.4872,
+   "strength_mpa": 450.0,
+   "reserve": 201.72,
+   "at_mm": [
+    285,
+    409,
+    -72
+   ]
+  },
+  "legs": {
+   "part": "leg_front_left",
+   "case": "hard pull-up in cruise",
+   "kind": "bending",
+   "stress_mpa": 0.31772,
+   "strength_mpa": 450.0,
+   "reserve": 944.24,
+   "at_mm": [
+    175,
+    409,
+    -374
+   ]
+  },
+  "tailplane": {
+   "part": "tailplane",
+   "case": "fin at full deflection",
+   "kind": "glue",
+   "stress_mpa": 0.11407,
+   "strength_mpa": 8.0,
+   "reserve": 46.755,
+   "at_mm": [
+    -968,
+    0,
+    11
+   ]
+  },
+  "parachute fairing": {
+   "part": "parachute_fairing",
+   "case": "hard pull-up in cruise",
+   "kind": "glue",
+   "stress_mpa": 0.00032215,
+   "strength_mpa": 8.0,
+   "reserve": 16555.0,
+   "at_mm": [
+    27,
+    0,
+    211
+   ]
+  }
+ },
+ "worst_by_case": {
+  "hard pull-up in cruise": {
+   "part": "wing_skin_centre",
+   "case": "hard pull-up in cruise",
+   "kind": "stress",
+   "stress_mpa": 8.986,
+   "strength_mpa": 28.0,
+   "reserve": 2.0773,
+   "at_mm": [
+    35,
+    -453,
+    -4
+   ]
+  },
+  "full thrust": {
+   "part": "pod_frame_front",
+   "case": "full thrust",
+   "kind": "stress",
+   "stress_mpa": 4.0756,
+   "strength_mpa": 24.0,
+   "reserve": 3.9258,
+   "at_mm": [
+    42,
+    -10,
+    -49
+   ]
+  },
+  "full thrust, one motor stopped": {
+   "part": "wing_skin_centre",
+   "case": "full thrust, one motor stopped",
+   "kind": "stress",
+   "stress_mpa": 5.2625,
+   "strength_mpa": 28.0,
+   "reserve": 3.5471,
+   "at_mm": [
+    -133,
+    58,
+    -1
+   ]
+  },
+  "tailplane at full deflection": {
+   "part": "wing_skin_centre",
+   "case": "tailplane at full deflection",
+   "kind": "stress",
+   "stress_mpa": 3.2825,
+   "strength_mpa": 28.0,
+   "reserve": 5.6867,
+   "at_mm": [
+    -133,
+    -58,
+    -1
+   ]
+  },
+  "fin at full deflection": {
+   "part": "pod_hanger_rear",
+   "case": "fin at full deflection",
+   "kind": "stress",
+   "stress_mpa": 2.7792,
+   "strength_mpa": 25.0,
+   "reserve": 5.9969,
+   "at_mm": [
+    -132,
+    0,
+    -41
+   ]
+  },
+  "normal landing": {
+   "part": "wing_skin_centre",
+   "case": "normal landing",
+   "kind": "stress",
+   "stress_mpa": 10.008,
+   "strength_mpa": 28.0,
+   "reserve": 1.8651,
+   "at_mm": [
+    -91,
+    0,
+    1
+   ]
+  },
+  "hard landing on all legs": {
+   "part": "wing_skin_centre",
+   "case": "hard landing on all legs",
+   "kind": "stress",
+   "stress_mpa": 16.68,
+   "strength_mpa": 28.0,
+   "reserve": 1.1191,
+   "at_mm": [
+    -91,
+    0,
+    1
+   ]
+  },
+  "hard landing on one front leg": {
+   "part": "leg_piston_front_left",
+   "case": "hard landing on one front leg",
+   "kind": "stress",
+   "stress_mpa": 137.44,
+   "strength_mpa": 224.0,
+   "reserve": 1.0865,
+   "at_mm": [
+    201,
+    421,
+    -302
+   ]
+  },
+  "one front leg, drifting inwards": {
+   "part": "rib_centre_6",
+   "case": "one front leg, drifting inwards",
+   "kind": "stress",
+   "stress_mpa": 47.662,
+   "strength_mpa": 75.0,
+   "reserve": 1.049,
+   "at_mm": [
+    41,
+    391,
+    0
+   ]
+  },
+  "one front leg, drifting forwards": {
+   "part": "leg_piston_front_left",
+   "case": "one front leg, drifting forwards",
+   "kind": "stress",
+   "stress_mpa": 127.72,
+   "strength_mpa": 224.0,
+   "reserve": 1.1692,
+   "at_mm": [
+    191,
+    412,
+    -298
+   ]
+  },
+  "both front legs, drifting forwards": {
+   "part": "leg_piston_front_right",
+   "case": "both front legs, drifting forwards",
+   "kind": "stress",
+   "stress_mpa": 128.41,
+   "strength_mpa": 224.0,
+   "reserve": 1.1629,
+   "at_mm": [
+    191,
+    -407,
+    -298
+   ]
+  },
+  "tail first": {
+   "part": "wing_skin_centre",
+   "case": "tail first",
+   "kind": "stress",
+   "stress_mpa": 11.362,
+   "strength_mpa": 28.0,
+   "reserve": 1.6429,
+   "at_mm": [
+    -91,
+    0,
+    1
+   ]
+  },
+  "tail first, drifting backwards": {
+   "part": "leg_clamp_tail",
+   "case": "tail first, drifting backwards",
+   "kind": "stress",
+   "stress_mpa": 95.063,
+   "strength_mpa": 224.0,
+   "reserve": 1.5709,
+   "at_mm": [
+    -667,
+    12,
+    -26
+   ]
+  },
+  "parachute opening": {
+   "part": "pod_frame_front",
+   "case": "parachute opening",
+   "kind": "stress",
+   "stress_mpa": 15.802,
+   "strength_mpa": 24.0,
+   "reserve": 1.0125,
+   "at_mm": [
+    42,
+    -10,
+    -49
+   ]
+  },
+  "lifted by the wing tips": {
+   "part": "wing_skin_centre",
+   "case": "lifted by the wing tips",
+   "kind": "stress",
+   "stress_mpa": 18.3,
+   "strength_mpa": 28.0,
+   "reserve": 1.02,
+   "at_mm": [
+    35,
+    453,
+    -4
+   ]
+  },
+  "parachute landing": {
+   "part": "pod_frame_front",
+   "case": "parachute landing",
+   "kind": "stress",
+   "stress_mpa": 15.846,
+   "strength_mpa": 24.0,
+   "reserve": 1.0097,
+   "at_mm": [
+    42,
+    -10,
+    -49
+   ]
+  }
+ },
+ "landings": {
+  "normal landing": {
+   "push_n": 521.47,
+   "g": 4.4395,
+   "front_foam_mm": 22.971,
+   "tail_foam_mm": 11.386,
+   "gives_mm": null,
+   "clear_mm": null
+  },
+  "hard landing on all legs": {
+   "push_n": 869.11,
+   "g": 7.3992,
+   "front_foam_mm": 124.04,
+   "tail_foam_mm": 61.486,
+   "gives_mm": null,
+   "clear_mm": null
+  },
+  "hard landing on one front leg": {
+   "push_n": 235.64,
+   "g": 2.0062,
+   "front_foam_mm": 60.898,
+   "tail_foam_mm": null,
+   "gives_mm": null,
+   "clear_mm": null
+  },
+  "one front leg, drifting inwards": {
+   "push_n": 235.64,
+   "g": 2.0062,
+   "front_foam_mm": 143.92,
+   "tail_foam_mm": null,
+   "gives_mm": null,
+   "clear_mm": null
+  },
+  "one front leg, drifting forwards": {
+   "push_n": 235.64,
+   "g": 2.0062,
+   "front_foam_mm": 109.11,
+   "tail_foam_mm": null,
+   "gives_mm": null,
+   "clear_mm": null
+  },
+  "both front legs, drifting forwards": {
+   "push_n": 471.29,
+   "g": 4.0123,
+   "front_foam_mm": 136.35,
+   "tail_foam_mm": null,
+   "gives_mm": null,
+   "clear_mm": null
+  },
+  "tail first": {
+   "push_n": 397.83,
+   "g": 3.3869,
+   "front_foam_mm": null,
+   "tail_foam_mm": 38.824,
+   "gives_mm": null,
+   "clear_mm": null
+  },
+  "tail first, drifting backwards": {
+   "push_n": 397.83,
+   "g": 3.3869,
+   "front_foam_mm": null,
+   "tail_foam_mm": 64.038,
+   "gives_mm": null,
+   "clear_mm": null
+  }
+ },
+ "natural_frequencies": [
+  {
+   "hz": 14.371,
+   "moves_most": "fin",
+   "motors_share": 0.18003
+  },
+  {
+   "hz": 15.145,
+   "moves_most": "backbone_rear 0",
+   "motors_share": 0.4572
+  },
+  {
+   "hz": 17.513,
+   "moves_most": "spar_right 740",
+   "motors_share": 0.16168
+  },
+  {
+   "hz": 19.462,
+   "moves_most": "foot_front_right ground",
+   "motors_share": 0.94308
+  },
+  {
+   "hz": 23.587,
+   "moves_most": "foot_tail ground",
+   "motors_share": 0.49916
+  },
+  {
+   "hz": 25.588,
+   "moves_most": "spar_right 740",
+   "motors_share": 0.72601
+  },
+  {
+   "hz": 25.997,
+   "moves_most": "spar_right 740",
+   "motors_share": 0.51214
+  },
+  {
+   "hz": 26.333,
+   "moves_most": "foot_tail ground",
+   "motors_share": 0.43838
+  },
+  {
+   "hz": 27.7,
+   "moves_most": "foot_tail ground",
+   "motors_share": 0.18713
+  },
+  {
+   "hz": 29.985,
+   "moves_most": "foot_front_left ground",
+   "motors_share": 0.19945
+  },
+  {
+   "hz": 30.364,
+   "moves_most": "foot_front_right ground",
+   "motors_share": 0.17456
+  },
+  {
+   "hz": 32.163,
+   "moves_most": "spar_right 740",
+   "motors_share": 0.52751
+  },
+  {
+   "hz": 34.022,
+   "moves_most": "foot_front_right ground",
+   "motors_share": 0.72057
+  },
+  {
+   "hz": 36.538,
+   "moves_most": "foot_front_left ground",
+   "motors_share": 0.94951
+  },
+  {
+   "hz": 40.072,
+   "moves_most": "motor_rear_right",
+   "motors_share": 1.0
+  },
+  {
+   "hz": 41.705,
+   "moves_most": "motor_front_left",
+   "motors_share": 1.0
+  },
+  {
+   "hz": 43.094,
+   "moves_most": "foot_front_right ground",
+   "motors_share": 0.866
+  },
+  {
+   "hz": 43.923,
+   "moves_most": "motor_rear_right",
+   "motors_share": 1.0
+  },
+  {
+   "hz": 45.437,
+   "moves_most": "satellite_antenna_2",
+   "motors_share": 0.47751
+  },
+  {
+   "hz": 46.071,
+   "moves_most": "motor_rear_left",
+   "motors_share": 1.0
+  },
+  {
+   "hz": 46.997,
+   "moves_most": "motor_rear_left",
+   "motors_share": 1.0
+  },
+  {
+   "hz": 56.678,
+   "moves_most": "foot_front_right ground",
+   "motors_share": 0.35234
+  }
+ ],
+ "rotor_turns_a_second": {
+  "cruise": [
+   33.441,
+   40.41
+  ],
+  "hover": [
+   61.068,
+   66.83
+  ]
+ },
+ "close_to_rotor_speed": [
+  {
+   "hz": 32.163,
+   "moves_most": "spar_right 740",
+   "motors_share": 0.52751
+  },
+  {
+   "hz": 34.022,
+   "moves_most": "foot_front_right ground",
+   "motors_share": 0.72057
+  },
+  {
+   "hz": 36.538,
+   "moves_most": "foot_front_left ground",
+   "motors_share": 0.94951
+  },
+  {
+   "hz": 40.072,
+   "moves_most": "motor_rear_right",
+   "motors_share": 1.0
+  },
+  {
+   "hz": 41.705,
+   "moves_most": "motor_front_left",
+   "motors_share": 1.0
+  },
+  {
+   "hz": 43.094,
+   "moves_most": "foot_front_right ground",
+   "motors_share": 0.866
+  },
+  {
+   "hz": 43.923,
+   "moves_most": "motor_rear_right",
+   "motors_share": 1.0
+  },
+  {
+   "hz": 45.437,
+   "moves_most": "satellite_antenna_2",
+   "motors_share": 0.47751
+  },
+  {
+   "hz": 46.071,
+   "moves_most": "motor_rear_left",
+   "motors_share": 1.0
+  },
+  {
+   "hz": 56.678,
+   "moves_most": "foot_front_right ground",
+   "motors_share": 0.35234
+  }
+ ],
+ "joints": [
+  {
+   "a": "spar_sleeve_left",
+   "b": "spar_centre",
+   "type": "slides in and is pinned",
+   "force_n": 139.9,
+   "moment_nm": 95.958,
+   "force_case": "hard pull-up in cruise",
+   "moment_case": "lifted by the wing tips"
+  },
+  {
+   "a": "spar_sleeve_left",
+   "b": "spar_left",
+   "type": "slides in and is pinned",
+   "force_n": 141.39,
+   "moment_nm": 91.7,
+   "force_case": "hard pull-up in cruise",
+   "moment_case": "lifted by the wing tips"
+  },
+  {
+   "a": "spar_sleeve_right",
+   "b": "spar_centre",
+   "type": "slides in and is pinned",
+   "force_n": 141.06,
+   "moment_nm": 96.156,
+   "force_case": "hard pull-up in cruise",
+   "moment_case": "lifted by the wing tips"
+  },
+  {
+   "a": "spar_sleeve_right",
+   "b": "spar_right",
+   "type": "slides in and is pinned",
+   "force_n": 142.52,
+   "moment_nm": 91.882,
+   "force_case": "hard pull-up in cruise",
+   "moment_case": "lifted by the wing tips"
+  },
+  {
+   "a": "rib_centre_0",
+   "b": "spar_centre",
+   "type": "bonded",
+   "force_n": 537.48,
+   "moment_nm": 14.533,
+   "force_case": "lifted by the wing tips",
+   "moment_case": "lifted by the wing tips"
+  },
+  {
+   "a": "rib_centre_1",
+   "b": "spar_centre",
+   "type": "bonded",
+   "force_n": 267.5,
+   "moment_nm": 16.182,
+   "force_case": "lifted by the wing tips",
+   "moment_case": "lifted by the wing tips"
+  },
+  {
+   "a": "rib_centre_2",
+   "b": "spar_centre",
+   "type": "bonded",
+   "force_n": 345.96,
+   "moment_nm": 8.0106,
+   "force_case": "lifted by the wing tips",
+   "moment_case": "lifted by the wing tips"
+  },
+  {
+   "a": "rib_centre_3",
+   "b": "spar_centre",
+   "type": "bonded",
+   "force_n": 319.76,
+   "moment_nm": 4.1717,
+   "force_case": "parachute opening",
+   "moment_case": "hard landing on all legs"
+  },
+  {
+   "a": "rib_centre_4",
+   "b": "spar_centre",
+   "type": "bonded",
+   "force_n": 153.68,
+   "moment_nm": 5.538,
+   "force_case": "lifted by the wing tips",
+   "moment_case": "parachute opening"
+  },
+  {
+   "a": "rib_centre_5",
+   "b": "spar_centre",
+   "type": "bonded",
+   "force_n": 359.11,
+   "moment_nm": 4.0491,
+   "force_case": "parachute opening",
+   "moment_case": "hard landing on all legs"
+  },
+  {
+   "a": "rib_centre_6",
+   "b": "spar_centre",
+   "type": "bonded",
+   "force_n": 1147.7,
+   "moment_nm": 10.28,
+   "force_case": "one front leg, drifting inwards",
+   "moment_case": "one front leg, drifting inwards"
+  },
+  {
+   "a": "rib_centre_7",
+   "b": "spar_centre",
+   "type": "bonded",
+   "force_n": 935.73,
+   "moment_nm": 16.196,
+   "force_case": "one front leg, drifting inwards",
+   "moment_case": "lifted by the wing tips"
+  },
+  {
+   "a": "rib_centre_8",
+   "b": "spar_centre",
+   "type": "bonded",
+   "force_n": 535.35,
+   "moment_nm": 14.457,
+   "force_case": "lifted by the wing tips",
+   "moment_case": "lifted by the wing tips"
+  },
+  {
+   "a": "mount_front_left",
+   "b": "boom_left",
+   "type": "clamped",
+   "force_n": 92.072,
+   "moment_nm": 2.0746,
+   "force_case": "full thrust",
+   "moment_case": "tail first"
+  },
+  {
+   "a": "mount_front_left",
+   "b": "motor_front_left",
+   "type": "bolted",
+   "force_n": 93.034,
+   "moment_nm": 0.60594,
+   "force_case": "full thrust",
+   "moment_case": "tail first"
+  },
+  {
+   "a": "mount_rear_left",
+   "b": "boom_left",
+   "type": "clamped",
+   "force_n": 90.965,
+   "moment_nm": 3.844,
+   "force_case": "full thrust",
+   "moment_case": "parachute opening"
+  },
+  {
+   "a": "mount_rear_left",
+   "b": "motor_rear_left",
+   "type": "bolted",
+   "force_n": 92.996,
+   "moment_nm": 0.4617,
+   "force_case": "full thrust",
+   "moment_case": "parachute opening"
+  },
+  {
+   "a": "fairing_post_rear_left",
+   "b": "mount_rear_left",
+   "type": "bonded",
+   "force_n": 1.5371,
+   "moment_nm": 0.017198,
+   "force_case": "tail first",
+   "moment_case": "tail first"
+  },
+  {
+   "a": "saddle_left_front",
+   "b": "boom_left",
+   "type": "clamped",
+   "force_n": 860.88,
+   "moment_nm": 81.994,
+   "force_case": "hard landing on all legs",
+   "moment_case": "one front leg, drifting inwards"
+  },
+  {
+   "a": "saddle_left_front",
+   "b": "patch_saddle_left_front",
+   "type": "bolted",
+   "force_n": 857.23,
+   "moment_nm": 82.569,
+   "force_case": "hard landing on all legs",
+   "moment_case": "one front leg, drifting inwards"
+  },
+  {
+   "a": "saddle_left_rear",
+   "b": "boom_left",
+   "type": "clamped",
+   "force_n": 647.48,
+   "moment_nm": 15.821,
+   "force_case": "hard landing on all legs",
+   "moment_case": "hard landing on one front leg"
+  },
+  {
+   "a": "saddle_left_rear",
+   "b": "patch_saddle_left_rear",
+   "type": "bolted",
+   "force_n": 651.56,
+   "moment_nm": 18.639,
+   "force_case": "hard landing on all legs",
+   "moment_case": "hard landing on one front leg"
+  },
+  {
+   "a": "mount_front_right",
+   "b": "boom_right",
+   "type": "clamped",
+   "force_n": 98.389,
+   "moment_nm": 2.0757,
+   "force_case": "full thrust, one motor stopped",
+   "moment_case": "tail first"
+  },
+  {
+   "a": "mount_front_right",
+   "b": "motor_front_right",
+   "type": "bolted",
+   "force_n": 98.793,
+   "moment_nm": 0.60626,
+   "force_case": "full thrust, one motor stopped",
+   "moment_case": "tail first"
+  },
+  {
+   "a": "mount_rear_right",
+   "b": "boom_right",
+   "type": "clamped",
+   "force_n": 91.223,
+   "moment_nm": 3.7774,
+   "force_case": "full thrust",
+   "moment_case": "parachute opening"
+  },
+  {
+   "a": "mount_rear_right",
+   "b": "motor_rear_right",
+   "type": "bolted",
+   "force_n": 93.211,
+   "moment_nm": 0.45376,
+   "force_case": "full thrust",
+   "moment_case": "parachute opening"
+  },
+  {
+   "a": "fairing_post_rear_right",
+   "b": "mount_rear_right",
+   "type": "bonded",
+   "force_n": 1.5352,
+   "moment_nm": 0.017176,
+   "force_case": "tail first",
+   "moment_case": "tail first"
+  },
+  {
+   "a": "saddle_right_front",
+   "b": "boom_right",
+   "type": "clamped",
+   "force_n": 859.54,
+   "moment_nm": 16.305,
+   "force_case": "hard landing on all legs",
+   "moment_case": "hard landing on all legs"
+  },
+  {
+   "a": "saddle_right_front",
+   "b": "patch_saddle_right_front",
+   "type": "bolted",
+   "force_n": 855.97,
+   "moment_nm": 15.839,
+   "force_case": "hard landing on all legs",
+   "moment_case": "hard landing on all legs"
+  },
+  {
+   "a": "saddle_right_rear",
+   "b": "boom_right",
+   "type": "clamped",
+   "force_n": 644.19,
+   "moment_nm": 13.997,
+   "force_case": "hard landing on all legs",
+   "moment_case": "full thrust"
+  },
+  {
+   "a": "saddle_right_rear",
+   "b": "patch_saddle_right_rear",
+   "type": "bolted",
+   "force_n": 648.18,
+   "moment_nm": 7.9992,
+   "force_case": "hard landing on all legs",
+   "moment_case": "hard landing on all legs"
+  },
+  {
+   "a": "saddle_middle_front",
+   "b": "backbone_rear",
+   "type": "clamped",
+   "force_n": 2766.9,
+   "moment_nm": 19.167,
+   "force_case": "hard landing on all legs",
+   "moment_case": "hard landing on all legs"
+  },
+  {
+   "a": "saddle_middle_front",
+   "b": "patch_saddle_middle_front",
+   "type": "bolted",
+   "force_n": 2769.0,
+   "moment_nm": 17.922,
+   "force_case": "hard landing on all legs",
+   "moment_case": "hard landing on all legs"
+  },
+  {
+   "a": "saddle_middle_rear",
+   "b": "backbone_rear",
+   "type": "clamped",
+   "force_n": 2770.0,
+   "moment_nm": 102.51,
+   "force_case": "hard landing on all legs",
+   "moment_case": "hard landing on all legs"
+  },
+  {
+   "a": "saddle_middle_rear",
+   "b": "patch_saddle_middle_rear",
+   "type": "bolted",
+   "force_n": 2766.3,
+   "moment_nm": 47.854,
+   "force_case": "hard landing on all legs",
+   "moment_case": "hard landing on all legs"
+  },
+  {
+   "a": "tail_saddle",
+   "b": "backbone_rear",
+   "type": "clamped",
+   "force_n": 85.936,
+   "moment_nm": 3.6824,
+   "force_case": "tailplane at full deflection",
+   "moment_case": "fin at full deflection"
+  },
+  {
+   "a": "tail_saddle",
+   "b": "tailplane",
+   "type": "bolted",
+   "force_n": 101.99,
+   "moment_nm": 6.0914,
+   "force_case": "tail first",
+   "moment_case": "fin at full deflection"
+  },
+  {
+   "a": "fin",
+   "b": "tailplane",
+   "type": "bonded",
+   "force_n": 34.273,
+   "moment_nm": 5.9043,
+   "force_case": "fin at full deflection",
+   "moment_case": "fin at full deflection"
+  },
+  {
+   "a": "tail_saddle",
+   "b": "servo_tail_1",
+   "type": "screwed",
+   "force_n": 7.721,
+   "moment_nm": 0.046453,
+   "force_case": "tail first",
+   "moment_case": "tail first"
+  },
+  {
+   "a": "tail_saddle",
+   "b": "servo_tail_2",
+   "type": "screwed",
+   "force_n": 7.7206,
+   "moment_nm": 0.04644,
+   "force_case": "tail first",
+   "moment_case": "tail first"
+  },
+  {
+   "a": "leg_clamp_tail",
+   "b": "backbone_rear",
+   "type": "clamped",
+   "force_n": 645.51,
+   "moment_nm": 65.759,
+   "force_case": "tail first, drifting backwards",
+   "moment_case": "tail first, drifting backwards"
+  },
+  {
+   "a": "leg_clamp_tail",
+   "b": "leg_guide_tail",
+   "type": "bonded",
+   "force_n": 653.89,
+   "moment_nm": 55.143,
+   "force_case": "tail first, drifting backwards",
+   "moment_case": "tail first, drifting backwards"
+  },
+  {
+   "a": "leg_piston_tail",
+   "b": "leg_guide_tail",
+   "type": "slides",
+   "force_n": 283.19,
+   "moment_nm": 0.38498,
+   "force_case": "hard landing on all legs",
+   "moment_case": "tail first, drifting backwards"
+  },
+  {
+   "a": "leg_piston_tail",
+   "b": "leg_tail",
+   "type": "bonded",
+   "force_n": 286.04,
+   "moment_nm": 0.38136,
+   "force_case": "hard landing on all legs",
+   "moment_case": "tail first, drifting backwards"
+  },
+  {
+   "a": "leg_collar_tail",
+   "b": "leg_guide_tail",
+   "type": "bonded",
+   "force_n": 227.54,
+   "moment_nm": 0.42887,
+   "force_case": "hard landing on all legs",
+   "moment_case": "tail first, drifting backwards"
+  },
+  {
+   "a": "leg_collar_tail",
+   "b": "leg_tail",
+   "type": "slides",
+   "force_n": 229.72,
+   "moment_nm": 0.42301,
+   "force_case": "hard landing on all legs",
+   "moment_case": "tail first, drifting backwards"
+  },
+  {
+   "a": "foot_tail",
+   "b": "leg_tail",
+   "type": "bonded",
+   "force_n": 518.26,
+   "moment_nm": 0.78211,
+   "force_case": "hard landing on all legs",
+   "moment_case": "tail first, drifting backwards"
+  },
+  {
+   "a": "leg_plate_tail",
+   "b": "leg_guide_tail",
+   "type": "bonded",
+   "force_n": 318.64,
+   "moment_nm": 48.907,
+   "force_case": "tail first, drifting backwards",
+   "moment_case": "tail first, drifting backwards"
+  },
+  {
+   "a": "leg_foam_tail",
+   "b": "leg_plate_tail",
+   "type": "rests",
+   "force_n": 318.94,
+   "moment_nm": 50.422,
+   "force_case": "tail first, drifting backwards",
+   "moment_case": "tail first, drifting backwards"
+  },
+  {
+   "a": "leg_foam_tail",
+   "b": "foot_tail",
+   "type": "rests",
+   "force_n": 319.2,
+   "moment_nm": 2.5165,
+   "force_case": "tail first, drifting backwards",
+   "moment_case": "tail first, drifting backwards"
+  },
+  {
+   "a": "leg_clamp_front_left",
+   "b": "boom_left",
+   "type": "clamped",
+   "force_n": 377.99,
+   "moment_nm": 96.341,
+   "force_case": "one front leg, drifting inwards",
+   "moment_case": "one front leg, drifting inwards"
+  },
+  {
+   "a": "leg_clamp_front_left",
+   "b": "leg_guide_front_left",
+   "type": "bonded",
+   "force_n": 383.68,
+   "moment_nm": 88.968,
+   "force_case": "one front leg, drifting inwards",
+   "moment_case": "one front leg, drifting inwards"
+  },
+  {
+   "a": "leg_piston_front_left",
+   "b": "leg_guide_front_left",
+   "type": "slides",
+   "force_n": 201.51,
+   "moment_nm": 22.5,
+   "force_case": "one front leg, drifting inwards",
+   "moment_case": "one front leg, drifting inwards"
+  },
+  {
+   "a": "leg_piston_front_left",
+   "b": "leg_front_left",
+   "type": "bonded",
+   "force_n": 195.83,
+   "moment_nm": 18.748,
+   "force_case": "both front legs, drifting forwards",
+   "moment_case": "one front leg, drifting inwards"
+  },
+  {
+   "a": "leg_collar_front_left",
+   "b": "leg_guide_front_left",
+   "type": "bonded",
+   "force_n": 197.03,
+   "moment_nm": 18.992,
+   "force_case": "one front leg, drifting inwards",
+   "moment_case": "one front leg, drifting inwards"
+  },
+  {
+   "a": "leg_collar_front_left",
+   "b": "leg_front_left",
+   "type": "slides",
+   "force_n": 197.69,
+   "moment_nm": 18.129,
+   "force_case": "one front leg, drifting inwards",
+   "moment_case": "one front leg, drifting inwards"
+  },
+  {
+   "a": "leg_foam_front_left",
+   "b": "leg_guide_front_left",
+   "type": "slides",
+   "force_n": 390.57,
+   "moment_nm": 68.605,
+   "force_case": "one front leg, drifting inwards",
+   "moment_case": "one front leg, drifting inwards"
+  },
+  {
+   "a": "leg_piston_front_left",
+   "b": "leg_foam_front_left",
+   "type": "rests",
+   "force_n": 391.32,
+   "moment_nm": 42.933,
+   "force_case": "one front leg, drifting inwards",
+   "moment_case": "both front legs, drifting forwards"
+  },
+  {
+   "a": "foot_front_left",
+   "b": "leg_front_left",
+   "type": "bonded",
+   "force_n": 392.45,
+   "moment_nm": 2.8913,
+   "force_case": "one front leg, drifting inwards",
+   "moment_case": "hard landing on one front leg"
+  },
+  {
+   "a": "leg_fairing_upper_front_left",
+   "b": "leg_guide_front_left",
+   "type": "bonded",
+   "force_n": 3.7761,
+   "moment_nm": 0.049455,
+   "force_case": "parachute opening",
+   "moment_case": "parachute opening"
+  },
+  {
+   "a": "leg_fairing_floor_front_left",
+   "b": "foot_front_left",
+   "type": "bonded",
+   "force_n": 4.6649,
+   "moment_nm": 0.32049,
+   "force_case": "parachute opening",
+   "moment_case": "tail first"
+  },
+  {
+   "a": "leg_fairing_floor_front_left",
+   "b": "leg_fairing_lower_front_left",
+   "type": "bonded",
+   "force_n": 4.4365,
+   "moment_nm": 1.9161e-11,
+   "force_case": "parachute opening",
+   "moment_case": "hard landing on one front leg"
+  },
+  {
+   "a": "leg_clamp_front_right",
+   "b": "boom_right",
+   "type": "clamped",
+   "force_n": 377.67,
+   "moment_nm": 95.266,
+   "force_case": "both front legs, drifting forwards",
+   "moment_case": "both front legs, drifting forwards"
+  },
+  {
+   "a": "leg_clamp_front_right",
+   "b": "leg_guide_front_right",
+   "type": "bonded",
+   "force_n": 383.35,
+   "moment_nm": 88.282,
+   "force_case": "both front legs, drifting forwards",
+   "moment_case": "both front legs, drifting forwards"
+  },
+  {
+   "a": "leg_piston_front_right",
+   "b": "leg_guide_front_right",
+   "type": "slides",
+   "force_n": 192.54,
+   "moment_nm": 22.298,
+   "force_case": "both front legs, drifting forwards",
+   "moment_case": "both front legs, drifting forwards"
+  },
+  {
+   "a": "leg_piston_front_right",
+   "b": "leg_front_right",
+   "type": "bonded",
+   "force_n": 195.89,
+   "moment_nm": 18.7,
+   "force_case": "both front legs, drifting forwards",
+   "moment_case": "both front legs, drifting forwards"
+  },
+  {
+   "a": "leg_collar_front_right",
+   "b": "leg_guide_front_right",
+   "type": "bonded",
+   "force_n": 195.53,
+   "moment_nm": 18.852,
+   "force_case": "both front legs, drifting forwards",
+   "moment_case": "both front legs, drifting forwards"
+  },
+  {
+   "a": "leg_collar_front_right",
+   "b": "leg_front_right",
+   "type": "slides",
+   "force_n": 196.22,
+   "moment_nm": 17.993,
+   "force_case": "both front legs, drifting forwards",
+   "moment_case": "both front legs, drifting forwards"
+  },
+  {
+   "a": "leg_foam_front_right",
+   "b": "leg_guide_front_right",
+   "type": "slides",
+   "force_n": 381.96,
+   "moment_nm": 68.163,
+   "force_case": "both front legs, drifting forwards",
+   "moment_case": "both front legs, drifting forwards"
+  },
+  {
+   "a": "leg_piston_front_right",
+   "b": "leg_foam_front_right",
+   "type": "rests",
+   "force_n": 382.72,
+   "moment_nm": 42.939,
+   "force_case": "both front legs, drifting forwards",
+   "moment_case": "both front legs, drifting forwards"
+  },
+  {
+   "a": "foot_front_right",
+   "b": "leg_front_right",
+   "type": "bonded",
+   "force_n": 392.32,
+   "moment_nm": 2.6368,
+   "force_case": "both front legs, drifting forwards",
+   "moment_case": "both front legs, drifting forwards"
+  },
+  {
+   "a": "leg_fairing_upper_front_right",
+   "b": "leg_guide_front_right",
+   "type": "bonded",
+   "force_n": 3.6978,
+   "moment_nm": 0.048405,
+   "force_case": "parachute opening",
+   "moment_case": "parachute opening"
+  },
+  {
+   "a": "leg_fairing_floor_front_right",
+   "b": "foot_front_right",
+   "type": "bonded",
+   "force_n": 4.5646,
+   "moment_nm": 0.32049,
+   "force_case": "parachute opening",
+   "moment_case": "tail first"
+  },
+  {
+   "a": "leg_fairing_floor_front_right",
+   "b": "leg_fairing_lower_front_right",
+   "type": "bonded",
+   "force_n": 4.3412,
+   "moment_nm": 9.639e-12,
+   "force_case": "parachute opening",
+   "moment_case": "both front legs, drifting forwards"
+  },
+  {
+   "a": "pod",
+   "b": "pod_nose",
+   "type": "quarter-turn, no tool",
+   "force_n": 4.3264,
+   "moment_nm": 0.18197,
+   "force_case": "parachute opening",
+   "moment_case": "parachute opening"
+  },
+  {
+   "a": "pod",
+   "b": "pod_tail",
+   "type": "bonded",
+   "force_n": 4.8955,
+   "moment_nm": 0.30612,
+   "force_case": "hard landing on all legs",
+   "moment_case": "hard landing on all legs"
+  },
+  {
+   "a": "pod_hanger_front",
+   "b": "backbone_rear",
+   "type": "clamped",
+   "force_n": 2470.6,
+   "moment_nm": 32.38,
+   "force_case": "hard landing on all legs",
+   "moment_case": "hard landing on all legs"
+  },
+  {
+   "a": "pod_hanger_front",
+   "b": "pod",
+   "type": "bolted",
+   "force_n": 2467.9,
+   "moment_nm": 11.305,
+   "force_case": "hard landing on all legs",
+   "moment_case": "hard landing on one front leg"
+  },
+  {
+   "a": "pod_hanger_rear",
+   "b": "backbone_rear",
+   "type": "clamped",
+   "force_n": 2275.5,
+   "moment_nm": 30.593,
+   "force_case": "hard landing on all legs",
+   "moment_case": "hard landing on all legs"
+  },
+  {
+   "a": "pod_hanger_rear",
+   "b": "pod",
+   "type": "bolted",
+   "force_n": 2277.5,
+   "moment_nm": 11.06,
+   "force_case": "hard landing on all legs",
+   "moment_case": "fin at full deflection"
+  },
+  {
+   "a": "battery_1",
+   "b": "pod",
+   "type": "strapped",
+   "force_n": 426.31,
+   "moment_nm": 4.5053,
+   "force_case": "parachute opening",
+   "moment_case": "tail first, drifting backwards"
+  },
+  {
+   "a": "battery_backup",
+   "b": "pod",
+   "type": "strapped",
+   "force_n": 13.501,
+   "moment_nm": 0.033923,
+   "force_case": "parachute opening",
+   "moment_case": "hard landing on one front leg"
+  },
+  {
+   "a": "small_computer",
+   "b": "pod",
+   "type": "screwed",
+   "force_n": 8.305,
+   "moment_nm": 0.029173,
+   "force_case": "parachute opening",
+   "moment_case": "hard landing on one front leg"
+  },
+  {
+   "a": "satellite_receiver_1",
+   "b": "pod",
+   "type": "screwed",
+   "force_n": 5.7801,
+   "moment_nm": 0.011701,
+   "force_case": "parachute opening",
+   "moment_case": "hard landing on one front leg"
+  },
+  {
+   "a": "satellite_receiver_2",
+   "b": "pod",
+   "type": "screwed",
+   "force_n": 5.9337,
+   "moment_nm": 0.011347,
+   "force_case": "parachute opening",
+   "moment_case": "hard landing on one front leg"
+  },
+  {
+   "a": "power_board",
+   "b": "pod",
+   "type": "screwed",
+   "force_n": 3.0854,
+   "moment_nm": 0.0049035,
+   "force_case": "parachute opening",
+   "moment_case": "hard landing on one front leg"
+  },
+  {
+   "a": "power_module",
+   "b": "pod",
+   "type": "screwed",
+   "force_n": 7.518,
+   "moment_nm": 0.01408,
+   "force_case": "parachute opening",
+   "moment_case": "hard landing on one front leg"
+  },
+  {
+   "a": "sensor_converter",
+   "b": "pod",
+   "type": "screwed",
+   "force_n": 0.97481,
+   "moment_nm": 0.0013661,
+   "force_case": "parachute opening",
+   "moment_case": "hard landing on one front leg"
+  },
+  {
+   "a": "converter_autopilot",
+   "b": "pod",
+   "type": "screwed",
+   "force_n": 0.76011,
+   "moment_nm": 0.00052878,
+   "force_case": "parachute opening",
+   "moment_case": "hard landing on one front leg"
+  },
+  {
+   "a": "converter_computer",
+   "b": "pod",
+   "type": "screwed",
+   "force_n": 0.76074,
+   "moment_nm": 0.00053339,
+   "force_case": "parachute opening",
+   "moment_case": "hard landing on one front leg"
+  },
+  {
+   "a": "converter_servos",
+   "b": "pod",
+   "type": "screwed",
+   "force_n": 0.71407,
+   "moment_nm": 0.00057481,
+   "force_case": "parachute opening",
+   "moment_case": "hard landing on one front leg"
+  },
+  {
+   "a": "flight_controller",
+   "b": "shelf",
+   "type": "screwed",
+   "force_n": 7.4547,
+   "moment_nm": 0.025889,
+   "force_case": "parachute opening",
+   "moment_case": "tail first, drifting backwards"
+  },
+  {
+   "a": "video_link",
+   "b": "shelf",
+   "type": "screwed",
+   "force_n": 16.37,
+   "moment_nm": 0.0303,
+   "force_case": "parachute opening",
+   "moment_case": "tail first, drifting backwards"
+  },
+  {
+   "a": "airspeed_sensor",
+   "b": "shelf",
+   "type": "screwed",
+   "force_n": 1.8682,
+   "moment_nm": 0.0028368,
+   "force_case": "parachute opening",
+   "moment_case": "tail first, drifting backwards"
+  },
+  {
+   "a": "rangefinder",
+   "b": "pod",
+   "type": "screwed",
+   "force_n": 2.8943,
+   "moment_nm": 0.019791,
+   "force_case": "parachute opening",
+   "moment_case": "hard landing on one front leg"
+  },
+  {
+   "a": "lights",
+   "b": "pod",
+   "type": "screwed",
+   "force_n": 4.3776,
+   "moment_nm": 0.064121,
+   "force_case": "hard landing on all legs",
+   "moment_case": "hard landing on all legs"
+  },
+  {
+   "a": "payload_plate",
+   "b": "pod",
+   "type": "bolted",
+   "force_n": 1667.2,
+   "moment_nm": 4.6451,
+   "force_case": "parachute opening",
+   "moment_case": "hard landing on one front leg"
+  },
+  {
+   "a": "payload",
+   "b": "payload_plate",
+   "type": "two pins, no tool",
+   "force_n": 226.58,
+   "moment_nm": 3.879,
+   "force_case": "parachute opening",
+   "moment_case": "hard landing on one front leg"
+  },
+  {
+   "a": "sensor_nose",
+   "b": "pod",
+   "type": "bonded",
+   "force_n": 2.7623,
+   "moment_nm": 0.040928,
+   "force_case": "parachute opening",
+   "moment_case": "hard landing on one front leg"
+  },
+  {
+   "a": "sensor_tail",
+   "b": "pod",
+   "type": "bonded",
+   "force_n": 3.424,
+   "moment_nm": 0.063277,
+   "force_case": "parachute opening",
+   "moment_case": "tail first"
+  },
+  {
+   "a": "saddle_parachute",
+   "b": "wing_skin_centre",
+   "type": "bolted",
+   "force_n": 638.05,
+   "moment_nm": 5.681,
+   "force_case": "parachute opening",
+   "moment_case": "parachute opening"
+  },
+  {
+   "a": "saddle_parachute",
+   "b": "parachute",
+   "type": "bolted",
+   "force_n": 1659.7,
+   "moment_nm": 5.1802,
+   "force_case": "parachute opening",
+   "moment_case": "parachute opening"
+  },
+  {
+   "a": "parachute_fairing",
+   "b": "wing_skin_centre",
+   "type": "bonded",
+   "force_n": 13.12,
+   "moment_nm": 0.81831,
+   "force_case": "parachute opening",
+   "moment_case": "tail first, drifting backwards"
+  },
+  {
+   "a": "parachute_fairing_lid",
+   "b": "parachute_fairing",
+   "type": "bonded",
+   "force_n": 1.1016,
+   "moment_nm": 0.07253,
+   "force_case": "parachute opening",
+   "moment_case": "parachute opening"
+  },
+  {
+   "a": "satellite_antenna_1",
+   "b": "wing_skin_centre",
+   "type": "bonded",
+   "force_n": 4.896,
+   "moment_nm": 0.012213,
+   "force_case": "parachute opening",
+   "moment_case": "parachute opening"
+  },
+  {
+   "a": "satellite_antenna_2",
+   "b": "wing_skin_centre",
+   "type": "bonded",
+   "force_n": 4.8349,
+   "moment_nm": 0.012104,
+   "force_case": "parachute opening",
+   "moment_case": "parachute opening"
+  }
+ ],
+ "unknowns": 1662063
+}

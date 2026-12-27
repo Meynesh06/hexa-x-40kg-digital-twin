@@ -1,0 +1,609 @@
+{
+ "_about": "Prices for one compact drone, for compact/cost.py. Each list is [low, expected, high]. basis: sourced | assumed. Prices leave out Indian GST. Every price was read on 2026-12-27, mostly from search summaries, and needs a supplier's quote before it is relied on.",
+ "rates": {
+  "USD": {
+   "value": [
+    92.0,
+    92.9,
+    96.0
+   ],
+   "basis": "sourced",
+   "source": "92.87 rupees on 2026-12-25, https://tradingeconomics.com/india/currency. The range is assumed"
+  },
+  "freight": {
+   "value": [
+    0.05,
+    0.08,
+    0.15
+   ],
+   "basis": "assumed",
+   "source": "Courier and insurance, share of the price"
+  },
+  "battery_freight": {
+   "value": [
+    0.15,
+    0.25,
+    0.4
+   ],
+   "basis": "assumed",
+   "source": "Lithium batteries travel as dangerous goods"
+  },
+  "duty": {
+   "value": [
+    0.025,
+    0.1,
+    0.1
+   ],
+   "basis": "assumed",
+   "source": "Basic customs duty. Drone parts of heading 8807 are listed at 2.5% and 10%, https://taxclue.in/hsn-code/chapter-88. Which rate each part gets needs a customs agent"
+  },
+  "battery_duty": {
+   "value": [
+    0.1,
+    0.2,
+    0.2
+   ],
+   "basis": "sourced",
+   "source": "20% for 85076000 in most sources, one says 15%, https://www.tariffcheck.in/hs/85076000 (search summary)"
+  },
+  "surcharge": {
+   "value": [
+    0.1,
+    0.1,
+    0.1
+   ],
+   "basis": "sourced",
+   "source": "Social welfare surcharge, on the duty (search summaries)"
+  },
+  "gst_in": {
+   "value": [
+    0.18,
+    0.18,
+    0.18
+   ],
+   "basis": "assumed",
+   "source": "On most parts and services; some drone parts are at 5%. A registered maker normally claims it back"
+  },
+  "gst_out": {
+   "value": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "basis": "sourced",
+   "source": "On a finished drone since September 2025, https://www.pib.gov.in/PressReleasePage.aspx?PRID=2165085 (read through https://gisresources.com/indian-made-survey-drones-in-2026-what-the-import-ban-dgca-type-certificate-and-gst-rules-mean-for-survey-buyers/)"
+  },
+  "labour_inr_h": {
+   "value": [
+    400,
+    600,
+    1000
+   ],
+   "basis": "assumed",
+   "source": "Skilled technician with workshop costs, India"
+  },
+  "machining_inr_h": {
+   "value": [
+    450,
+    800,
+    2000
+   ],
+   "basis": "sourced",
+   "source": "Indian machining listings of 350 to 600 rupees an hour, and a guide's 800 to 2000 (search summaries)"
+  }
+ },
+ "bought": {
+  "Motors": {
+   "parts": [
+    "motor"
+   ],
+   "count": 4,
+   "currency": "USD",
+   "price": [
+    108.91,
+    124.79,
+    166.51
+   ],
+   "basis": "sourced",
+   "source": "listing seen in a search on 2026-12-27; https://ozrobotics.com/shop/brushless-high-speed-bldc-multirotor-vtol-uav-motor-t-motor-mn6007ii-kv160-kv320/, high: https://www.robotshop.com/products/ligpower-mn6007ii-kv160-light-power-uav-motor-w-65kg-max-thrust"
+  },
+  "Motor controllers": {
+   "parts": [
+    "motor"
+   ],
+   "count": 4,
+   "currency": "USD",
+   "price": [
+    99.9,
+    99.9,
+    142.71
+   ],
+   "basis": "sourced",
+   "source": "Maker's shop, page read: https://store.tmotor.com/product/v40a-bldc-foc-drone-esc-14s-60v.html"
+  },
+  "Propellers, pairs": {
+   "parts": [
+    "motor"
+   ],
+   "count": 2,
+   "currency": "USD",
+   "price": [
+    99.99,
+    169.99,
+    208.95
+   ],
+   "basis": "sourced",
+   "source": "listing seen in a search on 2026-12-27; https://www.worldronemarket.com/product/t-motor-ns226-6-prop-2pcs-pair/. An Indian shop asks 16,538 rupees, about the same"
+  },
+  "Main battery": {
+   "parts": [
+    "battery_1"
+   ],
+   "count": 1,
+   "currency": "USD",
+   "price": [
+    650,
+    740,
+    920
+   ],
+   "basis": "assumed",
+   "source": "No price found for the 12-cell pack. Taken as two 6-cell packs of the same 17 Ah range at 345 euros each, https://gensace.de/products/tarb1130017k6sx",
+   "battery": true
+  },
+  "Backup battery": {
+   "parts": [
+    "battery_backup"
+   ],
+   "count": 1,
+   "currency": "USD",
+   "price": [
+    15,
+    18,
+    25
+   ],
+   "basis": "assumed",
+   "source": "Usual for a 4-cell 650 mAh racing pack",
+   "battery": true
+  },
+  "Autopilot": {
+   "parts": [
+    "flight_controller"
+   ],
+   "count": 1,
+   "currency": "USD",
+   "price": [
+    233.99,
+    287.99,
+    422.99
+   ],
+   "basis": "sourced",
+   "source": "listing seen in a search on 2026-12-27; mini set, https://www.worldronemarket.com/product/holybro-pixhawk-6x/; high: https://holybro.com/products/pixhawk-6x"
+  },
+  "Satellite receivers": {
+   "parts": [
+    "satellite_receiver"
+   ],
+   "count": 2,
+   "currency": "USD",
+   "price": [
+    249.99,
+    249.99,
+    359
+   ],
+   "basis": "sourced",
+   "source": "listing seen in a search on 2026-12-27; https://holybro.com/products/h-rtk-um982"
+  },
+  "Satellite antennas": {
+   "parts": [
+    "satellite_antenna"
+   ],
+   "count": 2,
+   "currency": "USD",
+   "price": [
+    30,
+    45,
+    70
+   ],
+   "basis": "assumed",
+   "source": "No price found for the Taoglas AGPSF.36G"
+  },
+  "Radio, with its ground unit": {
+   "parts": [
+    "video_link"
+   ],
+   "count": 1,
+   "currency": "USD",
+   "price": [
+    299,
+    381.84,
+    781.78
+   ],
+   "basis": "sourced",
+   "source": "listing seen in a search on 2026-12-27; SIYI HM30 sets, https://rcdrone.top/products/siyi-hm30-full-hd-digital-imag, https://worldronemarket.com/product/siyi-hm30-video-transmission/"
+  },
+  "Height sensor": {
+   "parts": [
+    "rangefinder"
+   ],
+   "count": 1,
+   "currency": "USD",
+   "price": [
+    279,
+    279,
+    347
+   ],
+   "basis": "sourced",
+   "source": "listing seen in a search on 2026-12-27; https://acroname.com/store/r428-lw20c-100"
+  },
+  "Power sensor": {
+   "parts": [
+    "power_module"
+   ],
+   "count": 1,
+   "currency": "USD",
+   "price": [
+    45.05,
+    50.29,
+    55
+   ],
+   "basis": "sourced",
+   "source": "listing seen in a search on 2026-12-27; https://www.irlock.com/collections/mauch-electronics"
+  },
+  "Power board": {
+   "parts": [
+    "power_board"
+   ],
+   "count": 1,
+   "currency": "USD",
+   "price": [
+    29.99,
+    38.99,
+    38.99
+   ],
+   "basis": "sourced",
+   "source": "listing seen in a search on 2026-12-27; https://www.getfpv.com/mateksys-fchub-12s-v2-pdb.html"
+  },
+  "5 V converters": {
+   "parts": [
+    "converter_"
+   ],
+   "count": 3,
+   "currency": "USD",
+   "price": [
+    18.1,
+    20.71,
+    24.99
+   ],
+   "basis": "sourced",
+   "source": "listing seen in a search on 2026-12-27; https://www.readymaderc.com/collections/electronics-and-wiring/power"
+  },
+  "Sensor converter": {
+   "parts": [
+    "sensor_converter"
+   ],
+   "count": 1,
+   "currency": "USD",
+   "price": [
+    25,
+    35,
+    45
+   ],
+   "basis": "assumed",
+   "source": "No price found for the Pololu D42V55F24"
+  },
+  "Small computer": {
+   "parts": [
+    "small_computer"
+   ],
+   "count": 1,
+   "currency": "INR",
+   "price": [
+    8137,
+    14643,
+    16426
+   ],
+   "basis": "sourced",
+   "source": "listing seen in a search on 2026-12-27; 8 GB module in India, GST taken off, https://www.theengineerstore.in/products/raspberry-pi-compute-module-5-cm5-lite-8gb-industrial-som-cm5008000, https://zbotic.in/product/raspberry-pi-compute-module-5-8gb-ram-32gb-emmc-2-4-5-0ghz-wi-fi-and-bluetooth-5-0/"
+  },
+  "Its carrier board and cooler": {
+   "parts": [
+    "small_computer"
+   ],
+   "count": 1,
+   "currency": "USD",
+   "price": [
+    18,
+    20,
+    30
+   ],
+   "basis": "sourced",
+   "source": "Board 14.99, https://waveshare.com/CM5-NANO-A.htm; cooler assumed"
+  },
+  "Lights": {
+   "parts": [
+    "lights"
+   ],
+   "count": 3,
+   "currency": "USD",
+   "price": [
+    30,
+    45,
+    60
+   ],
+   "basis": "assumed",
+   "source": "No price kept for the Lume Cube strobes"
+  },
+  "Airspeed sensor": {
+   "parts": [
+    "airspeed_sensor"
+   ],
+   "count": 1,
+   "currency": "USD",
+   "price": [
+    70,
+    90,
+    130
+   ],
+   "basis": "assumed",
+   "source": "No price kept for the 3DR DLVR sensor"
+  },
+  "Wing servos": {
+   "parts": [
+    "servo_left",
+    "servo_right"
+   ],
+   "count": 2,
+   "currency": "USD",
+   "price": [
+    74.99,
+    75,
+    105
+   ],
+   "basis": "sourced",
+   "source": "listing seen in a search on 2026-12-27; https://www.buddyrc.com/products/kst-x15-908-digital-servo-8-4v-0-08s-9-20kg-cm-127oz-in"
+  },
+  "Tail servos": {
+   "parts": [
+    "servo_tail"
+   ],
+   "count": 2,
+   "currency": "USD",
+   "price": [
+    39.99,
+    40,
+    68.99
+   ],
+   "basis": "sourced",
+   "source": "listing seen in a search on 2026-12-27; https://helidirect.com/products/kst-x12-508-micro-coreless-hv-servo-1"
+  },
+  "Parachute": {
+   "parts": [
+    "parachute"
+   ],
+   "count": 1,
+   "currency": "USD",
+   "price": [
+    1500,
+    2200,
+    3800
+   ],
+   "basis": "assumed",
+   "source": "Drone Rescue publishes no price. A guide gives 1,500 to 3,000 dollars for 10 to 25 kg, https://mmoww.net/drone/blog/drone-parachute-safety-systems/en/; a certified ParaZero lists at 3,800"
+  }
+ },
+ "lidar": {
+  "parts": [
+   "payload"
+  ],
+  "count": 1,
+  "currency": "USD",
+  "price": [
+   30000,
+   38000,
+   60000
+  ],
+  "basis": "assumed",
+  "source": "Phoenix gives the RECON-F4's price only on request. Its older RECON-XT was listed at 35,000 dollars, https://advexure.com/products/phoenix-recon-xt-lidar; a guide gives 40,000 to 85,000 for such units, https://dronenestle.com/how-much-does-a-lidar-drone-cost/"
+ },
+ "frame": {
+  "tube_inr_kg": {
+   "value": [
+    11000,
+    14500,
+    24000
+   ],
+   "basis": "sourced",
+   "source": "30/27 mm tube at 3,500 rupees a metre and 30/28 at 2,222 come to about 17,000 a kilogram, with GST, https://m.indiamart.com/carbonmatrix-composites, https://www.electronicscomp.com/3k-roll-wrapped-carbon-fibre-tube-hollow-30mmod-x-28mmid-x-1000mml",
+   "waste": [
+    1.15,
+    1.3,
+    1.6
+   ]
+  },
+  "cloth_inr_kg": {
+   "value": [
+    4500,
+    7500,
+    12000
+   ],
+   "basis": "assumed",
+   "source": "Finished cloth-over-foam parts with waste: two light carbon cloths at 1,000 to 2,000 rupees a square metre, foam, resin and vacuum bag, on 0.8 kg/m2"
+  },
+  "foam_inr_kg": {
+   "value": [
+    3000,
+    6000,
+    12000
+   ],
+   "basis": "assumed",
+   "source": "Moulded or carved foam in very small amounts. The leg foam still has no supplier"
+  },
+  "print_inr_kg": {
+   "value": [
+    10000,
+    20000,
+    35000
+   ],
+   "basis": "assumed",
+   "source": "Printed nylon by a print shop"
+  },
+  "aluminium_inr_kg": {
+   "value": [
+    400,
+    500,
+    900
+   ],
+   "basis": "assumed",
+   "source": "Bar and plate. Eight times the finished weight is bought"
+  },
+  "machining_h_each": {
+   "one": [
+    2,
+    3,
+    5
+   ],
+   "ten": [
+    0.6,
+    1,
+    2
+   ],
+   "basis": "assumed",
+   "source": "Per part, with programming and setting up shared over the batch"
+  },
+  "laminating_h": {
+   "one": [
+    70,
+    100,
+    170
+   ],
+   "ten": [
+    40,
+    60,
+    110
+   ],
+   "basis": "assumed",
+   "source": "Wing 45, tail 10, pod 15, covers 30 for the first one, with moulds already made"
+  },
+  "assembly_h": {
+   "one": [
+    50,
+    80,
+    140
+   ],
+   "ten": [
+    30,
+    45,
+    80
+   ],
+   "basis": "assumed",
+   "source": "Gluing, fitting, wiring"
+  },
+  "testing_h": {
+   "one": [
+    24,
+    40,
+    80
+   ],
+   "ten": [
+    8,
+    14,
+    30
+   ],
+   "basis": "assumed",
+   "source": "Balance, ground tests, autopilot set-up, first flights"
+  },
+  "allowances_inr": {
+   "value": {
+    "Wires and connectors": [
+     6000,
+     10000,
+     18000
+    ],
+    "Payload quick-release": [
+     4000,
+     8000,
+     20000
+    ],
+    "Cases, mounts and cooling": [
+     3000,
+     6000,
+     15000
+    ],
+    "Bolts, pins and inserts": [
+     3000,
+     5000,
+     9000
+    ],
+    "Hinges, horns and glue": [
+     3000,
+     5000,
+     10000
+    ]
+   },
+   "basis": "assumed",
+   "source": "Not drawn; weights are allowances too"
+  }
+ },
+ "batch": {
+  "count": 10,
+  "discount": {
+   "value": [
+    0.15,
+    0.08,
+    0.0
+   ],
+   "basis": "assumed",
+   "source": "On bought parts for ten aircraft"
+  }
+ },
+ "to_operate": {
+  "Second main battery": [
+   "battery"
+  ],
+  "Charger": [
+   250,
+   400,
+   700
+  ],
+  "Transport case": [
+   150,
+   300,
+   600
+  ],
+  "_source": "assumed, dollars; not part of the aircraft"
+ },
+ "rivals": {
+  "Quantum Systems Trinity Pro, aircraft only": {
+   "price": [
+    21260,
+    24980
+   ],
+   "currency": "USD",
+   "source": "https://www.floridadronesupply.com/products/quantum-systems-trinity-pro-e-vtol-fixed-wing-mapping-drone, https://www.adorama.com/quantum-systems-trinity-pro-e-vtol-fixed-wing-mapping-drone/p/qtstpevtol"
+  },
+  "WingtraRAY, aircraft only": {
+   "price": [
+    23100,
+    23100
+   ],
+   "currency": "USD",
+   "source": "One US dealer, November 2026, https://blog.dronetrader.com/drones-for-mapping-and-surveying/"
+  },
+  "DeltaQuad Pro, older than the Evo": {
+   "price": [
+    12000,
+    17000
+   ],
+   "currency": "USD",
+   "source": "https://blog.dronetrader.com/vtol-vertical-take-off-and-landing-hybrid-drones-available-for-sale/"
+  },
+  "ideaForge SWITCH": {
+   "price": [
+    6000000,
+    6000000
+   ],
+   "currency": "INR",
+   "source": "One unconfirmed social media post, 2025, equipment not stated, https://x.com/AdithyaKM_/status/1945778622037643612"
+  }
+ }
+}
