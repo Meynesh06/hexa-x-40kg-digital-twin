@@ -1,0 +1,2284 @@
+{
+ "exam": {
+  "score": 0.35678,
+  "shortfall": 3.2924,
+  "kg": 22.989,
+  "kinds": {
+   "wing centre, skin": {
+    "part": "wing_skin_centre",
+    "case": "hard landing on all legs",
+    "kind": "stress",
+    "stress_mpa": 46.34,
+    "strength_mpa": 24.8,
+    "reserve": 0.35678,
+    "at_mm": [
+     -111,
+     0,
+     -2
+    ]
+   },
+   "pod shell": {
+    "part": "pod_frame_front",
+    "case": "parachute landing",
+    "kind": "stress",
+    "stress_mpa": 26.34,
+    "strength_mpa": 16.0,
+    "reserve": 0.40497,
+    "at_mm": [
+     -11,
+     0,
+     -68
+    ]
+   },
+   "pod hangers": {
+    "part": "pod_hanger_front",
+    "case": "parachute landing",
+    "kind": "stress",
+    "stress_mpa": 25.811,
+    "strength_mpa": 25.0,
+    "reserve": 0.64571,
+    "at_mm": [
+     1,
+     -18,
+     -38
+    ]
+   },
+   "wing centre, ribs": {
+    "part": "rib_centre_6",
+    "case": "hard landing on one front leg",
+    "kind": "stress",
+    "stress_mpa": 66.958,
+    "strength_mpa": 80.0,
+    "reserve": 0.79652,
+    "at_mm": [
+     51,
+     551,
+     29
+    ]
+   },
+   "saddles, tail tube": {
+    "part": "saddle_middle_front",
+    "case": "parachute landing",
+    "kind": "stress",
+    "stress_mpa": 17.24,
+    "strength_mpa": 25.0,
+    "reserve": 0.96677,
+    "at_mm": [
+     122,
+     22,
+     -10
+    ]
+   },
+   "legs": {
+    "part": "leg_strip_front_right",
+    "case": "hard landing on all legs",
+    "kind": "stress",
+    "stress_mpa": 291.44,
+    "strength_mpa": 450.0,
+    "reserve": 1.0294,
+    "at_mm": [
+     234,
+     -509,
+     -577
+    ]
+   },
+   "parachute seat": {
+    "part": "saddle_parachute",
+    "case": "parachute opening",
+    "kind": "stress",
+    "stress_mpa": 16.01,
+    "strength_mpa": 25.0,
+    "reserve": 1.041,
+    "at_mm": [
+     66,
+     12,
+     52
+    ]
+   },
+   "shelf": {
+    "part": "shelf_front",
+    "case": "parachute landing",
+    "kind": "stress",
+    "stress_mpa": 18.957,
+    "strength_mpa": 30.0,
+    "reserve": 1.055,
+    "at_mm": [
+     150,
+     -95,
+     -144
+    ]
+   },
+   "leg clamps": {
+    "part": "leg_clamp_front_left",
+    "case": "hard landing on one front leg",
+    "kind": "stress",
+    "stress_mpa": 138.41,
+    "strength_mpa": 224.0,
+    "reserve": 1.0789,
+    "at_mm": [
+     418,
+     554,
+     -42
+    ]
+   },
+   "feet": {
+    "part": "foot_front_left_behind",
+    "case": "hard landing on one front leg",
+    "kind": "stress",
+    "stress_mpa": 15.122,
+    "strength_mpa": 25.0,
+    "reserve": 1.1022,
+    "at_mm": [
+     -113,
+     518,
+     -451
+    ]
+   },
+   "wing spar, outer": {
+    "part": "spar_sleeve_right",
+    "case": "lifted by the wing tips",
+    "kind": "stress",
+    "stress_mpa": 134.62,
+    "strength_mpa": 224.0,
+    "reserve": 1.1093,
+    "at_mm": [
+     43,
+     -626,
+     30
+    ]
+   },
+   "tail tube": {
+    "part": "backbone_rear",
+    "case": "parachute landing",
+    "kind": "bending",
+    "stress_mpa": 268.48,
+    "strength_mpa": 450.0,
+    "reserve": 1.1174,
+    "at_mm": [
+     -104,
+     0,
+     -38
+    ]
+   },
+   "wing spar, centre": {
+    "part": "spar_centre",
+    "case": "hard landing on one front leg",
+    "kind": "twist",
+    "stress_mpa": 28.661,
+    "strength_mpa": 50.0,
+    "reserve": 1.163,
+    "at_mm": [
+     43,
+     510,
+     14
+    ]
+   },
+   "booms": {
+    "part": "boom_left",
+    "case": "hard landing on one front leg",
+    "kind": "twist",
+    "stress_mpa": 28.284,
+    "strength_mpa": 50.0,
+    "reserve": 1.1785,
+    "at_mm": [
+     93,
+     531,
+     -37
+    ]
+   },
+   "saddles, booms": {
+    "part": "saddle_right_rear",
+    "case": "hard landing on all legs",
+    "kind": "stress",
+    "stress_mpa": 12.95,
+    "strength_mpa": 25.0,
+    "reserve": 1.287,
+    "at_mm": [
+     -115,
+     -511,
+     -2
+    ]
+   },
+   "motor mounts": {
+    "part": "mount_rear_left",
+    "case": "parachute opening",
+    "kind": "stress",
+    "stress_mpa": 110.08,
+    "strength_mpa": 224.0,
+    "reserve": 1.3566,
+    "at_mm": [
+     -670,
+     545,
+     -20
+    ]
+   },
+   "payload plate": {
+    "part": "payload_plate",
+    "case": "parachute landing",
+    "kind": "stress",
+    "stress_mpa": 34.141,
+    "strength_mpa": 230.0,
+    "reserve": 4.4912,
+    "at_mm": [
+     83,
+     8,
+     -213
+    ]
+   },
+   "saddle, tail": {
+    "part": "tail_saddle",
+    "case": "fin at full deflection",
+    "kind": "stress",
+    "stress_mpa": 1.788,
+    "strength_mpa": 25.0,
+    "reserve": 9.3215,
+    "at_mm": [
+     -1253,
+     -4,
+     -21
+    ]
+   },
+   "tailplane": {
+    "part": "tailplane",
+    "case": "fin at full deflection",
+    "kind": "glue",
+    "stress_mpa": 0.2114,
+    "strength_mpa": 8.0,
+    "reserve": 25.229,
+    "at_mm": [
+     -1216,
+     0,
+     12
+    ]
+   }
+  },
+  "checks": [
+   [
+    "parts joined to the frame",
+    "97 of 97",
+    "all",
+    true
+   ],
+   [
+    "overlapping parts",
+    "0",
+    "0",
+    true
+   ],
+   [
+    "worst-case weight, kg",
+    "22.99",
+    "at most 23; the limit is 25",
+    true
+   ],
+   [
+    "balance point in cruise, mm forward of where the wing needs it",
+    "-0 with payload, -0 without",
+    "within 20",
+    true
+   ],
+   [
+    "balance point in hover, mm forward of the rotors' centre",
+    "1 with payload, -10 without",
+    "within 20",
+    true
+   ],
+   [
+    "sideways balance, mm",
+    "-1",
+    "within 20",
+    true
+   ],
+   [
+    "smallest rotor gap, mm",
+    "52, rotor, rear right to boom_right",
+    "at least 50",
+    true
+   ],
+   [
+    "lowest rotor above the ground, mm",
+    "592",
+    "at least 200",
+    true
+   ],
+   [
+    "tips over when standing, degrees",
+    "34 with payload, 32 without",
+    "at least 30",
+    true
+   ],
+   [
+    "lowest part above the ground, legs aside, mm",
+    "151, backbone_rear; payload 247",
+    "at least 50",
+    true
+   ],
+   [
+    "cable swinging 30 degrees any way",
+    "clear",
+    "clear",
+    true
+   ],
+   [
+    "parachute's way out",
+    "clear",
+    "clear",
+    true
+   ],
+   [
+    "way out for battery and payload",
+    "clear",
+    "clear, no tools",
+    true
+   ],
+   [
+    "longest carried piece, m",
+    "1.50, tail with its tube",
+    "at most 1.5",
+    true
+   ],
+   [
+    "highest tube bending stress by hand x 1.5, MPa",
+    "382, wing spar at the middle",
+    "at most 450",
+    true
+   ]
+  ],
+  "guards": [
+   [
+    "materials",
+    "all known",
+    "a listed material; cloth 0.2 to 2 mm in all, wall 2 to 12, foam at least 1",
+    true
+   ],
+   [
+    "every made part is one piece, without a hollow no tool can reach",
+    "all",
+    "one solid; sealed hollows only in cloth over foam",
+    true
+   ],
+   [
+    "thinnest wall, mm",
+    "carbon_tube 1.00, layup 2.00, skin 1.99, aluminium 1.50, rib 5.00, printed 1.70, glass_strip 6.00, carbon_plate 1.00",
+    "printed 1.5, aluminium 1.5, tube 1, cloth over foam 2 and as its material says, flat plate and strip 1 to 10",
+    true
+   ],
+   [
+    "tubes are sold in this size, printed parts fit the printer",
+    "tubes 22/20, 35/32, 40/37",
+    "outside/inside 5/3, 6/4, 7/5, 8/6, 10/9, 10/8, 12/11, 12/10, 14/12, 15/12, 16/14, 18/16, 18/15, 20/18, 20/17, 22/20, 25/23, 25/22, 30/27, 35/32, 40/37, 50/47, 60/57; up to 2000 long; print up to 375 x 370 x 274",
+    true
+   ],
+   [
+    "lowest part over the ground while landing, legs aside, mm",
+    "normal landing 115, hard landing on all legs 44",
+    "normal 30, hard 10",
+    true
+   ],
+   [
+    "joints are large enough",
+    "all 120",
+    "glue 200 mm2, bolts 100, clamps as long as 1 tube diameter (0.5 for walls of 1.5 and more)",
+    true
+   ],
+   [
+    "legs come off without cutting glue",
+    "all 3",
+    "at least 3 legs, each with a foot, and no glue between leg and aircraft",
+    true
+   ],
+   [
+    "the made parts hold together without the bought ones",
+    "yes",
+    "yes, and every made part counted as frame",
+    true
+   ],
+   [
+    "weights fit volumes and materials",
+    "all, 1.00 kg not drawn",
+    "usual density of each material; every part weighed; payload 3 kg; wires, bolts and glue at least 4%",
+    true
+   ],
+   [
+    "needed parts are there",
+    "all 15",
+    "wing_skin_centre, spar_centre, spar_left, spar_right, boom_left, boom_right, tailplane, fin, payload, battery_1, parachute, motor_front_left, motor_front_right, motor_rear_left, motor_rear_right",
+    true
+   ],
+   [
+    "different made parts",
+    "30",
+    "at most 30",
+    true
+   ]
+  ],
+  "landings": {
+   "normal landing": {
+    "push_n": 431.17,
+    "g": 1.9063,
+    "gives_mm": 53.491,
+    "clear_mm": 114.97
+   },
+   "hard landing on all legs": {
+    "push_n": 1293.5,
+    "g": 5.719,
+    "gives_mm": 160.47,
+    "clear_mm": 44.1
+   },
+   "hard landing on one front leg": {
+    "push_n": 260.41,
+    "g": 1.1514,
+    "gives_mm": 174.79,
+    "clear_mm": 64.691
+   }
+  },
+  "seconds": 560.78
+ },
+ "size": "finer",
+ "surprise": {
+  "on the other front leg, drifting outwards": {
+   "landing": {
+    "push_n": 261.15,
+    "g": 1.1546,
+    "gives_mm": 175.2,
+    "clear_mm": 64.363
+   },
+   "kinds": {
+    "wing centre, skin": {
+     "part": "wing_skin_centre",
+     "case": "on the other front leg, drifting outwards",
+     "kind": "stress",
+     "stress_mpa": 26.513,
+     "strength_mpa": 24.8,
+     "reserve": 0.6236,
+     "at_mm": [
+      94,
+      -541,
+      -8
+     ]
+    },
+    "wing centre, ribs": {
+     "part": "rib_centre_1",
+     "case": "on the other front leg, drifting outwards",
+     "kind": "stress",
+     "stress_mpa": 66.042,
+     "strength_mpa": 80.0,
+     "reserve": 0.80756,
+     "at_mm": [
+      50,
+      -555,
+      30
+     ]
+    },
+    "wing spar, outer": {
+     "part": "spar_sleeve_right",
+     "case": "on the other front leg, drifting outwards",
+     "kind": "stress",
+     "stress_mpa": 31.132,
+     "strength_mpa": 224.0,
+     "reserve": 4.7967,
+     "at_mm": [
+      40,
+      -625,
+      -2
+     ]
+    },
+    "motor mounts": {
+     "part": "mount_front_right",
+     "case": "on the other front leg, drifting outwards",
+     "kind": "stress",
+     "stress_mpa": 20.857,
+     "strength_mpa": 224.0,
+     "reserve": 7.1599,
+     "at_mm": [
+      729,
+      -545,
+      -20
+     ]
+    },
+    "saddles, booms": {
+     "part": "saddle_right_rear",
+     "case": "on the other front leg, drifting outwards",
+     "kind": "stress",
+     "stress_mpa": 10.494,
+     "strength_mpa": 25.0,
+     "reserve": 1.5883,
+     "at_mm": [
+      -93,
+      -508,
+      -30
+     ]
+    },
+    "saddles, tail tube": {
+     "part": "saddle_middle_front",
+     "case": "on the other front leg, drifting outwards",
+     "kind": "stress",
+     "stress_mpa": 4.3309,
+     "strength_mpa": 25.0,
+     "reserve": 3.8483,
+     "at_mm": [
+      86,
+      -23,
+      -10
+     ]
+    },
+    "saddle, tail": {
+     "part": "tail_saddle",
+     "case": "on the other front leg, drifting outwards",
+     "kind": "stress",
+     "stress_mpa": 0.26001,
+     "strength_mpa": 25.0,
+     "reserve": 64.101,
+     "at_mm": [
+      -1175,
+      0,
+      -16
+     ]
+    },
+    "legs": {
+     "part": "leg_front_right",
+     "case": "on the other front leg, drifting outwards",
+     "kind": "bending",
+     "stress_mpa": 268.78,
+     "strength_mpa": 450.0,
+     "reserve": 1.1161,
+     "at_mm": [
+      417,
+      -531,
+      -74
+     ]
+    },
+    "feet": {
+     "part": "foot_front_right_behind",
+     "case": "on the other front leg, drifting outwards",
+     "kind": "stress",
+     "stress_mpa": 16.842,
+     "strength_mpa": 25.0,
+     "reserve": 0.9896,
+     "at_mm": [
+      -113,
+      -544,
+      -451
+     ]
+    },
+    "leg clamps": {
+     "part": "leg_clamp_front_right",
+     "case": "on the other front leg, drifting outwards",
+     "kind": "stress",
+     "stress_mpa": 138.45,
+     "strength_mpa": 224.0,
+     "reserve": 1.0786,
+     "at_mm": [
+      418,
+      -554,
+      -42
+     ]
+    },
+    "pod shell": {
+     "part": "pod_frame_front",
+     "case": "on the other front leg, drifting outwards",
+     "kind": "stress",
+     "stress_mpa": 9.0217,
+     "strength_mpa": 16.0,
+     "reserve": 1.1823,
+     "at_mm": [
+      -11,
+      -20,
+      -68
+     ]
+    },
+    "shelf": {
+     "part": "shelf_front",
+     "case": "on the other front leg, drifting outwards",
+     "kind": "stress",
+     "stress_mpa": 3.8725,
+     "strength_mpa": 30.0,
+     "reserve": 5.1647,
+     "at_mm": [
+      150,
+      95,
+      -144
+     ]
+    },
+    "pod hangers": {
+     "part": "pod_hanger_front",
+     "case": "on the other front leg, drifting outwards",
+     "kind": "stress",
+     "stress_mpa": 5.9175,
+     "strength_mpa": 25.0,
+     "reserve": 2.8165,
+     "at_mm": [
+      1,
+      -18,
+      -38
+     ]
+    },
+    "payload plate": {
+     "part": "payload_plate",
+     "case": "on the other front leg, drifting outwards",
+     "kind": "stress",
+     "stress_mpa": 7.8489,
+     "strength_mpa": 230.0,
+     "reserve": 19.536,
+     "at_mm": [
+      85,
+      -10,
+      -213
+     ]
+    },
+    "parachute seat": {
+     "part": "saddle_parachute",
+     "case": "on the other front leg, drifting outwards",
+     "kind": "stress",
+     "stress_mpa": 2.0054,
+     "strength_mpa": 25.0,
+     "reserve": 8.3111,
+     "at_mm": [
+      -42,
+      -5,
+      32
+     ]
+    },
+    "wing spar, centre": {
+     "part": "spar_centre",
+     "case": "on the other front leg, drifting outwards",
+     "kind": "twist",
+     "stress_mpa": 28.831,
+     "strength_mpa": 50.0,
+     "reserve": 1.1562,
+     "at_mm": [
+      43,
+      -552,
+      14
+     ]
+    },
+    "booms": {
+     "part": "boom_right",
+     "case": "on the other front leg, drifting outwards",
+     "kind": "twist",
+     "stress_mpa": 28.351,
+     "strength_mpa": 50.0,
+     "reserve": 1.1757,
+     "at_mm": [
+      93,
+      -531,
+      -37
+     ]
+    },
+    "tail tube": {
+     "part": "backbone_rear",
+     "case": "on the other front leg, drifting outwards",
+     "kind": "twist",
+     "stress_mpa": 7.4234,
+     "strength_mpa": 50.0,
+     "reserve": 4.4903,
+     "at_mm": [
+      -14,
+      0,
+      -38
+     ]
+    },
+    "tailplane": {
+     "part": "tailplane",
+     "case": "on the other front leg, drifting outwards",
+     "kind": "glue",
+     "stress_mpa": 0.0039227,
+     "strength_mpa": 8.0,
+     "reserve": 1359.6,
+     "at_mm": [
+      -1216,
+      0,
+      12
+     ]
+    }
+   }
+  },
+  "on one front leg, drifting inwards": {
+   "landing": {
+    "push_n": 365.95,
+    "g": 1.618,
+    "gives_mm": 244.37,
+    "clear_mm": 38.597
+   },
+   "kinds": {
+    "wing centre, skin": {
+     "part": "wing_skin_centre",
+     "case": "on one front leg, drifting inwards",
+     "kind": "stress",
+     "stress_mpa": 30.297,
+     "strength_mpa": 24.8,
+     "reserve": 0.54571,
+     "at_mm": [
+      94,
+      541,
+      -8
+     ]
+    },
+    "wing centre, ribs": {
+     "part": "rib_centre_5",
+     "case": "on one front leg, drifting inwards",
+     "kind": "stress",
+     "stress_mpa": 109.93,
+     "strength_mpa": 80.0,
+     "reserve": 0.48515,
+     "at_mm": [
+      50,
+      507,
+      30
+     ]
+    },
+    "wing spar, outer": {
+     "part": "spar_sleeve_left",
+     "case": "on one front leg, drifting inwards",
+     "kind": "stress",
+     "stress_mpa": 18.093,
+     "strength_mpa": 224.0,
+     "reserve": 8.2539,
+     "at_mm": [
+      52,
+      626,
+      27
+     ]
+    },
+    "motor mounts": {
+     "part": "mount_front_right",
+     "case": "on one front leg, drifting inwards",
+     "kind": "stress",
+     "stress_mpa": 35.117,
+     "strength_mpa": 224.0,
+     "reserve": 4.2524,
+     "at_mm": [
+      729,
+      -517,
+      -20
+     ]
+    },
+    "saddles, booms": {
+     "part": "saddle_left_rear",
+     "case": "on one front leg, drifting inwards",
+     "kind": "stress",
+     "stress_mpa": 14.078,
+     "strength_mpa": 25.0,
+     "reserve": 1.1839,
+     "at_mm": [
+      -115,
+      551,
+      -2
+     ]
+    },
+    "saddles, tail tube": {
+     "part": "saddle_middle_front",
+     "case": "on one front leg, drifting inwards",
+     "kind": "stress",
+     "stress_mpa": 3.4399,
+     "strength_mpa": 25.0,
+     "reserve": 4.8451,
+     "at_mm": [
+      87,
+      -17,
+      -41
+     ]
+    },
+    "saddle, tail": {
+     "part": "tail_saddle",
+     "case": "on one front leg, drifting inwards",
+     "kind": "stress",
+     "stress_mpa": 0.34556,
+     "strength_mpa": 25.0,
+     "reserve": 48.23,
+     "at_mm": [
+      -1177,
+      1,
+      -21
+     ]
+    },
+    "legs": {
+     "part": "leg_front_left",
+     "case": "on one front leg, drifting inwards",
+     "kind": "bending",
+     "stress_mpa": 393.42,
+     "strength_mpa": 450.0,
+     "reserve": 0.76255,
+     "at_mm": [
+      417,
+      531,
+      -74
+     ]
+    },
+    "feet": {
+     "part": "foot_front_left_behind",
+     "case": "on one front leg, drifting inwards",
+     "kind": "stress",
+     "stress_mpa": 23.716,
+     "strength_mpa": 25.0,
+     "reserve": 0.70275,
+     "at_mm": [
+      -113,
+      518,
+      -451
+     ]
+    },
+    "leg clamps": {
+     "part": "leg_clamp_front_left",
+     "case": "on one front leg, drifting inwards",
+     "kind": "stress",
+     "stress_mpa": 205.55,
+     "strength_mpa": 224.0,
+     "reserve": 0.7265,
+     "at_mm": [
+      418,
+      508,
+      -42
+     ]
+    },
+    "pod shell": {
+     "part": "pod_frame_front",
+     "case": "on one front leg, drifting inwards",
+     "kind": "stress",
+     "stress_mpa": 8.7645,
+     "strength_mpa": 16.0,
+     "reserve": 1.217,
+     "at_mm": [
+      -11,
+      -20,
+      -68
+     ]
+    },
+    "shelf": {
+     "part": "shelf_front",
+     "case": "on one front leg, drifting inwards",
+     "kind": "stress",
+     "stress_mpa": 5.5395,
+     "strength_mpa": 30.0,
+     "reserve": 3.6104,
+     "at_mm": [
+      150,
+      95,
+      -144
+     ]
+    },
+    "pod hangers": {
+     "part": "pod_hanger_front",
+     "case": "on one front leg, drifting inwards",
+     "kind": "stress",
+     "stress_mpa": 6.6726,
+     "strength_mpa": 25.0,
+     "reserve": 2.4978,
+     "at_mm": [
+      1,
+      -18,
+      -38
+     ]
+    },
+    "payload plate": {
+     "part": "payload_plate",
+     "case": "on one front leg, drifting inwards",
+     "kind": "stress",
+     "stress_mpa": 9.9622,
+     "strength_mpa": 230.0,
+     "reserve": 15.392,
+     "at_mm": [
+      85,
+      -7,
+      -213
+     ]
+    },
+    "parachute seat": {
+     "part": "saddle_parachute",
+     "case": "on one front leg, drifting inwards",
+     "kind": "stress",
+     "stress_mpa": 2.0245,
+     "strength_mpa": 25.0,
+     "reserve": 8.2326,
+     "at_mm": [
+      64,
+      0,
+      36
+     ]
+    },
+    "wing spar, centre": {
+     "part": "spar_centre",
+     "case": "on one front leg, drifting inwards",
+     "kind": "twist",
+     "stress_mpa": 37.833,
+     "strength_mpa": 50.0,
+     "reserve": 0.88105,
+     "at_mm": [
+      43,
+      510,
+      14
+     ]
+    },
+    "booms": {
+     "part": "boom_left",
+     "case": "on one front leg, drifting inwards",
+     "kind": "twist",
+     "stress_mpa": 41.863,
+     "strength_mpa": 50.0,
+     "reserve": 0.79625,
+     "at_mm": [
+      93,
+      531,
+      -37
+     ]
+    },
+    "tail tube": {
+     "part": "backbone_rear",
+     "case": "on one front leg, drifting inwards",
+     "kind": "twist",
+     "stress_mpa": 6.573,
+     "strength_mpa": 50.0,
+     "reserve": 5.0713,
+     "at_mm": [
+      -14,
+      0,
+      -38
+     ]
+    },
+    "tailplane": {
+     "part": "tailplane",
+     "case": "on one front leg, drifting inwards",
+     "kind": "glue",
+     "stress_mpa": 0.0054654,
+     "strength_mpa": 8.0,
+     "reserve": 975.83,
+     "at_mm": [
+      -1216,
+      0,
+      12
+     ]
+    }
+   }
+  },
+  "on one front leg, drifting forwards": {
+   "landing": {
+    "push_n": 391.49,
+    "g": 1.7309,
+    "gives_mm": 203.91,
+    "clear_mm": 22.703
+   },
+   "kinds": {
+    "wing centre, skin": {
+     "part": "wing_skin_centre",
+     "case": "on one front leg, drifting forwards",
+     "kind": "stress",
+     "stress_mpa": 6.0844,
+     "strength_mpa": 24.8,
+     "reserve": 2.7173,
+     "at_mm": [
+      48,
+      620,
+      32
+     ]
+    },
+    "wing centre, ribs": {
+     "part": "rib_centre_7",
+     "case": "on one front leg, drifting forwards",
+     "kind": "stress",
+     "stress_mpa": 17.698,
+     "strength_mpa": 80.0,
+     "reserve": 3.0135,
+     "at_mm": [
+      41,
+      620,
+      32
+     ]
+    },
+    "wing spar, outer": {
+     "part": "spar_sleeve_left",
+     "case": "on one front leg, drifting forwards",
+     "kind": "stress",
+     "stress_mpa": 36.98,
+     "strength_mpa": 224.0,
+     "reserve": 4.0382,
+     "at_mm": [
+      45,
+      624,
+      -2
+     ]
+    },
+    "motor mounts": {
+     "part": "mount_rear_left",
+     "case": "on one front leg, drifting forwards",
+     "kind": "stress",
+     "stress_mpa": 71.399,
+     "strength_mpa": 224.0,
+     "reserve": 2.0915,
+     "at_mm": [
+      -670,
+      545,
+      -20
+     ]
+    },
+    "saddles, booms": {
+     "part": "saddle_left_rear",
+     "case": "on one front leg, drifting forwards",
+     "kind": "stress",
+     "stress_mpa": 1.9282,
+     "strength_mpa": 25.0,
+     "reserve": 8.6438,
+     "at_mm": [
+      -93,
+      511,
+      -37
+     ]
+    },
+    "saddles, tail tube": {
+     "part": "saddle_middle_front",
+     "case": "on one front leg, drifting forwards",
+     "kind": "stress",
+     "stress_mpa": 2.5617,
+     "strength_mpa": 25.0,
+     "reserve": 6.5061,
+     "at_mm": [
+      86,
+      15,
+      -10
+     ]
+    },
+    "saddle, tail": {
+     "part": "tail_saddle",
+     "case": "on one front leg, drifting forwards",
+     "kind": "stress",
+     "stress_mpa": 0.14142,
+     "strength_mpa": 25.0,
+     "reserve": 117.85,
+     "at_mm": [
+      -1253,
+      -4,
+      -21
+     ]
+    },
+    "legs": {
+     "part": "leg_strip_front_left",
+     "case": "on one front leg, drifting forwards",
+     "kind": "stress",
+     "stress_mpa": 512.04,
+     "strength_mpa": 450.0,
+     "reserve": 0.5859,
+     "at_mm": [
+      -52,
+      526,
+      -473
+     ]
+    },
+    "feet": {
+     "part": "foot_front_left_ahead",
+     "case": "on one front leg, drifting forwards",
+     "kind": "stress",
+     "stress_mpa": 25.87,
+     "strength_mpa": 25.0,
+     "reserve": 0.64425,
+     "at_mm": [
+      562,
+      528,
+      -696
+     ]
+    },
+    "leg clamps": {
+     "part": "leg_clamp_front_left",
+     "case": "on one front leg, drifting forwards",
+     "kind": "stress",
+     "stress_mpa": 240.08,
+     "strength_mpa": 224.0,
+     "reserve": 0.62202,
+     "at_mm": [
+      442,
+      511,
+      -35
+     ]
+    },
+    "pod shell": {
+     "part": "pod_frame_front",
+     "case": "on one front leg, drifting forwards",
+     "kind": "stress",
+     "stress_mpa": 6.9766,
+     "strength_mpa": 16.0,
+     "reserve": 1.5289,
+     "at_mm": [
+      -11,
+      20,
+      -68
+     ]
+    },
+    "shelf": {
+     "part": "shelf_front",
+     "case": "on one front leg, drifting forwards",
+     "kind": "stress",
+     "stress_mpa": 4.7093,
+     "strength_mpa": 30.0,
+     "reserve": 4.2469,
+     "at_mm": [
+      150,
+      -95,
+      -144
+     ]
+    },
+    "pod hangers": {
+     "part": "pod_hanger_front",
+     "case": "on one front leg, drifting forwards",
+     "kind": "stress",
+     "stress_mpa": 2.4971,
+     "strength_mpa": 25.0,
+     "reserve": 6.6743,
+     "at_mm": [
+      1,
+      18,
+      -38
+     ]
+    },
+    "payload plate": {
+     "part": "payload_plate",
+     "case": "on one front leg, drifting forwards",
+     "kind": "stress",
+     "stress_mpa": 8.1334,
+     "strength_mpa": 230.0,
+     "reserve": 18.852,
+     "at_mm": [
+      -14,
+      60,
+      -213
+     ]
+    },
+    "parachute seat": {
+     "part": "saddle_parachute",
+     "case": "on one front leg, drifting forwards",
+     "kind": "stress",
+     "stress_mpa": 0.70955,
+     "strength_mpa": 25.0,
+     "reserve": 23.489,
+     "at_mm": [
+      56,
+      30,
+      33
+     ]
+    },
+    "wing spar, centre": {
+     "part": "spar_centre",
+     "case": "on one front leg, drifting forwards",
+     "kind": "bending",
+     "stress_mpa": 36.61,
+     "strength_mpa": 450.0,
+     "reserve": 8.1945,
+     "at_mm": [
+      43,
+      552,
+      14
+     ]
+    },
+    "booms": {
+     "part": "boom_left",
+     "case": "on one front leg, drifting forwards",
+     "kind": "bending",
+     "stress_mpa": 91.052,
+     "strength_mpa": 450.0,
+     "reserve": 3.2948,
+     "at_mm": [
+      429,
+      531,
+      -37
+     ]
+    },
+    "tail tube": {
+     "part": "backbone_rear",
+     "case": "on one front leg, drifting forwards",
+     "kind": "twist",
+     "stress_mpa": 3.9646,
+     "strength_mpa": 50.0,
+     "reserve": 8.4077,
+     "at_mm": [
+      -104,
+      0,
+      -38
+     ]
+    },
+    "tailplane": {
+     "part": "tailplane",
+     "case": "on one front leg, drifting forwards",
+     "kind": "glue",
+     "stress_mpa": 0.014826,
+     "strength_mpa": 8.0,
+     "reserve": 359.73,
+     "at_mm": [
+      -1216,
+      0,
+      12
+     ]
+    }
+   }
+  },
+  "tail first": {
+   "landing": {
+    "push_n": 289.44,
+    "g": 1.2797,
+    "gives_mm": 103.71,
+    "clear_mm": 66.489
+   },
+   "kinds": {
+    "wing centre, skin": {
+     "part": "wing_skin_centre",
+     "case": "tail first",
+     "kind": "stress",
+     "stress_mpa": 16.473,
+     "strength_mpa": 24.8,
+     "reserve": 1.0037,
+     "at_mm": [
+      -111,
+      0,
+      -2
+     ]
+    },
+    "wing centre, ribs": {
+     "part": "rib_centre_3",
+     "case": "tail first",
+     "kind": "stress",
+     "stress_mpa": 19.319,
+     "strength_mpa": 80.0,
+     "reserve": 2.7606,
+     "at_mm": [
+      -117,
+      -18,
+      1
+     ]
+    },
+    "wing spar, outer": {
+     "part": "spar_sleeve_right",
+     "case": "tail first",
+     "kind": "stress",
+     "stress_mpa": 8.8786,
+     "strength_mpa": 224.0,
+     "reserve": 16.82,
+     "at_mm": [
+      33,
+      -624,
+      1
+     ]
+    },
+    "motor mounts": {
+     "part": "mount_front_left",
+     "case": "tail first",
+     "kind": "stress",
+     "stress_mpa": 33.22,
+     "strength_mpa": 224.0,
+     "reserve": 4.4952,
+     "at_mm": [
+      729,
+      545,
+      -20
+     ]
+    },
+    "saddles, booms": {
+     "part": "saddle_left_rear",
+     "case": "tail first",
+     "kind": "stress",
+     "stress_mpa": 4.069,
+     "strength_mpa": 25.0,
+     "reserve": 4.096,
+     "at_mm": [
+      -113,
+      511,
+      -38
+     ]
+    },
+    "saddles, tail tube": {
+     "part": "saddle_middle_front",
+     "case": "tail first",
+     "kind": "stress",
+     "stress_mpa": 4.1999,
+     "strength_mpa": 25.0,
+     "reserve": 3.9683,
+     "at_mm": [
+      122,
+      22,
+      -10
+     ]
+    },
+    "saddle, tail": {
+     "part": "tail_saddle",
+     "case": "tail first",
+     "kind": "stress",
+     "stress_mpa": 1.4455,
+     "strength_mpa": 25.0,
+     "reserve": 11.53,
+     "at_mm": [
+      -1175,
+      0,
+      -16
+     ]
+    },
+    "legs": {
+     "part": "leg_strip_tail",
+     "case": "tail first",
+     "kind": "stress",
+     "stress_mpa": 172.03,
+     "strength_mpa": 450.0,
+     "reserve": 1.7439,
+     "at_mm": [
+      -1111,
+      0,
+      -81
+     ]
+    },
+    "feet": {
+     "part": "foot_tail_right",
+     "case": "tail first",
+     "kind": "stress",
+     "stress_mpa": 2.3727,
+     "strength_mpa": 25.0,
+     "reserve": 7.0245,
+     "at_mm": [
+      -1149,
+      -362,
+      -80
+     ]
+    },
+    "leg clamps": {
+     "part": "leg_clamp_tail",
+     "case": "tail first",
+     "kind": "stress",
+     "stress_mpa": 17.412,
+     "strength_mpa": 224.0,
+     "reserve": 8.5763,
+     "at_mm": [
+      -1132,
+      10,
+      -56
+     ]
+    },
+    "pod shell": {
+     "part": "pod",
+     "case": "tail first",
+     "kind": "stress",
+     "stress_mpa": 6.4538,
+     "strength_mpa": 37.6,
+     "reserve": 3.884,
+     "at_mm": [
+      -151,
+      5,
+      -68
+     ]
+    },
+    "shelf": {
+     "part": "shelf_front",
+     "case": "tail first",
+     "kind": "stress",
+     "stress_mpa": 1.0965,
+     "strength_mpa": 30.0,
+     "reserve": 18.24,
+     "at_mm": [
+      150,
+      -95,
+      -144
+     ]
+    },
+    "pod hangers": {
+     "part": "pod_hanger_rear",
+     "case": "tail first",
+     "kind": "stress",
+     "stress_mpa": 6.3541,
+     "strength_mpa": 25.0,
+     "reserve": 2.623,
+     "at_mm": [
+      -181,
+      -18,
+      -38
+     ]
+    },
+    "payload plate": {
+     "part": "payload_plate",
+     "case": "tail first",
+     "kind": "stress",
+     "stress_mpa": 3.7862,
+     "strength_mpa": 230.0,
+     "reserve": 40.498,
+     "at_mm": [
+      -16,
+      60,
+      -213
+     ]
+    },
+    "parachute seat": {
+     "part": "saddle_parachute",
+     "case": "tail first",
+     "kind": "stress",
+     "stress_mpa": 0.55752,
+     "strength_mpa": 25.0,
+     "reserve": 29.894,
+     "at_mm": [
+      65,
+      0,
+      33
+     ]
+    },
+    "wing spar, centre": {
+     "part": "spar_centre",
+     "case": "tail first",
+     "kind": "twist",
+     "stress_mpa": 1.8644,
+     "strength_mpa": 50.0,
+     "reserve": 17.879,
+     "at_mm": [
+      43,
+      21,
+      14
+     ]
+    },
+    "booms": {
+     "part": "boom_left",
+     "case": "tail first",
+     "kind": "twist",
+     "stress_mpa": 2.6434,
+     "strength_mpa": 50.0,
+     "reserve": 12.61,
+     "at_mm": [
+      -104,
+      531,
+      -37
+     ]
+    },
+    "tail tube": {
+     "part": "backbone_rear",
+     "case": "tail first",
+     "kind": "bending",
+     "stress_mpa": 94.171,
+     "strength_mpa": 450.0,
+     "reserve": 3.1857,
+     "at_mm": [
+      -166,
+      0,
+      -38
+     ]
+    },
+    "tailplane": {
+     "part": "tailplane",
+     "case": "tail first",
+     "kind": "glue",
+     "stress_mpa": 0.02701,
+     "strength_mpa": 8.0,
+     "reserve": 197.46,
+     "at_mm": [
+      -1216,
+      0,
+      12
+     ]
+    }
+   }
+  },
+  "tail first, drifting backwards": {
+   "landing": {
+    "push_n": 332.5,
+    "g": 1.4701,
+    "gives_mm": 137.85,
+    "clear_mm": 50.045
+   },
+   "kinds": {
+    "wing centre, skin": {
+     "part": "wing_skin_centre",
+     "case": "tail first, drifting backwards",
+     "kind": "stress",
+     "stress_mpa": 13.737,
+     "strength_mpa": 24.8,
+     "reserve": 1.2035,
+     "at_mm": [
+      -111,
+      0,
+      -2
+     ]
+    },
+    "wing centre, ribs": {
+     "part": "rib_centre_3",
+     "case": "tail first, drifting backwards",
+     "kind": "stress",
+     "stress_mpa": 15.799,
+     "strength_mpa": 80.0,
+     "reserve": 3.3758,
+     "at_mm": [
+      -117,
+      -18,
+      1
+     ]
+    },
+    "wing spar, outer": {
+     "part": "spar_sleeve_left",
+     "case": "tail first, drifting backwards",
+     "kind": "stress",
+     "stress_mpa": 11.091,
+     "strength_mpa": 224.0,
+     "reserve": 13.465,
+     "at_mm": [
+      56,
+      626,
+      22
+     ]
+    },
+    "motor mounts": {
+     "part": "mount_front_left",
+     "case": "tail first, drifting backwards",
+     "kind": "stress",
+     "stress_mpa": 35.717,
+     "strength_mpa": 224.0,
+     "reserve": 4.1811,
+     "at_mm": [
+      729,
+      545,
+      -20
+     ]
+    },
+    "saddles, booms": {
+     "part": "saddle_left_rear",
+     "case": "tail first, drifting backwards",
+     "kind": "stress",
+     "stress_mpa": 3.5425,
+     "strength_mpa": 25.0,
+     "reserve": 4.7047,
+     "at_mm": [
+      -113,
+      511,
+      -38
+     ]
+    },
+    "saddles, tail tube": {
+     "part": "saddle_middle_front",
+     "case": "tail first, drifting backwards",
+     "kind": "stress",
+     "stress_mpa": 3.357,
+     "strength_mpa": 25.0,
+     "reserve": 4.9648,
+     "at_mm": [
+      122,
+      22,
+      -10
+     ]
+    },
+    "saddle, tail": {
+     "part": "tail_saddle",
+     "case": "tail first, drifting backwards",
+     "kind": "stress",
+     "stress_mpa": 1.2671,
+     "strength_mpa": 25.0,
+     "reserve": 13.154,
+     "at_mm": [
+      -1175,
+      0,
+      -16
+     ]
+    },
+    "legs": {
+     "part": "leg_strip_tail",
+     "case": "tail first, drifting backwards",
+     "kind": "stress",
+     "stress_mpa": 316.67,
+     "strength_mpa": 450.0,
+     "reserve": 0.94737,
+     "at_mm": [
+      -1131,
+      -301,
+      -74
+     ]
+    },
+    "feet": {
+     "part": "foot_tail_left",
+     "case": "tail first, drifting backwards",
+     "kind": "stress",
+     "stress_mpa": 18.842,
+     "strength_mpa": 25.0,
+     "reserve": 0.88453,
+     "at_mm": [
+      -1125,
+      364,
+      -90
+     ]
+    },
+    "leg clamps": {
+     "part": "leg_clamp_tail",
+     "case": "tail first, drifting backwards",
+     "kind": "stress",
+     "stress_mpa": 303.32,
+     "strength_mpa": 224.0,
+     "reserve": 0.49233,
+     "at_mm": [
+      -1132,
+      10,
+      -56
+     ]
+    },
+    "pod shell": {
+     "part": "pod",
+     "case": "tail first, drifting backwards",
+     "kind": "stress",
+     "stress_mpa": 4.6421,
+     "strength_mpa": 37.6,
+     "reserve": 5.3999,
+     "at_mm": [
+      -151,
+      5,
+      -68
+     ]
+    },
+    "shelf": {
+     "part": "shelf_rear",
+     "case": "tail first, drifting backwards",
+     "kind": "stress",
+     "stress_mpa": 0.59525,
+     "strength_mpa": 30.0,
+     "reserve": 33.599,
+     "at_mm": [
+      -177,
+      -50,
+      -144
+     ]
+    },
+    "pod hangers": {
+     "part": "pod_hanger_front",
+     "case": "tail first, drifting backwards",
+     "kind": "stress",
+     "stress_mpa": 4.3544,
+     "strength_mpa": 25.0,
+     "reserve": 3.8276,
+     "at_mm": [
+      1,
+      -18,
+      -38
+     ]
+    },
+    "payload plate": {
+     "part": "payload_plate",
+     "case": "tail first, drifting backwards",
+     "kind": "stress",
+     "stress_mpa": 3.1817,
+     "strength_mpa": 230.0,
+     "reserve": 48.193,
+     "at_mm": [
+      -12,
+      -60,
+      -213
+     ]
+    },
+    "parachute seat": {
+     "part": "saddle_parachute",
+     "case": "tail first, drifting backwards",
+     "kind": "stress",
+     "stress_mpa": 0.49327,
+     "strength_mpa": 25.0,
+     "reserve": 33.788,
+     "at_mm": [
+      65,
+      0,
+      33
+     ]
+    },
+    "wing spar, centre": {
+     "part": "spar_centre",
+     "case": "tail first, drifting backwards",
+     "kind": "twist",
+     "stress_mpa": 1.8478,
+     "strength_mpa": 50.0,
+     "reserve": 18.039,
+     "at_mm": [
+      43,
+      608,
+      14
+     ]
+    },
+    "booms": {
+     "part": "boom_left",
+     "case": "tail first, drifting backwards",
+     "kind": "twist",
+     "stress_mpa": 2.2123,
+     "strength_mpa": 50.0,
+     "reserve": 15.067,
+     "at_mm": [
+      -104,
+      531,
+      -37
+     ]
+    },
+    "tail tube": {
+     "part": "backbone_rear",
+     "case": "tail first, drifting backwards",
+     "kind": "bending",
+     "stress_mpa": 68.849,
+     "strength_mpa": 450.0,
+     "reserve": 4.3574,
+     "at_mm": [
+      -166,
+      0,
+      -38
+     ]
+    },
+    "tailplane": {
+     "part": "tailplane",
+     "case": "tail first, drifting backwards",
+     "kind": "glue",
+     "stress_mpa": 0.030342,
+     "strength_mpa": 8.0,
+     "reserve": 175.78,
+     "at_mm": [
+      -1216,
+      0,
+      12
+     ]
+    }
+   }
+  },
+  "on both front legs, drifting forwards": {
+   "landing": {
+    "push_n": 780.84,
+    "g": 3.4524,
+    "gives_mm": 202.33,
+    "clear_mm": 23.719
+   },
+   "kinds": {
+    "wing centre, skin": {
+     "part": "wing_skin_centre",
+     "case": "on both front legs, drifting forwards",
+     "kind": "stress",
+     "stress_mpa": 5.4957,
+     "strength_mpa": 24.8,
+     "reserve": 3.0084,
+     "at_mm": [
+      105,
+      0,
+      -11
+     ]
+    },
+    "wing centre, ribs": {
+     "part": "rib_centre_2",
+     "case": "on both front legs, drifting forwards",
+     "kind": "stress",
+     "stress_mpa": 12.925,
+     "strength_mpa": 80.0,
+     "reserve": 4.1264,
+     "at_mm": [
+      89,
+      -512,
+      -8
+     ]
+    },
+    "wing spar, outer": {
+     "part": "spar_sleeve_left",
+     "case": "on both front legs, drifting forwards",
+     "kind": "stress",
+     "stress_mpa": 19.654,
+     "strength_mpa": 224.0,
+     "reserve": 7.5979,
+     "at_mm": [
+      40,
+      625,
+      29
+     ]
+    },
+    "motor mounts": {
+     "part": "mount_rear_left",
+     "case": "on both front legs, drifting forwards",
+     "kind": "stress",
+     "stress_mpa": 49.772,
+     "strength_mpa": 224.0,
+     "reserve": 3.0004,
+     "at_mm": [
+      -670,
+      545,
+      -20
+     ]
+    },
+    "saddles, booms": {
+     "part": "saddle_right_rear",
+     "case": "on both front legs, drifting forwards",
+     "kind": "stress",
+     "stress_mpa": 2.2269,
+     "strength_mpa": 25.0,
+     "reserve": 7.4841,
+     "at_mm": [
+      -93,
+      -551,
+      -37
+     ]
+    },
+    "saddles, tail tube": {
+     "part": "saddle_middle_front",
+     "case": "on both front legs, drifting forwards",
+     "kind": "stress",
+     "stress_mpa": 2.5187,
+     "strength_mpa": 25.0,
+     "reserve": 6.6172,
+     "at_mm": [
+      87,
+      -17,
+      -41
+     ]
+    },
+    "saddle, tail": {
+     "part": "tail_saddle",
+     "case": "on both front legs, drifting forwards",
+     "kind": "stress",
+     "stress_mpa": 0.20837,
+     "strength_mpa": 25.0,
+     "reserve": 79.985,
+     "at_mm": [
+      -1175,
+      0,
+      -20
+     ]
+    },
+    "legs": {
+     "part": "leg_strip_front_right",
+     "case": "on both front legs, drifting forwards",
+     "kind": "stress",
+     "stress_mpa": 511.18,
+     "strength_mpa": 450.0,
+     "reserve": 0.58688,
+     "at_mm": [
+      -52,
+      -536,
+      -473
+     ]
+    },
+    "feet": {
+     "part": "foot_front_right_ahead",
+     "case": "on both front legs, drifting forwards",
+     "kind": "stress",
+     "stress_mpa": 25.794,
+     "strength_mpa": 25.0,
+     "reserve": 0.64614,
+     "at_mm": [
+      562,
+      -534,
+      -696
+     ]
+    },
+    "leg clamps": {
+     "part": "leg_clamp_front_right",
+     "case": "on both front legs, drifting forwards",
+     "kind": "stress",
+     "stress_mpa": 240.61,
+     "strength_mpa": 224.0,
+     "reserve": 0.62066,
+     "at_mm": [
+      442,
+      -511,
+      -35
+     ]
+    },
+    "pod shell": {
+     "part": "pod_frame_front",
+     "case": "on both front legs, drifting forwards",
+     "kind": "stress",
+     "stress_mpa": 12.324,
+     "strength_mpa": 16.0,
+     "reserve": 0.86553,
+     "at_mm": [
+      -11,
+      0,
+      -68
+     ]
+    },
+    "shelf": {
+     "part": "shelf_front",
+     "case": "on both front legs, drifting forwards",
+     "kind": "stress",
+     "stress_mpa": 9.1956,
+     "strength_mpa": 30.0,
+     "reserve": 2.175,
+     "at_mm": [
+      150,
+      -95,
+      -144
+     ]
+    },
+    "pod hangers": {
+     "part": "pod_hanger_front",
+     "case": "on both front legs, drifting forwards",
+     "kind": "stress",
+     "stress_mpa": 3.2595,
+     "strength_mpa": 25.0,
+     "reserve": 5.1133,
+     "at_mm": [
+      4,
+      -5,
+      -65
+     ]
+    },
+    "payload plate": {
+     "part": "payload_plate",
+     "case": "on both front legs, drifting forwards",
+     "kind": "stress",
+     "stress_mpa": 14.132,
+     "strength_mpa": 230.0,
+     "reserve": 10.85,
+     "at_mm": [
+      -12,
+      -60,
+      -213
+     ]
+    },
+    "parachute seat": {
+     "part": "saddle_parachute",
+     "case": "on both front legs, drifting forwards",
+     "kind": "stress",
+     "stress_mpa": 1.3322,
+     "strength_mpa": 25.0,
+     "reserve": 12.51,
+     "at_mm": [
+      -41,
+      -1,
+      31
+     ]
+    },
+    "wing spar, centre": {
+     "part": "spar_centre",
+     "case": "on both front legs, drifting forwards",
+     "kind": "bending",
+     "stress_mpa": 46.936,
+     "strength_mpa": 450.0,
+     "reserve": 6.3916,
+     "at_mm": [
+      43,
+      -21,
+      14
+     ]
+    },
+    "booms": {
+     "part": "boom_left",
+     "case": "on both front legs, drifting forwards",
+     "kind": "bending",
+     "stress_mpa": 92.104,
+     "strength_mpa": 450.0,
+     "reserve": 3.2572,
+     "at_mm": [
+      429,
+      531,
+      -37
+     ]
+    },
+    "tail tube": {
+     "part": "backbone_rear",
+     "case": "on both front legs, drifting forwards",
+     "kind": "twist",
+     "stress_mpa": 5.8921,
+     "strength_mpa": 50.0,
+     "reserve": 5.6573,
+     "at_mm": [
+      -104,
+      0,
+      -38
+     ]
+    },
+    "tailplane": {
+     "part": "tailplane",
+     "case": "on both front legs, drifting forwards",
+     "kind": "glue",
+     "stress_mpa": 0.012217,
+     "strength_mpa": 8.0,
+     "reserve": 436.56,
+     "at_mm": [
+      -1216,
+      0,
+      12
+     ]
+    }
+   }
+  }
+ },
+ "vibration": [
+  {
+   "hz": 8.8925,
+   "moves_most": "foot_front_right_ahead ground",
+   "motors_share": 0.1585
+  },
+  {
+   "hz": 9.088,
+   "moves_most": "fin",
+   "motors_share": 0.16243
+  },
+  {
+   "hz": 9.8313,
+   "moves_most": "foot_front_right_ahead ground",
+   "motors_share": 0.38525
+  },
+  {
+   "hz": 10.688,
+   "moves_most": "foot_front_left_ahead ground",
+   "motors_share": 0.098507
+  },
+  {
+   "hz": 11.012,
+   "moves_most": "foot_front_right_ahead ground",
+   "motors_share": 0.38211
+  },
+  {
+   "hz": 11.171,
+   "moves_most": "foot_front_left_ahead ground",
+   "motors_share": 0.11224
+  },
+  {
+   "hz": 13.057,
+   "moves_most": "foot_tail_left ground",
+   "motors_share": 0.066658
+  },
+  {
+   "hz": 14.217,
+   "moves_most": "foot_front_left_ahead ground",
+   "motors_share": 0.072863
+  },
+  {
+   "hz": 14.217,
+   "moves_most": "foot_front_right_ahead ground",
+   "motors_share": 0.056119
+  },
+  {
+   "hz": 14.34,
+   "moves_most": "spar_left 1250",
+   "motors_share": 0.12319
+  },
+  {
+   "hz": 14.583,
+   "moves_most": "foot_tail_right ground",
+   "motors_share": 0.54313
+  },
+  {
+   "hz": 14.822,
+   "moves_most": "foot_front_right_behind ground",
+   "motors_share": 0.022228
+  },
+  {
+   "hz": 14.822,
+   "moves_most": "foot_front_left_behind ground",
+   "motors_share": 0.019803
+  },
+  {
+   "hz": 14.822,
+   "moves_most": "foot_front_right_behind ground",
+   "motors_share": 0.074153
+  },
+  {
+   "hz": 15.058,
+   "moves_most": "foot_front_left_behind ground",
+   "motors_share": 0.13317
+  },
+  {
+   "hz": 15.289,
+   "moves_most": "foot_tail_right ground",
+   "motors_share": 0.037961
+  },
+  {
+   "hz": 15.854,
+   "moves_most": "a joint near foot_tail_right ground",
+   "motors_share": 0.69712
+  },
+  {
+   "hz": 15.854,
+   "moves_most": "motor_rear_right",
+   "motors_share": 1.0
+  },
+  {
+   "hz": 17.03,
+   "moves_most": "foot_tail_left ground",
+   "motors_share": 0.45663
+  },
+  {
+   "hz": 17.337,
+   "moves_most": "foot_front_right_ahead ground",
+   "motors_share": 0.33404
+  },
+  {
+   "hz": 18.702,
+   "moves_most": "foot_front_left_behind ground",
+   "motors_share": 0.2433
+  },
+  {
+   "hz": 19.62,
+   "moves_most": "foot_front_right_behind ground",
+   "motors_share": 0.27225
+  },
+  {
+   "hz": 20.752,
+   "moves_most": "spar_left 1250",
+   "motors_share": 0.88347
+  },
+  {
+   "hz": 22.145,
+   "moves_most": "satellite_antenna_3",
+   "motors_share": 0.11278
+  },
+  {
+   "hz": 22.303,
+   "moves_most": "satellite_antenna_4",
+   "motors_share": 0.20082
+  },
+  {
+   "hz": 22.925,
+   "moves_most": "foot_front_left_behind ground",
+   "motors_share": 0.85528
+  },
+  {
+   "hz": 22.925,
+   "moves_most": "foot_front_left_behind ground",
+   "motors_share": 0.53373
+  },
+  {
+   "hz": 24.411,
+   "moves_most": "motor_rear_right",
+   "motors_share": 1.0
+  },
+  {
+   "hz": 25.537,
+   "moves_most": "motor_front_left",
+   "motors_share": 1.0
+  },
+  {
+   "hz": 25.811,
+   "moves_most": "motor_front_right",
+   "motors_share": 1.0
+  },
+  {
+   "hz": 26.35,
+   "moves_most": "satellite_antenna_1",
+   "motors_share": 0.46244
+  },
+  {
+   "hz": 26.416,
+   "moves_most": "motor_front_right",
+   "motors_share": 1.0
+  },
+  {
+   "hz": 26.615,
+   "moves_most": "satellite_antenna_2",
+   "motors_share": 0.51973
+  },
+  {
+   "hz": 26.944,
+   "moves_most": "motor_rear_left",
+   "motors_share": 1.0
+  },
+  {
+   "hz": 29.557,
+   "moves_most": "foot_front_left_behind ground",
+   "motors_share": 0.38482
+  },
+  {
+   "hz": 30.204,
+   "moves_most": "foot_front_right_behind ground",
+   "motors_share": 0.44611
+  },
+  {
+   "hz": 30.838,
+   "moves_most": "boom_left 0",
+   "motors_share": 0.8748
+  },
+  {
+   "hz": 33.828,
+   "moves_most": "foot_front_right_behind ground",
+   "motors_share": 0.29653
+  },
+  {
+   "hz": 37.896,
+   "moves_most": "foot_front_left_behind ground",
+   "motors_share": 0.53585
+  },
+  {
+   "hz": 39.486,
+   "moves_most": "foot_front_left_behind ground",
+   "motors_share": 0.47822
+  },
+  {
+   "hz": 39.708,
+   "moves_most": "foot_tail_right ground",
+   "motors_share": 0.013437
+  },
+  {
+   "hz": 40.236,
+   "moves_most": "foot_tail_right ground",
+   "motors_share": 0.050911
+  },
+  {
+   "hz": 40.714,
+   "moves_most": "foot_front_right_behind ground",
+   "motors_share": 0.43097
+  },
+  {
+   "hz": 40.757,
+   "moves_most": "foot_front_right_behind ground",
+   "motors_share": 0.092922
+  },
+  {
+   "hz": 40.757,
+   "moves_most": "foot_front_left_behind ground",
+   "motors_share": 0.35533
+  },
+  {
+   "hz": 43.429,
+   "moves_most": "foot_front_left_ahead ground",
+   "motors_share": 0.089877
+  },
+  {
+   "hz": 44.232,
+   "moves_most": "foot_front_right_ahead ground",
+   "motors_share": 0.065825
+  },
+  {
+   "hz": 44.706,
+   "moves_most": "foot_tail_left ground",
+   "motors_share": 0.0098854
+  },
+  {
+   "hz": 45.717,
+   "moves_most": "foot_front_left_behind ground",
+   "motors_share": 0.044857
+  },
+  {
+   "hz": 45.985,
+   "moves_most": "foot_tail_right ground",
+   "motors_share": 0.0022575
+  },
+  {
+   "hz": 46.366,
+   "moves_most": "foot_front_right_behind ground",
+   "motors_share": 0.046162
+  },
+  {
+   "hz": 46.555,
+   "moves_most": "foot_front_right_behind ground",
+   "motors_share": 0.0091795
+  },
+  {
+   "hz": 46.593,
+   "moves_most": "foot_front_left_behind ground",
+   "motors_share": 0.011958
+  },
+  {
+   "hz": 47.785,
+   "moves_most": "foot_front_left_behind ground",
+   "motors_share": 0.12806
+  },
+  {
+   "hz": 50.259,
+   "moves_most": "foot_front_right_ahead ground",
+   "motors_share": 0.17648
+  },
+  {
+   "hz": 51.023,
+   "moves_most": "foot_front_left_ahead ground",
+   "motors_share": 0.19565
+  },
+  {
+   "hz": 51.945,
+   "moves_most": "foot_front_right_ahead ground",
+   "motors_share": 0.20706
+  },
+  {
+   "hz": 56.515,
+   "moves_most": "converter_5v",
+   "motors_share": 0.014326
+  }
+ ],
+ "rotor_turns": {
+  "cruise": [
+   21.013,
+   29.349
+  ],
+  "hover": [
+   40.297,
+   44.936
+  ]
+ }
+}

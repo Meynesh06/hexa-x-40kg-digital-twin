@@ -1,0 +1,49 @@
+{
+  "_about": "Pass marks and inputs for winged/flight.py. Everything about the aircraft itself comes from the drawing and winged/shared_design.json. A pair of values is a range: each flight draws its own.",
+  "flights": {"value": 500, "basis": "decided", "source": "Approved by the owner with the simulation plan, 2026-12-27"},
+  "pass_marks": {
+    "share_of_flights": {"value": 0.99, "basis": "decided", "source": "Approved by the owner with the simulation plan, 2026-12-27"},
+    "hold_m": {"value": 2.0, "basis": "decided", "source": "Approved by the owner with the simulation plan, 2026-12-27"},
+    "height_loss_m": {"value": 10.0, "basis": "decided", "source": "Approved by the owner with the simulation plan, 2026-12-27"},
+    "parachute_height_m": {"value": 30.0, "basis": "decided", "source": "Approved by the owner with the simulation plan, 2026-12-27; the parachute rule in requirements.json"},
+    "stuck_s": {"value": 0.5, "status": "proposed", "source": "Longest time any motor may sit at full power"},
+    "stall_s": {"value": 0.5, "status": "proposed", "source": "Longest stall allowed in cruise"},
+    "lost_tilt_deg": {"value": 75.0, "status": "proposed", "source": "Counts as out of control"}
+  },
+  "wind": {
+    "turbulence_height_m": {"value": 20.0, "basis": "assumed", "source": "Low hover, where gusts are roughest for the aircraft's size. Dryden model as in model/flight_sim.py"},
+    "cruise_turbulence_height_m": {"value": 60.0, "basis": "assumed", "source": "As model/flight_sim.py, a usual survey height"},
+    "gust_length_s": {"value": [1.0, 3.0], "basis": "assumed", "source": "As model/flight_sim.py"},
+    "wind_known_within_m_s": {"value": 1.5, "basis": "assumed", "source": "Error of the autopilot's own wind estimate"}
+  },
+  "spread": {
+    "mass": {"value": [0.97, 1.06], "basis": "calculated", "source": "Around the drawn weight; the drawing's worst case is +6%"},
+    "balance_m": {"value": [-0.01, 0.01], "basis": "assumed", "source": "Forward and sideways"},
+    "rotor_thrust": {"value": [0.95, 1.05], "basis": "assumed", "source": "Each rotor by itself"},
+    "rotor_lag_s": {"value": [0.08, 0.2], "basis": "assumed", "source": "model/flight_sim.py uses 0.05 to 0.15; these propellers are larger"},
+    "air_kg_m3": {"value": [0.97, 1.2], "basis": "calculated", "source": "From 2000 m at 30 C to near sea level at 20 C"},
+    "battery_voltage": {"value": [0.84, 1.0], "basis": "calculated", "source": "Top rotor speed against the bench table: 39.6 V at the end of flight against 47 V"},
+    "max_lift_coefficient": {"value": [1.2, 1.5], "basis": "assumed", "source": "Around the 1.4 in design.json"},
+    "lift_slope": {"value": [0.9, 1.1], "basis": "assumed", "source": "Around theory"},
+    "drag": {"value": [0.8, 1.3], "basis": "assumed", "source": "Of the body"},
+    "airspeed_sensor": {"value": [0.95, 1.05], "basis": "assumed", "source": "Reading over truth"},
+    "attack_sensor_deg": {"value": [-1.0, 1.0], "basis": "assumed", "source": "Error of the angle-of-attack sensor the autopilot needs"},
+    "sensor_drag_area_m2": {"value": [0.03, 0.08], "basis": "assumed", "source": "Around the 0.05 in design.json"}
+  },
+  "aircraft": {
+    "zero_lift_deg": {"value": 4.0, "basis": "calculated", "source": "NACA 4412, thin-section theory gives 4.2"},
+    "section_moment": {"value": -0.09, "basis": "calculated", "source": "NACA 4412 about the quarter chord, thin-section theory gives -0.10"},
+    "wing_drag": {"value": 0.012, "basis": "assumed", "source": "Skin friction of the section; the rest of the 0.040 in shared_rotors.py is put on the body"},
+    "span_efficiency": {"value": 0.8, "basis": "assumed", "source": "As design.json"},
+    "body_side_area_m2": {"value": 0.16, "basis": "assumed", "source": "Drag area sideways and downwards: pod, payload, booms and legs, from their drawn sizes"},
+    "flap_power": {"value": 0.5, "basis": "assumed", "source": "Lift from a flap over 30% of the chord, against turning the whole surface"},
+    "flap_limit_deg": {"value": 25.0, "basis": "assumed", "source": "Usual"},
+    "servo_lag_s": {"value": 0.06, "basis": "assumed", "source": "Usual digital servo"},
+    "flat_plate_drag": {"value": [1.11, 0.018], "basis": "assumed", "source": "Highest drag coefficient of a stalled wing: 1.11 + 0.018 x aspect ratio, Viterna and Corrigan's formula for wings with a finite span; their curves also carry the wing from the stall to 90 degrees"},
+    "cable_m": {"value": 5.0, "basis": "assumed", "source": "At least 3 m is usual, https://gi.copernicus.org/articles/10/101/2021/"},
+    "parachute_descent_m_s": {"value": 6.0, "basis": "assumed", "source": "No datasheet yet"},
+    "parachute_delay_s": {"value": [0.3, 1.0], "basis": "assumed", "source": "From the motor failing to the canopy leaving: noticing it, stopping the motors, ejecting"},
+    "parachute_fill_s": {"value": [0.8, 2.0], "basis": "assumed", "source": "No datasheet yet"},
+    "notice_failure_s": {"value": [0.1, 0.4], "basis": "assumed", "source": "From motor speed reports"}
+  }
+}

@@ -1174,12 +1174,11 @@ class Airframe:
         """Node sets of the meshed parts that hold an item, following trays, feet and straps down to them."""
         m = self.model
         if name.startswith("battery_pack"):
-            k = int(name[-1])
             pack = np.array(self.of[name]["box_mm"])
             out = []
-            for c in {1: ("front_left", "front_right"), 2: ("left_front", "left_rear"), 3: ("right_front", "right_rear")}[k]:
-                x = m.parts[f"cradle_{c}"].x
-                out.append((f"cradle_{c}", np.nonzero((np.abs(x[:, 2] - pack[0, 2]) < 0.05) & np.all((x[:, :2] > pack[0, :2] - 0.05) & (x[:, :2] < pack[1, :2] + 0.05), 1))[0]))
+            for c in (j["a"] for j in self.info["joints"] if j["b"] == name and j["a"].startswith("cradle_")):
+                x = m.parts[c].x
+                out.append((c, np.nonzero((np.abs(x[:, 2] - pack[0, 2]) < 0.05) & np.all((x[:, :2] > pack[0, :2] - 0.05) & (x[:, :2] < pack[1, :2] + 0.05), 1))[0]))
             return out
         out = []
         for b in self.info["bolts"]:
@@ -1432,7 +1431,7 @@ class Airframe:
 
     def strap_pull(self, strap, c):
         """Cautious pull on one side of a strap: tipping and sideways force of its pack, ignoring the pack's weight."""
-        pack = f"battery_pack_{('front', 'left', 'right').index(strap.split('_')[1]) + 1}"
+        pack, = [j["b"] for j in self.info["joints"] if j["a"] == strap and j["b"].startswith("battery_pack")]
         (_, at, kg, _), = [w for w in self.where if w[0] == pack]
         a = self.model.accel[:, c]
         f = -kg * (a[:3] + np.cross(a[3:], at / 1000))

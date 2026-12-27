@@ -1,0 +1,175 @@
+
+ERROR (0)
+
+FAILING (13)
+   1  Survey accuracy, area, height and speed are not set
+        needs your decision: survey_accuracy_crop_cm, survey_noise_magnetometer_nt, area_per_flight_ha, survey_height_m, survey_speed_m_s
+   4  Target cost, service life and quantity are not set
+        needs your decision: unit_cost_max_inr, service_life_h, production_quantity
+  22  Takeoff weight is not shown to meet the limit at worst-case tolerances
+        worst-case takeoff mass 50.95 kg, limit 47 kg; tray_front: density 1010 kg/m3, sources for placeholder_printed_nylon give none; tray_right: density 1010 kg/m3, sources for placeholder_printed_nylon give none; tray_left: density 1010 kg/m3, sources for placeholder_printed_nylon give none; cover: density 1200 kg/m3, sources for placeholder_polycarbonate_sheet give none; harness: placed 133.0 mm from its CAD parts; and 1 more; unconfirmed: arm_tube, battery_pack, companion_computer (placeholder), control_radio, converter_24v (placeholder), converter_5v (placeholder), flight_controller (placeholder), gnss_antenna (placeholder), gnss_receiver, harness (placeholder), lights (placeholder), m3 12.9, grip 54 mm with nut (volume not in the CAD), m3 12.9, grip 6.5 mm (volume not in the CAD), m3 8.8, grip 10 mm with nut (volume not in the CAD), m3 8.8, grip 12 mm (volume not in the CAD), m3 8.8, grip 18 mm with nut (volume not in the CAD), m3 8.8, grip 35 mm with nut (volume not in the CAD), m3 8.8, grip 4.5 mm with nut (volume not in the CAD), m3 8.8, grip 40 mm with nut (volume not in the CAD), m3 8.8, grip 45 mm with nut (volume not in the CAD), m3 8.8, grip 5 mm with nut (volume not in the CAD), m3 8.8, grip 5.4 mm (volume not in the CAD), m3 8.8, grip 57 mm with nut (volume not in the CAD), m3 8.8, grip 58.5 mm (volume not in the CAD), m3 8.8, grip 6.5 mm (volume not in the CAD), m3 8.8, grip 67 mm (volume not in the CAD), m3 8.8, grip 7 mm (volume not in the CAD), m3 8.8, grip 8 mm (volume not in the CAD), m4 8.8, grip 58 mm with nut (volume not in the CAD), m4 8.8, grip 6 mm with nut (volume not in the CAD), m4 8.8, grip 60 mm with nut (volume not in the CAD), m4 8.8, grip 8 mm with nut (volume not in the CAD), m4 quarter-turn tool-free, grip 5 mm with nut (volume not in the CAD), m5 8.8, grip 12 mm with nut (volume not in the CAD), m5 lock pin tool-free, grip 9 mm (volume not in the CAD), material carbon_laminate_2510, material leg_guide_rockwest, material leg_tube_ec_woven, material placeholder_polycarbonate_sheet, material placeholder_printed_nylon, obstacle_camera (placeholder), own inertia of each part (only its upper bound is checked), parachute (placeholder), power_board (placeholder), power_module
+  24  Parts are not sized to their loads
+        all_ranges: structure is 0.13 kg over its mass budget (4.11 kg, 3.98 kg available); unconfirmed: arm_tube, battery_pack, centre_inertia_kg_m2 (needs a source), ec_woven_25_22, gust_thrust_ratio (needs a source), handling_lift_factor (needs a source), material carbon_laminate_2510, material carbon_plate, motor_failure_thrust_ratio (derived, not recalculated), other_mass_centre_height_m (needs a source), parachute_opening_force_n (line snatch is not included), pitch_rate_rad_s (needs a source), rotor_inertia_kg_m2 (derived, not recalculated), structure_search settings (need sources), toray_2510_laminate
+  27  Vibration reaching the flight controller and payload is not shown to be within limits
+        limit vibration_max_flight_controller_m_s2 is not decided; limit vibration_max_payload_m_s2 is not decided; unconfirmed: vibration_max_flight_controller_m_s2 (undecided), vibration_max_payload_m_s2 (undecided)
+  32  Parachute landing stroke is not shown to be enough in all approved air
+        full (51.0 kg): stroke with the weakest core 270.61 mm, limit 242.724 mm; full (51.0 kg): deceleration with the strongest core 8.06 g, limit 8 g; empty (38.9 kg): deceleration with the strongest core 10.85 g, limit 8 g; no evidence yet: outputs/rev5/landing.json; unconfirmed: absorber_efficiency (needs a source), arm_tube, crush_strength_factor (needs a source)
+  65  Stress results are not shown to be mesh-independent or to match hand calculations
+        hover: hub_plate_lower axial_tensile: read 396.1 mm from its peak, at most one thickness (3.0 mm) is allowed; hover: hub_plate_lower axial_compressive: read 537.9 mm from its peak, at most one thickness (3.0 mm) is allowed; hover: hub_plate_lower shear: read 393.5 mm from its peak, at most one thickness (3.0 mm) is allowed; hover: hub_plate_upper axial_tensile: read 3.9 mm from its peak, at most one thickness (3.0 mm) is allowed; hover: hub_plate_upper axial_compressive: read 3.6 mm from its peak, at most one thickness (3.0 mm) is allowed; hover: hub_plate_upper shear: read 151.2 mm from its peak, at most one thickness (3.0 mm) is allowed; and 1216 more; unconfirmed: arm_tube
+  68  Stresses are not shown to stay within material strength with the safety factor
+        full_thrust: hub_plate_lower axial_tensile: stress x 1.5 398.80 MPa, limit 340 MPa; full_thrust: hub_plate_lower axial_compressive: stress x 1.5 355.45 MPa, limit 227 MPa; full_thrust: hub_plate_lower shear: stress x 1.5 129.23 MPa, limit 74.6 MPa; full_thrust: hub_plate_lower: combined index 4.34, limit 1 (each stress alone may still pass); full_thrust: hub_plate_upper axial_tensile: stress x 1.5 357.59 MPa, limit 340 MPa; full_thrust: hub_plate_upper axial_compressive: stress x 1.5 389.37 MPa, limit 227 MPa; and 553 more; unconfirmed: arm_tube, bolt preload, clamp slip and glued joints (not in the stress model), carbon_laminate_2510 bearing strength (assumed), carbon_laminate_2510 modulus (assumed), carbon_laminate_2510 strength across (taken as along), harness (no strength data), hexcel_5052_3.0 (no strength data), hoop stress in arm_tube (not given by the stress model), hoop stress in leg_guide_rockwest (not given by the stress model), leg_tube_ec_woven axial_compressive strength (assumed), leg_tube_ec_woven hoop_compressive strength (missing), leg_tube_ec_woven hoop_tensile strength (missing), leg_tube_ec_woven shear strength (assumed), m4 quarter-turn (no strength data), m5 lock pin (no strength data), material carbon_laminate_2510, material leg_guide_rockwest, material leg_tube_ec_woven, placeholder_polycarbonate_sheet (no strength data), placeholder_printed_nylon (no strength data)
+  74  Loads in gusts, after a motor failure and under the parachute are not shown by a trusted flight simulation
+        flight_sim.json is stale: design/requirements.json has changed; flight_sim.json is stale: design/parts.json has changed; motor_failure_thrust_ratio reaches 2.722 in motor_failure_landing, above its range to 2.6: load input no longer covers the simulation; motor_failure_thrust_ratio reaches 2.722 in motor_failure_landing, above its value 2.6: load input no longer covers the simulation; unconfirmed: battery_pack, centre_inertia_kg_m2 (needs a source), flight_sim settings (need sources), flights other than the parachute (reported by the simulator, not recalculated), other_mass_centre_height_m (needs a source), rotor_inertia_kg_m2 (derived, not recalculated)
+  75  Batteries and electronics are not shown to be quick to reach and change
+        battery change 4.33 min, limit 2 min; unconfirmed: reach, clear paths and counts for service (reported by the design), service times (working guess, time them on a mock-up)
+  77  Gaps to equipment, propellers and parachute lines, and the sensor's view, are not shown to be enough
+        battery_pack_1 to strap_left_front: gap 4.75 mm, needs 10 mm; battery_pack_1 to strap_right_front: gap 4.75 mm, needs 10 mm; strap_front_left to strap_left_front: gap 5.75 mm, needs 10 mm; strap_front_right to strap_right_front: gap 5.75 mm, needs 10 mm; unconfirmed: _reference_payload, arm_tube, battery_pack, companion_computer (placeholder), control_radio, converter_24v (placeholder), converter_5v (placeholder), flight_controller (placeholder), gnss_antenna (placeholder), gnss_receiver, harness (placeholder), lights (placeholder), obstacle_camera (placeholder), parachute (placeholder), parachute lines, canopy path and sensor view (reported by the design, not recalculated), power_board (placeholder), power_module
+  78  The CAD's report about itself is not confirmed by measuring the CAD file
+        battery_pack_1 to strap_left_front: measured gap 4.75 mm, needs 10 mm; battery_pack_1 to strap_right_front: measured gap 4.75 mm, needs 10 mm; strap_front_left to strap_left_front: measured gap 5.75 mm, needs 10 mm; strap_front_right to strap_right_front: measured gap 5.75 mm, needs 10 mm
+  79  Drift from the survey line in wind has no limit, or is above it
+        limit line_error_p99_max_m is not decided; limit line_error_max_m is not decided; unconfirmed: line_error_max_m (undecided), line_error_p99_max_m (undecided)
+
+PROVISIONAL (12)
+  13  Propeller must be a product that can be bought
+        unconfirmed: battery_pack; waiting on 14
+  14  Motor, controller and propeller must be a matched set with real test data
+        unconfirmed: battery_pack
+  17  Battery bay is not shown to fit every pack at maximum size
+        unconfirmed: battery_pack
+  31  Hard landings, side loads and handling damage are not covered
+        unconfirmed: arm_150_plug_inner (left out of the stress model), arm_150_plug_outer (left out of the stress model), arm_210_plug_inner (left out of the stress model), arm_210_plug_outer (left out of the stress model), arm_270_plug_inner (left out of the stress model), arm_270_plug_outer (left out of the stress model), arm_30_plug_inner (left out of the stress model), arm_30_plug_outer (left out of the stress model), arm_330_plug_inner (left out of the stress model), arm_330_plug_outer (left out of the stress model), arm_90_plug_inner (left out of the stress model), arm_90_plug_outer (left out of the stress model), arm_tube, cover (left out of the stress model); waiting on 22, 63, 73
+  50  A damaged arm is not shown to be easy to replace
+        unconfirmed: reach, clear paths and counts for service (reported by the design), service times (working guess, time them on a mock-up); waiting on 62
+  62  Not every part is shown to be joined to the frame
+        unconfirmed: arm_tube, battery_pack, companion_computer (placeholder), control_radio, converter_24v (placeholder), converter_5v (placeholder), flight_controller (placeholder), gnss_antenna (placeholder), gnss_receiver, harness (placeholder), lights (placeholder), m4 quarter-turn (no strength data), m5 lock pin (no strength data), material carbon_laminate_2510, material leg_guide_rockwest, material leg_tube_ec_woven, material placeholder_polycarbonate_sheet, material placeholder_printed_nylon, motor shape (no size in parts.json), obstacle_camera (placeholder), parachute (placeholder), power_board (placeholder), power_module; waiting on 17, 26, 78
+  63  Stress models are not shown to use the CAD shapes
+        unconfirmed: arm_tube; waiting on 22, 62, 73, 78
+  64  Stress loads are not shown to be the calculated load cases, or to balance their reactions
+        unconfirmed: arm_tube; waiting on 63, 73
+  67  Hover thrust is not shown to stay within the motor's rating at worst-case weight
+        waiting on 14, 22
+  71  The chosen parts are not shown to be a design the search accepts
+        unconfirmed: arm_tube, battery_pack
+  73  Load cases are not shown to balance
+        unconfirmed: absorber_efficiency (needs a source), arm_tube, crush_strength_factor (needs a source), forward landing drag of 0.5 x the vertical load (from the contract, not in a design file), gust_thrust_ratio (needs a source), handling_lift_factor (needs a source), motor_failure_thrust_ratio (derived, not recalculated), parachute_opening_force_n (line snatch is not included), pitch_rate_rad_s (needs a source), rotor_inertia_kg_m2 (derived, not recalculated); waiting on 71
+  76  Hover time with the 5 kg benchmark payload is not shown to meet its target
+        unconfirmed: arm_tube, battery_pack, companion_computer (placeholder), control_radio, converter_24v (placeholder), converter_5v (placeholder), flight_controller (placeholder), gnss_antenna (placeholder), gnss_receiver, harness (placeholder), lights (placeholder), obstacle_camera (placeholder), parachute (placeholder), power_board (placeholder), power_module; waiting on 12, 21, 22
+
+READY (15)
+  10  Hanging magnetometer: swing, takeoff and landing are unsolved
+        write its check first
+  12  Rev 5 performance figures are not shown to match the chosen motor's test table
+        no evidence yet: outputs/rev5/propulsion.json
+  18  Autopilot battery capacity is not set for the chosen packs
+        no evidence yet: sim/hexa_x_rev5/hexa_x_rev5.params
+  21  Battery resistance is an estimate
+        write its check first
+  23  Weights mix datasheet values and estimates
+        write its check first
+  25  Wiring, connectors, glue and fasteners are roughly estimated
+        write its check first
+  26  Arm sizing is not shown to use the chosen tube's stiffness and size
+        no evidence yet: outputs/rev5/arm.json
+  29  Strength is not reduced for heat, humidity, sunlight or ageing
+        write its check first
+  34  Heating from direct sun is not calculated
+        write its check first
+  37  Cooling openings let in rain and dust
+        write its check first
+  39  The airflow simulation has never been run
+        write its check first
+  42  Gusts come from a formula, not recorded weather
+        write its check first
+  53  Checks test our own assumptions, not real-world data
+        write its check first
+  54  Values are typed into scripts, so files can disagree
+        write its check first
+  58  Certification needs a physical load test
+        write its check first
+
+BLOCKED (38)
+   5  No sensor is chosen for any mission
+        write its check first; waiting on 1
+   6  Payload is modelled as a plain 10 kg block
+        write its check first; waiting on 5
+   7  No standard mounting, power and data connection
+        write its check first; waiting on 5
+   8  Weight, balance and drag of each module are not modelled
+        write its check first; waiting on 5, 7
+   9  Payload power is not included in flight time
+        write its check first; waiting on 5
+  11  Magnetic interference at the sensor is not calculated
+        write its check first; waiting on 5
+  15  Lift after any one motor fails is not shown at the altitude limit
+        no evidence yet: outputs/rev5/flight.json; waiting on 12, 21, 22
+  16  Motor life, bearing wear and propeller damage are not considered
+        write its check first; waiting on 4
+  19  Battery voltage in gusts is not known
+        write its check first; waiting on 12, 21, 22
+  20  Capacity loss from ageing and heat is not included
+        write its check first; waiting on 4
+  28  Joint stiffness, slip and clamping are not modelled
+        write its check first; waiting on 26
+  30  Fatigue is not based on a real flight history
+        write its check first; waiting on 4, 28
+  33  Most payload sensors are rated below the design temperature
+        write its check first; waiting on 5
+  35  Motor, controller and battery temperatures are not simulated over a flight
+        write its check first; waiting on 12, 21, 22
+  36  Enclosed electronics have no forward airflow in hover
+        write its check first; waiting on 34
+  38  No heat limit or shutdown plan per component
+        write its check first; waiting on 35
+  40  Drag values are estimates
+        write its check first; waiting on 39
+  41  Airflow between rotors, frame and payload is not resolved
+        write its check first; waiting on 6, 39
+  43  Rev 5 has no working motors in Gazebo
+        no evidence yet: sim/hexa_x_rev5/model.sdf; waiting on 12, 22
+  44  Autopilot is not tuned for Rev 5
+        write its check first; waiting on 22, 43
+  45  Motor failure is not tested for every motor in full wind
+        write its check first; waiting on 15, 43
+  46  No survey planning, terrain following or obstacle avoidance
+        write its check first; waiting on 1, 43
+  47  Lost GPS, lost signal and low battery are not tested
+        write its check first; waiting on 43
+  48  Printed, machined and bought parts are not decided
+        write its check first; waiting on 4
+  49  Tolerances are not checked for real processes
+        write its check first; waiting on 48
+  51  No assembly order, tool access check or maintenance schedule
+        write its check first; waiting on 48
+  52  Prices, stock and alternative suppliers are not confirmed
+        write its check first; waiting on 4
+  55  No single run recalculates everything
+        write its check first; waiting on 54
+  56  Results carry no error range
+        write its check first; waiting on 55
+  57  Nothing is compared with published tests or similar drones
+        write its check first; waiting on 12
+  59  Battery fire, falling parts and flying near people are not assessed
+        write its check first; waiting on 22
+  60  Radio approvals are not confirmed
+        write its check first; waiting on 5
+  61  Hot-weather flight time is not shown to meet the target
+        no evidence yet: outputs/rev5/flight.json; waiting on 12, 20, 21, 22
+  66  Battery current is not shown to stay within a confirmed rating
+        no evidence yet: outputs/rev5/flight.json; waiting on 12, 21, 22
+  72  Motor current is not shown to stay within its rating in hover and after a motor failure
+        no evidence yet: outputs/rev5/flight.json; waiting on 12, 21, 22
+  80  The drone is not shown to be ready to fly on 95% of planned days
+        write its check first; waiting on 16, 51
+  81  A payload is not shown to be changed in 5 minutes without tools
+        write its check first; waiting on 7
+  82  The drone is not shown to land safely after losing one battery
+        write its check first; waiting on 21
+
+SOLVED (4)
+   2  Temperature, altitude, wind, rain and dust limits are not one official set
+   3  Flight time has no agreed conditions
+  69  The method is not shown to predict real drones
+  70  Not every design option has been tried, or the ranking is not reproducible
+
+Limits: unchanged since last commit
+Checks: unchanged since last commit

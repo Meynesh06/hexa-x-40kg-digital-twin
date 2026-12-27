@@ -1,6 +1,6 @@
 # Test loop: comparing several designs fairly
 
-Status: **planned, not built.** Approved 2026-12-26. All limits are in [design/requirements.json](../design/requirements.json).
+Status: **partly built.** [designs/run.py](../designs/run.py) runs one design through stage 2 and the checks. Approved 2026-12-26. All limits are in [design/requirements.json](../design/requirements.json).
 
 ## Goal
 
@@ -23,7 +23,7 @@ A design that fails a gate stops there. The reason is kept, so we learn from it.
 
 ## Rules
 
-1. **Each design has its own folder** for inputs and results. Limits, part data and tests are shared, so every design faces the same rules.
+1. **Each design has its own folder** in `designs/`, holding only its parts list, layout or CAD script where they differ from Rev 5. It runs in its own copy of the last commit, so every design faces the same limits and tests.
 2. **A test proves itself before it judges a design.** It must reproduce a known answer and reject a design known to be bad.
 3. **Limits are set before scoring** and never changed to suit a design.
 4. **One agent builds and another writes the check,** without reading each other's code.
@@ -34,23 +34,35 @@ A design that fails a gate stops there. The reason is kept, so we learn from it.
 | Test | Known answer | Known-bad design | Still missing |
 |---|---|---|---|
 | Flight time | 8 published flights of similar drones: 19% low to 1% high | n/a | Not valid for drones that drain their batteries very fast |
-| Strength | Textbook cases and CalculiX | Rev 5 fails | A simple frame with a hand-calculated pass |
+| Strength | Ten known answers from textbooks and CalculiX | Rev 5 fails | A comparison with a physical test |
 | Flight simulation | Textbook physics | None yet | A comparison with a real flight |
-| Pass/fail checker | n/a | Catches 590 deliberately changed designs | Checks for the newer problems |
+| Pass/fail checker | Passes sample designs that should pass | Catches 590 deliberately changed designs | Checks for the newer problems |
 | Electrical, heat, airflow, swinging cable, autopilot, communications | None | None | Everything |
 
-## What must change in the tools
+## Running a design
 
-- Every tool reads the fixed files in `design/` and writes to `outputs/rev5/`, so a second design would overwrite the first.
+```bash
+.venv/bin/python designs/run.py rev5
+```
+
+Use the name of a folder in `designs/` for any other design. Commit changes to the tools first: the run uses the last commit. It takes about 11 minutes. Run one design at a time, because the stress test needs several GB of memory.
+
+For the flights, upload the zip of every design to `colab_rev5/flight_sim.ipynb` together. Rev 5's is `colab_rev5/flight_sim_inputs.zip`; the others are `designs/NAME/results/NAME.zip`. Put each `flight_sim.json` that comes back in that design's results folder, then run the design again. The notebook has been tried on the Mac with two designs, but not yet on Colab.
+
+## Limits of the tools
+
 - `loads.py`, `structure.py`, `flight_sim.py` and `fea.py` assume six arms. Eight-arm designs can only be screened for now.
-- `build.py` and `fea.py` contain Mac-only paths to FreeCAD. They will not run on Colab until those are replaced, and that has not been tried.
+- `build.py` and `fea.py` accept one battery pack across the front and one along each side, or any of these.
+- `build.py` and `fea.py` contain Mac-only paths to FreeCAD, so CAD and stress stay on the Mac. That is fast enough for about ten designs.
+- The written comments in `stress.md` were composed for Rev 5. For other designs, trust its tables.
+- The 10 kg payload is a limit, not a design choice. Changing it means running every design again.
 
 ## Order of work
 
-1. Let the tools handle several designs. Rev 5 is the known failure: it must still fail for the same reasons.
-2. Add the simple test frame that should pass.
+1. **Done.** Run each design in its own copy. Rev 5 came out the same as before.
+2. **Done.** Draw a two-battery design, and let the notebook fly several designs in one run.
 3. Add checks for battery and wiring, loss of one battery, and the swinging cable.
-4. Compare designs: two or three battery packs, and different payload weights.
+4. Compare two and three battery packs.
 5. Redesign the hub and legs for the winner.
 6. Add heat, airflow, autopilot and communications.
 

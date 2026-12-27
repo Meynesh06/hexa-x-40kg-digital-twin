@@ -1,0 +1,450 @@
+{
+ "tried": 828,
+ "passing": 52,
+ "fixar": [
+  {
+   "what": "FIXAR 025 in cruise, with T-Motor MN8012 KV100, 28x9.2",
+   "ours_w": 750.867
+  },
+  {
+   "what": "FIXAR 025 in cruise, with T-Motor MN8012 KV100, 30x10.5",
+   "ours_w": 698.144
+  }
+ ],
+ "best": {
+  "1": {
+   "cautious": {
+    "rotor": "mn8014",
+    "battery": "tattu_350_33",
+    "battery_count": 1,
+    "span_m": 3.75,
+    "stall_m_s": 14.5,
+    "lean_deg": 20,
+    "cruise_m_s": 18.0,
+    "takeoff_kg": 24.994,
+    "wing_area_m2": 1.387,
+    "survey_km": 36.654,
+    "flight_min": 43.975,
+    "hover_w": 3571.832,
+    "cruise_w": 1274.417,
+    "carried_by_rotors": 0.37,
+    "cruise_rpm": 1773.16,
+    "hover_rpm": 2734.742,
+    "stall_now_m_s": 15.854,
+    "lift_reserve": 1.666,
+    "hover_a_per_battery": 90.198,
+    "battery_constant_a": 99,
+    "tail_arm_m": 1.177,
+    "tailplane_m2": 0.284,
+    "fin_m2": 0.155,
+    "spar_mm_mpa_kg": [
+     35,
+     31,
+     343.398,
+     1.19
+    ],
+    "weights_kg": {
+     "payload": 3.0,
+     "batteries": 4.643,
+     "rotors, motors, controllers": 2.58,
+     "equipment": 3.6,
+     "parachute": 0.9,
+     "backup battery": 0.25,
+     "legs for standing tipped back": 0.5,
+     "wing and tail skins": 4.382,
+     "spar": 1.19,
+     "wing, boom and fuselage joints": 0.45,
+     "fuselage, booms and gear": 3.499
+    },
+    "rejected": [
+     "too short a survey",
+     "stalls too fast"
+    ]
+   },
+   "expected": {
+    "rotor": "mn8014",
+    "battery": "tattu_350_33",
+    "battery_count": 1,
+    "span_m": 3.75,
+    "stall_m_s": 14.5,
+    "lean_deg": 20,
+    "cruise_m_s": 18.0,
+    "takeoff_kg": 22.516,
+    "wing_area_m2": 1.387,
+    "survey_km": 61.664,
+    "flight_min": 70.569,
+    "hover_w": 3007.22,
+    "cruise_w": 890.077,
+    "carried_by_rotors": 0.281,
+    "cruise_rpm": 1494.348,
+    "hover_rpm": 2575.608,
+    "stall_now_m_s": 14.5,
+    "lift_reserve": 1.879,
+    "hover_a_per_battery": 75.94,
+    "battery_constant_a": 99,
+    "tail_arm_m": 1.177,
+    "tailplane_m2": 0.284,
+    "fin_m2": 0.155,
+    "spar_mm_mpa_kg": [
+     35,
+     31,
+     309.359,
+     1.19
+    ],
+    "weights_kg": {
+     "payload": 3.0,
+     "batteries": 4.643,
+     "rotors, motors, controllers": 2.58,
+     "equipment": 3.2,
+     "parachute": 0.65,
+     "backup battery": 0.15,
+     "legs for standing tipped back": 0.3,
+     "wing and tail skins": 3.652,
+     "spar": 1.19,
+     "wing, boom and fuselage joints": 0.45,
+     "fuselage, booms and gear": 2.702
+    },
+    "rejected": []
+   },
+   "optimistic": {
+    "rotor": "mn8014",
+    "battery": "tattu_350_33",
+    "battery_count": 1,
+    "span_m": 3.75,
+    "stall_m_s": 14.5,
+    "lean_deg": 20,
+    "cruise_m_s": 18.0,
+    "takeoff_kg": 20.629,
+    "wing_area_m2": 1.387,
+    "survey_km": 87.367,
+    "flight_min": 97.899,
+    "hover_w": 2627.483,
+    "cruise_w": 664.711,
+    "carried_by_rotors": 0.215,
+    "cruise_rpm": 1276.91,
+    "hover_rpm": 2455.561,
+    "stall_now_m_s": 13.409,
+    "lift_reserve": 2.067,
+    "hover_a_per_battery": 66.351,
+    "battery_constant_a": 99,
+    "tail_arm_m": 1.177,
+    "tailplane_m2": 0.284,
+    "fin_m2": 0.155,
+    "spar_mm_mpa_kg": [
+     35,
+     31,
+     283.436,
+     1.19
+    ],
+    "weights_kg": {
+     "payload": 3.0,
+     "batteries": 4.643,
+     "rotors, motors, controllers": 2.58,
+     "equipment": 2.8,
+     "parachute": 0.6,
+     "backup battery": 0.1,
+     "legs for standing tipped back": 0.1,
+     "wing and tail skins": 3.104,
+     "spar": 1.19,
+     "wing, boom and fuselage joints": 0.45,
+     "fuselage, booms and gear": 2.063
+    },
+    "rejected": []
+   }
+  },
+  "2": {
+   "cautious": {
+    "rotor": "mn8014",
+    "battery": "tattu_300_17",
+    "battery_count": 2,
+    "span_m": 3.75,
+    "stall_m_s": 14.5,
+    "lean_deg": 20,
+    "cruise_m_s": 18.0,
+    "takeoff_kg": 26.385,
+    "wing_area_m2": 1.475,
+    "survey_km": 35.809,
+    "flight_min": 43.077,
+    "hover_w": 3863.926,
+    "cruise_w": 1323.344,
+    "carried_by_rotors": 0.364,
+    "cruise_rpm": 1803.405,
+    "hover_rpm": 2809.847,
+    "stall_now_m_s": 15.8,
+    "lift_reserve": 1.578,
+    "hover_a_per_battery": 48.787,
+    "battery_constant_a": 51,
+    "tail_arm_m": 1.19,
+    "tailplane_m2": 0.317,
+    "fin_m2": 0.163,
+    "spar_mm_mpa_kg": [
+     37,
+     33,
+     321.35,
+     1.262
+    ],
+    "weights_kg": {
+     "payload": 3.0,
+     "batteries": 5.71,
+     "rotors, motors, controllers": 2.58,
+     "equipment": 3.6,
+     "parachute": 0.9,
+     "backup battery": 0,
+     "legs for standing tipped back": 0.5,
+     "wing and tail skins": 4.69,
+     "spar": 1.262,
+     "wing, boom and fuselage joints": 0.45,
+     "fuselage, booms and gear": 3.694
+    },
+    "rejected": [
+     "too heavy",
+     "too short a survey",
+     "stalls too fast"
+    ]
+   },
+   "expected": {
+    "rotor": "mn8014",
+    "battery": "tattu_300_17",
+    "battery_count": 2,
+    "span_m": 3.75,
+    "stall_m_s": 14.5,
+    "lean_deg": 20,
+    "cruise_m_s": 18.0,
+    "takeoff_kg": 23.931,
+    "wing_area_m2": 1.475,
+    "survey_km": 60.195,
+    "flight_min": 69.007,
+    "hover_w": 3281.063,
+    "cruise_w": 931.188,
+    "carried_by_rotors": 0.278,
+    "cruise_rpm": 1528.595,
+    "hover_rpm": 2655.327,
+    "stall_now_m_s": 14.5,
+    "lift_reserve": 1.767,
+    "hover_a_per_battery": 41.428,
+    "battery_constant_a": 51,
+    "tail_arm_m": 1.19,
+    "tailplane_m2": 0.317,
+    "fin_m2": 0.163,
+    "spar_mm_mpa_kg": [
+     37,
+     33,
+     291.465,
+     1.262
+    ],
+    "weights_kg": {
+     "payload": 3.0,
+     "batteries": 5.71,
+     "rotors, motors, controllers": 2.58,
+     "equipment": 3.2,
+     "parachute": 0.65,
+     "backup battery": 0,
+     "legs for standing tipped back": 0.3,
+     "wing and tail skins": 3.908,
+     "spar": 1.262,
+     "wing, boom and fuselage joints": 0.45,
+     "fuselage, booms and gear": 2.872
+    },
+    "rejected": []
+   },
+   "optimistic": {
+    "rotor": "mn8014",
+    "battery": "tattu_300_17",
+    "battery_count": 2,
+    "span_m": 3.75,
+    "stall_m_s": 14.5,
+    "lean_deg": 20,
+    "cruise_m_s": 18.0,
+    "takeoff_kg": 22.026,
+    "wing_area_m2": 1.475,
+    "survey_km": 84.887,
+    "flight_min": 95.263,
+    "hover_w": 2881.954,
+    "cruise_w": 700.138,
+    "carried_by_rotors": 0.215,
+    "cruise_rpm": 1315.198,
+    "hover_rpm": 2537.329,
+    "stall_now_m_s": 13.439,
+    "lift_reserve": 1.936,
+    "hover_a_per_battery": 36.388,
+    "battery_constant_a": 51,
+    "tail_arm_m": 1.19,
+    "tailplane_m2": 0.317,
+    "fin_m2": 0.163,
+    "spar_mm_mpa_kg": [
+     37,
+     33,
+     268.26,
+     1.262
+    ],
+    "weights_kg": {
+     "payload": 3.0,
+     "batteries": 5.71,
+     "rotors, motors, controllers": 2.58,
+     "equipment": 2.8,
+     "parachute": 0.6,
+     "backup battery": 0,
+     "legs for standing tipped back": 0.1,
+     "wing and tail skins": 3.322,
+     "spar": 1.262,
+     "wing, boom and fuselage joints": 0.45,
+     "fuselage, booms and gear": 2.203
+    },
+    "rejected": []
+   }
+  }
+ },
+ "separate_motors": [
+  {
+   "name": "Six lift motors and a cruise motor, no parachute",
+   "motors": 7,
+   "design": {
+    "span_m": 3.75,
+    "stall_m_s": 14.5,
+    "cruise_m_s": 18,
+    "motor": "v602",
+    "layout": "nose_and_tail",
+    "battery": "tattu_350_26",
+    "battery_count": 2,
+    "takeoff_kg": 24.948,
+    "wing_area_m2": 1.537,
+    "aspect_ratio": 9.148,
+    "stall_now_m_s": 14.5,
+    "survey_km": 84.956,
+    "flight_min": 95.336,
+    "lift_w": 3829.391,
+    "cruise_w": 1071.366,
+    "glide_ratio": 11.23,
+    "tail_arm_m": 1.414,
+    "tailplane_m2": 0.29,
+    "fin_m2": 0.143,
+    "backbone_m": 2.599,
+    "boom_m": 1.234,
+    "motors_at_m": [
+     [
+      0.567,
+      0.429
+     ],
+     [
+      -0.567,
+      -0.429
+     ],
+     [
+      0.567,
+      -0.429
+     ],
+     [
+      -0.567,
+      0.429
+     ],
+     [
+      0.985,
+      0
+     ],
+     [
+      -0.985,
+      0
+     ]
+    ],
+    "lift_kept": [
+     0.977,
+     0.977,
+     0.977,
+     0.977,
+     0.969,
+     0.969
+    ],
+    "lift_after_motor_loss": 1.162,
+    "vertical_a_per_pack": 50.308,
+    "vertical_a_after_loss": 100.616,
+    "cruise_a_after_loss": 27.055,
+    "pack_constant_a": 78.9,
+    "weights_kg": {
+     "payload": 3.0,
+     "batteries": 7.548,
+     "lift motors, controllers, propellers": 2.82,
+     "cruise motor, controller, propeller": 0.75,
+     "equipment": 3.2,
+     "wing and tail skins": 3.939,
+     "spar": 0.247,
+     "wing, boom and fuselage joints": 0.45,
+     "fuselage, booms and gear": 2.994
+    },
+    "rejected": [
+     "cannot land after losing a battery"
+    ]
+   }
+  },
+  {
+   "name": "Four lift motors, a cruise motor and a parachute",
+   "motors": 5,
+   "design": {
+    "span_m": 3.5,
+    "stall_m_s": 14.5,
+    "cruise_m_s": 18,
+    "motor": "v605",
+    "layout": "four",
+    "battery": "tattu_300_22",
+    "battery_count": 2,
+    "takeoff_kg": 24.987,
+    "wing_area_m2": 1.54,
+    "aspect_ratio": 7.956,
+    "stall_now_m_s": 14.5,
+    "survey_km": 63.538,
+    "flight_min": 72.562,
+    "lift_w": 4965.624,
+    "cruise_w": 1115.894,
+    "glide_ratio": 10.53,
+    "tail_arm_m": 1.014,
+    "tailplane_m2": 0.434,
+    "fin_m2": 0.186,
+    "backbone_m": 1.798,
+    "boom_m": 1.269,
+    "motors_at_m": [
+     [
+      0.585,
+      0.429
+     ],
+     [
+      -0.585,
+      -0.429
+     ],
+     [
+      0.585,
+      -0.429
+     ],
+     [
+      -0.585,
+      0.429
+     ]
+    ],
+    "lift_kept": [
+     0.977,
+     0.977,
+     0.977,
+     0.977
+    ],
+    "lift_after_motor_loss": 0.762,
+    "vertical_a_per_pack": 64.654,
+    "vertical_a_after_loss": 129.309,
+    "cruise_a_after_loss": 28.179,
+    "pack_constant_a": 66,
+    "weights_kg": {
+     "payload": 3.0,
+     "batteries": 7.242,
+     "lift motors, controllers, propellers": 2.176,
+     "cruise motor, controller, propeller": 0.75,
+     "equipment": 3.85,
+     "wing and tail skins": 4.32,
+     "spar": 0.201,
+     "wing, boom and fuselage joints": 0.45,
+     "fuselage, booms and gear": 2.998
+    },
+    "rejected": [
+     "falls after a motor loss",
+     "cannot land after losing a battery"
+    ]
+   }
+  }
+ ]
+}

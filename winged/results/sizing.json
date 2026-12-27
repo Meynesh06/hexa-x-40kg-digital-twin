@@ -1,0 +1,271 @@
+{
+ "tests": [
+  {
+   "what": "DeltaQuad Evo, flight minutes",
+   "ours": 210.7,
+   "published": 272
+  },
+  {
+   "what": "Foxtech Baby Shark 260, flight minutes",
+   "ours": 140.85,
+   "published": 150
+  },
+  {
+   "what": "Foxtech Baby Shark 260, frame kg",
+   "ours": 3.21,
+   "published": 2.7
+  },
+  {
+   "what": "Foxtech Great Shark 330, flight minutes",
+   "ours": 127.56,
+   "published": 150
+  },
+  {
+   "what": "Foxtech Great Shark 330, frame kg",
+   "ours": 5.21,
+   "published": 6.35
+  }
+ ],
+ "designs": 63981,
+ "passing": 0,
+ "rejections": {
+  "too short a survey": 9393,
+  "falls after a motor loss": 49824,
+  "too heavy": 58527,
+  "cannot land after losing a battery": 29277,
+  "battery overloaded in vertical flight": 6759
+ },
+ "chosen": {
+  "cautious": {
+   "span_m": 3.25,
+   "stall_m_s": 14.5,
+   "cruise_m_s": 18,
+   "motor": "mn8012",
+   "layout": "nose_and_tail",
+   "battery": "tattu_350_26",
+   "battery_count": 2,
+   "takeoff_kg": 27.398,
+   "wing_area_m2": 1.553,
+   "aspect_ratio": 6.801,
+   "stall_now_m_s": 15.688,
+   "survey_km": 49.334,
+   "flight_min": 57.458,
+   "lift_w": 3459.367,
+   "cruise_w": 1699.387,
+   "glide_ratio": 9.055,
+   "tail_arm_m": 1.759,
+   "tailplane_m2": 0.274,
+   "fin_m2": 0.1,
+   "backbone_m": 3.212,
+   "boom_m": 1.466,
+   "motors_at_m": [
+    [
+     0.683,
+     0.506
+    ],
+    [
+     -0.683,
+     -0.506
+    ],
+    [
+     0.683,
+     -0.506
+    ],
+    [
+     -0.683,
+     0.506
+    ],
+    [
+     1.253,
+     0
+    ],
+    [
+     -1.253,
+     0
+    ]
+   ],
+   "lift_kept": [
+    0.966,
+    0.966,
+    0.966,
+    0.966,
+    0.954,
+    0.954
+   ],
+   "lift_after_motor_loss": 1.032,
+   "vertical_a_per_pack": 45.636,
+   "vertical_a_after_loss": 91.272,
+   "cruise_a_after_loss": 42.914,
+   "pack_constant_a": 78.9,
+   "weights_kg": {
+    "payload": 3.0,
+    "batteries": 7.548,
+    "lift motors, controllers, propellers": 3.066,
+    "cruise motor, controller, propeller": 0.9,
+    "equipment": 3.6,
+    "wing and tail skins": 4.627,
+    "spar": 0.222,
+    "wing, boom and fuselage joints": 0.6,
+    "fuselage, booms and gear": 3.836
+   },
+   "rejected": [
+    "too heavy",
+    "falls after a motor loss",
+    "stalls too fast",
+    "cannot land after losing a battery"
+   ]
+  },
+  "expected": {
+   "span_m": 3.25,
+   "stall_m_s": 14.5,
+   "cruise_m_s": 18,
+   "motor": "mn8012",
+   "layout": "nose_and_tail",
+   "battery": "tattu_350_26",
+   "battery_count": 2,
+   "takeoff_kg": 25.205,
+   "wing_area_m2": 1.553,
+   "aspect_ratio": 6.801,
+   "stall_now_m_s": 14.5,
+   "survey_km": 78.416,
+   "flight_min": 88.381,
+   "lift_w": 2997.206,
+   "cruise_w": 1179.213,
+   "glide_ratio": 9.739,
+   "tail_arm_m": 1.759,
+   "tailplane_m2": 0.274,
+   "fin_m2": 0.1,
+   "backbone_m": 3.212,
+   "boom_m": 1.466,
+   "motors_at_m": [
+    [
+     0.683,
+     0.506
+    ],
+    [
+     -0.683,
+     -0.506
+    ],
+    [
+     0.683,
+     -0.506
+    ],
+    [
+     -0.683,
+     0.506
+    ],
+    [
+     1.253,
+     0
+    ],
+    [
+     -1.253,
+     0
+    ]
+   ],
+   "lift_kept": [
+    0.982,
+    0.982,
+    0.982,
+    0.982,
+    0.976,
+    0.976
+   ],
+   "lift_after_motor_loss": 1.144,
+   "vertical_a_per_pack": 39.801,
+   "vertical_a_after_loss": 79.601,
+   "cruise_a_after_loss": 29.778,
+   "pack_constant_a": 78.9,
+   "weights_kg": {
+    "payload": 3.0,
+    "batteries": 7.548,
+    "lift motors, controllers, propellers": 3.066,
+    "cruise motor, controller, propeller": 0.75,
+    "equipment": 3.2,
+    "wing and tail skins": 3.856,
+    "spar": 0.161,
+    "wing, boom and fuselage joints": 0.6,
+    "fuselage, booms and gear": 3.025
+   },
+   "rejected": [
+    "too heavy",
+    "cannot land after losing a battery"
+   ]
+  },
+  "optimistic": {
+   "span_m": 3.25,
+   "stall_m_s": 14.5,
+   "cruise_m_s": 18,
+   "motor": "mn8012",
+   "layout": "nose_and_tail",
+   "battery": "tattu_350_26",
+   "battery_count": 2,
+   "takeoff_kg": 23.406,
+   "wing_area_m2": 1.553,
+   "aspect_ratio": 6.801,
+   "stall_now_m_s": 13.499,
+   "survey_km": 112.798,
+   "flight_min": 124.941,
+   "lift_w": 2667.177,
+   "cruise_w": 852.053,
+   "glide_ratio": 10.593,
+   "tail_arm_m": 1.759,
+   "tailplane_m2": 0.274,
+   "fin_m2": 0.1,
+   "backbone_m": 3.212,
+   "boom_m": 1.466,
+   "motors_at_m": [
+    [
+     0.683,
+     0.506
+    ],
+    [
+     -0.683,
+     -0.506
+    ],
+    [
+     0.683,
+     -0.506
+    ],
+    [
+     -0.683,
+     0.506
+    ],
+    [
+     1.253,
+     0
+    ],
+    [
+     -1.253,
+     0
+    ]
+   ],
+   "lift_kept": [
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.987,
+    0.987
+   ],
+   "lift_after_motor_loss": 1.245,
+   "vertical_a_per_pack": 35.634,
+   "vertical_a_after_loss": 71.267,
+   "cruise_a_after_loss": 21.516,
+   "pack_constant_a": 78.9,
+   "weights_kg": {
+    "payload": 3.0,
+    "batteries": 7.548,
+    "lift motors, controllers, propellers": 3.066,
+    "cruise motor, controller, propeller": 0.65,
+    "equipment": 2.8,
+    "wing and tail skins": 3.277,
+    "spar": 0.124,
+    "wing, boom and fuselage joints": 0.6,
+    "fuselage, booms and gear": 2.341
+   },
+   "rejected": []
+  }
+ },
+ "longest": null
+}

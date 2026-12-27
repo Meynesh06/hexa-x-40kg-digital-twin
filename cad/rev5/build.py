@@ -518,13 +518,20 @@ def strap_shape(length, width, height):
     return outer.cut(box(x - w, x + w, -y, y, 0, top)), vec(x, y + t, 4 * lift)
 
 
+PACK_AT = {}  # front, left or right: the name of the pack there
+
+
 def packs():
+    """One pack across the front, one along each side, or any of these."""
     floor = val("cradle")[0]
-    for i, label in enumerate(("front", "left", "right")):
+    for i in range(BOUGHT["battery_pack"]["count"]):
         pack = component("battery_pack", i)
         b = PARTS[pack]["shape"].BoundBox
         length, width = max(b.XLength, b.YLength), min(b.XLength, b.YLength)
         along = 90 if b.YLength > b.XLength else 0
+        label = "front" if along else "left" if b.Center.y > 0 else "right"
+        assert label not in PACK_AT, f"two battery packs at the {label}"
+        PACK_AT[label] = pack
         for end, extra in ((("left", 0), ("right", 180)) if along else (("front", 0), ("rear", 180))):
             place = App.Placement(vec(b.Center.x, b.Center.y, TOP), App.Rotation(Z, along + extra))
             cradle, strap = f"cradle_{label}_{end}", f"strap_{label}_{end}"
@@ -1311,6 +1318,11 @@ def middle(name, dx=0.0, dy=0.0, dz=0.0):
     return (b[0] + b[1]) / 2 + np.array([dx, dy, dz]) * (b[1] - b[0]) / 2
 
 
+def pack_label(text, place, *where):
+    """A picture label for the pack at a place, or none. # in the text becomes the pack's number."""
+    return [(text.replace("#", PACK_AT[place].split("_")[-1]), middle(PACK_AT[place], *where))] if place in PACK_AT else []
+
+
 def all_bolts(cut=None, only=lambda b: True):
     shapes = [b["shape"] if cut is None else b["shape"].common(cut) for b in BOLTS if only(b)]
     return Part.makeCompound([s for s in shapes if s.Faces])
@@ -1328,8 +1340,8 @@ def view_iso():
         ("Payload: AA15 laser scanner", middle("payload_aa15", 0.9, -0.9, -0.5)), ("Ground runner", middle("runner_right", 0.7))])
     open_names = [n for n in names if n != "cover"]
     one(Picture(*ISO, (0, 0, -20), 430).parts(open_names).put(all_bolts(), "bolt"), "iso_open", "Cover removed, coloured by type", [
-        ("Parachute, 2.5 kg", middle("parachute", 0, 0, 1)), ("Battery 1 (front)", middle("battery_pack_1", 0.4, 0, 1)), ("Battery 2 (left)", middle("battery_pack_2", 0, 0, 1)),
-        ("Battery 3 (right)", middle("battery_pack_3", 0, 0, 1)), ("Battery strap with hand buckle", middle("strap_right_front", 0, 0, 1)),
+        ("Parachute, 2.5 kg", middle("parachute", 0, 0, 1)), *pack_label("Battery # (front)", "front", 0.4, 0, 1), *pack_label("Battery # (left)", "left", 0, 0, 1),
+        *pack_label("Battery # (right)", "right", 0, 0, 1), ("Battery strap with hand buckle", middle("strap_right_front", 0, 0, 1)),
         ("Power board and fuses", middle("power_board", 0.4, 0, 1)), ("Front obstacle camera", middle("obstacle_camera_1", 1, 0, 0)),
         ("Satellite antenna", middle("gnss_antenna_1", 0, 0, 0.5)), ("Second satellite antenna", middle("gnss_antenna_2", 0, 0, 0.5)),
         ("Upper hub plate, 3 mm carbon", vec(-100, -240, TOP)), ("Side brace", middle("leg_front_right_brace")),
@@ -1357,7 +1369,7 @@ def view_top():
         (motor[0] - vec(r, 0, 0), motor[0] + vec(r, 0, 0), f"propeller {PROP_D:.0f}", (0, 640, 0)),
         (motor[4], motor[5], f"{(motor[5] - motor[4]).Length:.0f}", (270, -440, 0))])
     centre = (Picture(down, up, (0, 0, 0), 335, (1100, 1100)).parts(names).put(all_bolts(), "bolt"), "Hub from above, cover off", [
-        ("Battery 1", middle("battery_pack_1", 0.5, 0.45, 1)), ("Battery 2", middle("battery_pack_2", 0.3, 0.3, 1)), ("Battery 3", middle("battery_pack_3", 0.3, -0.3, 1)),
+        *pack_label("Battery #", "front", 0.5, 0.45, 1), *pack_label("Battery #", "left", 0.3, 0.3, 1), *pack_label("Battery #", "right", 0.3, -0.3, 1),
         ("Parachute", middle("parachute", -0.4, 0.3, 1)), ("Power board", middle("power_board", 0, 0.5, 1)), ("Front camera", middle("obstacle_camera_1", 1, 0, 1)),
         ("Rear camera", middle("obstacle_camera_2", -1, 0, 1)), ("Computer, on edge", middle("companion_computer", 0, 0.3, 1)), ("24 V converter", middle("converter_24v", -0.4, 0, 1)),
         ("5 V converter", middle("converter_5v", -0.5, 0, 1)), ("Power sensor", middle("power_module", 0, -0.4, 1)), ("Satellite receiver", middle("gnss_receiver", -0.6, 0.6, 1)),
@@ -1380,7 +1392,7 @@ def view_side():
         (vec(0, 0, MOUNT_FACE - 1000 * SEARCH["payload_box_m"][2]), vec(0, 0, GROUND), "300", (-420, 0, 0))])
     front = (Picture((-1, 0, 0), up, (0, 0, -130), 440, (1100, 1000)).parts([n for n in names if not n.startswith("arm_") and "propeller" not in n]),
              "From the front, cover and arms left out", [
-        ("Parachute", middle("parachute", 0, 0.5, 0.95)), ("Battery on edge", middle("battery_pack_3", 0, -0.5, 0.5)), ("Battery on edge", middle("battery_pack_2", 0, 0.5, 0.5)),
+        ("Parachute", middle("parachute", 0, 0.5, 0.95)), *pack_label("Battery on edge", "right", 0, -0.5, 0.5), *pack_label("Battery on edge", "left", 0, 0.5, 0.5),
         ("Guide tube, honeycomb inside", middle("leg_front_left_guide", 0, -0.5, 0.5)), ("Sliding tube", middle("leg_front_left_plunger", 0, 0.7, -0.7)), ("Side brace", middle("leg_front_right_brace")),
         ("Brace collar", middle("leg_front_right_collar")), ("AA15 laser scanner", middle("payload_aa15", 1, -0.5, -0.5)), ("Payload rail", middle("payload_rail_left", 1, 0, 0)), ("Foot and runner", middle("leg_front_right_foot"))], [
         (vec(0, -foot, GROUND), vec(0, foot, GROUND), f"{2 * foot:.0f} across the runners", (0, 0, -45))])

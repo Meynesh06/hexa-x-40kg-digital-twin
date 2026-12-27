@@ -33,3 +33,6 @@ cad/fem_rev4/*.12d
 cad/fem_rev4/*.cvg
 cad/fem_rev4/*.sta
 cad/fem_rev4/*.frd
+
+# Temporary copies of the project, one per design, made by designs/run.py
+designs/.work/

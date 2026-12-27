@@ -1,0 +1,1002 @@
+{
+ "tests": [
+  {
+   "what": "Acecore Noa, 4x17 Ah, no payload, minutes",
+   "ours": 42.31,
+   "published": 44,
+   "ratio": 0.962
+  },
+  {
+   "what": "Acecore Noa, 4x23 Ah, no payload, minutes",
+   "ours": 48.72,
+   "published": 60,
+   "ratio": 0.812
+  },
+  {
+   "what": "Acecore Noa, 4x17 Ah, 5.6 kg, minutes",
+   "ours": 29.96,
+   "published": 31,
+   "ratio": 0.966
+  },
+  {
+   "what": "Acecore Noa, 4x23 Ah, 3.2 kg, minutes",
+   "ours": 40.38,
+   "published": 44,
+   "ratio": 0.918
+  },
+  {
+   "what": "Freefly Alta X, 19.63 kg, minutes",
+   "ours": 40.55,
+   "published": 50,
+   "ratio": 0.811
+  },
+  {
+   "what": "Freefly Alta X, 21.9 kg, minutes",
+   "ours": 34.92,
+   "published": 41.7,
+   "ratio": 0.837
+  },
+  {
+   "what": "Freefly Alta X, 24.17 kg, minutes",
+   "ours": 30.48,
+   "published": 33.3,
+   "ratio": 0.915
+  },
+  {
+   "what": "Freefly Alta X, 26.44 kg, minutes",
+   "ours": 26.83,
+   "published": 26.6,
+   "ratio": 1.008
+  },
+  {
+   "what": "DJI FlyCart 30, stacked pairs, empty hover, minutes",
+   "ours": 31.33,
+   "published": 29,
+   "ratio": 1.08
+  },
+  {
+   "what": "DJI FlyCart 30, stacked pairs, full hover, minutes",
+   "ours": 18.83,
+   "published": 18,
+   "ratio": 1.046
+  },
+  {
+   "what": "DJI FlyCart 30, stacked pairs, distance at 15 m/s if survey power were hover power, km",
+   "ours": 26.1,
+   "published": 28,
+   "ratio": 0.932
+  },
+  {
+   "what": "DeltaQuad Evo, winged, minutes",
+   "ours": 210.16,
+   "published": 272,
+   "ratio": 0.773
+  },
+  {
+   "what": "Magnetic surveys, area per flight: six rotors, km of line",
+   "ours": 24.46,
+   "published": 10.0,
+   "ratio": 2.446
+  },
+  {
+   "what": "Magnetic surveys, area per flight: winged, km of line",
+   "ours": 102.62,
+   "published": 118.0,
+   "ratio": 0.87
+  }
+ ],
+ "results": {
+  "quad": {
+   "3": {
+    "pessimistic": {
+     "mass_kg": 41.68,
+     "packs": 3,
+     "minutes": 44.21,
+     "power_w": 6073.6,
+     "lift_after_failure": 0.87,
+     "span_m": 2.37,
+     "motor": "hobbywing_x9_g2l",
+     "km": {
+      "1": 22.48,
+      "3": 23.93
+     },
+     "slow_km": {
+      "1": 18.95,
+      "3": 19.97
+     }
+    },
+    "expected": {
+     "mass_kg": 40.23,
+     "packs": 3,
+     "minutes": 46.56,
+     "power_w": 5767.2,
+     "lift_after_failure": 0.9,
+     "span_m": 2.37,
+     "motor": "hobbywing_x9_g2l",
+     "km": {
+      "1": 23.76,
+      "3": 25.29
+     },
+     "slow_km": {
+      "1": 20.03,
+      "3": 21.11
+     }
+    },
+    "optimistic": {
+     "mass_kg": 45.88,
+     "packs": 4,
+     "minutes": 51.23,
+     "power_w": 6989.59,
+     "lift_after_failure": 0.79,
+     "span_m": 2.37,
+     "motor": "hobbywing_x9_g2l",
+     "km": {
+      "1": 26.3,
+      "3": 28.0
+     },
+     "slow_km": {
+      "1": 22.18,
+      "3": 23.37
+     }
+    }
+   },
+   "7": {
+    "pessimistic": {
+     "mass_kg": 46.68,
+     "packs": 3,
+     "minutes": 37.43,
+     "power_w": 7173.31,
+     "lift_after_failure": 0.77,
+     "span_m": 2.37,
+     "motor": "hobbywing_x9_g2l",
+     "km": {
+      "1": 18.78,
+      "3": 19.99
+     },
+     "slow_km": {
+      "1": 15.83,
+      "3": 16.69
+     }
+    },
+    "expected": {
+     "mass_kg": 45.05,
+     "packs": 3,
+     "minutes": 39.49,
+     "power_w": 6800.57,
+     "lift_after_failure": 0.8,
+     "span_m": 2.37,
+     "motor": "hobbywing_x9_g2l",
+     "km": {
+      "1": 19.9,
+      "3": 21.19
+     },
+     "slow_km": {
+      "1": 16.78,
+      "3": 17.68
+     }
+    },
+    "optimistic": {
+     "mass_kg": 43.94,
+     "packs": 3,
+     "minutes": 40.98,
+     "power_w": 6553.13,
+     "lift_after_failure": 0.82,
+     "span_m": 2.37,
+     "motor": "hobbywing_x9_g2l",
+     "km": {
+      "1": 20.72,
+      "3": 22.05
+     },
+     "slow_km": {
+      "1": 17.46,
+      "3": 18.4
+     }
+    }
+   },
+   "10": {
+    "pessimistic": {
+     "mass_kg": 43.37,
+     "packs": 2,
+     "minutes": 27.83,
+     "power_w": 6432.64,
+     "lift_after_failure": 0.83,
+     "span_m": 2.37,
+     "motor": "hobbywing_x9_g2l",
+     "km": {
+      "1": 13.54,
+      "3": 14.42
+     },
+     "slow_km": {
+      "1": 11.42,
+      "3": 12.03
+     }
+    },
+    "expected": {
+     "mass_kg": 41.85,
+     "packs": 2,
+     "minutes": 29.3,
+     "power_w": 6109.83,
+     "lift_after_failure": 0.86,
+     "span_m": 2.37,
+     "motor": "hobbywing_x9_g2l",
+     "km": {
+      "1": 14.35,
+      "3": 15.27
+     },
+     "slow_km": {
+      "1": 12.09,
+      "3": 12.75
+     }
+    },
+    "optimistic": {
+     "mass_kg": 40.82,
+     "packs": 2,
+     "minutes": 30.39,
+     "power_w": 5889.83,
+     "lift_after_failure": 0.89,
+     "span_m": 2.37,
+     "motor": "hobbywing_x9_g2l",
+     "km": {
+      "1": 14.94,
+      "3": 15.91
+     },
+     "slow_km": {
+      "1": 12.6,
+      "3": 13.28
+     }
+    }
+   }
+  },
+  "hex": {
+   "3": {
+    "pessimistic": {
+     "mass_kg": 46.65,
+     "packs": 3,
+     "minutes": 45.5,
+     "power_w": 5901.52,
+     "lift_after_failure": 1.55,
+     "span_m": 2.97,
+     "motor": "hobbywing_x9_g2l",
+     "km": {
+      "1": 23.18,
+      "3": 24.68
+     },
+     "slow_km": {
+      "1": 19.54,
+      "3": 20.6
+     }
+    },
+    "expected": {
+     "mass_kg": 45.02,
+     "packs": 3,
+     "minutes": 47.85,
+     "power_w": 5611.9,
+     "lift_after_failure": 1.61,
+     "span_m": 2.97,
+     "motor": "hobbywing_x9_g2l",
+     "km": {
+      "1": 24.46,
+      "3": 26.04
+     },
+     "slow_km": {
+      "1": 20.62,
+      "3": 21.73
+     }
+    },
+    "optimistic": {
+     "mass_kg": 43.9,
+     "packs": 3,
+     "minutes": 49.58,
+     "power_w": 5416.32,
+     "lift_after_failure": 1.65,
+     "span_m": 2.97,
+     "motor": "hobbywing_x9_g2l",
+     "km": {
+      "1": 25.41,
+      "3": 27.05
+     },
+     "slow_km": {
+      "1": 21.42,
+      "3": 22.57
+     }
+    }
+   },
+   "7": {
+    "pessimistic": {
+     "mass_kg": 44.58,
+     "packs": 2,
+     "minutes": 32.34,
+     "power_w": 5535.45,
+     "lift_after_failure": 1.62,
+     "span_m": 2.97,
+     "motor": "hobbywing_x9_g2l",
+     "km": {
+      "1": 16.0,
+      "3": 17.04
+     },
+     "slow_km": {
+      "1": 13.49,
+      "3": 14.22
+     }
+    },
+    "expected": {
+     "mass_kg": 43.02,
+     "packs": 2,
+     "minutes": 33.99,
+     "power_w": 5266.51,
+     "lift_after_failure": 1.68,
+     "span_m": 2.97,
+     "motor": "hobbywing_x9_g2l",
+     "km": {
+      "1": 16.9,
+      "3": 18.0
+     },
+     "slow_km": {
+      "1": 14.25,
+      "3": 15.02
+     }
+    },
+    "optimistic": {
+     "mass_kg": 41.96,
+     "packs": 2,
+     "minutes": 35.2,
+     "power_w": 5085.18,
+     "lift_after_failure": 1.72,
+     "span_m": 2.97,
+     "motor": "hobbywing_x9_g2l",
+     "km": {
+      "1": 17.57,
+      "3": 18.7
+     },
+     "slow_km": {
+      "1": 14.81,
+      "3": 15.61
+     }
+    }
+   },
+   "10": {
+    "pessimistic": {
+     "mass_kg": 41.27,
+     "packs": 1,
+     "minutes": 18.02,
+     "power_w": 4967.5,
+     "lift_after_failure": 1.75,
+     "span_m": 2.97,
+     "motor": "hobbywing_x9_g2l",
+     "km": {
+      "1": 8.19,
+      "3": 8.72
+     },
+     "slow_km": {
+      "1": 6.91,
+      "3": 7.28
+     }
+    },
+    "expected": {
+     "mass_kg": 46.64,
+     "packs": 2,
+     "minutes": 30.34,
+     "power_w": 5900.93,
+     "lift_after_failure": 1.55,
+     "span_m": 2.97,
+     "motor": "hobbywing_x9_g2l",
+     "km": {
+      "1": 14.91,
+      "3": 15.87
+     },
+     "slow_km": {
+      "1": 12.57,
+      "3": 13.25
+     }
+    },
+    "optimistic": {
+     "mass_kg": 45.49,
+     "packs": 2,
+     "minutes": 31.43,
+     "power_w": 5696.4,
+     "lift_after_failure": 1.59,
+     "span_m": 2.97,
+     "motor": "hobbywing_x9_g2l",
+     "km": {
+      "1": 15.51,
+      "3": 16.51
+     },
+     "slow_km": {
+      "1": 13.07,
+      "3": 13.78
+     }
+    }
+   }
+  },
+  "octo": {
+   "3": {
+    "pessimistic": {
+     "mass_kg": 46.94,
+     "packs": 3,
+     "minutes": 43.04,
+     "power_w": 6238.59,
+     "lift_after_failure": 1.49,
+     "span_m": 2.95,
+     "motor": "hobbywing_x8g2",
+     "km": {
+      "1": 21.84,
+      "3": 23.25
+     },
+     "slow_km": {
+      "1": 18.41,
+      "3": 19.4
+     }
+    },
+    "expected": {
+     "mass_kg": 46.22,
+     "packs": 3,
+     "minutes": 45.74,
+     "power_w": 5871.0,
+     "lift_after_failure": 1.4,
+     "span_m": 3.04,
+     "motor": "tmotor_a8x",
+     "km": {
+      "1": 23.31,
+      "3": 24.82
+     },
+     "slow_km": {
+      "1": 19.65,
+      "3": 20.71
+     }
+    },
+    "optimistic": {
+     "mass_kg": 45.08,
+     "packs": 3,
+     "minutes": 47.28,
+     "power_w": 5679.19,
+     "lift_after_failure": 1.43,
+     "span_m": 3.04,
+     "motor": "tmotor_a8x",
+     "km": {
+      "1": 24.15,
+      "3": 25.71
+     },
+     "slow_km": {
+      "1": 20.36,
+      "3": 21.46
+     }
+    }
+   },
+   "7": {
+    "pessimistic": {
+     "mass_kg": 45.83,
+     "packs": 2,
+     "minutes": 30.83,
+     "power_w": 5805.99,
+     "lift_after_failure": 1.41,
+     "span_m": 3.04,
+     "motor": "tmotor_a8x",
+     "km": {
+      "1": 15.18,
+      "3": 16.16
+     },
+     "slow_km": {
+      "1": 12.8,
+      "3": 13.49
+     }
+    },
+    "expected": {
+     "mass_kg": 44.23,
+     "packs": 2,
+     "minutes": 32.33,
+     "power_w": 5536.68,
+     "lift_after_failure": 1.46,
+     "span_m": 3.04,
+     "motor": "tmotor_a8x",
+     "km": {
+      "1": 16.0,
+      "3": 17.03
+     },
+     "slow_km": {
+      "1": 13.49,
+      "3": 14.21
+     }
+    },
+    "optimistic": {
+     "mass_kg": 43.14,
+     "packs": 2,
+     "minutes": 33.44,
+     "power_w": 5353.13,
+     "lift_after_failure": 1.5,
+     "span_m": 3.04,
+     "motor": "tmotor_a8x",
+     "km": {
+      "1": 16.6,
+      "3": 17.68
+     },
+     "slow_km": {
+      "1": 14.0,
+      "3": 14.75
+     }
+    }
+   },
+   "10": {
+    "pessimistic": {
+     "mass_kg": 46.71,
+     "packs": 1,
+     "minutes": 17.06,
+     "power_w": 5245.93,
+     "lift_after_failure": 2.32,
+     "span_m": 3.59,
+     "motor": "hobbywing_x9_g2l",
+     "km": {
+      "1": 7.67,
+      "3": 8.17
+     },
+     "slow_km": {
+      "1": 6.47,
+      "3": 6.81
+     }
+    },
+    "expected": {
+     "mass_kg": 46.92,
+     "packs": 2,
+     "minutes": 28.71,
+     "power_w": 6236.06,
+     "lift_after_failure": 1.49,
+     "span_m": 2.95,
+     "motor": "hobbywing_x8g2",
+     "km": {
+      "1": 14.02,
+      "3": 14.93
+     },
+     "slow_km": {
+      "1": 11.82,
+      "3": 12.46
+     }
+    },
+    "optimistic": {
+     "mass_kg": 46.67,
+     "packs": 2,
+     "minutes": 30.11,
+     "power_w": 5945.97,
+     "lift_after_failure": 1.38,
+     "span_m": 3.04,
+     "motor": "tmotor_a8x",
+     "km": {
+      "1": 14.79,
+      "3": 15.74
+     },
+     "slow_km": {
+      "1": 12.47,
+      "3": 13.14
+     }
+    }
+   }
+  },
+  "stacked": {
+   "3": {
+    "pessimistic": {
+     "mass_kg": 44.85,
+     "packs": 3,
+     "minutes": 33.98,
+     "power_w": 7901.74,
+     "lift_after_failure": 1.26,
+     "span_m": 1.95,
+     "motor": "hobbywing_x8g2",
+     "km": {
+      "1": 16.9,
+      "3": 17.99
+     },
+     "slow_km": {
+      "1": 14.25,
+      "3": 15.01
+     }
+    },
+    "expected": {
+     "mass_kg": 44.15,
+     "packs": 3,
+     "minutes": 37.61,
+     "power_w": 7139.64,
+     "lift_after_failure": 1.22,
+     "span_m": 2.0,
+     "motor": "tmotor_a8x",
+     "km": {
+      "1": 18.88,
+      "3": 20.1
+     },
+     "slow_km": {
+      "1": 15.92,
+      "3": 16.77
+     }
+    },
+    "optimistic": {
+     "mass_kg": 46.59,
+     "packs": 3,
+     "minutes": 40.98,
+     "power_w": 6552.99,
+     "lift_after_failure": 1.97,
+     "span_m": 2.37,
+     "motor": "hobbywing_x9_g2l",
+     "km": {
+      "1": 20.72,
+      "3": 22.05
+     },
+     "slow_km": {
+      "1": 17.46,
+      "3": 18.4
+     }
+    }
+   },
+   "7": {
+    "pessimistic": {
+     "mass_kg": 43.68,
+     "packs": 2,
+     "minutes": 24.58,
+     "power_w": 7283.73,
+     "lift_after_failure": 1.2,
+     "span_m": 2.0,
+     "motor": "tmotor_a8x",
+     "km": {
+      "1": 11.77,
+      "3": 12.53
+     },
+     "slow_km": {
+      "1": 9.92,
+      "3": 10.46
+     }
+    },
+    "expected": {
+     "mass_kg": 45.78,
+     "packs": 2,
+     "minutes": 27.2,
+     "power_w": 6580.84,
+     "lift_after_failure": 1.97,
+     "span_m": 2.37,
+     "motor": "hobbywing_x9_g2l",
+     "km": {
+      "1": 13.2,
+      "3": 14.05
+     },
+     "slow_km": {
+      "1": 11.13,
+      "3": 11.73
+     }
+    },
+    "optimistic": {
+     "mass_kg": 46.92,
+     "packs": 3,
+     "minutes": 34.0,
+     "power_w": 7899.07,
+     "lift_after_failure": 1.26,
+     "span_m": 1.95,
+     "motor": "hobbywing_x8g2",
+     "km": {
+      "1": 16.91,
+      "3": 18.0
+     },
+     "slow_km": {
+      "1": 14.25,
+      "3": 15.02
+     }
+    }
+   },
+   "10": {
+    "pessimistic": {
+     "mass_kg": 46.54,
+     "packs": 2,
+     "minutes": 21.51,
+     "power_w": 8324.25,
+     "lift_after_failure": 1.22,
+     "span_m": 1.95,
+     "motor": "hobbywing_x8g2",
+     "km": {
+      "1": 10.09,
+      "3": 10.75
+     },
+     "slow_km": {
+      "1": 8.51,
+      "3": 8.97
+     }
+    },
+    "expected": {
+     "mass_kg": 45.77,
+     "packs": 2,
+     "minutes": 23.84,
+     "power_w": 7509.73,
+     "lift_after_failure": 1.17,
+     "span_m": 2.0,
+     "motor": "tmotor_a8x",
+     "km": {
+      "1": 11.37,
+      "3": 12.1
+     },
+     "slow_km": {
+      "1": 9.58,
+      "3": 10.1
+     }
+    },
+    "optimistic": {
+     "mass_kg": 44.64,
+     "packs": 2,
+     "minutes": 25.4,
+     "power_w": 7046.72,
+     "lift_after_failure": 1.23,
+     "span_m": 2.0,
+     "motor": "tmotor_a8x",
+     "km": {
+      "1": 12.22,
+      "3": 13.01
+     },
+     "slow_km": {
+      "1": 10.3,
+      "3": 10.86
+     }
+    }
+   }
+  },
+  "helicopter": {
+   "3": {
+    "pessimistic": {
+     "mass_kg": 38.71,
+     "packs": 3,
+     "minutes": 54.28,
+     "power_w": 4947.57,
+     "span_m": 2.47,
+     "km": {
+      "1": 27.97,
+      "3": 29.77
+     },
+     "slow_km": {
+      "1": 23.58,
+      "3": 24.85
+     }
+    },
+    "expected": {
+     "mass_kg": 43.91,
+     "packs": 4,
+     "minutes": 73.08,
+     "power_w": 4899.44,
+     "span_m": 2.63,
+     "km": {
+      "1": 38.22,
+      "3": 40.69
+     },
+     "slow_km": {
+      "1": 32.22,
+      "3": 33.96
+     }
+    },
+    "optimistic": {
+     "mass_kg": 42.58,
+     "packs": 4,
+     "minutes": 81.89,
+     "power_w": 4372.28,
+     "span_m": 2.59,
+     "km": {
+      "1": 43.03,
+      "3": 45.81
+     },
+     "slow_km": {
+      "1": 36.28,
+      "3": 38.23
+     }
+    }
+   },
+   "7": {
+    "pessimistic": {
+     "mass_kg": 45.6,
+     "packs": 3,
+     "minutes": 46.29,
+     "power_w": 5801.48,
+     "span_m": 2.68,
+     "km": {
+      "1": 23.61,
+      "3": 25.13
+     },
+     "slow_km": {
+      "1": 19.9,
+      "3": 20.98
+     }
+    },
+    "expected": {
+     "mass_kg": 41.33,
+     "packs": 3,
+     "minutes": 58.11,
+     "power_w": 4620.86,
+     "span_m": 2.55,
+     "km": {
+      "1": 30.06,
+      "3": 32.0
+     },
+     "slow_km": {
+      "1": 25.34,
+      "3": 26.71
+     }
+    },
+    "optimistic": {
+     "mass_kg": 40.08,
+     "packs": 3,
+     "minutes": 65.1,
+     "power_w": 4124.65,
+     "span_m": 2.51,
+     "km": {
+      "1": 33.87,
+      "3": 36.06
+     },
+     "slow_km": {
+      "1": 28.56,
+      "3": 30.1
+     }
+    }
+   },
+   "10": {
+    "pessimistic": {
+     "mass_kg": 41.03,
+     "packs": 2,
+     "minutes": 34.19,
+     "power_w": 5235.77,
+     "span_m": 2.54,
+     "km": {
+      "1": 17.01,
+      "3": 18.11
+     },
+     "slow_km": {
+      "1": 14.34,
+      "3": 15.12
+     }
+    },
+    "expected": {
+     "mass_kg": 46.02,
+     "packs": 3,
+     "minutes": 52.37,
+     "power_w": 5127.38,
+     "span_m": 2.69,
+     "km": {
+      "1": 26.93,
+      "3": 28.67
+     },
+     "slow_km": {
+      "1": 22.7,
+      "3": 23.93
+     }
+    },
+    "optimistic": {
+     "mass_kg": 44.62,
+     "packs": 3,
+     "minutes": 58.7,
+     "power_w": 4574.89,
+     "span_m": 2.65,
+     "km": {
+      "1": 30.38,
+      "3": 32.34
+     },
+     "slow_km": {
+      "1": 25.61,
+      "3": 26.99
+     }
+    }
+   }
+  },
+  "winged": {
+   "3": {
+    "pessimistic": {
+     "mass_kg": 37.33,
+     "packs": 2,
+     "minutes": 84.8,
+     "power_w": 1825.85,
+     "lift_w": 6046.3,
+     "speed_m_s": 16,
+     "km": {
+      "1": 56.67,
+      "3": 68.57
+     },
+     "turn_s": 21.98
+    },
+    "expected": {
+     "mass_kg": 43.17,
+     "packs": 3,
+     "minutes": 142.32,
+     "power_w": 1754.77,
+     "lift_w": 7519.07,
+     "speed_m_s": 18,
+     "km": {
+      "1": 102.62,
+      "3": 129.14
+     },
+     "turn_s": 24.73
+    },
+    "optimistic": {
+     "mass_kg": 38.71,
+     "packs": 3,
+     "minutes": 193.02,
+     "power_w": 1325.09,
+     "lift_w": 6383.04,
+     "speed_m_s": 20,
+     "km": {
+      "1": 145.6,
+      "3": 190.69
+     },
+     "turn_s": 27.48
+    }
+   },
+   "7": {
+    "pessimistic": {
+     "mass_kg": 46.22,
+     "packs": 2,
+     "minutes": 68.22,
+     "power_w": 2135.79,
+     "lift_w": 8329.54,
+     "speed_m_s": 16,
+     "km": {
+      "1": 44.9,
+      "3": 54.32
+     },
+     "turn_s": 21.98
+    },
+    "expected": {
+     "mass_kg": 40.0,
+     "packs": 2,
+     "minutes": 97.95,
+     "power_w": 1656.51,
+     "lift_w": 6705.55,
+     "speed_m_s": 18,
+     "km": {
+      "1": 69.46,
+      "3": 87.42
+     },
+     "turn_s": 24.73
+    },
+    "optimistic": {
+     "mass_kg": 45.6,
+     "packs": 3,
+     "minutes": 167.26,
+     "power_w": 1507.88,
+     "lift_w": 8162.84,
+     "speed_m_s": 20,
+     "km": {
+      "1": 125.65,
+      "3": 164.56
+     },
+     "turn_s": 27.48
+    }
+   },
+   "10": {
+    "pessimistic": {
+     "mass_kg": 40.33,
+     "packs": 1,
+     "minutes": 32.3,
+     "power_w": 1930.45,
+     "lift_w": 6789.55,
+     "speed_m_s": 16,
+     "km": {
+      "1": 19.39,
+      "3": 23.46
+     },
+     "turn_s": 21.98
+    },
+    "expected": {
+     "mass_kg": 45.77,
+     "packs": 2,
+     "minutes": 86.37,
+     "power_w": 1835.17,
+     "lift_w": 8207.39,
+     "speed_m_s": 18,
+     "km": {
+      "1": 60.81,
+      "3": 76.52
+     },
+     "turn_s": 24.73
+    },
+    "optimistic": {
+     "mass_kg": 41.03,
+     "packs": 2,
+     "minutes": 119.04,
+     "power_w": 1386.78,
+     "lift_w": 6967.36,
+     "speed_m_s": 20,
+     "km": {
+      "1": 88.31,
+      "3": 115.66
+     },
+     "turn_s": 27.48
+    }
+   }
+  }
+ }
+}

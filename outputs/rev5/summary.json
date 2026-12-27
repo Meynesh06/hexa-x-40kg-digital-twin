@@ -1,0 +1,20 @@
+{
+ "design": "rev5",
+ "commit": "61279e1ae9dc4d609699885d883924a19cbfdfef",
+ "mass_kg": 48.94,
+ "worst_case_mass_kg": 50.95,
+ "hover_min_with_10_kg": 40.1,
+ "hover_min_with_5_kg": 46.5,
+ "kinds_of_part": 31,
+ "kinds_too_weak": 16,
+ "weakest": "lower hub plate",
+ "weakest_reserve_factor": 0.11,
+ "problems": {
+  "error": 0,
+  "failing": 13,
+  "provisional": 12,
+  "ready": 15,
+  "blocked": 38,
+  "solved": 4
+ }
+}

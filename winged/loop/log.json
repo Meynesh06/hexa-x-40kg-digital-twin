@@ -1,0 +1,7076 @@
+{
+ "locked": {
+  "winged/stress.py": "5c08d08b0fd859f64a025dcbfd69481e892c75b1f9d5e00315c5a6c95a71b62f",
+  "winged/stress.json": "e193899006ae6bc0b0dea95becb283989636bfc053fd2f353f48d2ecbe4f7aa4",
+  "winged/guards.py": "dae70bd012c36cb119262dafbe8cb5e9f88fc42436fa5f223709dfb005d5850f",
+  "winged/loop.py": "0a9fa8c5c4e452355d1c2c745a4a36b3672aa5e45aa73368a250bcede3ff5125",
+  "winged/shared_build.py": "246c32d7b88075493bfa30e06043b80edb50b7245cc95b85799903f2eb799bdb",
+  "winged/shared_design.json": "9fc419f1824face969f3b83911c7fc1fc7f3403d8cbafb8b2a2f89c90ba43089",
+  "winged/shared_rotors.py": "c417981a4d6747051ad3ad0f0f7493feb190da0dd40228cdc428244ed2e2e2b2",
+  "winged/sizing.py": "18051b370c5b4a263b67a875df05562a6149cbefe67898c39d8fe2b5275444f9",
+  "winged/build.py": "46c89726d0888b8f2328575a4e197c9e526ae84d336e3b0b3dc4df18ebe540cd",
+  "winged/design.json": "35a68eb773b3d94f5491db52611a1307d8560c9dc4cdbdac0328996de953eee9",
+  "winged/requirements.json": "4941619243f649f2fa398be56a9b8171906fcb12da90c9d185d38feeaec83606",
+  "cad/rev5/fea.py": "f2a9597c30ec270d8b819b8bff2ce643122c00fff19b75cf8fbeea061eff246d",
+  "cad/rev5/build.py": "9a5eac19f8bb3cc11c19d5b87b62d0e078ecfd132489ff7274fcf260b69010e6",
+  "design/parts.json": "53db306163ce5b87fffd1edba9b91f78c370d5722cfd1f93788459d01c1401ea"
+ },
+ "tries": [
+  {
+   "n": 0,
+   "idea": "the drawing as it was",
+   "result": {
+    "score": 0.049353,
+    "shortfall": 13.116,
+    "kg": 21.354,
+    "kinds": {
+     "leg clamps": {
+      "part": "leg_clamp_front_left",
+      "case": "hard landing on one front leg",
+      "kind": "stress",
+      "stress_mpa": 337.7,
+      "strength_mpa": 25.0,
+      "reserve": 0.049353,
+      "at_mm": [
+       426,
+       543,
+       -47
+      ]
+     },
+     "pod shell": {
+      "part": "pod",
+      "case": "hard landing on all legs",
+      "kind": "stress",
+      "stress_mpa": 188.86,
+      "strength_mpa": 25.0,
+      "reserve": 0.088249,
+      "at_mm": [
+       119,
+       -10,
+       -60
+      ]
+     },
+     "wing centre, ribs": {
+      "part": "rib_centre_2",
+      "case": "hard landing on all legs",
+      "kind": "stress",
+      "stress_mpa": 68.543,
+      "strength_mpa": 16.0,
+      "reserve": 0.15562,
+      "at_mm": [
+       53,
+       2,
+       0
+      ]
+     },
+     "shelf": {
+      "part": "shelf",
+      "case": "hard landing on all legs",
+      "kind": "stress",
+      "stress_mpa": 55.73,
+      "strength_mpa": 16.0,
+      "reserve": 0.1914,
+      "at_mm": [
+       121,
+       -95,
+       -136
+      ]
+     },
+     "wing centre, skin": {
+      "part": "wing_skin_centre",
+      "case": "hard landing on all legs",
+      "kind": "stress",
+      "stress_mpa": 44.028,
+      "strength_mpa": 25.0,
+      "reserve": 0.37855,
+      "at_mm": [
+       -130,
+       0,
+       -1
+      ]
+     },
+     "saddles, tail tube": {
+      "part": "saddle_middle_rear",
+      "case": "hard landing on all legs",
+      "kind": "stress",
+      "stress_mpa": 35.75,
+      "strength_mpa": 25.0,
+      "reserve": 0.4662,
+      "at_mm": [
+       -134,
+       18,
+       -1
+      ]
+     },
+     "feet": {
+      "part": "foot_front_right",
+      "case": "hard landing on all legs",
+      "kind": "glue",
+      "stress_mpa": 9.8862,
+      "strength_mpa": 8.0,
+      "reserve": 0.53947,
+      "at_mm": [
+       200,
+       -531,
+       -667
+      ]
+     },
+     "tail tube": {
+      "part": "backbone_rear",
+      "case": "hard landing on all legs",
+      "kind": "bending",
+      "stress_mpa": 511.24,
+      "strength_mpa": 450.0,
+      "reserve": 0.58681,
+      "at_mm": [
+       -104,
+       0,
+       -38
+      ]
+     },
+     "booms": {
+      "part": "boom_left",
+      "case": "hard landing on one front leg",
+      "kind": "twist",
+      "stress_mpa": 42.271,
+      "strength_mpa": 50.0,
+      "reserve": 0.78856,
+      "at_mm": [
+       93,
+       531,
+       -34
+      ]
+     },
+     "pod hangers": {
+      "part": "pod_hanger_front",
+      "case": "hard landing on all legs",
+      "kind": "stress",
+      "stress_mpa": 17.176,
+      "strength_mpa": 25.0,
+      "reserve": 0.97037,
+      "at_mm": [
+       127,
+       -2,
+       -60
+      ]
+     },
+     "saddles, booms": {
+      "part": "saddle_right_front",
+      "case": "hard landing on all legs",
+      "kind": "stress",
+      "stress_mpa": 16.09,
+      "strength_mpa": 25.0,
+      "reserve": 1.0358,
+      "at_mm": [
+       123,
+       -516,
+       -34
+      ]
+     },
+     "wing spar, outer": {
+      "part": "spar_right",
+      "case": "lifted by the wing tips",
+      "kind": "bending",
+      "stress_mpa": 208.45,
+      "strength_mpa": 450.0,
+      "reserve": 1.4392,
+      "at_mm": [
+       43,
+       -600,
+       14
+      ]
+     },
+     "legs": {
+      "part": "leg_front_left",
+      "case": "hard landing on one front leg",
+      "kind": "bending",
+      "stress_mpa": 136.44,
+      "strength_mpa": 450.0,
+      "reserve": 2.1988,
+      "at_mm": [
+       418,
+       531,
+       -66
+      ]
+     },
+     "wing spar, centre": {
+      "part": "spar_centre",
+      "case": "hard landing on all legs",
+      "kind": "twist",
+      "stress_mpa": 13.332,
+      "strength_mpa": 50.0,
+      "reserve": 2.5003,
+      "at_mm": [
+       43,
+       500,
+       14
+      ]
+     },
+     "payload plate": {
+      "part": "payload_plate",
+      "case": "hard landing on all legs",
+      "kind": "stress",
+      "stress_mpa": 55.654,
+      "strength_mpa": 230.0,
+      "reserve": 2.7551,
+      "at_mm": [
+       85,
+       -8,
+       -209
+      ]
+     },
+     "parachute seat": {
+      "part": "saddle_parachute",
+      "case": "hard landing on all legs",
+      "kind": "stress",
+      "stress_mpa": 5.729,
+      "strength_mpa": 25.0,
+      "reserve": 2.9092,
+      "at_mm": [
+       -44,
+       0,
+       31
+      ]
+     },
+     "motor mounts": {
+      "part": "mount_rear_left",
+      "case": "parachute opening",
+      "kind": "stress",
+      "stress_mpa": 16.57,
+      "strength_mpa": 224.0,
+      "reserve": 9.0124,
+      "at_mm": [
+       -666,
+       541,
+       -20
+      ]
+     },
+     "saddle, tail": {
+      "part": "tail_saddle",
+      "case": "fin at full deflection",
+      "kind": "stress",
+      "stress_mpa": 1.6633,
+      "strength_mpa": 25.0,
+      "reserve": 10.02,
+      "at_mm": [
+       -1252,
+       24,
+       -16
+      ]
+     },
+     "tailplane": {
+      "part": "tailplane",
+      "case": "fin at full deflection",
+      "kind": "glue",
+      "stress_mpa": 0.2109,
+      "strength_mpa": 8.0,
+      "reserve": 25.289,
+      "at_mm": [
+       -1216,
+       0,
+       12
+      ]
+     }
+    },
+    "checks": [
+     [
+      "parts joined to the frame",
+      "82 of 82",
+      "all",
+      true
+     ],
+     [
+      "overlapping parts",
+      "0",
+      "0",
+      true
+     ],
+     [
+      "worst-case weight, kg",
+      "21.35",
+      "at most 23; the limit is 25",
+      true
+     ],
+     [
+      "balance point in cruise, mm forward of where the wing needs it",
+      "-0 with payload, -0 without",
+      "within 20",
+      true
+     ],
+     [
+      "balance point in hover, mm forward of the rotors' centre",
+      "1 with payload, -12 without",
+      "within 20",
+      true
+     ],
+     [
+      "sideways balance, mm",
+      "-10",
+      "within 20",
+      true
+     ],
+     [
+      "smallest rotor gap, mm",
+      "54, rotor, rear right to boom_right",
+      "at least 50",
+      true
+     ],
+     [
+      "lowest rotor above the ground, mm",
+      "521",
+      "at least 200",
+      true
+     ],
+     [
+      "tips over when standing, degrees",
+      "36 with payload, 33 without",
+      "at least 30",
+      true
+     ],
+     [
+      "lowest part above the ground, legs aside, mm",
+      "81, backbone_rear; payload 182",
+      "at least 50",
+      true
+     ],
+     [
+      "cable swinging 30 degrees any way",
+      "clear",
+      "clear",
+      true
+     ],
+     [
+      "parachute's way out",
+      "clear",
+      "clear",
+      true
+     ],
+     [
+      "way out for battery and payload",
+      "clear",
+      "clear, no tools",
+      true
+     ],
+     [
+      "longest carried piece, m",
+      "1.50, tail with its tube",
+      "at most 1.5",
+      true
+     ],
+     [
+      "highest tube bending stress by hand x 1.5, MPa",
+      "319, wing spar at the middle",
+      "at most 450",
+      true
+     ]
+    ],
+    "guards": [
+     [
+      "materials",
+      "all known",
+      "a listed material; cloth 0.2 to 2 mm in all, wall 2 to 12, foam at least 1",
+      true
+     ],
+     [
+      "every made part is one piece, without a hollow no tool can reach",
+      "mount_front_left has a sealed hollow inside; mount_rear_left has a sealed hollow inside; mount_front_right has a sealed hollow inside; mount_rear_right has a sealed hollow inside",
+      "one solid; sealed hollows only in cloth over foam",
+      false
+     ],
+     [
+      "thinnest wall, mm",
+      "fin 1.72, needs 2; shelf is drawn 2.0 thick but its material is 5",
+      "printed 1.5, aluminium 1.5, tube 1, cloth over foam 2 and as its material says, flat plate and strip 1 to 10",
+      false
+     ],
+     [
+      "tubes are sold in this size, printed parts fit the printer",
+      "spar_centre 34/30 not on the list; boom_left 30/28 not on the list; boom_right 30/28 not on the list; backbone_rear 36/34 not on the list",
+      "outside/inside 5/3, 6/4, 7/5, 8/6, 10/9, 10/8, 12/11, 12/10, 14/12, 15/12, 16/14, 18/16, 18/15, 20/18, 20/17, 22/20, 25/23, 25/22, 30/27, 35/32, 40/37, 50/47, 60/57; up to 2000 long; print up to 375 x 370 x 274",
+      false
+     ],
+     [
+      "lowest part over the ground while landing, legs aside, mm",
+      "normal landing 107, hard landing on all legs 92",
+      "normal 30, hard 10",
+      true
+     ],
+     [
+      "joints are large enough",
+      "saddle_middle_front to backbone_rear, clamped, 3393 mm2, needs 4072; saddle_middle_rear to backbone_rear, clamped, 3393 mm2, needs 4072; leg_clamp_tail to backbone_rear, clamped, 3443 mm2, needs 4072; foot_tail to leg_tail, bonded, 87 mm2, needs 200; foot_front_left to leg_front_left, bonded, 87 mm2, needs 200; foot_front_right to leg_front_right, bonded, 87 mm2, needs 200; and 2 more",
+      "glue 200 mm2, bolts 100, clamps as long as 1 tube diameter (0.5 for walls of 1.5 and more)",
+      false
+     ],
+     [
+      "legs come off without cutting glue",
+      "all 3",
+      "at least 3 legs, each with a foot, and no glue between leg and aircraft",
+      true
+     ],
+     [
+      "the made parts hold together without the bought ones",
+      "yes",
+      "yes, and every made part counted as frame",
+      true
+     ],
+     [
+      "weights fit volumes and materials",
+      "all, 1.00 kg not drawn",
+      "usual density of each material; every part weighed; payload 3 kg; wires, bolts and glue at least 4%",
+      true
+     ],
+     [
+      "needed parts are there",
+      "all 15",
+      "wing_skin_centre, spar_centre, spar_left, spar_right, boom_left, boom_right, tailplane, fin, payload, battery_1, parachute, motor_front_left, motor_front_right, motor_rear_left, motor_rear_right",
+      true
+     ],
+     [
+      "different made parts",
+      "27",
+      "at most 30",
+      true
+     ]
+    ],
+    "landings": {
+     "normal landing": {
+      "push_n": 785.05,
+      "g": 3.7351,
+      "gives_mm": 27.291,
+      "clear_mm": 107.48
+     },
+     "hard landing on all legs": {
+      "push_n": 2355.1,
+      "g": 11.205,
+      "gives_mm": 81.874,
+      "clear_mm": 91.913
+     },
+     "hard landing on one front leg": {
+      "push_n": 157.83,
+      "g": 0.75093,
+      "gives_mm": 259.16,
+      "clear_mm": 78.445
+     }
+    },
+    "seconds": 88.984
+   },
+   "kept": true,
+   "why": "starting point"
+  },
+  {
+   "n": 1,
+   "idea": "Legs stand on glass-fibre leaf springs with 165 mm of travel; leg clamps in aluminium",
+   "result": {
+    "score": 0.11142,
+    "shortfall": 9.0049,
+    "kg": 22.503,
+    "kinds": {
+     "pod shell": {
+      "part": "pod",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 149.58,
+      "strength_mpa": 25.0,
+      "reserve": 0.11142,
+      "at_mm": [
+       114,
+       -14,
+       -62
+      ]
+     },
+     "wing centre, ribs": {
+      "part": "rib_centre_3",
+      "case": "hard landing on one front leg",
+      "kind": "stress",
+      "stress_mpa": 54.558,
+      "strength_mpa": 16.0,
+      "reserve": 0.19551,
+      "at_mm": [
+       111,
+       534,
+       -8
+      ]
+     },
+     "shelf": {
+      "part": "shelf",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 30.27,
+      "strength_mpa": 16.0,
+      "reserve": 0.35238,
+      "at_mm": [
+       152,
+       -95,
+       -136
+      ]
+     },
+     "wing centre, skin": {
+      "part": "wing_skin_centre",
+      "case": "hard landing on one front leg",
+      "kind": "stress",
+      "stress_mpa": 42.753,
+      "strength_mpa": 25.0,
+      "reserve": 0.38984,
+      "at_mm": [
+       108,
+       532,
+       -8
+      ]
+     },
+     "booms": {
+      "part": "boom_left",
+      "case": "hard landing on one front leg",
+      "kind": "twist",
+      "stress_mpa": 62.926,
+      "strength_mpa": 50.0,
+      "reserve": 0.52972,
+      "at_mm": [
+       93,
+       531,
+       -34
+      ]
+     },
+     "leg clamps": {
+      "part": "leg_clamp_front_left",
+      "case": "hard landing on one front leg",
+      "kind": "stress",
+      "stress_mpa": 280.38,
+      "strength_mpa": 224.0,
+      "reserve": 0.53261,
+      "at_mm": [
+       427,
+       544,
+       -47
+      ]
+     },
+     "legs": {
+      "part": "leg_knee_front_right",
+      "case": "hard landing on all legs",
+      "kind": "stress",
+      "stress_mpa": 232.26,
+      "strength_mpa": 224.0,
+      "reserve": 0.64296,
+      "at_mm": [
+       234,
+       -533,
+       -611
+      ]
+     },
+     "saddles, tail tube": {
+      "part": "saddle_middle_rear",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 25.801,
+      "strength_mpa": 25.0,
+      "reserve": 0.64596,
+      "at_mm": [
+       -134,
+       18,
+       -1
+      ]
+     },
+     "tail tube": {
+      "part": "backbone_rear",
+      "case": "parachute landing",
+      "kind": "bending",
+      "stress_mpa": 363.27,
+      "strength_mpa": 450.0,
+      "reserve": 0.82582,
+      "at_mm": [
+       -104,
+       0,
+       -38
+      ]
+     },
+     "saddles, booms": {
+      "part": "saddle_left_front",
+      "case": "hard landing on one front leg",
+      "kind": "stress",
+      "stress_mpa": 13.816,
+      "strength_mpa": 25.0,
+      "reserve": 1.2063,
+      "at_mm": [
+       63,
+       513,
+       -9
+      ]
+     },
+     "pod hangers": {
+      "part": "pod_hanger_front",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 12.699,
+      "strength_mpa": 25.0,
+      "reserve": 1.3125,
+      "at_mm": [
+       127,
+       -2,
+       -60
+      ]
+     },
+     "wing spar, outer": {
+      "part": "spar_right",
+      "case": "lifted by the wing tips",
+      "kind": "bending",
+      "stress_mpa": 220.2,
+      "strength_mpa": 450.0,
+      "reserve": 1.3624,
+      "at_mm": [
+       43,
+       -600,
+       14
+      ]
+     },
+     "wing spar, centre": {
+      "part": "spar_centre",
+      "case": "lifted by the wing tips",
+      "kind": "bending",
+      "stress_mpa": 108.19,
+      "strength_mpa": 450.0,
+      "reserve": 2.773,
+      "at_mm": [
+       43,
+       -550,
+       14
+      ]
+     },
+     "feet": {
+      "part": "foot_front_right_behind",
+      "case": "hard landing on all legs",
+      "kind": "stress",
+      "stress_mpa": 5.651,
+      "strength_mpa": 25.0,
+      "reserve": 2.9493,
+      "at_mm": [
+       -91,
+       -540,
+       -650
+      ]
+     },
+     "payload plate": {
+      "part": "payload_plate",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 34.894,
+      "strength_mpa": 230.0,
+      "reserve": 4.3943,
+      "at_mm": [
+       85,
+       5,
+       -209
+      ]
+     },
+     "parachute seat": {
+      "part": "saddle_parachute",
+      "case": "hard landing on all legs",
+      "kind": "stress",
+      "stress_mpa": 3.6377,
+      "strength_mpa": 25.0,
+      "reserve": 4.5816,
+      "at_mm": [
+       -44,
+       0,
+       31
+      ]
+     },
+     "motor mounts": {
+      "part": "mount_rear_left",
+      "case": "parachute opening",
+      "kind": "stress",
+      "stress_mpa": 15.824,
+      "strength_mpa": 224.0,
+      "reserve": 9.4369,
+      "at_mm": [
+       -666,
+       541,
+       -20
+      ]
+     },
+     "saddle, tail": {
+      "part": "tail_saddle",
+      "case": "fin at full deflection",
+      "kind": "stress",
+      "stress_mpa": 1.6751,
+      "strength_mpa": 25.0,
+      "reserve": 9.9499,
+      "at_mm": [
+       -1252,
+       24,
+       -16
+      ]
+     },
+     "tailplane": {
+      "part": "tailplane",
+      "case": "fin at full deflection",
+      "kind": "glue",
+      "stress_mpa": 0.21185,
+      "strength_mpa": 8.0,
+      "reserve": 25.176,
+      "at_mm": [
+       -1216,
+       0,
+       12
+      ]
+     }
+    },
+    "checks": [
+     [
+      "parts joined to the frame",
+      "92 of 92",
+      "all",
+      true
+     ],
+     [
+      "overlapping parts",
+      "0",
+      "0",
+      true
+     ],
+     [
+      "worst-case weight, kg",
+      "22.50",
+      "at most 23; the limit is 25",
+      true
+     ],
+     [
+      "balance point in cruise, mm forward of where the wing needs it",
+      "-0 with payload, -0 without",
+      "within 20",
+      true
+     ],
+     [
+      "balance point in hover, mm forward of the rotors' centre",
+      "1 with payload, -10 without",
+      "within 20",
+      true
+     ],
+     [
+      "sideways balance, mm",
+      "-9",
+      "within 20",
+      true
+     ],
+     [
+      "smallest rotor gap, mm",
+      "54, rotor, rear right to boom_right",
+      "at least 50",
+      true
+     ],
+     [
+      "lowest rotor above the ground, mm",
+      "621",
+      "at least 200",
+      true
+     ],
+     [
+      "tips over when standing, degrees",
+      "32 with payload, 30 without",
+      "at least 30",
+      true
+     ],
+     [
+      "lowest part above the ground, legs aside, mm",
+      "181, backbone_rear; payload 282",
+      "at least 50",
+      true
+     ],
+     [
+      "cable swinging 30 degrees any way",
+      "clear",
+      "clear",
+      true
+     ],
+     [
+      "parachute's way out",
+      "clear",
+      "clear",
+      true
+     ],
+     [
+      "way out for battery and payload",
+      "clear",
+      "clear, no tools",
+      true
+     ],
+     [
+      "longest carried piece, m",
+      "1.50, boom with its motors, propellers off",
+      "at most 1.5",
+      false
+     ],
+     [
+      "highest tube bending stress by hand x 1.5, MPa",
+      "319, wing spar at the middle",
+      "at most 450",
+      true
+     ]
+    ],
+    "guards": [
+     [
+      "materials",
+      "all known",
+      "a listed material; cloth 0.2 to 2 mm in all, wall 2 to 12, foam at least 1",
+      true
+     ],
+     [
+      "every made part is one piece, without a hollow no tool can reach",
+      "mount_front_left has a sealed hollow inside; mount_rear_left has a sealed hollow inside; mount_front_right has a sealed hollow inside; mount_rear_right has a sealed hollow inside",
+      "one solid; sealed hollows only in cloth over foam",
+      false
+     ],
+     [
+      "thinnest wall, mm",
+      "fin 1.72, needs 2; shelf is drawn 2.0 thick but its material is 5",
+      "printed 1.5, aluminium 1.5, tube 1, cloth over foam 2 and as its material says, flat plate and strip 1 to 10",
+      false
+     ],
+     [
+      "tubes are sold in this size, printed parts fit the printer",
+      "spar_centre 34/30 not on the list; boom_left 30/28 not on the list; boom_right 30/28 not on the list; backbone_rear 36/34 not on the list",
+      "outside/inside 5/3, 6/4, 7/5, 8/6, 10/9, 10/8, 12/11, 12/10, 14/12, 15/12, 16/14, 18/16, 18/15, 20/18, 20/17, 22/20, 25/23, 25/22, 30/27, 35/32, 40/37, 50/47, 60/57; up to 2000 long; print up to 375 x 370 x 274",
+      false
+     ],
+     [
+      "lowest part over the ground while landing, legs aside, mm",
+      "normal landing 171, hard landing on all legs 150",
+      "normal 30, hard 10",
+      true
+     ],
+     [
+      "joints are large enough",
+      "saddle_middle_front to backbone_rear, clamped, 3393 mm2, needs 4072; saddle_middle_rear to backbone_rear, clamped, 3393 mm2, needs 4072; pod_hanger_front to backbone_rear, clamped, 2262 mm2, needs 4072; pod_hanger_rear to backbone_rear, clamped, 2262 mm2, needs 4072",
+      "glue 200 mm2, bolts 100, clamps as long as 1 tube diameter (0.5 for walls of 1.5 and more)",
+      false
+     ],
+     [
+      "legs come off without cutting glue",
+      "all 3",
+      "at least 3 legs, each with a foot, and no glue between leg and aircraft",
+      true
+     ],
+     [
+      "the made parts hold together without the bought ones",
+      "yes",
+      "yes, and every made part counted as frame",
+      true
+     ],
+     [
+      "weights fit volumes and materials",
+      "all, 1.00 kg not drawn",
+      "usual density of each material; every part weighed; payload 3 kg; wires, bolts and glue at least 4%",
+      true
+     ],
+     [
+      "needed parts are there",
+      "all 15",
+      "wing_skin_centre, spar_centre, spar_left, spar_right, boom_left, boom_right, tailplane, fin, payload, battery_1, parachute, motor_front_left, motor_front_right, motor_rear_left, motor_rear_right",
+      true
+     ],
+     [
+      "different made parts",
+      "28",
+      "at most 30",
+      true
+     ]
+    ],
+    "landings": {
+     "normal landing": {
+      "push_n": 521.32,
+      "g": 2.3541,
+      "gives_mm": 43.304,
+      "clear_mm": 171.3
+     },
+     "hard landing on all legs": {
+      "push_n": 1564.0,
+      "g": 7.0622,
+      "gives_mm": 129.91,
+      "clear_mm": 150.1
+     },
+     "hard landing on one front leg": {
+      "push_n": 219.4,
+      "g": 0.99074,
+      "gives_mm": 196.23,
+      "clear_mm": 143.9
+     }
+    },
+    "seconds": 95.424
+   },
+   "kept": false,
+   "why": "fails a drawing check: longest carried piece, m"
+  },
+  {
+   "n": 2,
+   "idea": "As try 1, with the rear rotors 5 mm nearer the wing so that the boom can be carried",
+   "result": {
+    "score": 0.1067,
+    "shortfall": 9.0417,
+    "kg": 22.5,
+    "kinds": {
+     "pod shell": {
+      "part": "pod",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 156.21,
+      "strength_mpa": 25.0,
+      "reserve": 0.1067,
+      "at_mm": [
+       120,
+       -14,
+       -60
+      ]
+     },
+     "wing centre, ribs": {
+      "part": "rib_centre_3",
+      "case": "hard landing on one front leg",
+      "kind": "stress",
+      "stress_mpa": 54.516,
+      "strength_mpa": 16.0,
+      "reserve": 0.19566,
+      "at_mm": [
+       111,
+       534,
+       -8
+      ]
+     },
+     "shelf": {
+      "part": "shelf",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 30.242,
+      "strength_mpa": 16.0,
+      "reserve": 0.35271,
+      "at_mm": [
+       152,
+       -95,
+       -136
+      ]
+     },
+     "wing centre, skin": {
+      "part": "wing_skin_centre",
+      "case": "hard landing on one front leg",
+      "kind": "stress",
+      "stress_mpa": 42.723,
+      "strength_mpa": 25.0,
+      "reserve": 0.39011,
+      "at_mm": [
+       108,
+       532,
+       -8
+      ]
+     },
+     "booms": {
+      "part": "boom_left",
+      "case": "hard landing on one front leg",
+      "kind": "twist",
+      "stress_mpa": 62.875,
+      "strength_mpa": 50.0,
+      "reserve": 0.53015,
+      "at_mm": [
+       93,
+       531,
+       -34
+      ]
+     },
+     "leg clamps": {
+      "part": "leg_clamp_front_left",
+      "case": "hard landing on one front leg",
+      "kind": "stress",
+      "stress_mpa": 280.15,
+      "strength_mpa": 224.0,
+      "reserve": 0.53306,
+      "at_mm": [
+       427,
+       544,
+       -47
+      ]
+     },
+     "legs": {
+      "part": "leg_knee_front_right",
+      "case": "hard landing on all legs",
+      "kind": "stress",
+      "stress_mpa": 232.11,
+      "strength_mpa": 224.0,
+      "reserve": 0.64337,
+      "at_mm": [
+       234,
+       -533,
+       -611
+      ]
+     },
+     "saddles, tail tube": {
+      "part": "saddle_middle_rear",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 25.764,
+      "strength_mpa": 25.0,
+      "reserve": 0.64689,
+      "at_mm": [
+       -134,
+       18,
+       -1
+      ]
+     },
+     "tail tube": {
+      "part": "backbone_rear",
+      "case": "parachute landing",
+      "kind": "bending",
+      "stress_mpa": 363.13,
+      "strength_mpa": 450.0,
+      "reserve": 0.82614,
+      "at_mm": [
+       -104,
+       0,
+       -38
+      ]
+     },
+     "saddles, booms": {
+      "part": "saddle_left_front",
+      "case": "hard landing on one front leg",
+      "kind": "stress",
+      "stress_mpa": 13.812,
+      "strength_mpa": 25.0,
+      "reserve": 1.2066,
+      "at_mm": [
+       63,
+       513,
+       -9
+      ]
+     },
+     "pod hangers": {
+      "part": "pod_hanger_front",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 12.686,
+      "strength_mpa": 25.0,
+      "reserve": 1.3138,
+      "at_mm": [
+       127,
+       -2,
+       -60
+      ]
+     },
+     "wing spar, outer": {
+      "part": "spar_right",
+      "case": "lifted by the wing tips",
+      "kind": "bending",
+      "stress_mpa": 220.18,
+      "strength_mpa": 450.0,
+      "reserve": 1.3626,
+      "at_mm": [
+       43,
+       -600,
+       14
+      ]
+     },
+     "wing spar, centre": {
+      "part": "spar_centre",
+      "case": "lifted by the wing tips",
+      "kind": "bending",
+      "stress_mpa": 108.17,
+      "strength_mpa": 450.0,
+      "reserve": 2.7733,
+      "at_mm": [
+       43,
+       -550,
+       14
+      ]
+     },
+     "feet": {
+      "part": "foot_front_right_behind",
+      "case": "hard landing on all legs",
+      "kind": "stress",
+      "stress_mpa": 5.6474,
+      "strength_mpa": 25.0,
+      "reserve": 2.9512,
+      "at_mm": [
+       -91,
+       -540,
+       -650
+      ]
+     },
+     "payload plate": {
+      "part": "payload_plate",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 35.511,
+      "strength_mpa": 230.0,
+      "reserve": 4.3179,
+      "at_mm": [
+       85,
+       -8,
+       -209
+      ]
+     },
+     "parachute seat": {
+      "part": "saddle_parachute",
+      "case": "hard landing on all legs",
+      "kind": "stress",
+      "stress_mpa": 3.6351,
+      "strength_mpa": 25.0,
+      "reserve": 4.5849,
+      "at_mm": [
+       -44,
+       0,
+       31
+      ]
+     },
+     "motor mounts": {
+      "part": "mount_rear_left",
+      "case": "parachute opening",
+      "kind": "stress",
+      "stress_mpa": 15.841,
+      "strength_mpa": 224.0,
+      "reserve": 9.4271,
+      "at_mm": [
+       -661,
+       541,
+       -20
+      ]
+     },
+     "saddle, tail": {
+      "part": "tail_saddle",
+      "case": "fin at full deflection",
+      "kind": "stress",
+      "stress_mpa": 1.6748,
+      "strength_mpa": 25.0,
+      "reserve": 9.9512,
+      "at_mm": [
+       -1252,
+       24,
+       -16
+      ]
+     },
+     "tailplane": {
+      "part": "tailplane",
+      "case": "fin at full deflection",
+      "kind": "glue",
+      "stress_mpa": 0.21183,
+      "strength_mpa": 8.0,
+      "reserve": 25.178,
+      "at_mm": [
+       -1216,
+       0,
+       12
+      ]
+     }
+    },
+    "checks": [
+     [
+      "parts joined to the frame",
+      "92 of 92",
+      "all",
+      true
+     ],
+     [
+      "overlapping parts",
+      "0",
+      "0",
+      true
+     ],
+     [
+      "worst-case weight, kg",
+      "22.50",
+      "at most 23; the limit is 25",
+      true
+     ],
+     [
+      "balance point in cruise, mm forward of where the wing needs it",
+      "-0 with payload, -0 without",
+      "within 20",
+      true
+     ],
+     [
+      "balance point in hover, mm forward of the rotors' centre",
+      "1 with payload, -10 without",
+      "within 20",
+      true
+     ],
+     [
+      "sideways balance, mm",
+      "-9",
+      "within 20",
+      true
+     ],
+     [
+      "smallest rotor gap, mm",
+      "53, rotor, rear right to wing_skin_centre",
+      "at least 50",
+      true
+     ],
+     [
+      "lowest rotor above the ground, mm",
+      "622",
+      "at least 200",
+      true
+     ],
+     [
+      "tips over when standing, degrees",
+      "32 with payload, 30 without",
+      "at least 30",
+      true
+     ],
+     [
+      "lowest part above the ground, legs aside, mm",
+      "181, backbone_rear; payload 282",
+      "at least 50",
+      true
+     ],
+     [
+      "cable swinging 30 degrees any way",
+      "clear",
+      "clear",
+      true
+     ],
+     [
+      "parachute's way out",
+      "clear",
+      "clear",
+      true
+     ],
+     [
+      "way out for battery and payload",
+      "clear",
+      "clear, no tools",
+      true
+     ],
+     [
+      "longest carried piece, m",
+      "1.50, tail with its tube",
+      "at most 1.5",
+      true
+     ],
+     [
+      "highest tube bending stress by hand x 1.5, MPa",
+      "319, wing spar at the middle",
+      "at most 450",
+      true
+     ]
+    ],
+    "guards": [
+     [
+      "materials",
+      "all known",
+      "a listed material; cloth 0.2 to 2 mm in all, wall 2 to 12, foam at least 1",
+      true
+     ],
+     [
+      "every made part is one piece, without a hollow no tool can reach",
+      "mount_front_left has a sealed hollow inside; mount_rear_left has a sealed hollow inside; mount_front_right has a sealed hollow inside; mount_rear_right has a sealed hollow inside",
+      "one solid; sealed hollows only in cloth over foam",
+      false
+     ],
+     [
+      "thinnest wall, mm",
+      "fin 1.72, needs 2; shelf is drawn 2.0 thick but its material is 5",
+      "printed 1.5, aluminium 1.5, tube 1, cloth over foam 2 and as its material says, flat plate and strip 1 to 10",
+      false
+     ],
+     [
+      "tubes are sold in this size, printed parts fit the printer",
+      "spar_centre 34/30 not on the list; boom_left 30/28 not on the list; boom_right 30/28 not on the list; backbone_rear 36/34 not on the list",
+      "outside/inside 5/3, 6/4, 7/5, 8/6, 10/9, 10/8, 12/11, 12/10, 14/12, 15/12, 16/14, 18/16, 18/15, 20/18, 20/17, 22/20, 25/23, 25/22, 30/27, 35/32, 40/37, 50/47, 60/57; up to 2000 long; print up to 375 x 370 x 274",
+      false
+     ],
+     [
+      "lowest part over the ground while landing, legs aside, mm",
+      "normal landing 171, hard landing on all legs 150",
+      "normal 30, hard 10",
+      true
+     ],
+     [
+      "joints are large enough",
+      "saddle_middle_front to backbone_rear, clamped, 3393 mm2, needs 4072; saddle_middle_rear to backbone_rear, clamped, 3393 mm2, needs 4072; pod_hanger_front to backbone_rear, clamped, 2262 mm2, needs 4072; pod_hanger_rear to backbone_rear, clamped, 2262 mm2, needs 4072",
+      "glue 200 mm2, bolts 100, clamps as long as 1 tube diameter (0.5 for walls of 1.5 and more)",
+      false
+     ],
+     [
+      "legs come off without cutting glue",
+      "all 3",
+      "at least 3 legs, each with a foot, and no glue between leg and aircraft",
+      true
+     ],
+     [
+      "the made parts hold together without the bought ones",
+      "yes",
+      "yes, and every made part counted as frame",
+      true
+     ],
+     [
+      "weights fit volumes and materials",
+      "all, 1.00 kg not drawn",
+      "usual density of each material; every part weighed; payload 3 kg; wires, bolts and glue at least 4%",
+      true
+     ],
+     [
+      "needed parts are there",
+      "all 15",
+      "wing_skin_centre, spar_centre, spar_left, spar_right, boom_left, boom_right, tailplane, fin, payload, battery_1, parachute, motor_front_left, motor_front_right, motor_rear_left, motor_rear_right",
+      true
+     ],
+     [
+      "different made parts",
+      "28",
+      "at most 30",
+      true
+     ]
+    ],
+    "landings": {
+     "normal landing": {
+      "push_n": 520.98,
+      "g": 2.3528,
+      "gives_mm": 43.326,
+      "clear_mm": 171.3
+     },
+     "hard landing on all legs": {
+      "push_n": 1562.9,
+      "g": 7.0585,
+      "gives_mm": 129.98,
+      "clear_mm": 150.26
+     },
+     "hard landing on one front leg": {
+      "push_n": 219.22,
+      "g": 0.99004,
+      "gives_mm": 196.23,
+      "clear_mm": 143.95
+     }
+    },
+    "seconds": 120.94
+   },
+   "kept": false,
+   "why": "made too weak: legs"
+  },
+  {
+   "n": 3,
+   "idea": "Leaf legs, two frames inside the pod under wider hangers, tube sizes that are sold (35/32 booms, spar and tail), stronger centre cloth, hollow parachute seat",
+   "result": {
+    "score": 0.31757,
+    "shortfall": 6.0568,
+    "kg": 22.951,
+    "kinds": {
+     "wing centre, ribs": {
+      "part": "rib_centre_3",
+      "case": "hard landing on one front leg",
+      "kind": "stress",
+      "stress_mpa": 83.97,
+      "strength_mpa": 40.0,
+      "reserve": 0.31757,
+      "at_mm": [
+       111,
+       534,
+       -8
+      ]
+     },
+     "legs": {
+      "part": "leg_knee_front_right",
+      "case": "hard landing on all legs",
+      "kind": "stress",
+      "stress_mpa": 365.36,
+      "strength_mpa": 224.0,
+      "reserve": 0.40873,
+      "at_mm": [
+       238,
+       -529,
+       -608
+      ]
+     },
+     "wing centre, skin": {
+      "part": "wing_skin_centre",
+      "case": "hard landing on one front leg",
+      "kind": "stress",
+      "stress_mpa": 50.105,
+      "strength_mpa": 32.0,
+      "reserve": 0.42577,
+      "at_mm": [
+       108,
+       532,
+       -8
+      ]
+     },
+     "leg clamps": {
+      "part": "leg_clamp_tail",
+      "case": "hard landing on all legs",
+      "kind": "stress",
+      "stress_mpa": 336.88,
+      "strength_mpa": 224.0,
+      "reserve": 0.44329,
+      "at_mm": [
+       -1131,
+       2,
+       -107
+      ]
+     },
+     "parachute seat": {
+      "part": "saddle_parachute",
+      "case": "parachute opening",
+      "kind": "stress",
+      "stress_mpa": 28.194,
+      "strength_mpa": 25.0,
+      "reserve": 0.59115,
+      "at_mm": [
+       69,
+       -4,
+       52
+      ]
+     },
+     "saddles, tail tube": {
+      "part": "saddle_middle_rear",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 26.88,
+      "strength_mpa": 25.0,
+      "reserve": 0.62003,
+      "at_mm": [
+       -134,
+       18,
+       -1
+      ]
+     },
+     "pod shell": {
+      "part": "pod",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 25.962,
+      "strength_mpa": 32.0,
+      "reserve": 0.82172,
+      "at_mm": [
+       11,
+       0,
+       -60
+      ]
+     },
+     "booms": {
+      "part": "boom_left",
+      "case": "hard landing on one front leg",
+      "kind": "twist",
+      "stress_mpa": 38.022,
+      "strength_mpa": 50.0,
+      "reserve": 0.87668,
+      "at_mm": [
+       93,
+       531,
+       -34
+      ]
+     },
+     "tail tube": {
+      "part": "backbone_rear",
+      "case": "parachute landing",
+      "kind": "twist",
+      "stress_mpa": 35.369,
+      "strength_mpa": 50.0,
+      "reserve": 0.94246,
+      "at_mm": [
+       7,
+       0,
+       -38
+      ]
+     },
+     "wing spar, outer": {
+      "part": "spar_sleeve_right",
+      "case": "lifted by the wing tips",
+      "kind": "stress",
+      "stress_mpa": 149.69,
+      "strength_mpa": 224.0,
+      "reserve": 0.99764,
+      "at_mm": [
+       43,
+       -625,
+       -2
+      ]
+     },
+     "saddles, booms": {
+      "part": "saddle_left_front",
+      "case": "hard landing on one front leg",
+      "kind": "stress",
+      "stress_mpa": 15.17,
+      "strength_mpa": 25.0,
+      "reserve": 1.0986,
+      "at_mm": [
+       63,
+       513,
+       -9
+      ]
+     },
+     "shelf": {
+      "part": "shelf_front",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 20.693,
+      "strength_mpa": 60.0,
+      "reserve": 1.933,
+      "at_mm": [
+       171,
+       -95,
+       -138
+      ]
+     },
+     "pod hangers": {
+      "part": "pod_hanger_front",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 8.0519,
+      "strength_mpa": 25.0,
+      "reserve": 2.0699,
+      "at_mm": [
+       19,
+       0,
+       -60
+      ]
+     },
+     "feet": {
+      "part": "foot_front_left_behind",
+      "case": "hard landing on one front leg",
+      "kind": "stress",
+      "stress_mpa": 7.5513,
+      "strength_mpa": 25.0,
+      "reserve": 2.2071,
+      "at_mm": [
+       -131,
+       538,
+       -637
+      ]
+     },
+     "wing spar, centre": {
+      "part": "spar_centre",
+      "case": "lifted by the wing tips",
+      "kind": "bending",
+      "stress_mpa": 125.2,
+      "strength_mpa": 450.0,
+      "reserve": 2.3961,
+      "at_mm": [
+       43,
+       -600,
+       14
+      ]
+     },
+     "motor mounts": {
+      "part": "mount_rear_left",
+      "case": "parachute opening",
+      "kind": "stress",
+      "stress_mpa": 30.985,
+      "strength_mpa": 224.0,
+      "reserve": 4.8195,
+      "at_mm": [
+       -663,
+       543,
+       -19
+      ]
+     },
+     "payload plate": {
+      "part": "payload_plate",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 26.259,
+      "strength_mpa": 230.0,
+      "reserve": 5.8392,
+      "at_mm": [
+       12,
+       -60,
+       -208
+      ]
+     },
+     "saddle, tail": {
+      "part": "tail_saddle",
+      "case": "fin at full deflection",
+      "kind": "stress",
+      "stress_mpa": 1.6034,
+      "strength_mpa": 25.0,
+      "reserve": 10.395,
+      "at_mm": [
+       -1253,
+       -6,
+       -21
+      ]
+     },
+     "tailplane": {
+      "part": "tailplane",
+      "case": "fin at full deflection",
+      "kind": "glue",
+      "stress_mpa": 0.21157,
+      "strength_mpa": 8.0,
+      "reserve": 25.208,
+      "at_mm": [
+       -1216,
+       0,
+       12
+      ]
+     }
+    },
+    "checks": [
+     [
+      "parts joined to the frame",
+      "97 of 97",
+      "all",
+      true
+     ],
+     [
+      "overlapping parts",
+      "0",
+      "0",
+      true
+     ],
+     [
+      "worst-case weight, kg",
+      "22.95",
+      "at most 23; the limit is 25",
+      true
+     ],
+     [
+      "balance point in cruise, mm forward of where the wing needs it",
+      "-0 with payload, -0 without",
+      "within 20",
+      true
+     ],
+     [
+      "balance point in hover, mm forward of the rotors' centre",
+      "1 with payload, -10 without",
+      "within 20",
+      true
+     ],
+     [
+      "sideways balance, mm",
+      "-9",
+      "within 20",
+      true
+     ],
+     [
+      "smallest rotor gap, mm",
+      "53, rotor, rear right to boom_right",
+      "at least 50",
+      true
+     ],
+     [
+      "lowest rotor above the ground, mm",
+      "623",
+      "at least 200",
+      true
+     ],
+     [
+      "tips over when standing, degrees",
+      "32 with payload, 30 without",
+      "at least 30",
+      true
+     ],
+     [
+      "lowest part above the ground, legs aside, mm",
+      "181, backbone_rear; payload 282",
+      "at least 50",
+      true
+     ],
+     [
+      "cable swinging 30 degrees any way",
+      "clear",
+      "clear",
+      true
+     ],
+     [
+      "parachute's way out",
+      "clear",
+      "clear",
+      true
+     ],
+     [
+      "way out for battery and payload",
+      "clear",
+      "clear, no tools",
+      true
+     ],
+     [
+      "longest carried piece, m",
+      "1.50, tail with its tube",
+      "at most 1.5",
+      true
+     ],
+     [
+      "highest tube bending stress by hand x 1.5, MPa",
+      "382, wing spar at the middle",
+      "at most 450",
+      true
+     ]
+    ],
+    "guards": [
+     [
+      "materials",
+      "all known",
+      "a listed material; cloth 0.2 to 2 mm in all, wall 2 to 12, foam at least 1",
+      true
+     ],
+     [
+      "every made part is one piece, without a hollow no tool can reach",
+      "all",
+      "one solid; sealed hollows only in cloth over foam",
+      true
+     ],
+     [
+      "thinnest wall, mm",
+      "mount_rear_left 1.20, needs 1.5; mount_rear_right 1.20, needs 1.5",
+      "printed 1.5, aluminium 1.5, tube 1, cloth over foam 2 and as its material says, flat plate and strip 1 to 10",
+      false
+     ],
+     [
+      "tubes are sold in this size, printed parts fit the printer",
+      "tubes 22/20, 35/32",
+      "outside/inside 5/3, 6/4, 7/5, 8/6, 10/9, 10/8, 12/11, 12/10, 14/12, 15/12, 16/14, 18/16, 18/15, 20/18, 20/17, 22/20, 25/23, 25/22, 30/27, 35/32, 40/37, 50/47, 60/57; up to 2000 long; print up to 375 x 370 x 274",
+      true
+     ],
+     [
+      "lowest part over the ground while landing, legs aside, mm",
+      "normal landing 152, hard landing on all legs 95",
+      "normal 30, hard 10",
+      true
+     ],
+     [
+      "joints are large enough",
+      "all 117",
+      "glue 200 mm2, bolts 100, clamps as long as 1 tube diameter (0.5 for walls of 1.5 and more)",
+      true
+     ],
+     [
+      "legs come off without cutting glue",
+      "all 3",
+      "at least 3 legs, each with a foot, and no glue between leg and aircraft",
+      true
+     ],
+     [
+      "the made parts hold together without the bought ones",
+      "yes",
+      "yes, and every made part counted as frame",
+      true
+     ],
+     [
+      "weights fit volumes and materials",
+      "all, 1.00 kg not drawn",
+      "usual density of each material; every part weighed; payload 3 kg; wires, bolts and glue at least 4%",
+      true
+     ],
+     [
+      "needed parts are there",
+      "all 15",
+      "wing_skin_centre, spar_centre, spar_left, spar_right, boom_left, boom_right, tailplane, fin, payload, battery_1, parachute, motor_front_left, motor_front_right, motor_rear_left, motor_rear_right",
+      true
+     ],
+     [
+      "different made parts",
+      "30",
+      "at most 30",
+      true
+     ]
+    ],
+    "landings": {
+     "normal landing": {
+      "push_n": 481.12,
+      "g": 2.1302,
+      "gives_mm": 47.856,
+      "clear_mm": 151.88
+     },
+     "hard landing on all legs": {
+      "push_n": 1443.4,
+      "g": 6.3906,
+      "gives_mm": 143.57,
+      "clear_mm": 94.826
+     },
+     "hard landing on one front leg": {
+      "push_n": 258.97,
+      "g": 1.1466,
+      "gives_mm": 171.22,
+      "clear_mm": 113.17
+     }
+    },
+    "seconds": 147.75
+   },
+   "kept": false,
+   "why": "made too weak: legs, parachute seat, wing spar, outer"
+  },
+  {
+   "n": 4,
+   "idea": "Each leg stands on the middle of one straight glass strip, so no knee has to turn the bending; two ribs under every saddle; frames in the pod; sold tube sizes",
+   "result": {
+    "score": 0.23326,
+    "shortfall": 5.2033,
+    "kg": 22.964,
+    "kinds": {
+     "feet": {
+      "part": "foot_front_left_behind",
+      "case": "hard landing on one front leg",
+      "kind": "stress",
+      "stress_mpa": 71.452,
+      "strength_mpa": 25.0,
+      "reserve": 0.23326,
+      "at_mm": [
+       -109,
+       534,
+       -494
+      ]
+     },
+     "leg clamps": {
+      "part": "leg_clamp_front_left",
+      "case": "hard landing on one front leg",
+      "kind": "stress",
+      "stress_mpa": 485.61,
+      "strength_mpa": 224.0,
+      "reserve": 0.30752,
+      "at_mm": [
+       423,
+       545,
+       -49
+      ]
+     },
+     "saddles, tail tube": {
+      "part": "saddle_middle_rear",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 33.888,
+      "strength_mpa": 25.0,
+      "reserve": 0.49182,
+      "at_mm": [
+       -130,
+       18,
+       -38
+      ]
+     },
+     "wing centre, ribs": {
+      "part": "rib_centre_4",
+      "case": "hard landing on all legs",
+      "kind": "stress",
+      "stress_mpa": 39.529,
+      "strength_mpa": 40.0,
+      "reserve": 0.67461,
+      "at_mm": [
+       35,
+       22,
+       29
+      ]
+     },
+     "pod shell": {
+      "part": "pod",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 28.105,
+      "strength_mpa": 28.8,
+      "reserve": 0.68316,
+      "at_mm": [
+       2,
+       -7,
+       -60
+      ]
+     },
+     "booms": {
+      "part": "boom_left",
+      "case": "hard landing on one front leg",
+      "kind": "twist",
+      "stress_mpa": 37.424,
+      "strength_mpa": 50.0,
+      "reserve": 0.89069,
+      "at_mm": [
+       93,
+       531,
+       -34
+      ]
+     },
+     "legs": {
+      "part": "leg_strip_front_right",
+      "case": "hard landing on all legs",
+      "kind": "stress",
+      "stress_mpa": 323.34,
+      "strength_mpa": 450.0,
+      "reserve": 0.92781,
+      "at_mm": [
+       220,
+       -554,
+       -612
+      ]
+     },
+     "tail tube": {
+      "part": "backbone_rear",
+      "case": "parachute landing",
+      "kind": "twist",
+      "stress_mpa": 35.306,
+      "strength_mpa": 50.0,
+      "reserve": 0.94413,
+      "at_mm": [
+       -2,
+       0,
+       -38
+      ]
+     },
+     "saddles, booms": {
+      "part": "saddle_left_front",
+      "case": "hard landing on one front leg",
+      "kind": "stress",
+      "stress_mpa": 16.307,
+      "strength_mpa": 25.0,
+      "reserve": 1.0221,
+      "at_mm": [
+       119,
+       553,
+       -10
+      ]
+     },
+     "wing spar, outer": {
+      "part": "spar_sleeve_right",
+      "case": "lifted by the wing tips",
+      "kind": "stress",
+      "stress_mpa": 126.81,
+      "strength_mpa": 224.0,
+      "reserve": 1.1776,
+      "at_mm": [
+       43,
+       -625,
+       -2
+      ]
+     },
+     "wing centre, skin": {
+      "part": "wing_skin_centre",
+      "case": "lifted by the wing tips",
+      "kind": "stress",
+      "stress_mpa": 15.815,
+      "strength_mpa": 28.8,
+      "reserve": 1.214,
+      "at_mm": [
+       35,
+       -620,
+       33
+      ]
+     },
+     "wing spar, centre": {
+      "part": "spar_centre",
+      "case": "hard landing on one front leg",
+      "kind": "twist",
+      "stress_mpa": 22.775,
+      "strength_mpa": 50.0,
+      "reserve": 1.4636,
+      "at_mm": [
+       43,
+       510,
+       14
+      ]
+     },
+     "parachute seat": {
+      "part": "saddle_parachute",
+      "case": "parachute opening",
+      "kind": "stress",
+      "stress_mpa": 9.5873,
+      "strength_mpa": 25.0,
+      "reserve": 1.7384,
+      "at_mm": [
+       57,
+       31,
+       52
+      ]
+     },
+     "shelf": {
+      "part": "shelf_front",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 21.383,
+      "strength_mpa": 60.0,
+      "reserve": 1.8707,
+      "at_mm": [
+       162,
+       -95,
+       -138
+      ]
+     },
+     "pod hangers": {
+      "part": "pod_hanger_front",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 8.7338,
+      "strength_mpa": 25.0,
+      "reserve": 1.9083,
+      "at_mm": [
+       16,
+       0,
+       -56
+      ]
+     },
+     "motor mounts": {
+      "part": "mount_rear_left",
+      "case": "parachute opening",
+      "kind": "stress",
+      "stress_mpa": 44.992,
+      "strength_mpa": 224.0,
+      "reserve": 3.3191,
+      "at_mm": [
+       -666,
+       544,
+       -19
+      ]
+     },
+     "payload plate": {
+      "part": "payload_plate",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 26.704,
+      "strength_mpa": 230.0,
+      "reserve": 5.7419,
+      "at_mm": [
+       12,
+       -60,
+       -208
+      ]
+     },
+     "saddle, tail": {
+      "part": "tail_saddle",
+      "case": "fin at full deflection",
+      "kind": "stress",
+      "stress_mpa": 1.603,
+      "strength_mpa": 25.0,
+      "reserve": 10.397,
+      "at_mm": [
+       -1253,
+       -6,
+       -21
+      ]
+     },
+     "tailplane": {
+      "part": "tailplane",
+      "case": "fin at full deflection",
+      "kind": "glue",
+      "stress_mpa": 0.21154,
+      "strength_mpa": 8.0,
+      "reserve": 25.212,
+      "at_mm": [
+       -1216,
+       0,
+       12
+      ]
+     }
+    },
+    "checks": [
+     [
+      "parts joined to the frame",
+      "97 of 97",
+      "all",
+      true
+     ],
+     [
+      "overlapping parts",
+      "0",
+      "0",
+      true
+     ],
+     [
+      "worst-case weight, kg",
+      "22.96",
+      "at most 23; the limit is 25",
+      true
+     ],
+     [
+      "balance point in cruise, mm forward of where the wing needs it",
+      "-0 with payload, -0 without",
+      "within 20",
+      true
+     ],
+     [
+      "balance point in hover, mm forward of the rotors' centre",
+      "1 with payload, -10 without",
+      "within 20",
+      true
+     ],
+     [
+      "sideways balance, mm",
+      "-9",
+      "within 20",
+      true
+     ],
+     [
+      "smallest rotor gap, mm",
+      "53, rotor, rear right to boom_right",
+      "at least 50",
+      true
+     ],
+     [
+      "lowest rotor above the ground, mm",
+      "623",
+      "at least 200",
+      true
+     ],
+     [
+      "tips over when standing, degrees",
+      "32 with payload, 30 without",
+      "at least 30",
+      true
+     ],
+     [
+      "lowest part above the ground, legs aside, mm",
+      "181, backbone_rear; payload 282",
+      "at least 50",
+      true
+     ],
+     [
+      "cable swinging 30 degrees any way",
+      "clear",
+      "clear",
+      true
+     ],
+     [
+      "parachute's way out",
+      "clear",
+      "clear",
+      true
+     ],
+     [
+      "way out for battery and payload",
+      "clear",
+      "clear, no tools",
+      true
+     ],
+     [
+      "longest carried piece, m",
+      "1.50, tail with its tube",
+      "at most 1.5",
+      true
+     ],
+     [
+      "highest tube bending stress by hand x 1.5, MPa",
+      "382, wing spar at the middle",
+      "at most 450",
+      true
+     ]
+    ],
+    "guards": [
+     [
+      "materials",
+      "all known",
+      "a listed material; cloth 0.2 to 2 mm in all, wall 2 to 12, foam at least 1",
+      true
+     ],
+     [
+      "every made part is one piece, without a hollow no tool can reach",
+      "all",
+      "one solid; sealed hollows only in cloth over foam",
+      true
+     ],
+     [
+      "thinnest wall, mm",
+      "carbon_tube 1.00, layup 2.00, skin 1.99, aluminium 2.00, rib 5.00, printed 1.70, glass_strip 6.00, carbon_plate 2.00",
+      "printed 1.5, aluminium 1.5, tube 1, cloth over foam 2 and as its material says, flat plate and strip 1 to 10",
+      true
+     ],
+     [
+      "tubes are sold in this size, printed parts fit the printer",
+      "tubes 22/20, 35/32",
+      "outside/inside 5/3, 6/4, 7/5, 8/6, 10/9, 10/8, 12/11, 12/10, 14/12, 15/12, 16/14, 18/16, 18/15, 20/18, 20/17, 22/20, 25/23, 25/22, 30/27, 35/32, 40/37, 50/47, 60/57; up to 2000 long; print up to 375 x 370 x 274",
+      true
+     ],
+     [
+      "lowest part over the ground while landing, legs aside, mm",
+      "normal landing 153, hard landing on all legs 98",
+      "normal 30, hard 10",
+      true
+     ],
+     [
+      "joints are large enough",
+      "all 120",
+      "glue 200 mm2, bolts 100, clamps as long as 1 tube diameter (0.5 for walls of 1.5 and more)",
+      true
+     ],
+     [
+      "legs come off without cutting glue",
+      "all 3",
+      "at least 3 legs, each with a foot, and no glue between leg and aircraft",
+      true
+     ],
+     [
+      "the made parts hold together without the bought ones",
+      "yes",
+      "yes, and every made part counted as frame",
+      true
+     ],
+     [
+      "weights fit volumes and materials",
+      "all, 1.00 kg not drawn",
+      "usual density of each material; every part weighed; payload 3 kg; wires, bolts and glue at least 4%",
+      true
+     ],
+     [
+      "needed parts are there",
+      "all 15",
+      "wing_skin_centre, spar_centre, spar_left, spar_right, boom_left, boom_right, tailplane, fin, payload, battery_1, parachute, motor_front_left, motor_front_right, motor_rear_left, motor_rear_right",
+      true
+     ],
+     [
+      "different made parts",
+      "30",
+      "at most 30",
+      true
+     ]
+    ],
+    "landings": {
+     "normal landing": {
+      "push_n": 487.66,
+      "g": 2.1581,
+      "gives_mm": 47.237,
+      "clear_mm": 152.92
+     },
+     "hard landing on all legs": {
+      "push_n": 1463.0,
+      "g": 6.4743,
+      "gives_mm": 141.71,
+      "clear_mm": 97.942
+     },
+     "hard landing on one front leg": {
+      "push_n": 253.81,
+      "g": 1.1232,
+      "gives_mm": 173.73,
+      "clear_mm": 118.82
+     }
+    },
+    "seconds": 171.77
+   },
+   "kept": false,
+   "why": "made too weak: legs"
+  },
+  {
+   "n": 5,
+   "idea": "Lower stance, tail strip turned sideways, posts and leg clamps stiffened against a sideways push",
+   "result": {
+    "score": 0.49265,
+    "shortfall": 2.136,
+    "kg": 22.978,
+    "kinds": {
+     "saddles, tail tube": {
+      "part": "saddle_middle_rear",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 33.83,
+      "strength_mpa": 25.0,
+      "reserve": 0.49265,
+      "at_mm": [
+       -132,
+       18,
+       -38
+      ]
+     },
+     "pod shell": {
+      "part": "pod",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 28.015,
+      "strength_mpa": 32.0,
+      "reserve": 0.7615,
+      "at_mm": [
+       -6,
+       -7,
+       -60
+      ]
+     },
+     "booms": {
+      "part": "boom_left",
+      "case": "hard landing on one front leg",
+      "kind": "twist",
+      "stress_mpa": 39.26,
+      "strength_mpa": 50.0,
+      "reserve": 0.84905,
+      "at_mm": [
+       93,
+       531,
+       -34
+      ]
+     },
+     "wing centre, ribs": {
+      "part": "rib_centre_0",
+      "case": "lifted by the wing tips",
+      "kind": "stress",
+      "stress_mpa": 40.127,
+      "strength_mpa": 52.0,
+      "reserve": 0.86391,
+      "at_mm": [
+       44,
+       -620,
+       32
+      ]
+     },
+     "saddles, booms": {
+      "part": "saddle_left_front",
+      "case": "hard landing on one front leg",
+      "kind": "stress",
+      "stress_mpa": 18.636,
+      "strength_mpa": 25.0,
+      "reserve": 0.89433,
+      "at_mm": [
+       118,
+       553,
+       -10
+      ]
+     },
+     "legs": {
+      "part": "leg_strip_front_right",
+      "case": "hard landing on all legs",
+      "kind": "stress",
+      "stress_mpa": 302.85,
+      "strength_mpa": 450.0,
+      "reserve": 0.99058,
+      "at_mm": [
+       229,
+       -506,
+       -586
+      ]
+     },
+     "tail tube": {
+      "part": "backbone_rear",
+      "case": "parachute landing",
+      "kind": "twist",
+      "stress_mpa": 33.166,
+      "strength_mpa": 50.0,
+      "reserve": 1.0051,
+      "at_mm": [
+       -10,
+       0,
+       -38
+      ]
+     },
+     "feet": {
+      "part": "foot_front_left_ahead",
+      "case": "hard landing on one front leg",
+      "kind": "stress",
+      "stress_mpa": 16.128,
+      "strength_mpa": 25.0,
+      "reserve": 1.0334,
+      "at_mm": [
+       538,
+       543,
+       -705
+      ]
+     },
+     "wing centre, skin": {
+      "part": "wing_skin_centre",
+      "case": "lifted by the wing tips",
+      "kind": "stress",
+      "stress_mpa": 14.909,
+      "strength_mpa": 25.6,
+      "reserve": 1.1448,
+      "at_mm": [
+       35,
+       -620,
+       33
+      ]
+     },
+     "wing spar, outer": {
+      "part": "spar_sleeve_left",
+      "case": "lifted by the wing tips",
+      "kind": "stress",
+      "stress_mpa": 128.25,
+      "strength_mpa": 224.0,
+      "reserve": 1.1644,
+      "at_mm": [
+       45,
+       625,
+       -2
+      ]
+     },
+     "leg clamps": {
+      "part": "leg_clamp_front_left",
+      "case": "hard landing on one front leg",
+      "kind": "stress",
+      "stress_mpa": 121.95,
+      "strength_mpa": 224.0,
+      "reserve": 1.2246,
+      "at_mm": [
+       416,
+       552,
+       -39
+      ]
+     },
+     "shelf": {
+      "part": "shelf_front",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 17.628,
+      "strength_mpa": 36.0,
+      "reserve": 1.3615,
+      "at_mm": [
+       154,
+       -95,
+       -138
+      ]
+     },
+     "wing spar, centre": {
+      "part": "spar_centre",
+      "case": "hard landing on one front leg",
+      "kind": "twist",
+      "stress_mpa": 24.193,
+      "strength_mpa": 50.0,
+      "reserve": 1.3778,
+      "at_mm": [
+       43,
+       510,
+       14
+      ]
+     },
+     "pod hangers": {
+      "part": "pod_hanger_front",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 10.173,
+      "strength_mpa": 25.0,
+      "reserve": 1.6383,
+      "at_mm": [
+       -24,
+       0,
+       -60
+      ]
+     },
+     "parachute seat": {
+      "part": "saddle_parachute",
+      "case": "parachute opening",
+      "kind": "stress",
+      "stress_mpa": 9.6372,
+      "strength_mpa": 25.0,
+      "reserve": 1.7294,
+      "at_mm": [
+       57,
+       31,
+       52
+      ]
+     },
+     "motor mounts": {
+      "part": "mount_rear_left",
+      "case": "parachute opening",
+      "kind": "stress",
+      "stress_mpa": 44.649,
+      "strength_mpa": 224.0,
+      "reserve": 3.3446,
+      "at_mm": [
+       -666,
+       544,
+       -19
+      ]
+     },
+     "payload plate": {
+      "part": "payload_plate",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 22.736,
+      "strength_mpa": 230.0,
+      "reserve": 6.744,
+      "at_mm": [
+       0,
+       -60,
+       -208
+      ]
+     },
+     "saddle, tail": {
+      "part": "tail_saddle",
+      "case": "fin at full deflection",
+      "kind": "stress",
+      "stress_mpa": 1.6026,
+      "strength_mpa": 25.0,
+      "reserve": 10.4,
+      "at_mm": [
+       -1253,
+       -6,
+       -21
+      ]
+     },
+     "tailplane": {
+      "part": "tailplane",
+      "case": "fin at full deflection",
+      "kind": "glue",
+      "stress_mpa": 0.21151,
+      "strength_mpa": 8.0,
+      "reserve": 25.215,
+      "at_mm": [
+       -1216,
+       0,
+       12
+      ]
+     }
+    },
+    "checks": [
+     [
+      "parts joined to the frame",
+      "97 of 97",
+      "all",
+      true
+     ],
+     [
+      "overlapping parts",
+      "0",
+      "0",
+      true
+     ],
+     [
+      "worst-case weight, kg",
+      "22.98",
+      "at most 23; the limit is 25",
+      true
+     ],
+     [
+      "balance point in cruise, mm forward of where the wing needs it",
+      "-0 with payload, -0 without",
+      "within 20",
+      true
+     ],
+     [
+      "balance point in hover, mm forward of the rotors' centre",
+      "1 with payload, -10 without",
+      "within 20",
+      true
+     ],
+     [
+      "sideways balance, mm",
+      "-9",
+      "within 20",
+      true
+     ],
+     [
+      "smallest rotor gap, mm",
+      "53, rotor, rear right to boom_right",
+      "at least 50",
+      true
+     ],
+     [
+      "lowest rotor above the ground, mm",
+      "573",
+      "at least 200",
+      true
+     ],
+     [
+      "tips over when standing, degrees",
+      "34 with payload, 32 without",
+      "at least 30",
+      true
+     ],
+     [
+      "lowest part above the ground, legs aside, mm",
+      "131, backbone_rear; payload 232",
+      "at least 50",
+      true
+     ],
+     [
+      "cable swinging 30 degrees any way",
+      "clear",
+      "clear",
+      true
+     ],
+     [
+      "parachute's way out",
+      "clear",
+      "clear",
+      true
+     ],
+     [
+      "way out for battery and payload",
+      "clear",
+      "clear, no tools",
+      true
+     ],
+     [
+      "longest carried piece, m",
+      "1.50, tail with its tube",
+      "at most 1.5",
+      true
+     ],
+     [
+      "highest tube bending stress by hand x 1.5, MPa",
+      "382, wing spar at the middle",
+      "at most 450",
+      true
+     ]
+    ],
+    "guards": [
+     [
+      "materials",
+      "all known",
+      "a listed material; cloth 0.2 to 2 mm in all, wall 2 to 12, foam at least 1",
+      true
+     ],
+     [
+      "every made part is one piece, without a hollow no tool can reach",
+      "all",
+      "one solid; sealed hollows only in cloth over foam",
+      true
+     ],
+     [
+      "thinnest wall, mm",
+      "carbon_tube 1.00, layup 2.00, skin 1.99, aluminium 1.75, rib 5.00, printed 1.60, glass_strip 6.00, carbon_plate 2.00",
+      "printed 1.5, aluminium 1.5, tube 1, cloth over foam 2 and as its material says, flat plate and strip 1 to 10",
+      true
+     ],
+     [
+      "tubes are sold in this size, printed parts fit the printer",
+      "tubes 22/20, 35/32",
+      "outside/inside 5/3, 6/4, 7/5, 8/6, 10/9, 10/8, 12/11, 12/10, 14/12, 15/12, 16/14, 18/16, 18/15, 20/18, 20/17, 22/20, 25/23, 25/22, 30/27, 35/32, 40/37, 50/47, 60/57; up to 2000 long; print up to 375 x 370 x 274",
+      true
+     ],
+     [
+      "lowest part over the ground while landing, legs aside, mm",
+      "normal landing 106, hard landing on all legs 57",
+      "normal 30, hard 10",
+      true
+     ],
+     [
+      "joints are large enough",
+      "all 120",
+      "glue 200 mm2, bolts 100, clamps as long as 1 tube diameter (0.5 for walls of 1.5 and more)",
+      true
+     ],
+     [
+      "legs come off without cutting glue",
+      "all 3",
+      "at least 3 legs, each with a foot, and no glue between leg and aircraft",
+      true
+     ],
+     [
+      "the made parts hold together without the bought ones",
+      "yes",
+      "yes, and every made part counted as frame",
+      true
+     ],
+     [
+      "weights fit volumes and materials",
+      "all, 1.00 kg not drawn",
+      "usual density of each material; every part weighed; payload 3 kg; wires, bolts and glue at least 4%",
+      true
+     ],
+     [
+      "needed parts are there",
+      "all 15",
+      "wing_skin_centre, spar_centre, spar_left, spar_right, boom_left, boom_right, tailplane, fin, payload, battery_1, parachute, motor_front_left, motor_front_right, motor_rear_left, motor_rear_right",
+      true
+     ],
+     [
+      "different made parts",
+      "30",
+      "at most 30",
+      true
+     ]
+    ],
+    "landings": {
+     "normal landing": {
+      "push_n": 512.88,
+      "g": 2.2686,
+      "gives_mm": 44.936,
+      "clear_mm": 105.91
+     },
+     "hard landing on all legs": {
+      "push_n": 1538.6,
+      "g": 6.8057,
+      "gives_mm": 134.81,
+      "clear_mm": 56.903
+     },
+     "hard landing on one front leg": {
+      "push_n": 282.21,
+      "g": 1.2482,
+      "gives_mm": 160.56,
+      "clear_mm": 68.724
+     }
+    },
+    "seconds": 246.78
+   },
+   "kept": false,
+   "why": "made too weak: saddles, booms, legs"
+  },
+  {
+   "n": 6,
+   "idea": "Saddles wrap right round their tubes, 40/37 booms, thicker pod hangers, lower stance, lighter motor posts",
+   "result": {
+    "score": 0.47265,
+    "shortfall": 2.8196,
+    "kg": 22.988,
+    "kinds": {
+     "saddles, tail tube": {
+      "part": "saddle_middle_rear",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 35.262,
+      "strength_mpa": 25.0,
+      "reserve": 0.47265,
+      "at_mm": [
+       -132,
+       16,
+       -45
+      ]
+     },
+     "saddles, booms": {
+      "part": "saddle_left_front",
+      "case": "hard landing on one front leg",
+      "kind": "stress",
+      "stress_mpa": 22.649,
+      "strength_mpa": 25.0,
+      "reserve": 0.73588,
+      "at_mm": [
+       112,
+       546,
+       -50
+      ]
+     },
+     "wing centre, ribs": {
+      "part": "rib_centre_4",
+      "case": "hard landing on all legs",
+      "kind": "stress",
+      "stress_mpa": 59.307,
+      "strength_mpa": 68.0,
+      "reserve": 0.76439,
+      "at_mm": [
+       35,
+       22,
+       29
+      ]
+     },
+     "parachute seat": {
+      "part": "saddle_parachute",
+      "case": "parachute opening",
+      "kind": "stress",
+      "stress_mpa": 20.666,
+      "strength_mpa": 25.0,
+      "reserve": 0.80649,
+      "at_mm": [
+       22,
+       1,
+       72
+      ]
+     },
+     "tail tube": {
+      "part": "backbone_rear",
+      "case": "parachute landing",
+      "kind": "twist",
+      "stress_mpa": 39.033,
+      "strength_mpa": 50.0,
+      "reserve": 0.85398,
+      "at_mm": [
+       -13,
+       0,
+       -38
+      ]
+     },
+     "leg clamps": {
+      "part": "leg_clamp_front_left",
+      "case": "hard landing on one front leg",
+      "kind": "stress",
+      "stress_mpa": 170.21,
+      "strength_mpa": 224.0,
+      "reserve": 0.87735,
+      "at_mm": [
+       417,
+       554,
+       -42
+      ]
+     },
+     "pod shell": {
+      "part": "pod",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 23.052,
+      "strength_mpa": 32.0,
+      "reserve": 0.92545,
+      "at_mm": [
+       -10,
+       0,
+       -63
+      ]
+     },
+     "feet": {
+      "part": "foot_front_left_ahead",
+      "case": "hard landing on one front leg",
+      "kind": "stress",
+      "stress_mpa": 16.378,
+      "strength_mpa": 25.0,
+      "reserve": 1.0176,
+      "at_mm": [
+       543,
+       543,
+       -696
+      ]
+     },
+     "wing centre, skin": {
+      "part": "wing_skin_centre",
+      "case": "hard landing on all legs",
+      "kind": "stress",
+      "stress_mpa": 16.753,
+      "strength_mpa": 25.6,
+      "reserve": 1.0187,
+      "at_mm": [
+       82,
+       -11,
+       -7
+      ]
+     },
+     "legs": {
+      "part": "leg_front_left",
+      "case": "hard landing on one front leg",
+      "kind": "bending",
+      "stress_mpa": 292.13,
+      "strength_mpa": 450.0,
+      "reserve": 1.0269,
+      "at_mm": [
+       416,
+       531,
+       -74
+      ]
+     },
+     "booms": {
+      "part": "boom_left",
+      "case": "hard landing on one front leg",
+      "kind": "twist",
+      "stress_mpa": 31.01,
+      "strength_mpa": 50.0,
+      "reserve": 1.0749,
+      "at_mm": [
+       93,
+       531,
+       -37
+      ]
+     },
+     "wing spar, outer": {
+      "part": "spar_sleeve_left",
+      "case": "lifted by the wing tips",
+      "kind": "stress",
+      "stress_mpa": 129.55,
+      "strength_mpa": 224.0,
+      "reserve": 1.1527,
+      "at_mm": [
+       40,
+       625,
+       -2
+      ]
+     },
+     "shelf": {
+      "part": "shelf_front",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 17.677,
+      "strength_mpa": 36.0,
+      "reserve": 1.3577,
+      "at_mm": [
+       150,
+       -95,
+       -142
+      ]
+     },
+     "pod hangers": {
+      "part": "pod_hanger_front",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 11.327,
+      "strength_mpa": 25.0,
+      "reserve": 1.4715,
+      "at_mm": [
+       3,
+       -18,
+       -38
+      ]
+     },
+     "wing spar, centre": {
+      "part": "spar_centre",
+      "case": "hard landing on one front leg",
+      "kind": "twist",
+      "stress_mpa": 22.047,
+      "strength_mpa": 50.0,
+      "reserve": 1.5119,
+      "at_mm": [
+       43,
+       510,
+       14
+      ]
+     },
+     "motor mounts": {
+      "part": "mount_rear_left",
+      "case": "parachute opening",
+      "kind": "stress",
+      "stress_mpa": 67.517,
+      "strength_mpa": 224.0,
+      "reserve": 2.2118,
+      "at_mm": [
+       -669,
+       544,
+       -19
+      ]
+     },
+     "payload plate": {
+      "part": "payload_plate",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 27.413,
+      "strength_mpa": 230.0,
+      "reserve": 5.5934,
+      "at_mm": [
+       85,
+       -5,
+       -212
+      ]
+     },
+     "saddle, tail": {
+      "part": "tail_saddle",
+      "case": "fin at full deflection",
+      "kind": "stress",
+      "stress_mpa": 1.6023,
+      "strength_mpa": 25.0,
+      "reserve": 10.402,
+      "at_mm": [
+       -1253,
+       -6,
+       -21
+      ]
+     },
+     "tailplane": {
+      "part": "tailplane",
+      "case": "fin at full deflection",
+      "kind": "glue",
+      "stress_mpa": 0.2115,
+      "strength_mpa": 8.0,
+      "reserve": 25.217,
+      "at_mm": [
+       -1216,
+       0,
+       12
+      ]
+     }
+    },
+    "checks": [
+     [
+      "parts joined to the frame",
+      "97 of 97",
+      "all",
+      true
+     ],
+     [
+      "overlapping parts",
+      "0",
+      "0",
+      true
+     ],
+     [
+      "worst-case weight, kg",
+      "22.99",
+      "at most 23; the limit is 25",
+      true
+     ],
+     [
+      "balance point in cruise, mm forward of where the wing needs it",
+      "-0 with payload, -0 without",
+      "within 20",
+      true
+     ],
+     [
+      "balance point in hover, mm forward of the rotors' centre",
+      "1 with payload, -10 without",
+      "within 20",
+      true
+     ],
+     [
+      "sideways balance, mm",
+      "-9",
+      "within 20",
+      true
+     ],
+     [
+      "smallest rotor gap, mm",
+      "53, rotor, rear right to boom_right",
+      "at least 50",
+      true
+     ],
+     [
+      "lowest rotor above the ground, mm",
+      "557",
+      "at least 200",
+      true
+     ],
+     [
+      "tips over when standing, degrees",
+      "35 with payload, 33 without",
+      "at least 30",
+      true
+     ],
+     [
+      "lowest part above the ground, legs aside, mm",
+      "116, backbone_rear; payload 214",
+      "at least 50",
+      true
+     ],
+     [
+      "cable swinging 30 degrees any way",
+      "clear",
+      "clear",
+      true
+     ],
+     [
+      "parachute's way out",
+      "clear",
+      "clear",
+      true
+     ],
+     [
+      "way out for battery and payload",
+      "clear",
+      "clear, no tools",
+      true
+     ],
+     [
+      "longest carried piece, m",
+      "1.50, tail with its tube",
+      "at most 1.5",
+      true
+     ],
+     [
+      "highest tube bending stress by hand x 1.5, MPa",
+      "382, wing spar at the middle",
+      "at most 450",
+      true
+     ]
+    ],
+    "guards": [
+     [
+      "materials",
+      "all known",
+      "a listed material; cloth 0.2 to 2 mm in all, wall 2 to 12, foam at least 1",
+      true
+     ],
+     [
+      "every made part is one piece, without a hollow no tool can reach",
+      "all",
+      "one solid; sealed hollows only in cloth over foam",
+      true
+     ],
+     [
+      "thinnest wall, mm",
+      "carbon_tube 1.00, layup 2.00, skin 1.99, aluminium 1.50, rib 5.00, printed 1.60, glass_strip 6.00, carbon_plate 1.50",
+      "printed 1.5, aluminium 1.5, tube 1, cloth over foam 2 and as its material says, flat plate and strip 1 to 10",
+      true
+     ],
+     [
+      "tubes are sold in this size, printed parts fit the printer",
+      "tubes 22/20, 35/32, 40/37",
+      "outside/inside 5/3, 6/4, 7/5, 8/6, 10/9, 10/8, 12/11, 12/10, 14/12, 15/12, 16/14, 18/16, 18/15, 20/18, 20/17, 22/20, 25/23, 25/22, 30/27, 35/32, 40/37, 50/47, 60/57; up to 2000 long; print up to 375 x 370 x 274",
+      true
+     ],
+     [
+      "lowest part over the ground while landing, legs aside, mm",
+      "normal landing 92, hard landing on all legs 46",
+      "normal 30, hard 10",
+      true
+     ],
+     [
+      "joints are large enough",
+      "all 120",
+      "glue 200 mm2, bolts 100, clamps as long as 1 tube diameter (0.5 for walls of 1.5 and more)",
+      true
+     ],
+     [
+      "legs come off without cutting glue",
+      "all 3",
+      "at least 3 legs, each with a foot, and no glue between leg and aircraft",
+      true
+     ],
+     [
+      "the made parts hold together without the bought ones",
+      "yes",
+      "yes, and every made part counted as frame",
+      true
+     ],
+     [
+      "weights fit volumes and materials",
+      "all, 1.00 kg not drawn",
+      "usual density of each material; every part weighed; payload 3 kg; wires, bolts and glue at least 4%",
+      true
+     ],
+     [
+      "needed parts are there",
+      "all 15",
+      "wing_skin_centre, spar_centre, spar_left, spar_right, boom_left, boom_right, tailplane, fin, payload, battery_1, parachute, motor_front_left, motor_front_right, motor_rear_left, motor_rear_right",
+      true
+     ],
+     [
+      "different made parts",
+      "30",
+      "at most 30",
+      true
+     ]
+    ],
+    "landings": {
+     "normal landing": {
+      "push_n": 512.29,
+      "g": 2.2651,
+      "gives_mm": 45.006,
+      "clear_mm": 92.249
+     },
+     "hard landing on all legs": {
+      "push_n": 1536.9,
+      "g": 6.7952,
+      "gives_mm": 135.02,
+      "clear_mm": 45.932
+     },
+     "hard landing on one front leg": {
+      "push_n": 298.5,
+      "g": 1.3198,
+      "gives_mm": 153.37,
+      "clear_mm": 50.616
+     }
+    },
+    "seconds": 186.66
+   },
+   "kept": false,
+   "why": "made too weak: saddles, booms, parachute seat"
+  },
+  {
+   "n": 7,
+   "idea": "Tail tube saddles further apart and the battery in the middle, so the tail tube is levered and twisted less",
+   "result": {
+    "score": 0.51896,
+    "shortfall": 1.6373,
+    "kg": 22.986,
+    "kinds": {
+     "saddles, tail tube": {
+      "part": "saddle_middle_rear",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 32.115,
+      "strength_mpa": 25.0,
+      "reserve": 0.51896,
+      "at_mm": [
+       -150,
+       -16,
+       -45
+      ]
+     },
+     "saddles, booms": {
+      "part": "saddle_left_front",
+      "case": "hard landing on one front leg",
+      "kind": "stress",
+      "stress_mpa": 23.323,
+      "strength_mpa": 25.0,
+      "reserve": 0.71459,
+      "at_mm": [
+       114,
+       546,
+       -50
+      ]
+     },
+     "pod shell": {
+      "part": "pod",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 23.023,
+      "strength_mpa": 32.0,
+      "reserve": 0.92661,
+      "at_mm": [
+       192,
+       -98,
+       -210
+      ]
+     },
+     "wing centre, ribs": {
+      "part": "rib_centre_0",
+      "case": "lifted by the wing tips",
+      "kind": "stress",
+      "stress_mpa": 50.286,
+      "strength_mpa": 74.0,
+      "reserve": 0.98105,
+      "at_mm": [
+       44,
+       -620,
+       32
+      ]
+     },
+     "feet": {
+      "part": "foot_front_left_ahead",
+      "case": "hard landing on one front leg",
+      "kind": "stress",
+      "stress_mpa": 16.358,
+      "strength_mpa": 25.0,
+      "reserve": 1.0189,
+      "at_mm": [
+       543,
+       543,
+       -696
+      ]
+     },
+     "legs": {
+      "part": "leg_front_left",
+      "case": "hard landing on one front leg",
+      "kind": "bending",
+      "stress_mpa": 292.05,
+      "strength_mpa": 450.0,
+      "reserve": 1.0272,
+      "at_mm": [
+       416,
+       531,
+       -75
+      ]
+     },
+     "booms": {
+      "part": "boom_left",
+      "case": "hard landing on one front leg",
+      "kind": "twist",
+      "stress_mpa": 31.029,
+      "strength_mpa": 50.0,
+      "reserve": 1.0743,
+      "at_mm": [
+       93,
+       531,
+       -37
+      ]
+     },
+     "leg clamps": {
+      "part": "leg_clamp_front_left",
+      "case": "hard landing on one front leg",
+      "kind": "stress",
+      "stress_mpa": 133.74,
+      "strength_mpa": 224.0,
+      "reserve": 1.1166,
+      "at_mm": [
+       417,
+       554,
+       -42
+      ]
+     },
+     "wing centre, skin": {
+      "part": "wing_skin_centre",
+      "case": "lifted by the wing tips",
+      "kind": "stress",
+      "stress_mpa": 15.267,
+      "strength_mpa": 25.6,
+      "reserve": 1.1179,
+      "at_mm": [
+       35,
+       -620,
+       33
+      ]
+     },
+     "wing spar, outer": {
+      "part": "spar_sleeve_right",
+      "case": "lifted by the wing tips",
+      "kind": "stress",
+      "stress_mpa": 133.21,
+      "strength_mpa": 224.0,
+      "reserve": 1.121,
+      "at_mm": [
+       43,
+       -625,
+       -2
+      ]
+     },
+     "tail tube": {
+      "part": "backbone_rear",
+      "case": "parachute landing",
+      "kind": "bending",
+      "stress_mpa": 264.1,
+      "strength_mpa": 450.0,
+      "reserve": 1.1359,
+      "at_mm": [
+       -122,
+       0,
+       -38
+      ]
+     },
+     "shelf": {
+      "part": "shelf_front",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 18.31,
+      "strength_mpa": 36.0,
+      "reserve": 1.3107,
+      "at_mm": [
+       149,
+       -95,
+       -142
+      ]
+     },
+     "parachute seat": {
+      "part": "saddle_parachute",
+      "case": "parachute opening",
+      "kind": "stress",
+      "stress_mpa": 12.316,
+      "strength_mpa": 25.0,
+      "reserve": 1.3533,
+      "at_mm": [
+       67,
+       -4,
+       51
+      ]
+     },
+     "pod hangers": {
+      "part": "pod_hanger_front",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 11.524,
+      "strength_mpa": 25.0,
+      "reserve": 1.4462,
+      "at_mm": [
+       0,
+       -17,
+       -41
+      ]
+     },
+     "wing spar, centre": {
+      "part": "spar_centre",
+      "case": "hard landing on one front leg",
+      "kind": "twist",
+      "stress_mpa": 21.857,
+      "strength_mpa": 50.0,
+      "reserve": 1.5251,
+      "at_mm": [
+       43,
+       510,
+       14
+      ]
+     },
+     "motor mounts": {
+      "part": "mount_rear_left",
+      "case": "parachute opening",
+      "kind": "stress",
+      "stress_mpa": 72.439,
+      "strength_mpa": 224.0,
+      "reserve": 2.0615,
+      "at_mm": [
+       -670,
+       518,
+       -19
+      ]
+     },
+     "payload plate": {
+      "part": "payload_plate",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 30.833,
+      "strength_mpa": 230.0,
+      "reserve": 4.973,
+      "at_mm": [
+       85,
+       8,
+       -212
+      ]
+     },
+     "saddle, tail": {
+      "part": "tail_saddle",
+      "case": "fin at full deflection",
+      "kind": "stress",
+      "stress_mpa": 1.6017,
+      "strength_mpa": 25.0,
+      "reserve": 10.405,
+      "at_mm": [
+       -1253,
+       -6,
+       -21
+      ]
+     },
+     "tailplane": {
+      "part": "tailplane",
+      "case": "fin at full deflection",
+      "kind": "glue",
+      "stress_mpa": 0.2114,
+      "strength_mpa": 8.0,
+      "reserve": 25.228,
+      "at_mm": [
+       -1216,
+       0,
+       12
+      ]
+     }
+    },
+    "checks": [
+     [
+      "parts joined to the frame",
+      "97 of 97",
+      "all",
+      true
+     ],
+     [
+      "overlapping parts",
+      "0",
+      "0",
+      true
+     ],
+     [
+      "worst-case weight, kg",
+      "22.99",
+      "at most 23; the limit is 25",
+      true
+     ],
+     [
+      "balance point in cruise, mm forward of where the wing needs it",
+      "-0 with payload, -0 without",
+      "within 20",
+      true
+     ],
+     [
+      "balance point in hover, mm forward of the rotors' centre",
+      "1 with payload, -10 without",
+      "within 20",
+      true
+     ],
+     [
+      "sideways balance, mm",
+      "-1",
+      "within 20",
+      true
+     ],
+     [
+      "smallest rotor gap, mm",
+      "53, rotor, rear right to boom_right",
+      "at least 50",
+      true
+     ],
+     [
+      "lowest rotor above the ground, mm",
+      "557",
+      "at least 200",
+      true
+     ],
+     [
+      "tips over when standing, degrees",
+      "35 with payload, 34 without",
+      "at least 30",
+      true
+     ],
+     [
+      "lowest part above the ground, legs aside, mm",
+      "116, backbone_rear; payload 214",
+      "at least 50",
+      true
+     ],
+     [
+      "cable swinging 30 degrees any way",
+      "clear",
+      "clear",
+      true
+     ],
+     [
+      "parachute's way out",
+      "clear",
+      "clear",
+      true
+     ],
+     [
+      "way out for battery and payload",
+      "clear",
+      "clear, no tools",
+      true
+     ],
+     [
+      "longest carried piece, m",
+      "1.50, tail with its tube",
+      "at most 1.5",
+      true
+     ],
+     [
+      "highest tube bending stress by hand x 1.5, MPa",
+      "382, wing spar at the middle",
+      "at most 450",
+      true
+     ]
+    ],
+    "guards": [
+     [
+      "materials",
+      "all known",
+      "a listed material; cloth 0.2 to 2 mm in all, wall 2 to 12, foam at least 1",
+      true
+     ],
+     [
+      "every made part is one piece, without a hollow no tool can reach",
+      "all",
+      "one solid; sealed hollows only in cloth over foam",
+      true
+     ],
+     [
+      "thinnest wall, mm",
+      "carbon_tube 1.00, layup 2.00, skin 1.99, aluminium 1.50, rib 5.00, printed 1.60, glass_strip 6.00, carbon_plate 1.50",
+      "printed 1.5, aluminium 1.5, tube 1, cloth over foam 2 and as its material says, flat plate and strip 1 to 10",
+      true
+     ],
+     [
+      "tubes are sold in this size, printed parts fit the printer",
+      "tubes 22/20, 35/32, 40/37",
+      "outside/inside 5/3, 6/4, 7/5, 8/6, 10/9, 10/8, 12/11, 12/10, 14/12, 15/12, 16/14, 18/16, 18/15, 20/18, 20/17, 22/20, 25/23, 25/22, 30/27, 35/32, 40/37, 50/47, 60/57; up to 2000 long; print up to 375 x 370 x 274",
+      true
+     ],
+     [
+      "lowest part over the ground while landing, legs aside, mm",
+      "normal landing 91, hard landing on all legs 42",
+      "normal 30, hard 10",
+      true
+     ],
+     [
+      "joints are large enough",
+      "all 120",
+      "glue 200 mm2, bolts 100, clamps as long as 1 tube diameter (0.5 for walls of 1.5 and more)",
+      true
+     ],
+     [
+      "legs come off without cutting glue",
+      "all 3",
+      "at least 3 legs, each with a foot, and no glue between leg and aircraft",
+      true
+     ],
+     [
+      "the made parts hold together without the bought ones",
+      "yes",
+      "yes, and every made part counted as frame",
+      true
+     ],
+     [
+      "weights fit volumes and materials",
+      "all, 1.00 kg not drawn",
+      "usual density of each material; every part weighed; payload 3 kg; wires, bolts and glue at least 4%",
+      true
+     ],
+     [
+      "needed parts are there",
+      "all 15",
+      "wing_skin_centre, spar_centre, spar_left, spar_right, boom_left, boom_right, tailplane, fin, payload, battery_1, parachute, motor_front_left, motor_front_right, motor_rear_left, motor_rear_right",
+      true
+     ],
+     [
+      "different made parts",
+      "30",
+      "at most 30",
+      true
+     ]
+    ],
+    "landings": {
+     "normal landing": {
+      "push_n": 507.92,
+      "g": 2.2459,
+      "gives_mm": 45.403,
+      "clear_mm": 90.813
+     },
+     "hard landing on all legs": {
+      "push_n": 1523.7,
+      "g": 6.7377,
+      "gives_mm": 136.21,
+      "clear_mm": 41.624
+     },
+     "hard landing on one front leg": {
+      "push_n": 298.12,
+      "g": 1.3182,
+      "gives_mm": 155.75,
+      "clear_mm": 47.842
+     }
+    },
+    "seconds": 140.31
+   },
+   "kept": false,
+   "why": "made too weak: saddles, booms"
+  },
+  {
+   "n": 8,
+   "idea": "Saddles square and thicker under the tube; short ones at the lightly loaded rear of the booms",
+   "result": {
+    "score": 0.73136,
+    "shortfall": 1.6715,
+    "kg": 22.992,
+    "kinds": {
+     "saddles, tail tube": {
+      "part": "saddle_middle_rear",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 22.788,
+      "strength_mpa": 25.0,
+      "reserve": 0.73136,
+      "at_mm": [
+       -150,
+       18,
+       -38
+      ]
+     },
+     "saddles, booms": {
+      "part": "saddle_left_front",
+      "case": "hard landing on one front leg",
+      "kind": "stress",
+      "stress_mpa": 20.809,
+      "strength_mpa": 25.0,
+      "reserve": 0.80094,
+      "at_mm": [
+       70,
+       505,
+       -9
+      ]
+     },
+     "pod hangers": {
+      "part": "pod_hanger_front",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 20.778,
+      "strength_mpa": 25.0,
+      "reserve": 0.80212,
+      "at_mm": [
+       2,
+       0,
+       -56
+      ]
+     },
+     "parachute seat": {
+      "part": "saddle_parachute",
+      "case": "parachute opening",
+      "kind": "stress",
+      "stress_mpa": 18.397,
+      "strength_mpa": 25.0,
+      "reserve": 0.90596,
+      "at_mm": [
+       22,
+       1,
+       72
+      ]
+     },
+     "pod shell": {
+      "part": "pod_frame_front",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 9.1919,
+      "strength_mpa": 12.8,
+      "reserve": 0.92836,
+      "at_mm": [
+       -18,
+       0,
+       -66
+      ]
+     },
+     "legs": {
+      "part": "leg_front_left",
+      "case": "hard landing on one front leg",
+      "kind": "bending",
+      "stress_mpa": 295.66,
+      "strength_mpa": 450.0,
+      "reserve": 1.0147,
+      "at_mm": [
+       416,
+       531,
+       -75
+      ]
+     },
+     "wing centre, ribs": {
+      "part": "rib_centre_0",
+      "case": "lifted by the wing tips",
+      "kind": "stress",
+      "stress_mpa": 52.277,
+      "strength_mpa": 80.0,
+      "reserve": 1.0202,
+      "at_mm": [
+       44,
+       -620,
+       32
+      ]
+     },
+     "feet": {
+      "part": "foot_front_left_ahead",
+      "case": "hard landing on one front leg",
+      "kind": "stress",
+      "stress_mpa": 16.325,
+      "strength_mpa": 25.0,
+      "reserve": 1.0209,
+      "at_mm": [
+       540,
+       543,
+       -695
+      ]
+     },
+     "booms": {
+      "part": "boom_left",
+      "case": "hard landing on one front leg",
+      "kind": "twist",
+      "stress_mpa": 31.413,
+      "strength_mpa": 50.0,
+      "reserve": 1.0611,
+      "at_mm": [
+       93,
+       531,
+       -37
+      ]
+     },
+     "leg clamps": {
+      "part": "leg_clamp_front_left",
+      "case": "hard landing on one front leg",
+      "kind": "stress",
+      "stress_mpa": 135.38,
+      "strength_mpa": 224.0,
+      "reserve": 1.1031,
+      "at_mm": [
+       417,
+       554,
+       -42
+      ]
+     },
+     "wing spar, outer": {
+      "part": "spar_sleeve_right",
+      "case": "lifted by the wing tips",
+      "kind": "stress",
+      "stress_mpa": 133.24,
+      "strength_mpa": 224.0,
+      "reserve": 1.1208,
+      "at_mm": [
+       43,
+       -625,
+       -2
+      ]
+     },
+     "wing centre, skin": {
+      "part": "wing_skin_centre",
+      "case": "lifted by the wing tips",
+      "kind": "stress",
+      "stress_mpa": 15.192,
+      "strength_mpa": 25.6,
+      "reserve": 1.1234,
+      "at_mm": [
+       35,
+       -620,
+       33
+      ]
+     },
+     "tail tube": {
+      "part": "backbone_rear",
+      "case": "parachute landing",
+      "kind": "bending",
+      "stress_mpa": 266.33,
+      "strength_mpa": 450.0,
+      "reserve": 1.1264,
+      "at_mm": [
+       -122,
+       0,
+       -38
+      ]
+     },
+     "shelf": {
+      "part": "shelf_front",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 18.277,
+      "strength_mpa": 36.0,
+      "reserve": 1.3131,
+      "at_mm": [
+       148,
+       -95,
+       -142
+      ]
+     },
+     "wing spar, centre": {
+      "part": "spar_centre",
+      "case": "hard landing on one front leg",
+      "kind": "twist",
+      "stress_mpa": 22.891,
+      "strength_mpa": 50.0,
+      "reserve": 1.4562,
+      "at_mm": [
+       43,
+       510,
+       14
+      ]
+     },
+     "motor mounts": {
+      "part": "mount_rear_left",
+      "case": "parachute opening",
+      "kind": "stress",
+      "stress_mpa": 72.421,
+      "strength_mpa": 224.0,
+      "reserve": 2.062,
+      "at_mm": [
+       -670,
+       518,
+       -19
+      ]
+     },
+     "payload plate": {
+      "part": "payload_plate",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 34.954,
+      "strength_mpa": 230.0,
+      "reserve": 4.3868,
+      "at_mm": [
+       85,
+       8,
+       -211
+      ]
+     },
+     "saddle, tail": {
+      "part": "tail_saddle",
+      "case": "fin at full deflection",
+      "kind": "stress",
+      "stress_mpa": 1.6016,
+      "strength_mpa": 25.0,
+      "reserve": 10.406,
+      "at_mm": [
+       -1253,
+       -6,
+       -21
+      ]
+     },
+     "tailplane": {
+      "part": "tailplane",
+      "case": "fin at full deflection",
+      "kind": "glue",
+      "stress_mpa": 0.21139,
+      "strength_mpa": 8.0,
+      "reserve": 25.23,
+      "at_mm": [
+       -1216,
+       0,
+       12
+      ]
+     }
+    },
+    "checks": [
+     [
+      "parts joined to the frame",
+      "97 of 97",
+      "all",
+      true
+     ],
+     [
+      "overlapping parts",
+      "0",
+      "0",
+      true
+     ],
+     [
+      "worst-case weight, kg",
+      "22.99",
+      "at most 23; the limit is 25",
+      true
+     ],
+     [
+      "balance point in cruise, mm forward of where the wing needs it",
+      "-0 with payload, -0 without",
+      "within 20",
+      true
+     ],
+     [
+      "balance point in hover, mm forward of the rotors' centre",
+      "1 with payload, -10 without",
+      "within 20",
+      true
+     ],
+     [
+      "sideways balance, mm",
+      "-1",
+      "within 20",
+      true
+     ],
+     [
+      "smallest rotor gap, mm",
+      "53, rotor, rear right to boom_right",
+      "at least 50",
+      true
+     ],
+     [
+      "lowest rotor above the ground, mm",
+      "557",
+      "at least 200",
+      true
+     ],
+     [
+      "tips over when standing, degrees",
+      "35 with payload, 34 without",
+      "at least 30",
+      true
+     ],
+     [
+      "lowest part above the ground, legs aside, mm",
+      "116, backbone_rear; payload 214",
+      "at least 50",
+      true
+     ],
+     [
+      "cable swinging 30 degrees any way",
+      "clear",
+      "clear",
+      true
+     ],
+     [
+      "parachute's way out",
+      "clear",
+      "clear",
+      true
+     ],
+     [
+      "way out for battery and payload",
+      "clear",
+      "clear, no tools",
+      true
+     ],
+     [
+      "longest carried piece, m",
+      "1.50, tail with its tube",
+      "at most 1.5",
+      true
+     ],
+     [
+      "highest tube bending stress by hand x 1.5, MPa",
+      "382, wing spar at the middle",
+      "at most 450",
+      true
+     ]
+    ],
+    "guards": [
+     [
+      "materials",
+      "all known",
+      "a listed material; cloth 0.2 to 2 mm in all, wall 2 to 12, foam at least 1",
+      true
+     ],
+     [
+      "every made part is one piece, without a hollow no tool can reach",
+      "all",
+      "one solid; sealed hollows only in cloth over foam",
+      true
+     ],
+     [
+      "thinnest wall, mm",
+      "carbon_tube 1.00, layup 2.00, skin 1.99, aluminium 1.50, rib 5.00, printed 1.60, glass_strip 6.00, carbon_plate 1.20",
+      "printed 1.5, aluminium 1.5, tube 1, cloth over foam 2 and as its material says, flat plate and strip 1 to 10",
+      true
+     ],
+     [
+      "tubes are sold in this size, printed parts fit the printer",
+      "tubes 22/20, 35/32, 40/37",
+      "outside/inside 5/3, 6/4, 7/5, 8/6, 10/9, 10/8, 12/11, 12/10, 14/12, 15/12, 16/14, 18/16, 18/15, 20/18, 20/17, 22/20, 25/23, 25/22, 30/27, 35/32, 40/37, 50/47, 60/57; up to 2000 long; print up to 375 x 370 x 274",
+      true
+     ],
+     [
+      "lowest part over the ground while landing, legs aside, mm",
+      "normal landing 92, hard landing on all legs 44",
+      "normal 30, hard 10",
+      true
+     ],
+     [
+      "joints are large enough",
+      "all 120",
+      "glue 200 mm2, bolts 100, clamps as long as 1 tube diameter (0.5 for walls of 1.5 and more)",
+      true
+     ],
+     [
+      "legs come off without cutting glue",
+      "all 3",
+      "at least 3 legs, each with a foot, and no glue between leg and aircraft",
+      true
+     ],
+     [
+      "the made parts hold together without the bought ones",
+      "yes",
+      "yes, and every made part counted as frame",
+      true
+     ],
+     [
+      "weights fit volumes and materials",
+      "all, 1.00 kg not drawn",
+      "usual density of each material; every part weighed; payload 3 kg; wires, bolts and glue at least 4%",
+      true
+     ],
+     [
+      "needed parts are there",
+      "all 15",
+      "wing_skin_centre, spar_centre, spar_left, spar_right, boom_left, boom_right, tailplane, fin, payload, battery_1, parachute, motor_front_left, motor_front_right, motor_rear_left, motor_rear_right",
+      true
+     ],
+     [
+      "different made parts",
+      "30",
+      "at most 30",
+      true
+     ]
+    ],
+    "landings": {
+     "normal landing": {
+      "push_n": 513.89,
+      "g": 2.2719,
+      "gives_mm": 44.885,
+      "clear_mm": 91.517
+     },
+     "hard landing on all legs": {
+      "push_n": 1541.7,
+      "g": 6.8156,
+      "gives_mm": 134.65,
+      "clear_mm": 43.738
+     },
+     "hard landing on one front leg": {
+      "push_n": 301.71,
+      "g": 1.3338,
+      "gives_mm": 153.79,
+      "clear_mm": 49.115
+     }
+    },
+    "seconds": 106.05
+   },
+   "kept": false,
+   "why": "made too weak: saddles, booms, parachute seat"
+  },
+  {
+   "n": 9,
+   "idea": "Longer rear tail saddle, wider front boom saddles, thicker pod hangers, paid for by the payload plate, wing skin and rear boom saddles",
+   "result": {
+    "score": 0.55291,
+    "shortfall": 1.4836,
+    "kg": 22.968,
+    "kinds": {
+     "saddles, booms": {
+      "part": "saddle_left_front",
+      "case": "hard landing on one front leg",
+      "kind": "stress",
+      "stress_mpa": 30.144,
+      "strength_mpa": 25.0,
+      "reserve": 0.55291,
+      "at_mm": [
+       71,
+       505,
+       -9
+      ]
+     },
+     "saddles, tail tube": {
+      "part": "saddle_middle_rear",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 22.319,
+      "strength_mpa": 25.0,
+      "reserve": 0.74674,
+      "at_mm": [
+       -135,
+       -17,
+       -39
+      ]
+     },
+     "pod shell": {
+      "part": "pod",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 23.322,
+      "strength_mpa": 32.8,
+      "reserve": 0.93762,
+      "at_mm": [
+       190,
+       -98,
+       -212
+      ]
+     },
+     "legs": {
+      "part": "leg_front_left",
+      "case": "hard landing on one front leg",
+      "kind": "bending",
+      "stress_mpa": 296.13,
+      "strength_mpa": 450.0,
+      "reserve": 1.0131,
+      "at_mm": [
+       416,
+       531,
+       -75
+      ]
+     },
+     "wing centre, ribs": {
+      "part": "rib_centre_0",
+      "case": "lifted by the wing tips",
+      "kind": "stress",
+      "stress_mpa": 52.499,
+      "strength_mpa": 80.0,
+      "reserve": 1.0159,
+      "at_mm": [
+       44,
+       -620,
+       32
+      ]
+     },
+     "feet": {
+      "part": "foot_front_left_ahead",
+      "case": "hard landing on one front leg",
+      "kind": "stress",
+      "stress_mpa": 15.738,
+      "strength_mpa": 25.0,
+      "reserve": 1.059,
+      "at_mm": [
+       541,
+       543,
+       -695
+      ]
+     },
+     "booms": {
+      "part": "boom_left",
+      "case": "hard landing on one front leg",
+      "kind": "twist",
+      "stress_mpa": 31.466,
+      "strength_mpa": 50.0,
+      "reserve": 1.0594,
+      "at_mm": [
+       93,
+       531,
+       -37
+      ]
+     },
+     "wing centre, skin": {
+      "part": "wing_skin_centre",
+      "case": "lifted by the wing tips",
+      "kind": "stress",
+      "stress_mpa": 14.708,
+      "strength_mpa": 24.0,
+      "reserve": 1.0878,
+      "at_mm": [
+       35,
+       -620,
+       33
+      ]
+     },
+     "leg clamps": {
+      "part": "leg_clamp_front_left",
+      "case": "hard landing on one front leg",
+      "kind": "stress",
+      "stress_mpa": 135.56,
+      "strength_mpa": 224.0,
+      "reserve": 1.1016,
+      "at_mm": [
+       417,
+       554,
+       -42
+      ]
+     },
+     "wing spar, outer": {
+      "part": "spar_sleeve_right",
+      "case": "lifted by the wing tips",
+      "kind": "stress",
+      "stress_mpa": 133.34,
+      "strength_mpa": 224.0,
+      "reserve": 1.1199,
+      "at_mm": [
+       43,
+       -625,
+       -2
+      ]
+     },
+     "tail tube": {
+      "part": "backbone_rear",
+      "case": "parachute landing",
+      "kind": "bending",
+      "stress_mpa": 259.49,
+      "strength_mpa": 450.0,
+      "reserve": 1.1561,
+      "at_mm": [
+       -121,
+       0,
+       -38
+      ]
+     },
+     "parachute seat": {
+      "part": "saddle_parachute",
+      "case": "parachute opening",
+      "kind": "stress",
+      "stress_mpa": 14.101,
+      "strength_mpa": 25.0,
+      "reserve": 1.182,
+      "at_mm": [
+       22,
+       1,
+       72
+      ]
+     },
+     "pod hangers": {
+      "part": "pod_hanger_front",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 13.696,
+      "strength_mpa": 25.0,
+      "reserve": 1.2169,
+      "at_mm": [
+       0,
+       -18,
+       -38
+      ]
+     },
+     "shelf": {
+      "part": "shelf_front",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 18.329,
+      "strength_mpa": 36.0,
+      "reserve": 1.3094,
+      "at_mm": [
+       147,
+       -95,
+       -144
+      ]
+     },
+     "wing spar, centre": {
+      "part": "spar_centre",
+      "case": "hard landing on one front leg",
+      "kind": "twist",
+      "stress_mpa": 22.756,
+      "strength_mpa": 50.0,
+      "reserve": 1.4648,
+      "at_mm": [
+       43,
+       510,
+       14
+      ]
+     },
+     "motor mounts": {
+      "part": "mount_rear_left",
+      "case": "parachute opening",
+      "kind": "stress",
+      "stress_mpa": 72.527,
+      "strength_mpa": 224.0,
+      "reserve": 2.059,
+      "at_mm": [
+       -670,
+       518,
+       -19
+      ]
+     },
+     "payload plate": {
+      "part": "payload_plate",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 36.85,
+      "strength_mpa": 230.0,
+      "reserve": 4.161,
+      "at_mm": [
+       85,
+       8,
+       -213
+      ]
+     },
+     "saddle, tail": {
+      "part": "tail_saddle",
+      "case": "fin at full deflection",
+      "kind": "stress",
+      "stress_mpa": 1.6016,
+      "strength_mpa": 25.0,
+      "reserve": 10.407,
+      "at_mm": [
+       -1253,
+       -6,
+       -21
+      ]
+     },
+     "tailplane": {
+      "part": "tailplane",
+      "case": "fin at full deflection",
+      "kind": "glue",
+      "stress_mpa": 0.21137,
+      "strength_mpa": 8.0,
+      "reserve": 25.232,
+      "at_mm": [
+       -1216,
+       0,
+       12
+      ]
+     }
+    },
+    "checks": [
+     [
+      "parts joined to the frame",
+      "97 of 97",
+      "all",
+      true
+     ],
+     [
+      "overlapping parts",
+      "0",
+      "0",
+      true
+     ],
+     [
+      "worst-case weight, kg",
+      "22.97",
+      "at most 23; the limit is 25",
+      true
+     ],
+     [
+      "balance point in cruise, mm forward of where the wing needs it",
+      "-0 with payload, -0 without",
+      "within 20",
+      true
+     ],
+     [
+      "balance point in hover, mm forward of the rotors' centre",
+      "1 with payload, -10 without",
+      "within 20",
+      true
+     ],
+     [
+      "sideways balance, mm",
+      "-1",
+      "within 20",
+      true
+     ],
+     [
+      "smallest rotor gap, mm",
+      "53, rotor, rear right to boom_right",
+      "at least 50",
+      true
+     ],
+     [
+      "lowest rotor above the ground, mm",
+      "557",
+      "at least 200",
+      true
+     ],
+     [
+      "tips over when standing, degrees",
+      "35 with payload, 34 without",
+      "at least 30",
+      true
+     ],
+     [
+      "lowest part above the ground, legs aside, mm",
+      "116, backbone_rear; payload 212",
+      "at least 50",
+      true
+     ],
+     [
+      "cable swinging 30 degrees any way",
+      "clear",
+      "clear",
+      true
+     ],
+     [
+      "parachute's way out",
+      "clear",
+      "clear",
+      true
+     ],
+     [
+      "way out for battery and payload",
+      "clear",
+      "clear, no tools",
+      true
+     ],
+     [
+      "longest carried piece, m",
+      "1.50, tail with its tube",
+      "at most 1.5",
+      true
+     ],
+     [
+      "highest tube bending stress by hand x 1.5, MPa",
+      "382, wing spar at the middle",
+      "at most 450",
+      true
+     ]
+    ],
+    "guards": [
+     [
+      "materials",
+      "all known",
+      "a listed material; cloth 0.2 to 2 mm in all, wall 2 to 12, foam at least 1",
+      true
+     ],
+     [
+      "every made part is one piece, without a hollow no tool can reach",
+      "all",
+      "one solid; sealed hollows only in cloth over foam",
+      true
+     ],
+     [
+      "thinnest wall, mm",
+      "carbon_tube 1.00, layup 2.00, skin 1.99, aluminium 1.50, rib 5.00, printed 1.55, glass_strip 6.00, carbon_plate 1.00",
+      "printed 1.5, aluminium 1.5, tube 1, cloth over foam 2 and as its material says, flat plate and strip 1 to 10",
+      true
+     ],
+     [
+      "tubes are sold in this size, printed parts fit the printer",
+      "tubes 22/20, 35/32, 40/37",
+      "outside/inside 5/3, 6/4, 7/5, 8/6, 10/9, 10/8, 12/11, 12/10, 14/12, 15/12, 16/14, 18/16, 18/15, 20/18, 20/17, 22/20, 25/23, 25/22, 30/27, 35/32, 40/37, 50/47, 60/57; up to 2000 long; print up to 375 x 370 x 274",
+      true
+     ],
+     [
+      "lowest part over the ground while landing, legs aside, mm",
+      "normal landing 91, hard landing on all legs 43",
+      "normal 30, hard 10",
+      true
+     ],
+     [
+      "joints are large enough",
+      "all 120",
+      "glue 200 mm2, bolts 100, clamps as long as 1 tube diameter (0.5 for walls of 1.5 and more)",
+      true
+     ],
+     [
+      "legs come off without cutting glue",
+      "all 3",
+      "at least 3 legs, each with a foot, and no glue between leg and aircraft",
+      true
+     ],
+     [
+      "the made parts hold together without the bought ones",
+      "yes",
+      "yes, and every made part counted as frame",
+      true
+     ],
+     [
+      "weights fit volumes and materials",
+      "all, 1.00 kg not drawn",
+      "usual density of each material; every part weighed; payload 3 kg; wires, bolts and glue at least 4%",
+      true
+     ],
+     [
+      "needed parts are there",
+      "all 15",
+      "wing_skin_centre, spar_centre, spar_left, spar_right, boom_left, boom_right, tailplane, fin, payload, battery_1, parachute, motor_front_left, motor_front_right, motor_rear_left, motor_rear_right",
+      true
+     ],
+     [
+      "different made parts",
+      "30",
+      "at most 30",
+      true
+     ]
+    ],
+    "landings": {
+     "normal landing": {
+      "push_n": 508.78,
+      "g": 2.2516,
+      "gives_mm": 45.288,
+      "clear_mm": 91.426
+     },
+     "hard landing on all legs": {
+      "push_n": 1526.3,
+      "g": 6.7549,
+      "gives_mm": 135.86,
+      "clear_mm": 43.463
+     },
+     "hard landing on one front leg": {
+      "push_n": 302.05,
+      "g": 1.3367,
+      "gives_mm": 153.57,
+      "clear_mm": 47.876
+     }
+    },
+    "seconds": 142.24
+   },
+   "kept": false,
+   "why": "made too weak: saddles, booms"
+  },
+  {
+   "n": 10,
+   "idea": "Slim aluminium saddles where the load is highest: front of the booms and rear of the tail tube",
+   "result": {
+    "score": 0.80697,
+    "shortfall": 0.74678,
+    "kg": 22.958,
+    "kinds": {
+     "wing centre, skin": {
+      "part": "wing_skin_centre",
+      "case": "hard landing on all legs",
+      "kind": "stress",
+      "stress_mpa": 19.827,
+      "strength_mpa": 24.0,
+      "reserve": 0.80697,
+      "at_mm": [
+       -92,
+       0,
+       0
+      ]
+     },
+     "pod shell": {
+      "part": "pod",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 23.346,
+      "strength_mpa": 34.4,
+      "reserve": 0.98233,
+      "at_mm": [
+       190,
+       -98,
+       -212
+      ]
+     },
+     "wing centre, ribs": {
+      "part": "rib_centre_6",
+      "case": "hard landing on one front leg",
+      "kind": "stress",
+      "stress_mpa": 53.64,
+      "strength_mpa": 80.0,
+      "reserve": 0.99427,
+      "at_mm": [
+       53,
+       549,
+       28
+      ]
+     },
+     "legs": {
+      "part": "leg_front_left",
+      "case": "hard landing on one front leg",
+      "kind": "bending",
+      "stress_mpa": 296.5,
+      "strength_mpa": 450.0,
+      "reserve": 1.0118,
+      "at_mm": [
+       416,
+       531,
+       -75
+      ]
+     },
+     "feet": {
+      "part": "foot_front_left_ahead",
+      "case": "hard landing on one front leg",
+      "kind": "stress",
+      "stress_mpa": 15.759,
+      "strength_mpa": 25.0,
+      "reserve": 1.0576,
+      "at_mm": [
+       541,
+       543,
+       -695
+      ]
+     },
+     "booms": {
+      "part": "boom_left",
+      "case": "hard landing on one front leg",
+      "kind": "twist",
+      "stress_mpa": 31.505,
+      "strength_mpa": 50.0,
+      "reserve": 1.058,
+      "at_mm": [
+       93,
+       531,
+       -37
+      ]
+     },
+     "parachute seat": {
+      "part": "saddle_parachute",
+      "case": "parachute opening",
+      "kind": "stress",
+      "stress_mpa": 15.63,
+      "strength_mpa": 25.0,
+      "reserve": 1.0663,
+      "at_mm": [
+       22,
+       1,
+       72
+      ]
+     },
+     "saddles, tail tube": {
+      "part": "saddle_middle_front",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 15.571,
+      "strength_mpa": 25.0,
+      "reserve": 1.0704,
+      "at_mm": [
+       86,
+       -17,
+       -40
+      ]
+     },
+     "tail tube": {
+      "part": "backbone_rear",
+      "case": "parachute landing",
+      "kind": "bending",
+      "stress_mpa": 273.44,
+      "strength_mpa": 450.0,
+      "reserve": 1.0971,
+      "at_mm": [
+       -104,
+       0,
+       -38
+      ]
+     },
+     "leg clamps": {
+      "part": "leg_clamp_front_left",
+      "case": "hard landing on one front leg",
+      "kind": "stress",
+      "stress_mpa": 135.73,
+      "strength_mpa": 224.0,
+      "reserve": 1.1002,
+      "at_mm": [
+       417,
+       554,
+       -42
+      ]
+     },
+     "wing spar, outer": {
+      "part": "spar_sleeve_right",
+      "case": "lifted by the wing tips",
+      "kind": "stress",
+      "stress_mpa": 133.28,
+      "strength_mpa": 224.0,
+      "reserve": 1.1204,
+      "at_mm": [
+       43,
+       -625,
+       -2
+      ]
+     },
+     "wing spar, centre": {
+      "part": "spar_centre",
+      "case": "hard landing on one front leg",
+      "kind": "twist",
+      "stress_mpa": 26.57,
+      "strength_mpa": 50.0,
+      "reserve": 1.2546,
+      "at_mm": [
+       43,
+       510,
+       14
+      ]
+     },
+     "shelf": {
+      "part": "shelf_front",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 18.078,
+      "strength_mpa": 36.0,
+      "reserve": 1.3276,
+      "at_mm": [
+       147,
+       -95,
+       -144
+      ]
+     },
+     "pod hangers": {
+      "part": "pod_hanger_front",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 12.189,
+      "strength_mpa": 25.0,
+      "reserve": 1.3674,
+      "at_mm": [
+       -2,
+       -17,
+       -41
+      ]
+     },
+     "motor mounts": {
+      "part": "mount_rear_left",
+      "case": "parachute opening",
+      "kind": "stress",
+      "stress_mpa": 72.562,
+      "strength_mpa": 224.0,
+      "reserve": 2.058,
+      "at_mm": [
+       -670,
+       518,
+       -19
+      ]
+     },
+     "saddles, booms": {
+      "part": "saddle_left_front",
+      "case": "hard landing on one front leg",
+      "kind": "stress",
+      "stress_mpa": 68.323,
+      "strength_mpa": 224.0,
+      "reserve": 2.1857,
+      "at_mm": [
+       105,
+       526,
+       -56
+      ]
+     },
+     "payload plate": {
+      "part": "payload_plate",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 36.136,
+      "strength_mpa": 230.0,
+      "reserve": 4.2432,
+      "at_mm": [
+       85,
+       8,
+       -213
+      ]
+     },
+     "saddle, tail": {
+      "part": "tail_saddle",
+      "case": "fin at full deflection",
+      "kind": "stress",
+      "stress_mpa": 1.6015,
+      "strength_mpa": 25.0,
+      "reserve": 10.407,
+      "at_mm": [
+       -1253,
+       -6,
+       -21
+      ]
+     },
+     "tailplane": {
+      "part": "tailplane",
+      "case": "fin at full deflection",
+      "kind": "glue",
+      "stress_mpa": 0.21137,
+      "strength_mpa": 8.0,
+      "reserve": 25.232,
+      "at_mm": [
+       -1216,
+       0,
+       12
+      ]
+     }
+    },
+    "checks": [
+     [
+      "parts joined to the frame",
+      "97 of 97",
+      "all",
+      true
+     ],
+     [
+      "overlapping parts",
+      "0",
+      "0",
+      true
+     ],
+     [
+      "worst-case weight, kg",
+      "22.96",
+      "at most 23; the limit is 25",
+      true
+     ],
+     [
+      "balance point in cruise, mm forward of where the wing needs it",
+      "-0 with payload, -0 without",
+      "within 20",
+      true
+     ],
+     [
+      "balance point in hover, mm forward of the rotors' centre",
+      "1 with payload, -10 without",
+      "within 20",
+      true
+     ],
+     [
+      "sideways balance, mm",
+      "-1",
+      "within 20",
+      true
+     ],
+     [
+      "smallest rotor gap, mm",
+      "53, rotor, rear right to boom_right",
+      "at least 50",
+      true
+     ],
+     [
+      "lowest rotor above the ground, mm",
+      "557",
+      "at least 200",
+      true
+     ],
+     [
+      "tips over when standing, degrees",
+      "35 with payload, 34 without",
+      "at least 30",
+      true
+     ],
+     [
+      "lowest part above the ground, legs aside, mm",
+      "116, backbone_rear; payload 212",
+      "at least 50",
+      true
+     ],
+     [
+      "cable swinging 30 degrees any way",
+      "clear",
+      "clear",
+      true
+     ],
+     [
+      "parachute's way out",
+      "clear",
+      "clear",
+      true
+     ],
+     [
+      "way out for battery and payload",
+      "clear",
+      "clear, no tools",
+      true
+     ],
+     [
+      "longest carried piece, m",
+      "1.50, tail with its tube",
+      "at most 1.5",
+      true
+     ],
+     [
+      "highest tube bending stress by hand x 1.5, MPa",
+      "382, wing spar at the middle",
+      "at most 450",
+      true
+     ]
+    ],
+    "guards": [
+     [
+      "materials",
+      "all known",
+      "a listed material; cloth 0.2 to 2 mm in all, wall 2 to 12, foam at least 1",
+      true
+     ],
+     [
+      "every made part is one piece, without a hollow no tool can reach",
+      "all",
+      "one solid; sealed hollows only in cloth over foam",
+      true
+     ],
+     [
+      "thinnest wall, mm",
+      "carbon_tube 1.00, layup 2.00, skin 1.99, aluminium 1.50, rib 5.00, printed 1.55, glass_strip 6.00, carbon_plate 1.00",
+      "printed 1.5, aluminium 1.5, tube 1, cloth over foam 2 and as its material says, flat plate and strip 1 to 10",
+      true
+     ],
+     [
+      "tubes are sold in this size, printed parts fit the printer",
+      "tubes 22/20, 35/32, 40/37",
+      "outside/inside 5/3, 6/4, 7/5, 8/6, 10/9, 10/8, 12/11, 12/10, 14/12, 15/12, 16/14, 18/16, 18/15, 20/18, 20/17, 22/20, 25/23, 25/22, 30/27, 35/32, 40/37, 50/47, 60/57; up to 2000 long; print up to 375 x 370 x 274",
+      true
+     ],
+     [
+      "lowest part over the ground while landing, legs aside, mm",
+      "normal landing 91, hard landing on all legs 43",
+      "normal 30, hard 10",
+      true
+     ],
+     [
+      "joints are large enough",
+      "all 120",
+      "glue 200 mm2, bolts 100, clamps as long as 1 tube diameter (0.5 for walls of 1.5 and more)",
+      true
+     ],
+     [
+      "legs come off without cutting glue",
+      "all 3",
+      "at least 3 legs, each with a foot, and no glue between leg and aircraft",
+      true
+     ],
+     [
+      "the made parts hold together without the bought ones",
+      "yes",
+      "yes, and every made part counted as frame",
+      true
+     ],
+     [
+      "weights fit volumes and materials",
+      "all, 1.00 kg not drawn",
+      "usual density of each material; every part weighed; payload 3 kg; wires, bolts and glue at least 4%",
+      true
+     ],
+     [
+      "needed parts are there",
+      "all 15",
+      "wing_skin_centre, spar_centre, spar_left, spar_right, boom_left, boom_right, tailplane, fin, payload, battery_1, parachute, motor_front_left, motor_front_right, motor_rear_left, motor_rear_right",
+      true
+     ],
+     [
+      "different made parts",
+      "30",
+      "at most 30",
+      true
+     ]
+    ],
+    "landings": {
+     "normal landing": {
+      "push_n": 508.62,
+      "g": 2.2519,
+      "gives_mm": 45.282,
+      "clear_mm": 91.296
+     },
+     "hard landing on all legs": {
+      "push_n": 1525.9,
+      "g": 6.7558,
+      "gives_mm": 135.84,
+      "clear_mm": 43.073
+     },
+     "hard landing on one front leg": {
+      "push_n": 302.44,
+      "g": 1.339,
+      "gives_mm": 153.32,
+      "clear_mm": 47.59
+     }
+    },
+    "seconds": 106.73
+   },
+   "kept": true,
+   "why": "lowest reserve up from 0.049 to 0.807"
+  },
+  {
+   "n": 11,
+   "idea": "Longer rear tail saddle, a little more cloth in centre skin and pod, ribs nearer the saddle edges, 25/23 leg tubes",
+   "result": {
+    "score": 0.72181,
+    "shortfall": 1.3174,
+    "kg": 22.946,
+    "kinds": {
+     "wing centre, skin": {
+      "part": "wing_skin_centre",
+      "case": "hard landing on all legs",
+      "kind": "stress",
+      "stress_mpa": 24.383,
+      "strength_mpa": 26.4,
+      "reserve": 0.72181,
+      "at_mm": [
+       108,
+       -509,
+       -8
+      ]
+     },
+     "wing centre, ribs": {
+      "part": "rib_centre_3",
+      "case": "hard landing on all legs",
+      "kind": "stress",
+      "stress_mpa": 59.691,
+      "strength_mpa": 80.0,
+      "reserve": 0.89349,
+      "at_mm": [
+       -121,
+       -21,
+       1
+      ]
+     },
+     "pod shell": {
+      "part": "pod",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 25.457,
+      "strength_mpa": 36.8,
+      "reserve": 0.96373,
+      "at_mm": [
+       -14,
+       7,
+       -64
+      ]
+     },
+     "pod hangers": {
+      "part": "pod_hanger_front",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 16.958,
+      "strength_mpa": 25.0,
+      "reserve": 0.98281,
+      "at_mm": [
+       0,
+       0,
+       -56
+      ]
+     },
+     "leg clamps": {
+      "part": "leg_clamp_front_left",
+      "case": "hard landing on one front leg",
+      "kind": "stress",
+      "stress_mpa": 151.31,
+      "strength_mpa": 224.0,
+      "reserve": 0.98691,
+      "at_mm": [
+       418,
+       554,
+       -41
+      ]
+     },
+     "feet": {
+      "part": "foot_front_left_ahead",
+      "case": "hard landing on one front leg",
+      "kind": "stress",
+      "stress_mpa": 16.481,
+      "strength_mpa": 25.0,
+      "reserve": 1.0113,
+      "at_mm": [
+       533,
+       543,
+       -692
+      ]
+     },
+     "legs": {
+      "part": "leg_strip_front_left",
+      "case": "hard landing on all legs",
+      "kind": "stress",
+      "stress_mpa": 296.52,
+      "strength_mpa": 450.0,
+      "reserve": 1.0117,
+      "at_mm": [
+       233,
+       556,
+       -577
+      ]
+     },
+     "booms": {
+      "part": "boom_left",
+      "case": "hard landing on one front leg",
+      "kind": "twist",
+      "stress_mpa": 32.543,
+      "strength_mpa": 50.0,
+      "reserve": 1.0243,
+      "at_mm": [
+       93,
+       531,
+       -37
+      ]
+     },
+     "saddles, tail tube": {
+      "part": "saddle_middle_front",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 15.767,
+      "strength_mpa": 25.0,
+      "reserve": 1.057,
+      "at_mm": [
+       86,
+       -17,
+       -40
+      ]
+     },
+     "parachute seat": {
+      "part": "saddle_parachute",
+      "case": "parachute opening",
+      "kind": "stress",
+      "stress_mpa": 15.631,
+      "strength_mpa": 25.0,
+      "reserve": 1.0663,
+      "at_mm": [
+       22,
+       1,
+       72
+      ]
+     },
+     "tail tube": {
+      "part": "backbone_rear",
+      "case": "parachute landing",
+      "kind": "bending",
+      "stress_mpa": 279.58,
+      "strength_mpa": 450.0,
+      "reserve": 1.0731,
+      "at_mm": [
+       -104,
+       0,
+       -38
+      ]
+     },
+     "wing spar, outer": {
+      "part": "spar_sleeve_right",
+      "case": "lifted by the wing tips",
+      "kind": "stress",
+      "stress_mpa": 133.22,
+      "strength_mpa": 224.0,
+      "reserve": 1.121,
+      "at_mm": [
+       43,
+       -625,
+       -2
+      ]
+     },
+     "shelf": {
+      "part": "shelf_front",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 17.039,
+      "strength_mpa": 32.0,
+      "reserve": 1.252,
+      "at_mm": [
+       146,
+       -95,
+       -142
+      ]
+     },
+     "wing spar, centre": {
+      "part": "spar_centre",
+      "case": "hard landing on one front leg",
+      "kind": "twist",
+      "stress_mpa": 24.984,
+      "strength_mpa": 50.0,
+      "reserve": 1.3342,
+      "at_mm": [
+       43,
+       507,
+       14
+      ]
+     },
+     "saddles, booms": {
+      "part": "saddle_left_rear",
+      "case": "hard landing on one front leg",
+      "kind": "stress",
+      "stress_mpa": 8.7734,
+      "strength_mpa": 25.0,
+      "reserve": 1.8997,
+      "at_mm": [
+       -91,
+       551,
+       -3
+      ]
+     },
+     "motor mounts": {
+      "part": "mount_rear_left",
+      "case": "parachute opening",
+      "kind": "stress",
+      "stress_mpa": 72.545,
+      "strength_mpa": 224.0,
+      "reserve": 2.0585,
+      "at_mm": [
+       -670,
+       518,
+       -19
+      ]
+     },
+     "payload plate": {
+      "part": "payload_plate",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 34.96,
+      "strength_mpa": 230.0,
+      "reserve": 4.386,
+      "at_mm": [
+       85,
+       10,
+       -212
+      ]
+     },
+     "saddle, tail": {
+      "part": "tail_saddle",
+      "case": "fin at full deflection",
+      "kind": "stress",
+      "stress_mpa": 1.6013,
+      "strength_mpa": 25.0,
+      "reserve": 10.408,
+      "at_mm": [
+       -1253,
+       -6,
+       -21
+      ]
+     },
+     "tailplane": {
+      "part": "tailplane",
+      "case": "fin at full deflection",
+      "kind": "glue",
+      "stress_mpa": 0.21133,
+      "strength_mpa": 8.0,
+      "reserve": 25.237,
+      "at_mm": [
+       -1216,
+       0,
+       12
+      ]
+     }
+    },
+    "checks": [
+     [
+      "parts joined to the frame",
+      "97 of 97",
+      "all",
+      true
+     ],
+     [
+      "overlapping parts",
+      "0",
+      "0",
+      true
+     ],
+     [
+      "worst-case weight, kg",
+      "22.95",
+      "at most 23; the limit is 25",
+      true
+     ],
+     [
+      "balance point in cruise, mm forward of where the wing needs it",
+      "-0 with payload, -0 without",
+      "within 20",
+      true
+     ],
+     [
+      "balance point in hover, mm forward of the rotors' centre",
+      "1 with payload, -10 without",
+      "within 20",
+      true
+     ],
+     [
+      "sideways balance, mm",
+      "-1",
+      "within 20",
+      true
+     ],
+     [
+      "smallest rotor gap, mm",
+      "53, rotor, rear right to boom_right",
+      "at least 50",
+      true
+     ],
+     [
+      "lowest rotor above the ground, mm",
+      "557",
+      "at least 200",
+      true
+     ],
+     [
+      "tips over when standing, degrees",
+      "35 with payload, 34 without",
+      "at least 30",
+      true
+     ],
+     [
+      "lowest part above the ground, legs aside, mm",
+      "116, backbone_rear; payload 214",
+      "at least 50",
+      true
+     ],
+     [
+      "cable swinging 30 degrees any way",
+      "clear",
+      "clear",
+      true
+     ],
+     [
+      "parachute's way out",
+      "clear",
+      "clear",
+      true
+     ],
+     [
+      "way out for battery and payload",
+      "clear",
+      "clear, no tools",
+      true
+     ],
+     [
+      "longest carried piece, m",
+      "1.50, tail with its tube",
+      "at most 1.5",
+      true
+     ],
+     [
+      "highest tube bending stress by hand x 1.5, MPa",
+      "382, wing spar at the middle",
+      "at most 450",
+      true
+     ]
+    ],
+    "guards": [
+     [
+      "materials",
+      "all known",
+      "a listed material; cloth 0.2 to 2 mm in all, wall 2 to 12, foam at least 1",
+      true
+     ],
+     [
+      "every made part is one piece, without a hollow no tool can reach",
+      "all",
+      "one solid; sealed hollows only in cloth over foam",
+      true
+     ],
+     [
+      "thinnest wall, mm",
+      "carbon_tube 1.00, layup 2.00, skin 1.99, aluminium 1.50, rib 5.00, printed 1.55, glass_strip 6.00, carbon_plate 1.00",
+      "printed 1.5, aluminium 1.5, tube 1, cloth over foam 2 and as its material says, flat plate and strip 1 to 10",
+      true
+     ],
+     [
+      "tubes are sold in this size, printed parts fit the printer",
+      "tubes 25/23, 35/32, 40/37",
+      "outside/inside 5/3, 6/4, 7/5, 8/6, 10/9, 10/8, 12/11, 12/10, 14/12, 15/12, 16/14, 18/16, 18/15, 20/18, 20/17, 22/20, 25/23, 25/22, 30/27, 35/32, 40/37, 50/47, 60/57; up to 2000 long; print up to 375 x 370 x 274",
+      true
+     ],
+     [
+      "lowest part over the ground while landing, legs aside, mm",
+      "normal landing 92, hard landing on all legs 47",
+      "normal 30, hard 10",
+      true
+     ],
+     [
+      "joints are large enough",
+      "all 120",
+      "glue 200 mm2, bolts 100, clamps as long as 1 tube diameter (0.5 for walls of 1.5 and more)",
+      true
+     ],
+     [
+      "legs come off without cutting glue",
+      "all 3",
+      "at least 3 legs, each with a foot, and no glue between leg and aircraft",
+      true
+     ],
+     [
+      "the made parts hold together without the bought ones",
+      "yes",
+      "yes, and every made part counted as frame",
+      true
+     ],
+     [
+      "weights fit volumes and materials",
+      "all, 1.00 kg not drawn",
+      "usual density of each material; every part weighed; payload 3 kg; wires, bolts and glue at least 4%",
+      true
+     ],
+     [
+      "needed parts are there",
+      "all 15",
+      "wing_skin_centre, spar_centre, spar_left, spar_right, boom_left, boom_right, tailplane, fin, payload, battery_1, parachute, motor_front_left, motor_front_right, motor_rear_left, motor_rear_right",
+      true
+     ],
+     [
+      "different made parts",
+      "30",
+      "at most 30",
+      true
+     ]
+    ],
+    "landings": {
+     "normal landing": {
+      "push_n": 516.76,
+      "g": 2.289,
+      "gives_mm": 44.548,
+      "clear_mm": 92.483
+     },
+     "hard landing on all legs": {
+      "push_n": 1550.3,
+      "g": 6.8671,
+      "gives_mm": 133.64,
+      "clear_mm": 46.635
+     },
+     "hard landing on one front leg": {
+      "push_n": 311.68,
+      "g": 1.3806,
+      "gives_mm": 148.03,
+      "clear_mm": 48.569
+     }
+    },
+    "seconds": 100.57
+   },
+   "kept": false,
+   "why": "made too weak: pod hangers, leg clamps"
+  },
+  {
+   "n": 12,
+   "idea": "Longer, narrower leg strips with 35 mm more travel: same energy, less push on the frame",
+   "result": {
+    "score": 0.93572,
+    "shortfall": 0.56829,
+    "kg": 22.956,
+    "kinds": {
+     "feet": {
+      "part": "foot_front_left_behind",
+      "case": "hard landing on one front leg",
+      "kind": "stress",
+      "stress_mpa": 17.812,
+      "strength_mpa": 25.0,
+      "reserve": 0.93572,
+      "at_mm": [
+       -112,
+       543,
+       -458
+      ]
+     },
+     "legs": {
+      "part": "leg_strip_front_right",
+      "case": "hard landing on all legs",
+      "kind": "stress",
+      "stress_mpa": 311.07,
+      "strength_mpa": 450.0,
+      "reserve": 0.9644,
+      "at_mm": [
+       233,
+       -510,
+       -577
+      ]
+     },
+     "wing centre, ribs": {
+      "part": "rib_centre_0",
+      "case": "lifted by the wing tips",
+      "kind": "stress",
+      "stress_mpa": 52.657,
+      "strength_mpa": 80.0,
+      "reserve": 1.0128,
+      "at_mm": [
+       44,
+       -620,
+       32
+      ]
+     },
+     "pod shell": {
+      "part": "pod",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 23.377,
+      "strength_mpa": 36.0,
+      "reserve": 1.0266,
+      "at_mm": [
+       190,
+       -98,
+       -212
+      ]
+     },
+     "wing centre, skin": {
+      "part": "wing_skin_centre",
+      "case": "hard landing on all legs",
+      "kind": "stress",
+      "stress_mpa": 16.037,
+      "strength_mpa": 24.8,
+      "reserve": 1.0309,
+      "at_mm": [
+       -92,
+       0,
+       0
+      ]
+     },
+     "parachute seat": {
+      "part": "saddle_parachute",
+      "case": "parachute opening",
+      "kind": "stress",
+      "stress_mpa": 15.631,
+      "strength_mpa": 25.0,
+      "reserve": 1.0663,
+      "at_mm": [
+       22,
+       1,
+       72
+      ]
+     },
+     "saddles, tail tube": {
+      "part": "saddle_middle_front",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 15.412,
+      "strength_mpa": 25.0,
+      "reserve": 1.0814,
+      "at_mm": [
+       86,
+       -17,
+       -40
+      ]
+     },
+     "tail tube": {
+      "part": "backbone_rear",
+      "case": "parachute landing",
+      "kind": "bending",
+      "stress_mpa": 275.59,
+      "strength_mpa": 450.0,
+      "reserve": 1.0886,
+      "at_mm": [
+       -104,
+       0,
+       -38
+      ]
+     },
+     "wing spar, outer": {
+      "part": "spar_sleeve_right",
+      "case": "lifted by the wing tips",
+      "kind": "stress",
+      "stress_mpa": 133.28,
+      "strength_mpa": 224.0,
+      "reserve": 1.1205,
+      "at_mm": [
+       43,
+       -625,
+       -2
+      ]
+     },
+     "pod hangers": {
+      "part": "pod_hanger_front",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 14.357,
+      "strength_mpa": 25.0,
+      "reserve": 1.1609,
+      "at_mm": [
+       1,
+       0,
+       -56
+      ]
+     },
+     "booms": {
+      "part": "boom_left",
+      "case": "hard landing on one front leg",
+      "kind": "twist",
+      "stress_mpa": 27.554,
+      "strength_mpa": 50.0,
+      "reserve": 1.2097,
+      "at_mm": [
+       93,
+       531,
+       -37
+      ]
+     },
+     "leg clamps": {
+      "part": "leg_clamp_front_left",
+      "case": "hard landing on one front leg",
+      "kind": "stress",
+      "stress_mpa": 119.43,
+      "strength_mpa": 224.0,
+      "reserve": 1.2504,
+      "at_mm": [
+       417,
+       554,
+       -42
+      ]
+     },
+     "shelf": {
+      "part": "shelf_front",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 17.829,
+      "strength_mpa": 36.0,
+      "reserve": 1.3461,
+      "at_mm": [
+       147,
+       -95,
+       -144
+      ]
+     },
+     "wing spar, centre": {
+      "part": "spar_centre",
+      "case": "hard landing on one front leg",
+      "kind": "twist",
+      "stress_mpa": 22.996,
+      "strength_mpa": 50.0,
+      "reserve": 1.4495,
+      "at_mm": [
+       43,
+       510,
+       14
+      ]
+     },
+     "motor mounts": {
+      "part": "mount_rear_left",
+      "case": "parachute opening",
+      "kind": "stress",
+      "stress_mpa": 72.545,
+      "strength_mpa": 224.0,
+      "reserve": 2.0585,
+      "at_mm": [
+       -670,
+       518,
+       -19
+      ]
+     },
+     "saddles, booms": {
+      "part": "saddle_left_front",
+      "case": "hard landing on one front leg",
+      "kind": "stress",
+      "stress_mpa": 58.425,
+      "strength_mpa": 224.0,
+      "reserve": 2.556,
+      "at_mm": [
+       105,
+       526,
+       -56
+      ]
+     },
+     "payload plate": {
+      "part": "payload_plate",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 35.323,
+      "strength_mpa": 230.0,
+      "reserve": 4.3409,
+      "at_mm": [
+       85,
+       8,
+       -213
+      ]
+     },
+     "saddle, tail": {
+      "part": "tail_saddle",
+      "case": "fin at full deflection",
+      "kind": "stress",
+      "stress_mpa": 1.6015,
+      "strength_mpa": 25.0,
+      "reserve": 10.407,
+      "at_mm": [
+       -1253,
+       -6,
+       -21
+      ]
+     },
+     "tailplane": {
+      "part": "tailplane",
+      "case": "fin at full deflection",
+      "kind": "glue",
+      "stress_mpa": 0.21136,
+      "strength_mpa": 8.0,
+      "reserve": 25.234,
+      "at_mm": [
+       -1216,
+       0,
+       12
+      ]
+     }
+    },
+    "checks": [
+     [
+      "parts joined to the frame",
+      "97 of 97",
+      "all",
+      true
+     ],
+     [
+      "overlapping parts",
+      "0",
+      "0",
+      true
+     ],
+     [
+      "worst-case weight, kg",
+      "22.96",
+      "at most 23; the limit is 25",
+      true
+     ],
+     [
+      "balance point in cruise, mm forward of where the wing needs it",
+      "-0 with payload, -0 without",
+      "within 20",
+      true
+     ],
+     [
+      "balance point in hover, mm forward of the rotors' centre",
+      "1 with payload, -10 without",
+      "within 20",
+      true
+     ],
+     [
+      "sideways balance, mm",
+      "-1",
+      "within 20",
+      true
+     ],
+     [
+      "smallest rotor gap, mm",
+      "53, rotor, rear right to boom_right",
+      "at least 50",
+      true
+     ],
+     [
+      "lowest rotor above the ground, mm",
+      "592",
+      "at least 200",
+      true
+     ],
+     [
+      "tips over when standing, degrees",
+      "34 with payload, 32 without",
+      "at least 30",
+      true
+     ],
+     [
+      "lowest part above the ground, legs aside, mm",
+      "151, backbone_rear; payload 247",
+      "at least 50",
+      true
+     ],
+     [
+      "cable swinging 30 degrees any way",
+      "clear",
+      "clear",
+      true
+     ],
+     [
+      "parachute's way out",
+      "clear",
+      "clear",
+      true
+     ],
+     [
+      "way out for battery and payload",
+      "clear",
+      "clear, no tools",
+      true
+     ],
+     [
+      "longest carried piece, m",
+      "1.50, tail with its tube",
+      "at most 1.5",
+      true
+     ],
+     [
+      "highest tube bending stress by hand x 1.5, MPa",
+      "382, wing spar at the middle",
+      "at most 450",
+      true
+     ]
+    ],
+    "guards": [
+     [
+      "materials",
+      "all known",
+      "a listed material; cloth 0.2 to 2 mm in all, wall 2 to 12, foam at least 1",
+      true
+     ],
+     [
+      "every made part is one piece, without a hollow no tool can reach",
+      "all",
+      "one solid; sealed hollows only in cloth over foam",
+      true
+     ],
+     [
+      "thinnest wall, mm",
+      "carbon_tube 1.00, layup 2.00, skin 1.99, aluminium 1.50, rib 5.00, printed 1.50, glass_strip 6.00, carbon_plate 1.00",
+      "printed 1.5, aluminium 1.5, tube 1, cloth over foam 2 and as its material says, flat plate and strip 1 to 10",
+      true
+     ],
+     [
+      "tubes are sold in this size, printed parts fit the printer",
+      "tubes 22/20, 35/32, 40/37",
+      "outside/inside 5/3, 6/4, 7/5, 8/6, 10/9, 10/8, 12/11, 12/10, 14/12, 15/12, 16/14, 18/16, 18/15, 20/18, 20/17, 22/20, 25/23, 25/22, 30/27, 35/32, 40/37, 50/47, 60/57; up to 2000 long; print up to 375 x 370 x 274",
+      true
+     ],
+     [
+      "lowest part over the ground while landing, legs aside, mm",
+      "normal landing 112, hard landing on all legs 36",
+      "normal 30, hard 10",
+      true
+     ],
+     [
+      "joints are large enough",
+      "all 120",
+      "glue 200 mm2, bolts 100, clamps as long as 1 tube diameter (0.5 for walls of 1.5 and more)",
+      true
+     ],
+     [
+      "legs come off without cutting glue",
+      "all 3",
+      "at least 3 legs, each with a foot, and no glue between leg and aircraft",
+      true
+     ],
+     [
+      "the made parts hold together without the bought ones",
+      "yes",
+      "yes, and every made part counted as frame",
+      true
+     ],
+     [
+      "weights fit volumes and materials",
+      "all, 1.00 kg not drawn",
+      "usual density of each material; every part weighed; payload 3 kg; wires, bolts and glue at least 4%",
+      true
+     ],
+     [
+      "needed parts are there",
+      "all 15",
+      "wing_skin_centre, spar_centre, spar_left, spar_right, boom_left, boom_right, tailplane, fin, payload, battery_1, parachute, motor_front_left, motor_front_right, motor_rear_left, motor_rear_right",
+      true
+     ],
+     [
+      "different made parts",
+      "30",
+      "at most 30",
+      true
+     ]
+    ],
+    "landings": {
+     "normal landing": {
+      "push_n": 416.6,
+      "g": 1.8446,
+      "gives_mm": 55.282,
+      "clear_mm": 112.41
+     },
+     "hard landing on all legs": {
+      "push_n": 1249.8,
+      "g": 5.5337,
+      "gives_mm": 165.85,
+      "clear_mm": 36.427
+     },
+     "hard landing on one front leg": {
+      "push_n": 252.53,
+      "g": 1.1181,
+      "gives_mm": 179.16,
+      "clear_mm": 61.468
+     }
+    },
+    "seconds": 107.63
+   },
+   "kept": false,
+   "why": "made too weak: feet, legs"
+  },
+  {
+   "n": 13,
+   "idea": "As try 12, with weight moved from leg clamps and shelf into strips and foot posts",
+   "result": {
+    "score": 0.88018,
+    "shortfall": 0.69394,
+    "kg": 22.976,
+    "kinds": {
+     "leg clamps": {
+      "part": "leg_clamp_front_left",
+      "case": "hard landing on one front leg",
+      "kind": "stress",
+      "stress_mpa": 169.66,
+      "strength_mpa": 224.0,
+      "reserve": 0.88018,
+      "at_mm": [
+       418,
+       554,
+       -41
+      ]
+     },
+     "legs": {
+      "part": "leg_strip_front_left",
+      "case": "hard landing on one front leg",
+      "kind": "stress",
+      "stress_mpa": 316.34,
+      "strength_mpa": 450.0,
+      "reserve": 0.94834,
+      "at_mm": [
+       553,
+       531,
+       -693
+      ]
+     },
+     "wing centre, ribs": {
+      "part": "rib_centre_0",
+      "case": "lifted by the wing tips",
+      "kind": "stress",
+      "stress_mpa": 53.265,
+      "strength_mpa": 80.0,
+      "reserve": 1.0013,
+      "at_mm": [
+       44,
+       -620,
+       32
+      ]
+     },
+     "wing centre, skin": {
+      "part": "wing_skin_centre",
+      "case": "hard landing on all legs",
+      "kind": "stress",
+      "stress_mpa": 16.467,
+      "strength_mpa": 24.8,
+      "reserve": 1.004,
+      "at_mm": [
+       -92,
+       0,
+       0
+      ]
+     },
+     "pod shell": {
+      "part": "pod",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 23.296,
+      "strength_mpa": 36.0,
+      "reserve": 1.0302,
+      "at_mm": [
+       193,
+       -98,
+       -212
+      ]
+     },
+     "parachute seat": {
+      "part": "saddle_parachute",
+      "case": "parachute opening",
+      "kind": "stress",
+      "stress_mpa": 15.631,
+      "strength_mpa": 25.0,
+      "reserve": 1.0663,
+      "at_mm": [
+       22,
+       1,
+       72
+      ]
+     },
+     "feet": {
+      "part": "foot_front_left_ahead",
+      "case": "hard landing on one front leg",
+      "kind": "stress",
+      "stress_mpa": 15.619,
+      "strength_mpa": 25.0,
+      "reserve": 1.0671,
+      "at_mm": [
+       576,
+       544,
+       -709
+      ]
+     },
+     "saddles, tail tube": {
+      "part": "saddle_middle_front",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 15.308,
+      "strength_mpa": 25.0,
+      "reserve": 1.0888,
+      "at_mm": [
+       86,
+       -17,
+       -40
+      ]
+     },
+     "tail tube": {
+      "part": "backbone_rear",
+      "case": "parachute landing",
+      "kind": "bending",
+      "stress_mpa": 272.65,
+      "strength_mpa": 450.0,
+      "reserve": 1.1003,
+      "at_mm": [
+       -104,
+       0,
+       -38
+      ]
+     },
+     "wing spar, outer": {
+      "part": "spar_sleeve_left",
+      "case": "lifted by the wing tips",
+      "kind": "stress",
+      "stress_mpa": 135.21,
+      "strength_mpa": 224.0,
+      "reserve": 1.1045,
+      "at_mm": [
+       43,
+       625,
+       30
+      ]
+     },
+     "booms": {
+      "part": "boom_left",
+      "case": "hard landing on one front leg",
+      "kind": "twist",
+      "stress_mpa": 28.228,
+      "strength_mpa": 50.0,
+      "reserve": 1.1809,
+      "at_mm": [
+       93,
+       531,
+       -37
+      ]
+     },
+     "pod hangers": {
+      "part": "pod_hanger_front",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 14.098,
+      "strength_mpa": 25.0,
+      "reserve": 1.1822,
+      "at_mm": [
+       3,
+       -18,
+       -38
+      ]
+     },
+     "shelf": {
+      "part": "shelf_front",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 17.08,
+      "strength_mpa": 32.0,
+      "reserve": 1.249,
+      "at_mm": [
+       150,
+       -95,
+       -144
+      ]
+     },
+     "wing spar, centre": {
+      "part": "spar_centre",
+      "case": "hard landing on one front leg",
+      "kind": "twist",
+      "stress_mpa": 23.941,
+      "strength_mpa": 50.0,
+      "reserve": 1.3923,
+      "at_mm": [
+       43,
+       510,
+       14
+      ]
+     },
+     "motor mounts": {
+      "part": "mount_rear_left",
+      "case": "parachute opening",
+      "kind": "stress",
+      "stress_mpa": 72.535,
+      "strength_mpa": 224.0,
+      "reserve": 2.0588,
+      "at_mm": [
+       -670,
+       518,
+       -19
+      ]
+     },
+     "saddles, booms": {
+      "part": "saddle_right_rear",
+      "case": "hard landing on all legs",
+      "kind": "stress",
+      "stress_mpa": 8.0655,
+      "strength_mpa": 25.0,
+      "reserve": 2.0664,
+      "at_mm": [
+       -92,
+       -511,
+       -39
+      ]
+     },
+     "payload plate": {
+      "part": "payload_plate",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 32.773,
+      "strength_mpa": 230.0,
+      "reserve": 4.6787,
+      "at_mm": [
+       85,
+       8,
+       -213
+      ]
+     },
+     "saddle, tail": {
+      "part": "tail_saddle",
+      "case": "fin at full deflection",
+      "kind": "stress",
+      "stress_mpa": 1.6019,
+      "strength_mpa": 25.0,
+      "reserve": 10.405,
+      "at_mm": [
+       -1253,
+       -6,
+       -21
+      ]
+     },
+     "tailplane": {
+      "part": "tailplane",
+      "case": "fin at full deflection",
+      "kind": "glue",
+      "stress_mpa": 0.2114,
+      "strength_mpa": 8.0,
+      "reserve": 25.228,
+      "at_mm": [
+       -1216,
+       0,
+       12
+      ]
+     }
+    },
+    "checks": [
+     [
+      "parts joined to the frame",
+      "97 of 97",
+      "all",
+      true
+     ],
+     [
+      "overlapping parts",
+      "0",
+      "0",
+      true
+     ],
+     [
+      "worst-case weight, kg",
+      "22.98",
+      "at most 23; the limit is 25",
+      true
+     ],
+     [
+      "balance point in cruise, mm forward of where the wing needs it",
+      "-0 with payload, -0 without",
+      "within 20",
+      true
+     ],
+     [
+      "balance point in hover, mm forward of the rotors' centre",
+      "1 with payload, -10 without",
+      "within 20",
+      true
+     ],
+     [
+      "sideways balance, mm",
+      "-1",
+      "within 20",
+      true
+     ],
+     [
+      "smallest rotor gap, mm",
+      "53, rotor, rear right to boom_right",
+      "at least 50",
+      true
+     ],
+     [
+      "lowest rotor above the ground, mm",
+      "592",
+      "at least 200",
+      true
+     ],
+     [
+      "tips over when standing, degrees",
+      "34 with payload, 32 without",
+      "at least 30",
+      true
+     ],
+     [
+      "lowest part above the ground, legs aside, mm",
+      "151, backbone_rear; payload 247",
+      "at least 50",
+      true
+     ],
+     [
+      "cable swinging 30 degrees any way",
+      "clear",
+      "clear",
+      true
+     ],
+     [
+      "parachute's way out",
+      "clear",
+      "clear",
+      true
+     ],
+     [
+      "way out for battery and payload",
+      "clear",
+      "clear, no tools",
+      true
+     ],
+     [
+      "longest carried piece, m",
+      "1.50, tail with its tube",
+      "at most 1.5",
+      true
+     ],
+     [
+      "highest tube bending stress by hand x 1.5, MPa",
+      "382, wing spar at the middle",
+      "at most 450",
+      true
+     ]
+    ],
+    "guards": [
+     [
+      "materials",
+      "all known",
+      "a listed material; cloth 0.2 to 2 mm in all, wall 2 to 12, foam at least 1",
+      true
+     ],
+     [
+      "every made part is one piece, without a hollow no tool can reach",
+      "all",
+      "one solid; sealed hollows only in cloth over foam",
+      true
+     ],
+     [
+      "thinnest wall, mm",
+      "carbon_tube 1.00, layup 2.00, skin 1.99, aluminium 1.50, rib 5.00, printed 1.70, glass_strip 6.00, carbon_plate 1.00",
+      "printed 1.5, aluminium 1.5, tube 1, cloth over foam 2 and as its material says, flat plate and strip 1 to 10",
+      true
+     ],
+     [
+      "tubes are sold in this size, printed parts fit the printer",
+      "tubes 22/20, 35/32, 40/37",
+      "outside/inside 5/3, 6/4, 7/5, 8/6, 10/9, 10/8, 12/11, 12/10, 14/12, 15/12, 16/14, 18/16, 18/15, 20/18, 20/17, 22/20, 25/23, 25/22, 30/27, 35/32, 40/37, 50/47, 60/57; up to 2000 long; print up to 375 x 370 x 274",
+      true
+     ],
+     [
+      "lowest part over the ground while landing, legs aside, mm",
+      "normal landing 115, hard landing on all legs 45",
+      "normal 30, hard 10",
+      true
+     ],
+     [
+      "joints are large enough",
+      "all 120",
+      "glue 200 mm2, bolts 100, clamps as long as 1 tube diameter (0.5 for walls of 1.5 and more)",
+      true
+     ],
+     [
+      "legs come off without cutting glue",
+      "all 3",
+      "at least 3 legs, each with a foot, and no glue between leg and aircraft",
+      true
+     ],
+     [
+      "the made parts hold together without the bought ones",
+      "yes",
+      "yes, and every made part counted as frame",
+      true
+     ],
+     [
+      "weights fit volumes and materials",
+      "all, 1.00 kg not drawn",
+      "usual density of each material; every part weighed; payload 3 kg; wires, bolts and glue at least 4%",
+      true
+     ],
+     [
+      "needed parts are there",
+      "all 15",
+      "wing_skin_centre, spar_centre, spar_left, spar_right, boom_left, boom_right, tailplane, fin, payload, battery_1, parachute, motor_front_left, motor_front_right, motor_rear_left, motor_rear_right",
+      true
+     ],
+     [
+      "different made parts",
+      "30",
+      "at most 30",
+      true
+     ]
+    ],
+    "landings": {
+     "normal landing": {
+      "push_n": 434.1,
+      "g": 1.9204,
+      "gives_mm": 53.1,
+      "clear_mm": 115.16
+     },
+     "hard landing on all legs": {
+      "push_n": 1302.3,
+      "g": 5.7611,
+      "gives_mm": 159.3,
+      "clear_mm": 44.68
+     },
+     "hard landing on one front leg": {
+      "push_n": 259.84,
+      "g": 1.1495,
+      "gives_mm": 175.18,
+      "clear_mm": 66.458
+     }
+    },
+    "seconds": 107.33
+   },
+   "kept": false,
+   "why": "made too weak: leg clamps, legs"
+  },
+  {
+   "n": 14,
+   "idea": "Strip necks widen gradually towards the foot posts, leg clamps back up a little, paid for by the motor mount rings",
+   "result": {
+    "score": 0.92398,
+    "shortfall": 0.53455,
+    "kg": 22.944,
+    "kinds": {
+     "legs": {
+      "part": "leg_strip_front_left",
+      "case": "hard landing on one front leg",
+      "kind": "stress",
+      "stress_mpa": 324.68,
+      "strength_mpa": 450.0,
+      "reserve": 0.92398,
+      "at_mm": [
+       -54,
+       531,
+       -472
+      ]
+     },
+     "pod shell": {
+      "part": "pod",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 25.082,
+      "strength_mpa": 36.0,
+      "reserve": 0.95687,
+      "at_mm": [
+       -11,
+       -7,
+       -65
+      ]
+     },
+     "wing centre, ribs": {
+      "part": "rib_centre_0",
+      "case": "lifted by the wing tips",
+      "kind": "stress",
+      "stress_mpa": 53.449,
+      "strength_mpa": 80.0,
+      "reserve": 0.99784,
+      "at_mm": [
+       44,
+       -620,
+       32
+      ]
+     },
+     "wing centre, skin": {
+      "part": "wing_skin_centre",
+      "case": "hard landing on all legs",
+      "kind": "stress",
+      "stress_mpa": 16.064,
+      "strength_mpa": 24.8,
+      "reserve": 1.0292,
+      "at_mm": [
+       -92,
+       0,
+       0
+      ]
+     },
+     "parachute seat": {
+      "part": "saddle_parachute",
+      "case": "parachute opening",
+      "kind": "stress",
+      "stress_mpa": 15.63,
+      "strength_mpa": 25.0,
+      "reserve": 1.0663,
+      "at_mm": [
+       22,
+       1,
+       72
+      ]
+     },
+     "feet": {
+      "part": "foot_front_left_ahead",
+      "case": "hard landing on one front leg",
+      "kind": "stress",
+      "stress_mpa": 15.372,
+      "strength_mpa": 25.0,
+      "reserve": 1.0842,
+      "at_mm": [
+       576,
+       544,
+       -709
+      ]
+     },
+     "saddles, tail tube": {
+      "part": "saddle_middle_front",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 15.317,
+      "strength_mpa": 25.0,
+      "reserve": 1.0881,
+      "at_mm": [
+       86,
+       -17,
+       -40
+      ]
+     },
+     "tail tube": {
+      "part": "backbone_rear",
+      "case": "parachute landing",
+      "kind": "bending",
+      "stress_mpa": 272.82,
+      "strength_mpa": 450.0,
+      "reserve": 1.0996,
+      "at_mm": [
+       -104,
+       0,
+       -38
+      ]
+     },
+     "leg clamps": {
+      "part": "leg_clamp_front_left",
+      "case": "hard landing on one front leg",
+      "kind": "stress",
+      "stress_mpa": 135.39,
+      "strength_mpa": 224.0,
+      "reserve": 1.103,
+      "at_mm": [
+       418,
+       554,
+       -42
+      ]
+     },
+     "wing spar, outer": {
+      "part": "spar_sleeve_left",
+      "case": "lifted by the wing tips",
+      "kind": "stress",
+      "stress_mpa": 132.55,
+      "strength_mpa": 224.0,
+      "reserve": 1.1266,
+      "at_mm": [
+       43,
+       625,
+       30
+      ]
+     },
+     "shelf": {
+      "part": "shelf_front",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 16.708,
+      "strength_mpa": 30.0,
+      "reserve": 1.197,
+      "at_mm": [
+       149,
+       -95,
+       -144
+      ]
+     },
+     "booms": {
+      "part": "boom_left",
+      "case": "hard landing on one front leg",
+      "kind": "twist",
+      "stress_mpa": 27.81,
+      "strength_mpa": 50.0,
+      "reserve": 1.1986,
+      "at_mm": [
+       93,
+       531,
+       -37
+      ]
+     },
+     "pod hangers": {
+      "part": "pod_hanger_front",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 13.32,
+      "strength_mpa": 25.0,
+      "reserve": 1.2512,
+      "at_mm": [
+       4,
+       0,
+       -56
+      ]
+     },
+     "motor mounts": {
+      "part": "mount_rear_left",
+      "case": "parachute opening",
+      "kind": "stress",
+      "stress_mpa": 109.46,
+      "strength_mpa": 224.0,
+      "reserve": 1.3643,
+      "at_mm": [
+       -670,
+       518,
+       -20
+      ]
+     },
+     "wing spar, centre": {
+      "part": "spar_centre",
+      "case": "hard landing on one front leg",
+      "kind": "twist",
+      "stress_mpa": 23.585,
+      "strength_mpa": 50.0,
+      "reserve": 1.4134,
+      "at_mm": [
+       43,
+       510,
+       14
+      ]
+     },
+     "saddles, booms": {
+      "part": "saddle_right_rear",
+      "case": "hard landing on all legs",
+      "kind": "stress",
+      "stress_mpa": 7.8449,
+      "strength_mpa": 25.0,
+      "reserve": 2.1245,
+      "at_mm": [
+       -92,
+       -511,
+       -39
+      ]
+     },
+     "payload plate": {
+      "part": "payload_plate",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 34.584,
+      "strength_mpa": 230.0,
+      "reserve": 4.4337,
+      "at_mm": [
+       85,
+       -8,
+       -213
+      ]
+     },
+     "saddle, tail": {
+      "part": "tail_saddle",
+      "case": "fin at full deflection",
+      "kind": "stress",
+      "stress_mpa": 1.6017,
+      "strength_mpa": 25.0,
+      "reserve": 10.406,
+      "at_mm": [
+       -1253,
+       -6,
+       -21
+      ]
+     },
+     "tailplane": {
+      "part": "tailplane",
+      "case": "fin at full deflection",
+      "kind": "glue",
+      "stress_mpa": 0.21138,
+      "strength_mpa": 8.0,
+      "reserve": 25.231,
+      "at_mm": [
+       -1216,
+       0,
+       12
+      ]
+     }
+    },
+    "checks": [
+     [
+      "parts joined to the frame",
+      "97 of 97",
+      "all",
+      true
+     ],
+     [
+      "overlapping parts",
+      "0",
+      "0",
+      true
+     ],
+     [
+      "worst-case weight, kg",
+      "22.94",
+      "at most 23; the limit is 25",
+      true
+     ],
+     [
+      "balance point in cruise, mm forward of where the wing needs it",
+      "-0 with payload, -0 without",
+      "within 20",
+      true
+     ],
+     [
+      "balance point in hover, mm forward of the rotors' centre",
+      "1 with payload, -10 without",
+      "within 20",
+      true
+     ],
+     [
+      "sideways balance, mm",
+      "-1",
+      "within 20",
+      true
+     ],
+     [
+      "smallest rotor gap, mm",
+      "52, rotor, rear right to boom_right",
+      "at least 50",
+      true
+     ],
+     [
+      "lowest rotor above the ground, mm",
+      "592",
+      "at least 200",
+      true
+     ],
+     [
+      "tips over when standing, degrees",
+      "34 with payload, 32 without",
+      "at least 30",
+      true
+     ],
+     [
+      "lowest part above the ground, legs aside, mm",
+      "151, backbone_rear; payload 247",
+      "at least 50",
+      true
+     ],
+     [
+      "cable swinging 30 degrees any way",
+      "clear",
+      "clear",
+      true
+     ],
+     [
+      "parachute's way out",
+      "clear",
+      "clear",
+      true
+     ],
+     [
+      "way out for battery and payload",
+      "clear",
+      "clear, no tools",
+      true
+     ],
+     [
+      "longest carried piece, m",
+      "1.50, tail with its tube",
+      "at most 1.5",
+      true
+     ],
+     [
+      "highest tube bending stress by hand x 1.5, MPa",
+      "382, wing spar at the middle",
+      "at most 450",
+      true
+     ]
+    ],
+    "guards": [
+     [
+      "materials",
+      "all known",
+      "a listed material; cloth 0.2 to 2 mm in all, wall 2 to 12, foam at least 1",
+      true
+     ],
+     [
+      "every made part is one piece, without a hollow no tool can reach",
+      "all",
+      "one solid; sealed hollows only in cloth over foam",
+      true
+     ],
+     [
+      "thinnest wall, mm",
+      "carbon_tube 1.00, layup 2.00, skin 1.99, aluminium 1.50, rib 5.00, printed 1.70, glass_strip 6.00, carbon_plate 1.00",
+      "printed 1.5, aluminium 1.5, tube 1, cloth over foam 2 and as its material says, flat plate and strip 1 to 10",
+      true
+     ],
+     [
+      "tubes are sold in this size, printed parts fit the printer",
+      "tubes 22/20, 35/32, 40/37",
+      "outside/inside 5/3, 6/4, 7/5, 8/6, 10/9, 10/8, 12/11, 12/10, 14/12, 15/12, 16/14, 18/16, 18/15, 20/18, 20/17, 22/20, 25/23, 25/22, 30/27, 35/32, 40/37, 50/47, 60/57; up to 2000 long; print up to 375 x 370 x 274",
+      true
+     ],
+     [
+      "lowest part over the ground while landing, legs aside, mm",
+      "normal landing 113, hard landing on all legs 39",
+      "normal 30, hard 10",
+      true
+     ],
+     [
+      "joints are large enough",
+      "all 120",
+      "glue 200 mm2, bolts 100, clamps as long as 1 tube diameter (0.5 for walls of 1.5 and more)",
+      true
+     ],
+     [
+      "legs come off without cutting glue",
+      "all 3",
+      "at least 3 legs, each with a foot, and no glue between leg and aircraft",
+      true
+     ],
+     [
+      "the made parts hold together without the bought ones",
+      "yes",
+      "yes, and every made part counted as frame",
+      true
+     ],
+     [
+      "weights fit volumes and materials",
+      "all, 1.00 kg not drawn",
+      "usual density of each material; every part weighed; payload 3 kg; wires, bolts and glue at least 4%",
+      true
+     ],
+     [
+      "needed parts are there",
+      "all 15",
+      "wing_skin_centre, spar_centre, spar_left, spar_right, boom_left, boom_right, tailplane, fin, payload, battery_1, parachute, motor_front_left, motor_front_right, motor_rear_left, motor_rear_right",
+      true
+     ],
+     [
+      "different made parts",
+      "30",
+      "at most 30",
+      true
+     ]
+    ],
+    "landings": {
+     "normal landing": {
+      "push_n": 421.99,
+      "g": 1.8695,
+      "gives_mm": 54.546,
+      "clear_mm": 113.25
+     },
+     "hard landing on all legs": {
+      "push_n": 1266.0,
+      "g": 5.6084,
+      "gives_mm": 163.64,
+      "clear_mm": 38.941
+     },
+     "hard landing on one front leg": {
+      "push_n": 255.74,
+      "g": 1.133,
+      "gives_mm": 177.56,
+      "clear_mm": 62.704
+     }
+    },
+    "seconds": 125.83
+   },
+   "kept": false,
+   "why": "made too weak: legs"
+  },
+  {
+   "n": 15,
+   "idea": "The last 50 g: wider strip ends, pod cloth and hangers, longer spar sleeves",
+   "result": {
+    "score": 1.0086,
+    "shortfall": 0.31786,
+    "kg": 22.989,
+    "kinds": {
+     "wing centre, skin": {
+      "part": "wing_skin_centre",
+      "case": "hard landing on all legs",
+      "kind": "stress",
+      "stress_mpa": 16.392,
+      "strength_mpa": 24.8,
+      "reserve": 1.0086,
+      "at_mm": [
+       -92,
+       0,
+       0
+      ]
+     },
+     "wing centre, ribs": {
+      "part": "rib_centre_0",
+      "case": "lifted by the wing tips",
+      "kind": "stress",
+      "stress_mpa": 52.513,
+      "strength_mpa": 80.0,
+      "reserve": 1.0156,
+      "at_mm": [
+       44,
+       -620,
+       32
+      ]
+     },
+     "legs": {
+      "part": "leg_strip_front_left",
+      "case": "hard landing on all legs",
+      "kind": "stress",
+      "stress_mpa": 292.5,
+      "strength_mpa": 450.0,
+      "reserve": 1.0256,
+      "at_mm": [
+       233,
+       554,
+       -577
+      ]
+     },
+     "parachute seat": {
+      "part": "saddle_parachute",
+      "case": "parachute opening",
+      "kind": "stress",
+      "stress_mpa": 15.631,
+      "strength_mpa": 25.0,
+      "reserve": 1.0662,
+      "at_mm": [
+       22,
+       1,
+       72
+      ]
+     },
+     "pod shell": {
+      "part": "pod",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 23.289,
+      "strength_mpa": 37.6,
+      "reserve": 1.0763,
+      "at_mm": [
+       192,
+       -98,
+       -212
+      ]
+     },
+     "leg clamps": {
+      "part": "leg_clamp_front_left",
+      "case": "hard landing on one front leg",
+      "kind": "stress",
+      "stress_mpa": 138.39,
+      "strength_mpa": 224.0,
+      "reserve": 1.0791,
+      "at_mm": [
+       418,
+       554,
+       -42
+      ]
+     },
+     "saddles, tail tube": {
+      "part": "saddle_middle_front",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 15.292,
+      "strength_mpa": 25.0,
+      "reserve": 1.0899,
+      "at_mm": [
+       86,
+       -17,
+       -40
+      ]
+     },
+     "feet": {
+      "part": "foot_front_left_ahead",
+      "case": "hard landing on one front leg",
+      "kind": "stress",
+      "stress_mpa": 15.137,
+      "strength_mpa": 25.0,
+      "reserve": 1.1011,
+      "at_mm": [
+       575,
+       544,
+       -707
+      ]
+     },
+     "tail tube": {
+      "part": "backbone_rear",
+      "case": "parachute landing",
+      "kind": "bending",
+      "stress_mpa": 272.02,
+      "strength_mpa": 450.0,
+      "reserve": 1.1029,
+      "at_mm": [
+       -104,
+       0,
+       -38
+      ]
+     },
+     "wing spar, outer": {
+      "part": "spar_sleeve_left",
+      "case": "lifted by the wing tips",
+      "kind": "stress",
+      "stress_mpa": 131.13,
+      "strength_mpa": 224.0,
+      "reserve": 1.1388,
+      "at_mm": [
+       43,
+       625,
+       30
+      ]
+     },
+     "pod hangers": {
+      "part": "pod_hanger_front",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 14.266,
+      "strength_mpa": 25.0,
+      "reserve": 1.1683,
+      "at_mm": [
+       4,
+       0,
+       -56
+      ]
+     },
+     "booms": {
+      "part": "boom_left",
+      "case": "hard landing on one front leg",
+      "kind": "twist",
+      "stress_mpa": 28.419,
+      "strength_mpa": 50.0,
+      "reserve": 1.1729,
+      "at_mm": [
+       93,
+       531,
+       -37
+      ]
+     },
+     "shelf": {
+      "part": "shelf_front",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 16.476,
+      "strength_mpa": 30.0,
+      "reserve": 1.2139,
+      "at_mm": [
+       150,
+       -95,
+       -144
+      ]
+     },
+     "motor mounts": {
+      "part": "mount_rear_left",
+      "case": "parachute opening",
+      "kind": "stress",
+      "stress_mpa": 111.05,
+      "strength_mpa": 224.0,
+      "reserve": 1.3447,
+      "at_mm": [
+       -670,
+       518,
+       -20
+      ]
+     },
+     "wing spar, centre": {
+      "part": "spar_centre",
+      "case": "hard landing on one front leg",
+      "kind": "twist",
+      "stress_mpa": 24.467,
+      "strength_mpa": 50.0,
+      "reserve": 1.3624,
+      "at_mm": [
+       43,
+       510,
+       14
+      ]
+     },
+     "saddles, booms": {
+      "part": "saddle_left_rear",
+      "case": "hard landing on all legs",
+      "kind": "stress",
+      "stress_mpa": 9.8976,
+      "strength_mpa": 25.0,
+      "reserve": 1.6839,
+      "at_mm": [
+       -95,
+       511,
+       -38
+      ]
+     },
+     "payload plate": {
+      "part": "payload_plate",
+      "case": "parachute landing",
+      "kind": "stress",
+      "stress_mpa": 33.399,
+      "strength_mpa": 230.0,
+      "reserve": 4.591,
+      "at_mm": [
+       83,
+       9,
+       -213
+      ]
+     },
+     "saddle, tail": {
+      "part": "tail_saddle",
+      "case": "fin at full deflection",
+      "kind": "stress",
+      "stress_mpa": 1.6018,
+      "strength_mpa": 25.0,
+      "reserve": 10.405,
+      "at_mm": [
+       -1253,
+       -6,
+       -21
+      ]
+     },
+     "tailplane": {
+      "part": "tailplane",
+      "case": "fin at full deflection",
+      "kind": "glue",
+      "stress_mpa": 0.2114,
+      "strength_mpa": 8.0,
+      "reserve": 25.229,
+      "at_mm": [
+       -1216,
+       0,
+       12
+      ]
+     }
+    },
+    "checks": [
+     [
+      "parts joined to the frame",
+      "97 of 97",
+      "all",
+      true
+     ],
+     [
+      "overlapping parts",
+      "0",
+      "0",
+      true
+     ],
+     [
+      "worst-case weight, kg",
+      "22.99",
+      "at most 23; the limit is 25",
+      true
+     ],
+     [
+      "balance point in cruise, mm forward of where the wing needs it",
+      "-0 with payload, -0 without",
+      "within 20",
+      true
+     ],
+     [
+      "balance point in hover, mm forward of the rotors' centre",
+      "1 with payload, -10 without",
+      "within 20",
+      true
+     ],
+     [
+      "sideways balance, mm",
+      "-1",
+      "within 20",
+      true
+     ],
+     [
+      "smallest rotor gap, mm",
+      "52, rotor, rear right to boom_right",
+      "at least 50",
+      true
+     ],
+     [
+      "lowest rotor above the ground, mm",
+      "592",
+      "at least 200",
+      true
+     ],
+     [
+      "tips over when standing, degrees",
+      "34 with payload, 32 without",
+      "at least 30",
+      true
+     ],
+     [
+      "lowest part above the ground, legs aside, mm",
+      "151, backbone_rear; payload 247",
+      "at least 50",
+      true
+     ],
+     [
+      "cable swinging 30 degrees any way",
+      "clear",
+      "clear",
+      true
+     ],
+     [
+      "parachute's way out",
+      "clear",
+      "clear",
+      true
+     ],
+     [
+      "way out for battery and payload",
+      "clear",
+      "clear, no tools",
+      true
+     ],
+     [
+      "longest carried piece, m",
+      "1.50, tail with its tube",
+      "at most 1.5",
+      true
+     ],
+     [
+      "highest tube bending stress by hand x 1.5, MPa",
+      "382, wing spar at the middle",
+      "at most 450",
+      true
+     ]
+    ],
+    "guards": [
+     [
+      "materials",
+      "all known",
+      "a listed material; cloth 0.2 to 2 mm in all, wall 2 to 12, foam at least 1",
+      true
+     ],
+     [
+      "every made part is one piece, without a hollow no tool can reach",
+      "all",
+      "one solid; sealed hollows only in cloth over foam",
+      true
+     ],
+     [
+      "thinnest wall, mm",
+      "carbon_tube 1.00, layup 2.00, skin 1.99, aluminium 1.50, rib 5.00, printed 1.70, glass_strip 6.00, carbon_plate 1.00",
+      "printed 1.5, aluminium 1.5, tube 1, cloth over foam 2 and as its material says, flat plate and strip 1 to 10",
+      true
+     ],
+     [
+      "tubes are sold in this size, printed parts fit the printer",
+      "tubes 22/20, 35/32, 40/37",
+      "outside/inside 5/3, 6/4, 7/5, 8/6, 10/9, 10/8, 12/11, 12/10, 14/12, 15/12, 16/14, 18/16, 18/15, 20/18, 20/17, 22/20, 25/23, 25/22, 30/27, 35/32, 40/37, 50/47, 60/57; up to 2000 long; print up to 375 x 370 x 274",
+      true
+     ],
+     [
+      "lowest part over the ground while landing, legs aside, mm",
+      "normal landing 115, hard landing on all legs 44",
+      "normal 30, hard 10",
+      true
+     ],
+     [
+      "joints are large enough",
+      "all 120",
+      "glue 200 mm2, bolts 100, clamps as long as 1 tube diameter (0.5 for walls of 1.5 and more)",
+      true
+     ],
+     [
+      "legs come off without cutting glue",
+      "all 3",
+      "at least 3 legs, each with a foot, and no glue between leg and aircraft",
+      true
+     ],
+     [
+      "the made parts hold together without the bought ones",
+      "yes",
+      "yes, and every made part counted as frame",
+      true
+     ],
+     [
+      "weights fit volumes and materials",
+      "all, 1.00 kg not drawn",
+      "usual density of each material; every part weighed; payload 3 kg; wires, bolts and glue at least 4%",
+      true
+     ],
+     [
+      "needed parts are there",
+      "all 15",
+      "wing_skin_centre, spar_centre, spar_left, spar_right, boom_left, boom_right, tailplane, fin, payload, battery_1, parachute, motor_front_left, motor_front_right, motor_rear_left, motor_rear_right",
+      true
+     ],
+     [
+      "different made parts",
+      "30",
+      "at most 30",
+      true
+     ]
+    ],
+    "landings": {
+     "normal landing": {
+      "push_n": 432.69,
+      "g": 1.9131,
+      "gives_mm": 53.303,
+      "clear_mm": 114.87
+     },
+     "hard landing on all legs": {
+      "push_n": 1298.1,
+      "g": 5.7392,
+      "gives_mm": 159.91,
+      "clear_mm": 43.799
+     },
+     "hard landing on one front leg": {
+      "push_n": 261.62,
+      "g": 1.1567,
+      "gives_mm": 174.01,
+      "clear_mm": 65.129
+     }
+    },
+    "seconds": 106.9
+   },
+   "kept": true,
+   "why": "lowest reserve up from 0.807 to 1.009"
+  }
+ ]
+}

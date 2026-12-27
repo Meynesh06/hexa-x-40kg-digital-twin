@@ -1,0 +1,42 @@
+{
+  "_about": "Inputs for model/concepts.py, the rough comparison of aircraft types. range is [pessimistic, optimistic] for that type. basis: sourced | calculated | assumed. Limits stay in design/requirements.json; motors and batteries in design/options.json.",
+  "battery": {"value": "tattu_380_36", "basis": "calculated", "source": "The pack in the two_pack design, used for every type so that none gets a better battery. Its current rating is not confirmed for any type"},
+  "payloads_kg": {"value": [3, 7, 10], "basis": "assumed", "source": "Light magnetometer or gamma sensor; heavy gamma sensor (6.7 kg); the present limit"},
+  "line_length_km": {"value": [1, 3], "basis": "assumed", "source": "A 100 ha block has 1 km lines; larger blocks have longer ones"},
+  "hanging_sensor_drag_area_m2": {"value": 0.05, "range": [0.1, 0.02], "basis": "assumed", "source": "No maker publishes it. It hardly matters at 10 m/s but adds a lot of drag at 20 m/s"},
+  "gamma_speed_max_m_s": {"value": 8.3, "basis": "sourced", "source": "Medusa MS-1000, typical mapping speed up to 30 km/h, https://www.berkeleynucleonics.com/figures/medusa/medusa-drone-detectors-datasheet.pdf"},
+  "multirotor": {
+    "survey_speed_m_s": {"value": 10, "basis": "assumed", "source": "GEM recommends at least 10 m/s for the AirBIRD. Hover power stands for survey power: the FlyCart 30 test below shows the two are within 10%"},
+    "climb_and_landing_min": {"value": 3, "basis": "assumed", "source": "Climb, transit and landing at survey power"},
+    "turn_s": {"value": 10, "basis": "assumed", "source": "Brake, step sideways 50 m and speed up, gently because of the hanging sensor"},
+    "equipment_kg": {"value": 6.5, "basis": "calculated", "source": "two_pack mass.json: parachute 2.9 kg worst case, plus electronics, wiring and payload mount"},
+    "structure_fraction": {"value": 0.171, "range": [0.2, 0.15], "basis": "calculated", "source": "two_pack at 46.8 kg worst case with the estimated 1.63 kg hub repair: 14.5 kg besides payload, packs, motors and arm tubes, less the equipment above"}
+  },
+  "stacked_rotors": {
+    "power_factor": {"value": 1.32, "range": [1.37, 1.28], "basis": "calculated", "source": "Power needed by stacked pairs against separate rotors: 1 / (1 - loss), for the 22 to 27% efficiency loss reported for small stacked rotors, https://eprints.soton.ac.uk/401416/1/aerospace-03-00032.pdf (search summary, paper not read)"}
+  },
+  "helicopter": {
+    "empty_fraction": {"value": 0.36, "range": [0.42, 0.34], "basis": "sourced", "source": "Velos V3: 9 kg empty at 25 kg, https://velos-rotors.com/velos-v3/"},
+    "disc_loading_kg_m2": {"value": 8.1, "basis": "calculated", "source": "Velos V3: 25 kg on a 1.98 m rotor"},
+    "efficiency": {"value": 0.55, "range": [0.48, 0.6], "basis": "calculated", "source": "Ideal over electrical power, from Velos V3: 60 min with 5 kg, so 11 kg of battery at 25 kg. ASSUMES 230 Wh/kg, which the maker does not state"},
+    "equipment_kg": {"value": 2.5, "basis": "assumed", "source": "Survey computer, radios, second satellite receiver and payload mount, beyond the Velos's own autopilot. No parachute"},
+    "survey_speed_m_s": {"value": 10, "basis": "assumed", "source": "As for multirotors, so the sensor sees the same conditions"}
+  },
+  "winged": {
+    "empty_fraction": {"value": 0.48, "range": [0.55, 0.42], "basis": "sourced", "source": "DeltaQuad Evo: 4.8 kg empty at 10 kg, lift motors included, https://www.deltaquad.com/resources/technical-specifications"},
+    "glide_times_efficiency": {"value": 5.7, "range": [4.5, 7.4], "basis": "calculated", "source": "Weight x speed / average electrical power. FIXAR 025 gives 5.7 and DeltaQuad Evo 7.4 (see real_aircraft); 4.5 is an assumed bad case"},
+    "propulsion_efficiency": {"value": 0.6, "basis": "assumed", "source": "Cruise propeller, motor and controller together. Only used for the drag of the hanging sensor"},
+    "survey_speed_m_s": {"value": 18, "range": [16, 20], "basis": "sourced", "source": "FIXAR 025 cruises at 16 m/s, JOUAV CW-25E at 20 m/s"},
+    "vertical_flight_min": {"value": 2.5, "range": [4, 2], "basis": "assumed", "source": "Takeoff, landing and both changes between hover and wing-borne flight"},
+    "climb_and_transit_min": {"value": 5, "basis": "assumed", "source": "At survey power"},
+    "bank_deg": {"value": 25, "basis": "assumed", "source": "Gentle turns because of the hanging sensor"},
+    "equipment_kg": {"value": 2.5, "basis": "assumed", "source": "As for the helicopter. No parachute"},
+    "lift_motor": {"value": "hobbywing_x8g2", "basis": "assumed", "source": "Four of these lift the aircraft; their weight is in the empty weight"}
+  },
+  "real_aircraft": {
+    "flycart_30": {"name": "DJI FlyCart 30, stacked pairs", "energy_wh": 3968.8, "rotors": 8, "propeller_m": 1.375, "empty_kg": 65, "empty_hover_min": 29, "full_kg": 95, "full_hover_min": 18, "empty_flight_km_at_15_m_s": 28, "source": "https://www.dji.com/flycart-30/specs"},
+    "fixar_025": {"name": "FIXAR 025, winged", "mass_kg": 24.9, "energy_wh": 2397.6, "speed_m_s": 16, "time_min": 210, "source": "Li-ion 44.4 V 54 Ah, datasheet of 30 July 2025, https://fixar-dron.s3.us-east-2.amazonaws.com/Specifications/FIXAR+025+tech+specs.pdf. The weight and payload for the 210 min are not stated; full weight assumed"},
+    "deltaquad_evo": {"name": "DeltaQuad Evo, winged", "mass_kg": 9.8, "energy_wh": 976.8, "speed_m_s": 16.54, "time_min": 272, "source": "Two 22 Ah 6-cell packs, taken as 22.2 V; 4.8 kg empty, 2 kg per pack, 1 kg payload, https://www.deltaquad.com/resources/technical-specifications"},
+    "survey_paper": {"name": "Magnetic surveys, area per flight", "multirotor_km2": 0.5, "winged_km2": 5.9, "line_spacing_m": 50, "source": "Table I of Efrem, Coutu and Saeedi, https://arxiv.org/abs/2402.11797v1. General comparison by the authors, not one test. Light sensor"}
+  }
+}

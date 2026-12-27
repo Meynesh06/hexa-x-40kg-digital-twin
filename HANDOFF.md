@@ -1,8 +1,119 @@
-# Handoff: Hexa-X Rev 5
+# Handoff
 
-Written 2026-12-26, on branch `rev5`. Read this first, then [PROJECT.md](PROJECT.md) for the goal and background. Where the two disagree, this file is newer.
+Updated 2026-12-27, on branch `rev5`. Read this first. [PROJECT.md](PROJECT.md) and [README.md](README.md) are older and describe six-rotor aircraft.
 
-## Where things stand
+## The project is now a winged drone
+
+On 2026-12-27 the owner chose a **winged drone with vertical takeoff, under 25 kg, carrying 3 kg**, for magnetic surveys first. It should survey several times further per flight than any rotor layout: see [outputs/concepts/concepts.md](outputs/concepts/concepts.md).
+
+Later that day the owner replaced the separate lift and cruise motors with **four rotors that do both jobs, one main battery and a parachute**. The aircraft tips back 20 degrees to hover and stand, and levels out to cruise.
+
+| Need | Location |
+|---|---|
+| Targets and failure rules, set by the owner | [winged/requirements.json](winged/requirements.json) |
+| **Current design:** choice and dimensions | [winged/shared_design.json](winged/shared_design.json) |
+| Rotor and sizing tool, results | [winged/shared_rotors.py](winged/shared_rotors.py), [winged/results/shared_rotors.md](winged/results/shared_rotors.md) |
+| CAD script, drawing and results | [winged/shared_build.py](winged/shared_build.py), `winged/cad/shared*`, [winged/results/shared_cad.md](winged/results/shared_cad.md) |
+| Flight simulation, its pass marks and results | [winged/flight.py](winged/flight.py), [winged/flight.json](winged/flight.json), [winged/results/flight.md](winged/results/flight.md) |
+| Stress test, its loads, strengths and results | [winged/stress.py](winged/stress.py), [winged/stress.json](winged/stress.json), [winged/results/stress.md](winged/results/stress.md) |
+| The frame loop: runner, extra limits, log and best design | [winged/loop.py](winged/loop.py), [winged/guards.py](winged/guards.py), [winged/loop/log.md](winged/loop/log.md), `winged/loop/best/` |
+| Parts and assumptions, used by both winged designs | [winged/design.json](winged/design.json) |
+| Earlier seven-motor design, for comparison | [winged/sizing.py](winged/sizing.py), [winged/build.py](winged/build.py), [winged/results/sizing.md](winged/results/sizing.md), [winged/results/cad.md](winged/results/cad.md) |
+
+**State:** drawn, and all 15 drawing checks pass: 20.1 kg nominal, 21.4 kg worst case, against a 23 kg target and the 25 kg limit. The wing spans 3.75 m in three pieces. The sizing gives about 64 km of survey line at 21.8 kg. **It fails its stress test, and it has flown only in simulation.**
+
+**With every guess at its worst, the sizing misses three limits:** 38 km against 40, stall 15.9 m/s against 14.5, and lift reserve 1.46 against a proposed 1.5. The drawn weight is lower than the sizing assumed, which helps all three; the sizing has not been rerun with it.
+
+**Motor choice:** the search ranks the MN8014 first for its larger lift reserve. The drawing uses the MN8012, which is 0.75 kg lighter; the reason is in `shared_design.json`.
+
+**Failure rules, decided 2026-12-27:** in cruise, a failed motor or battery means flying on or gliding. In vertical flight above 30 m it means the parachute. Below 30 m the aircraft may fall, over an area kept clear of people.
+
+**Flight simulation, 25,500 flights:** no flight went out of control in normal flying or after a failure in cruise. The change between hover and cruise passes, as do a motor failing in cruise (it flies on with three) and the parachute (it has slowed the fall within 18 m in 99 of 100 flights, with guessed opening times). Three cases miss the 99% mark:
+
+| Case | Flights that pass | What would help |
+|---|---:|---|
+| Hold within 2 m in 12 m/s wind | 95.4% (88.0% at 10 m/s, 93.2% at 8) | Better autopilot tuning across all winds: it was tuned at 12 m/s only |
+| No stall in gusty turns | 96.7% | Fly 19 to 20 m/s in rough air: 99.2% and 100% in a side test of 390 flights each |
+| Glide after losing the battery | 98.9% | The same |
+
+- **Both ailerons must be able to go up 16 degrees together.** Without that, only half the flights hold within 2 m. The drawing has the servos; the limits of travel are not checked.
+- Leaning the motors sideways does not help, so the drawing stays as it is.
+- Leaned rotors twist the nose when they roll the aircraft. The autopilot must roll about the level direction, not the body's own axis, or it runs out of motor power. PX4's set-up has to allow for this.
+- The nose bobs for a few seconds when starting and braking: the autopilot needs better damping.
+- A motor failure below 30 m can put the aircraft 90 m away in 12 m/s wind (worst 1 in 100).
+
+**Do not tune the autopilot on the flights that judge it:** the final batch uses seed 7, tuning used seeds 98 and 99.
+
+**Stress test.** It builds itself from any drawing: every part and every contact goes in. Reserve is strength over 1.5 x stress; below 1 fails. Figures on the finer mesh:
+
+| | Main drawing | Best design of the loop, round 1 |
+|---|---:|---:|
+| Worst-case weight | 21.4 kg | 22.99 kg (target 23) |
+| Lowest reserve in flight | 0.24 | 0.94, pod shell in a 3.8 g pull-up; next lowest 1.5 |
+| Normal landing, 1 m/s | 0.23 | 1.07, passes |
+| Hard landing, 3 m/s, all legs | 0.08 | 0.36, skin of the wing centre |
+| Lowest anywhere | 0.06 | 0.36 |
+| Kinds of part below 1 | 10 of 19 | 5 of 19 |
+
+**The loop, round 1: 15 tries, 2 kept.** It stopped before its goal because its exam turned out to be too easy. On the coarse mesh that scores each try, the best design reached 1.009 with nothing below 1. The final test then showed two gaps in that exam:
+
+1. **The coarse mesh misses sharp local stresses** in the wing skin, pod frames and hangers.
+2. **Drifting landings were not in it.** Forwards or inwards on a front leg, reserves fall to 0.49 to 0.59 in the leg strips, clamps and ribs; tail first and backwards, 0.49.
+
+The best design is **not** in the main drawing. Copying it there needs the owner's yes. What it does: each leg stands on the middle of a flat glass-fibre strip that bends as a spring (hard landing 5.7 g instead of 11), frames inside the pod, two ribs under each saddle, two aluminium saddles, tube sizes that are sold (35/32, 40/37, 22/20), a hollow parachute seat. All 15 drawing checks and 11 guards pass; the main drawing fails 4 guards.
+
+**It costs range.** Its six round foot posts drag: about 53 km of survey line by hand, against 65 km for the main drawing worked out the same way. Oval posts should bring it to about 61 km. The loop's score does not see drag.
+
+**It still flies** (100 flights per payload, with that drag added): no loss of control. Passing: hover 96.7%, turns 94.3%, battery failure 97.0% (all miss 99%, as before); change-over, motor failures and parachute pass.
+
+Notes for the next round: tries were often built on the one before even when that one was undone, and drawings that failed the quick preview were not counted as tries. A saddle over 60 mm is joined to the wing in two patches instead of one, which lowers its reserve. The strips come within about 15 mm of the ground in a hard landing, by hand; no check covers that.
+
+**Where work stopped (2026-12-27, checkpoint 08):** round 2 was being planned; nothing of it is written or approved. Known so far:
+
+- A test of three ways to read local stress on both meshes (highest value, average over 5 mm, all but the highest 1 in 1000) was cut off after the coarse mesh. It must be rerun: it decides whether the sharp stresses in wing skin and pod are real or come from the mesh.
+- The drifting failures look real: a sideways or forward push on a 17 cm foot post levers the leg strip and its clamp.
+- Open question for the owner: stay at 23 kg, or allow more, up to the 25 kg limit.
+
+**Next:**
+1. A second round with a tougher exam: finer mesh around the joints, drifting landings, drag, and ground clearance of the strips. At 23 kg there is no weight left, so it may need the owner to allow more, up to the 25 kg limit.
+2. Bolts, clamps on thin tubes, and real material data.
+3. Better autopilot tuning, or PX4 itself, before any hardware.
+
+**Known soft spots:** rotor theory in forward flight is checked against one real aircraft only; motor outlines, parachute, servos and backup battery are placeholders; spar and boom tubes are not matched to stock sizes; wires, bolts, hinges and glue are a 1 kg allowance; the tail and boom pieces are only 3-4 mm under the 1.5 m carrying limit.
+
+**Waiting for the owner:** a parachute datasheet (opening height), possible patents on fixed leaning rotors, a cost limit, and the maker's confirmation of the battery's constant current.
+
+```bash
+.venv/bin/python winged/shared_rotors.py
+```
+
+```bash
+/Applications/FreeCAD.app/Contents/Resources/bin/python winged/shared_build.py
+```
+
+```bash
+.venv/bin/python winged/flight.py --self-test
+```
+
+Without `--self-test` the last one flies every case, about 6 minutes. It reads weights from `winged/results/shared_cad.json`, so draw first.
+
+```bash
+/Applications/FreeCAD.app/Contents/Resources/bin/python winged/stress.py
+```
+
+This takes about 7 minutes. `winged/loop.py` has its own instructions at the top.
+
+The drawing recalculates its sizing from `shared_design.json`, so either can be run alone.
+
+The working rules at the end of this file still apply.
+
+---
+
+# The six-rotor design (kept as a fallback)
+
+Written 2026-12-26, before the switch. Its targets changed later that day: see [design/requirements.json](design/requirements.json) and [docs/test-loop.md](docs/test-loop.md), which are newer than the tables below. A two-battery version is in `designs/two_pack/`.
+
+## Where things stood
 
 **Rev 5 has its first complete CAD with every component loaded, and it fails its stress test.** The design has not been changed since. The next job is to redesign how the arms and legs join the hub.
 
@@ -96,7 +207,7 @@ No replies have been recorded.
 | Problem list and checker | [checks/problems.json](checks/problems.json), [checks/run.py](checks/run.py) |
 | Colab flight simulation | [colab_rev5/](colab_rev5/) |
 | Agent roles | [.claude/agents/](.claude/agents/) |
-| How we got here | [Checkpoint 06](checkpoints/checkpoint_06_rev5_real_parts_loads_checks_t4_sim_log.md), [checkpoint 07](checkpoints/checkpoint_07_rev5_loaded_cad_stress_test_log.md) |
+| How we got here | [Checkpoint 06](checkpoints/checkpoint_06_rev5_real_parts_loads_checks_t4_sim_log.md), [checkpoint 07](checkpoints/checkpoint_07_rev5_loaded_cad_stress_test_log.md), [checkpoint 08](checkpoints/checkpoint_08_winged_four_rotor_flight_stress_loop_log.md) (the move to the winged drone) |
 
 ## Running it (macOS)
 
